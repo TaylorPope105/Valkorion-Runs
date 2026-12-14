@@ -1,0 +1,893 @@
+{
+ "key": "haller",
+ "name": "Haller",
+ "fetched": "2026-12-14T02:00Z",
+ "source": "Armory",
+ "level": 33,
+ "race": "Human",
+ "cls": "Priest",
+ "spec": "",
+ "ilvl": null,
+ "slots": [
+  {
+   "slot": "",
+   "item": "",
+   "quality": "",
+   "stats": "",
+   "id": 273051
+  },
+  {
+   "slot": "",
+   "item": "",
+   "quality": "",
+   "stats": "",
+   "id": 286988
+  },
+  {
+   "slot": "",
+   "item": "",
+   "quality": "",
+   "stats": "",
+   "id": 286987
+  },
+  {
+   "slot": "",
+   "item": "",
+   "quality": "",
+   "stats": "",
+   "id": 286989
+  },
+  {
+   "slot": "",
+   "item": "",
+   "quality": "",
+   "stats": "",
+   "id": 273044
+  }
+ ],
+ "stats": {
+  "basic": {
+   "primary": [
+    {
+     "enum": "HEALTH",
+     "slug": "health",
+     "value": {
+      "type": "WHOLE",
+      "value": 1140
+     }
+    },
+    {
+     "enum": "MANA",
+     "slug": "mana",
+     "value": {
+      "type": "WHOLE",
+      "value": 2533
+     }
+    },
+    {
+     "enum": "ITEMLEVEL",
+     "slug": "item-level",
+     "value": {
+      "type": "WHOLE"
+     }
+    },
+    {
+     "details": {
+      "base": {
+       "type": "PERCENTAGE",
+       "value": 0
+      },
+      "bonus": {
+       "type": "PERCENTAGE",
+       "value": 0
+      },
+      "effective": {
+       "type": "PERCENTAGE",
+       "value": 0
+      },
+      "rating": {
+       "type": "DECIMAL",
+       "value": 0
+      },
+      "type": "RATED"
+     },
+     "enum": "MOVEMENTSPEED",
+     "slug": "movement-speed",
+     "value": {
+      "type": "DECIMAL",
+      "value": 0
+     }
+    }
+   ],
+   "secondary": [
+    {
+     "enum": "DAMAGE",
+     "slug": "damage",
+     "value": {
+      "max": {
+       "type": "WHOLE",
+       "value": 68.15714
+      },
+      "min": {
+       "type": "WHOLE",
+       "value": 46.157143
+      },
+      "type": "RANGE"
+     }
+    },
+    {
+     "enum": "ATTACKPOWER",
+     "slug": "attack-power",
+     "value": {
+      "type": "WHOLE",
+      "value": 17
+     }
+    },
+    {
+     "enum": "ATTACKSPEED",
+     "slug": "attack-speed",
+     "value": {
+      "type": "DECIMAL",
+      "value": 2
+     }
+    }
+   ]
+  },
+  "groups": [
+   {
+    "name": "General",
+    "stats": [
+     {
+      "enum": "HEALTH",
+      "slug": "health",
+      "value": {
+       "type": "WHOLE",
+       "value": 1140
+      }
+     },
+     {
+      "enum": "MANA",
+      "slug": "mana",
+      "value": {
+       "type": "WHOLE",
+       "value": 2533
+      }
+     },
+     {
+      "enum": "ITEMLEVEL",
+      "slug": "item-level",
+      "value": {
+       "type": "WHOLE"
+      }
+     },
+     {
+      "details": {
+       "base": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "bonus": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "effective": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "rating": {
+        "type": "DECIMAL",
+        "value": 0
+       },
+       "type": "RATED"
+      },
+      "enum": "MOVEMENTSPEED",
+      "slug": "movement-speed",
+      "value": {
+       "type": "DECIMAL",
+       "value": 0
+      }
+     }
+    ]
+   },
+   {
+    "name": "Attributes",
+    "stats": [
+     {
+      "details": {
+       "base": {
+        "type": "WHOLE",
+        "value": 27
+       },
+       "bonus": {
+        "type": "WHOLE",
+        "value": 0
+       },
+       "effective": {
+        "type": "WHOLE",
+        "value": 27
+       },
+       "rating": {
+        "type": "WHOLE",
+        "value": 27
+       },
+       "type": "ENHANCED"
+      },
+      "enum": "STRENGTH",
+      "slug": "strength",
+      "value": {
+       "type": "WHOLE",
+       "value": 27
+      }
+     },
+     {
+      "details": {
+       "base": {
+        "type": "WHOLE",
+        "value": 29
+       },
+       "bonus": {
+        "type": "WHOLE",
+        "value": 4
+       },
+       "effective": {
+        "type": "WHOLE",
+        "value": 33
+       },
+       "rating": {
+        "type": "WHOLE",
+        "value": 33
+       },
+       "type": "ENHANCED"
+      },
+      "enum": "AGILITY",
+      "slug": "agility",
+      "value": {
+       "type": "WHOLE",
+       "value": 33
+      }
+     },
+     {
+      "details": {
+       "base": {
+        "type": "WHOLE",
+        "value": 66
+       },
+       "bonus": {
+        "type": "WHOLE",
+        "value": 73
+       },
+       "effective": {
+        "type": "WHOLE",
+        "value": 139
+       },
+       "rating": {
+        "type": "WHOLE",
+        "value": 139
+       },
+       "type": "ENHANCED"
+      },
+      "enum": "INTELLECT",
+      "slug": "intellect",
+      "value": {
+       "type": "WHOLE",
+       "value": 139
+      }
+     },
+     {
+      "details": {
+       "base": {
+        "type": "WHOLE",
+        "value": 33
+       },
+       "bonus": {
+        "type": "WHOLE",
+        "value": 31
+       },
+       "effective": {
+        "type": "WHOLE",
+        "value": 64
+       },
+       "rating": {
+        "type": "WHOLE",
+        "value": 64
+       },
+       "type": "ENHANCED"
+      },
+      "enum": "STAMINA",
+      "slug": "stamina",
+      "value": {
+       "type": "WHOLE",
+       "value": 64
+      }
+     }
+    ]
+   },
+   {
+    "name": "Enhancements",
+    "stats": [
+     {
+      "details": {
+       "base": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "bonus": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "effective": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "rating": {
+        "type": "DECIMAL",
+        "value": 0
+       },
+       "type": "RATED"
+      },
+      "enum": "CRITICALSTRIKE",
+      "slug": "critical-strike",
+      "value": {
+       "type": "PERCENTAGE",
+       "value": 3.077
+      }
+     },
+     {
+      "details": {
+       "base": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "bonus": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "effective": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "rating": {
+        "type": "DECIMAL",
+        "value": 0
+       },
+       "type": "RATED"
+      },
+      "enum": "HASTE",
+      "slug": "haste",
+      "value": {
+       "type": "PERCENTAGE",
+       "value": 0
+      }
+     },
+     {
+      "details": {
+       "base": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "bonus": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "effective": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "rating": {
+        "type": "DECIMAL",
+        "value": 0
+       },
+       "type": "RATED"
+      },
+      "enum": "MASTERY",
+      "slug": "mastery",
+      "value": {
+       "type": "PERCENTAGE",
+       "value": 0
+      }
+     },
+     {
+      "enum": "BONUSARMOR",
+      "slug": "bonus-armor",
+      "value": {
+       "type": "WHOLE",
+       "value": 0
+      }
+     },
+     {
+      "details": {
+       "base": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "bonus": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "effective": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "rating": {
+        "type": "DECIMAL",
+        "value": 0
+       },
+       "type": "RATED"
+      },
+      "enum": "LEECH",
+      "slug": "leech",
+      "value": {
+       "type": "DECIMAL"
+      }
+     },
+     {
+      "enum": "VERSATILITY",
+      "slug": "versatility",
+      "value": {
+       "type": "WHOLE",
+       "value": 0
+      }
+     },
+     {
+      "details": {
+       "base": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "bonus": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "effective": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "rating": {
+        "type": "DECIMAL",
+        "value": 0
+       },
+       "type": "RATED"
+      },
+      "enum": "AVOIDANCE",
+      "slug": "avoidance",
+      "value": {
+       "type": "DECIMAL",
+       "value": 0
+      }
+     }
+    ]
+   },
+   {
+    "name": "Attack",
+    "stats": [
+     {
+      "enum": "DAMAGE",
+      "slug": "damage",
+      "value": {
+       "max": {
+        "type": "WHOLE",
+        "value": 68.15714
+       },
+       "min": {
+        "type": "WHOLE",
+        "value": 46.157143
+       },
+       "type": "RANGE"
+      }
+     },
+     {
+      "enum": "ATTACKPOWER",
+      "slug": "attack-power",
+      "value": {
+       "type": "WHOLE",
+       "value": 17
+      }
+     },
+     {
+      "enum": "ATTACKSPEED",
+      "slug": "attack-speed",
+      "value": {
+       "type": "DECIMAL",
+       "value": 2
+      }
+     },
+     {
+      "enum": "ATTACKDPS",
+      "slug": "attack-dps",
+      "value": {
+       "type": "DECIMAL",
+       "value": 21.983517
+      }
+     }
+    ]
+   },
+   {
+    "name": "Spell",
+    "stats": [
+     {
+      "enum": "SPELLPOWER",
+      "slug": "spell-power",
+      "value": {
+       "type": "WHOLE",
+       "value": 73
+      }
+     },
+     {
+      "enum": "MANAREGEN",
+      "slug": "mana-regen",
+      "value": {
+       "type": "DECIMAL",
+       "value": 112
+      }
+     }
+    ]
+   },
+   {
+    "name": "Defense",
+    "stats": [
+     {
+      "details": {
+       "base": {
+        "type": "WHOLE",
+        "value": 0
+       },
+       "bonus": {
+        "type": "WHOLE",
+        "value": 354
+       },
+       "effective": {
+        "type": "WHOLE",
+        "value": 354
+       },
+       "rating": {
+        "type": "WHOLE",
+        "value": 354
+       },
+       "type": "ENHANCED"
+      },
+      "enum": "ARMOR",
+      "slug": "armor",
+      "value": {
+       "type": "WHOLE",
+       "value": 354
+      }
+     },
+     {
+      "details": {
+       "base": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "bonus": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "effective": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "rating": {
+        "type": "DECIMAL",
+        "value": 0
+       },
+       "type": "RATED"
+      },
+      "enum": "DODGE",
+      "slug": "dodge",
+      "value": {
+       "type": "PERCENTAGE",
+       "value": 4.8369994
+      }
+     },
+     {
+      "details": {
+       "base": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "bonus": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "effective": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "rating": {
+        "type": "DECIMAL",
+        "value": 0
+       },
+       "type": "RATED"
+      },
+      "enum": "PARRY",
+      "slug": "parry",
+      "value": {
+       "type": "PERCENTAGE",
+       "value": 0
+      }
+     },
+     {
+      "details": {
+       "base": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "bonus": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "effective": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "rating": {
+        "type": "DECIMAL",
+        "value": 0
+       },
+       "type": "RATED"
+      },
+      "enum": "BLOCK",
+      "slug": "block",
+      "value": {
+       "type": "PERCENTAGE",
+       "value": 0
+      }
+     }
+    ]
+   }
+  ],
+  "overview": [
+   {
+    "enum": "HEALTH",
+    "slug": "health",
+    "value": {
+     "type": "WHOLE",
+     "value": 1140
+    }
+   },
+   {
+    "enum": "MANA",
+    "slug": "mana",
+    "value": {
+     "type": "WHOLE",
+     "value": 2533
+    }
+   },
+   {
+    "details": {
+     "base": {
+      "type": "WHOLE",
+      "value": 27
+     },
+     "bonus": {
+      "type": "WHOLE",
+      "value": 0
+     },
+     "effective": {
+      "type": "WHOLE",
+      "value": 27
+     },
+     "rating": {
+      "type": "WHOLE",
+      "value": 27
+     },
+     "type": "ENHANCED"
+    },
+    "enum": "STRENGTH",
+    "slug": "strength",
+    "value": {
+     "type": "WHOLE",
+     "value": 27
+    }
+   },
+   {
+    "details": {
+     "base": {
+      "type": "WHOLE",
+      "value": 66
+     },
+     "bonus": {
+      "type": "WHOLE",
+      "value": 73
+     },
+     "effective": {
+      "type": "WHOLE",
+      "value": 139
+     },
+     "rating": {
+      "type": "WHOLE",
+      "value": 139
+     },
+     "type": "ENHANCED"
+    },
+    "enum": "INTELLECT",
+    "slug": "intellect",
+    "value": {
+     "type": "WHOLE",
+     "value": 139
+    }
+   },
+   {
+    "details": {
+     "base": {
+      "type": "WHOLE",
+      "value": 29
+     },
+     "bonus": {
+      "type": "WHOLE",
+      "value": 4
+     },
+     "effective": {
+      "type": "WHOLE",
+      "value": 33
+     },
+     "rating": {
+      "type": "WHOLE",
+      "value": 33
+     },
+     "type": "ENHANCED"
+    },
+    "enum": "AGILITY",
+    "slug": "agility",
+    "value": {
+     "type": "WHOLE",
+     "value": 33
+    }
+   },
+   {
+    "details": {
+     "base": {
+      "type": "WHOLE",
+      "value": 33
+     },
+     "bonus": {
+      "type": "WHOLE",
+      "value": 31
+     },
+     "effective": {
+      "type": "WHOLE",
+      "value": 64
+     },
+     "rating": {
+      "type": "WHOLE",
+      "value": 64
+     },
+     "type": "ENHANCED"
+    },
+    "enum": "STAMINA",
+    "slug": "stamina",
+    "value": {
+     "type": "WHOLE",
+     "value": 64
+    }
+   },
+   {
+    "details": {
+     "base": {
+      "type": "PERCENTAGE",
+      "value": 0
+     },
+     "bonus": {
+      "type": "PERCENTAGE",
+      "value": 0
+     },
+     "effective": {
+      "type": "PERCENTAGE",
+      "value": 0
+     },
+     "rating": {
+      "type": "DECIMAL",
+      "value": 0
+     },
+     "type": "RATED"
+    },
+    "enum": "CRITICALSTRIKE",
+    "slug": "critical-strike",
+    "value": {
+     "type": "PERCENTAGE",
+     "value": 3.077
+    }
+   },
+   {
+    "details": {
+     "base": {
+      "type": "WHOLE",
+      "value": 69
+     },
+     "bonus": {
+      "type": "WHOLE",
+      "value": 37
+     },
+     "effective": {
+      "type": "WHOLE",
+      "value": 106
+     },
+     "rating": {
+      "type": "WHOLE",
+      "value": 106
+     },
+     "type": "ENHANCED"
+    },
+    "enum": "SPIRIT",
+    "slug": "spirit",
+    "value": {
+     "type": "WHOLE",
+     "value": 106
+    }
+   }
+  ]
+ },
+ "talents": [
+  {
+   "cast": "Passive",
+   "description": "Increases your damage with Wands by 25%.",
+   "icon": {
+    "url": "https://render.worldofwarcraft.com/forever-us/icons/56/135463.jpg"
+   },
+   "id": 135380,
+   "name": "Wand Specialization",
+   "rank": 2
+  },
+  {
+   "cast": "Passive",
+   "description": "Increases the damage and healing of your instant cast spells by 3%.",
+   "icon": {
+    "url": "https://render.worldofwarcraft.com/forever-us/icons/56/135969.jpg"
+   },
+   "id": 135379,
+   "name": "Twin Disciplines",
+   "rank": 3
+  },
+  {
+   "cast": "Passive",
+   "description": "Increases your total Intellect by 10%.",
+   "icon": {
+    "url": "https://render.worldofwarcraft.com/forever-us/icons/56/136031.jpg"
+   },
+   "id": 135367,
+   "name": "Mental Strength",
+   "rank": 5
+  },
+  {
+   "cast": "Instant",
+   "cooldown": "3 min cooldown",
+   "description": "When activated, reduces the Mana cost of your next spell by 100% and increases its critical effect chance by 25% if it is a non-periodic spell and capable of a critical effect.",
+   "icon": {
+    "url": "https://render.worldofwarcraft.com/forever-us/icons/56/135863.jpg"
+   },
+   "id": 135374,
+   "name": "Inner Focus",
+   "rank": 1
+  },
+  {
+   "cast": "Passive",
+   "description": "Increases the damage absorbed by your Power Word: Shield by 20%.",
+   "icon": {
+    "url": "https://render.worldofwarcraft.com/forever-us/icons/56/135940.jpg"
+   },
+   "id": 135376,
+   "name": "Improved Power Word: Shield",
+   "rank": 3
+  },
+  {
+   "cast": "Passive",
+   "description": "Allows 50% of your Mana regeneration to continue while casting.",
+   "icon": {
+    "url": "https://render.worldofwarcraft.com/forever-us/icons/56/136090.jpg"
+   },
+   "id": 135373,
+   "name": "Meditation",
+   "rank": 3
+  },
+  {
+   "cast": "Passive",
+   "description": "Reduces the cooldown on your Power Word: Shield spell by 4 sec and reduces its mana cost by 15%.",
+   "icon": {
+    "url": "https://render.worldofwarcraft.com/forever-us/icons/56/135948.jpg"
+   },
+   "id": 135369,
+   "name": "Soul Warding",
+   "rank": 1
+  }
+ ]
+}
