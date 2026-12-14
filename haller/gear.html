@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="../assets/site.css?v=202612132132">
+<link rel="stylesheet" href="../assets/site.css?v=202612132137">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Healer Priest Gear</title>
@@ -133,7 +133,7 @@ h2{font:700 24px/1.1 Cinzel,Georgia,serif;margin:0 0 14px}
 </style>
 </head>
 <body data-root=".." data-char="haller" data-kind="gear">
-<script src="../assets/nav.js?v=202612132132"></script>
+<script src="../assets/nav.js?v=202612132137"></script>
 <main class="band"><div class="wrap">
 <h1>Healer Priest Gear Plan</h1>
 <p class="sub">Four tabs: what the priest wears now; Next Gear, everything in range at level 31 (City of Dalaran, Gnomeregan, earlier dungeons, quests and the auction house); Level 34, which adds Razorfen Kraul; and Level 36, which adds three Scarlet Monastery wings and The Drowned City. Hover or tap a slot to see the planned item, its stats, where it drops and the backups.</p>
@@ -607,10 +607,10 @@ render();simRun();
       const add = (k, v) => { it[k] = (it[k] || 0) + v; };
       String(s.stats || '').split(/,\s*/).forEach((line) => {
         if (/^Enchanted:/.test(line)) return;
-        const m = line.match(/^\+(\d+) (.+)$/); if (!m) return; const v = +m[1], what = m[2];
+        const m = line.match(/^([+\-\u2212])(\d+) (.+)$/); if (!m) return; const v = (m[1] === '+' ? 1 : -1) * +m[2], what = m[3];
         if (what === 'Intellect') add('int', v); else if (what === 'Spirit') add('spi', v); else if (what === 'Stamina') add('sta', v);
         else if (what === 'Strength') add('str', v); else if (what === 'Agility') add('agi', v); else if (what === 'Spell Power') add('both', v);
-        else if (what === 'Spell Healing') add('heal', v); else if (what === 'Spell Damage') add('dmg', v);
+        else if (what === 'Spell Healing' || what === 'Healing') add('heal', v); else if (what === 'Spell Damage') add('dmg', v);
         else if (/^Mana Regeneration per 5 sec/.test(what)) add('mp5', v);
       });
       return it;
@@ -642,19 +642,21 @@ render();simRun();
         const SK = {head: 'Head', neck: 'Neck', shoulder: 'Shoulder', back: 'Back', chest: 'Chest', shirt: 'Shirt', tabard: 'Tabard', wrist: 'Wrist', hands: 'Hands', waist: 'Waist', legs: 'Legs', feet: 'Feet', f1: 'Finger', f2: 'Finger', t1: 'Trinket', t2: 'Trinket', main: 'Main Hand', off: 'Off Hand', ranged: 'Ranged'};
         const bar = document.querySelector('.plans');
         if (pd.replaceAllPlans) Object.keys(PLANS).forEach((key) => { if (key !== 'cur' && !(pd.plans || []).some((p) => (TAB[p.id] || p.id) === key)) { delete PLANS[key]; const ob = bar.querySelector('[data-p="' + key + '"]'); if (ob) ob.remove(); } });
+        let prevP = JSON.parse(JSON.stringify(PLANS.cur.P));  // slots a plan leaves out carry over from the plan before it (the first plan starts from current gear)
         (pd.plans || []).forEach((p) => {
           const key = TAB[p.id] || p.id;
           if (!PLANS[key]) { PLANS[key] = {label: p.label, lvl: '', route: '', P: JSON.parse(JSON.stringify(PLANS.cur.P))};
             const b = document.createElement('button'); b.className = 'pbtn'; b.type = 'button'; b.dataset.p = key; b.textContent = p.label; b.addEventListener('click', (e) => { e.stopPropagation(); setPlan(key); }); bar.append(b); }
           const T = PLANS[key]; T.label = p.label; T.lvl = [p.level ? 'Level ' + p.level : '', p.summary || '', pd.author ? '(from ' + pd.author + ', ' + (pd.updated || '') + ')' : ''].filter(Boolean).join(' · ');
           if (p.route) T.route = p.route.map((r) => '<li>' + r.replace(/[&<>]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c])) + '</li>').join('');
-          T.P = Object.assign({}, T.P);
+          T.P = JSON.parse(JSON.stringify(prevP));
           Object.entries(p.slots || {}).forEach(([sk, x]) => {
             if (!SK[sk]) return;
             if (!x.item) { T.P[sk] = {l: SK[sk], none: x.why || 'Left empty.'}; return; }
             T.P[sk] = {l: SK[sk], b: toItem(x, SK[sk]), a: (x.alternatives || []).filter((a) => a.item).map((a) => toItem(a, SK[sk])), why: x.why || ''};
           });
           const bt = bar.querySelector('[data-p="' + key + '"]'); if (bt) bt.textContent = p.label;
+          prevP = T.P;
         });
       }
     } catch (e) { console.warn('Plan file skipped:', e); }

@@ -30,7 +30,7 @@ ranged:'<path d="M4 20 16 8" stroke="currentColor" stroke-width="2.2"/><path d="
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const svg = (s) => { const t = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); t.setAttribute('viewBox', '0 0 24 24'); t.setAttribute('fill', 'currentColor'); t.setAttribute('aria-hidden', 'true'); t.innerHTML = icoFor(s); return t; };
   const lines = (stats) => String(stats || '').split(/,\s(?=[+A-Z0-9(])/).filter(Boolean);
-  const totals = (items) => { const t = {}; items.forEach((it) => String((it && it.stats) || '').split(/,\s*/).forEach((l) => { const m = l.match(/^\+(\d+) (.+)$/); if (m) t[m[2]] = (t[m[2]] || 0) + +m[1]; })); return t; };
+  const totals = (items) => { const t = {}; items.forEach((it) => String((it && it.stats) || '').split(/,\s*/).forEach((l) => { const m = l.match(/^([+\-\u2212])(\d+) (.+)$/); if (m) t[m[3]] = (t[m[3]] || 0) + (m[1] === '+' ? 1 : -1) * +m[2]; })); return t; };
   const tip = el('div', 'tip'); tip.setAttribute('role', 'tooltip'); document.body.append(tip);
   const closeBtn = el('button', 'x', 'Close'); closeBtn.type = 'button'; closeBtn.onclick = () => hideTip();
   let pinned = null;
@@ -69,7 +69,9 @@ ranged:'<path d="M4 20 16 8" stroke="currentColor" stroke-width="2.2"/><path d="
       const p = plans.find((x) => x.id === id);
       const by = {}; Object.keys(LABEL).forEach((s) => { by[s] = cur[s] ? Object.assign({}, cur[s], {owned: true}) : null; });
       const changed = new Set();
-      if (p) Object.entries(p.slots || {}).forEach(([s, it]) => { if (!(s in LABEL)) return; if ((it.item || '') !== ((cur[s] || {}).item || '')) changed.add(s); by[s] = it.item ? it : null; });
+      // slots a plan leaves out carry over from the plan before it (the first plan starts from current gear)
+      if (p) plans.slice(0, plans.indexOf(p) + 1).forEach((q) => Object.entries(q.slots || {}).forEach(([s, it]) => { if (s in LABEL) by[s] = it.item ? it : null; }));
+      if (p) Object.keys(LABEL).forEach((s) => { if (((by[s] || {}).item || '') !== ((cur[s] || {}).item || '')) changed.add(s); });
       const doll = el('div', 'doll'); const grid = el('div', 'grid'); doll.append(grid);
       const slotBtn = (slot) => {
         const it = by[slot]; const b = el('button', 'slot' + (it && it.item ? '' : ' empty')); b.type = 'button';
@@ -93,7 +95,7 @@ ranged:'<path d="M4 20 16 8" stroke="currentColor" stroke-width="2.2"/><path d="
       const tNow = totals(Object.values(cur)), tShow = totals(Object.values(by));
       const dl = el('dl', 'stats');
       if (!p) (g.stats || []).filter((s) => ['Health', 'Mana'].includes(s.stat)).forEach((s, i) => { const d = el('div', i === 0 ? 'big' : null); d.append(el('dt', null, s.stat), el('dd', null, String(s.value))); dl.append(d); });
-      Object.entries(tShow).sort((a, b) => b[1] - a[1]).forEach(([n, v]) => { const d = el('div'); const dd = el('dd', null, '+' + v);
+      Object.entries(tShow).sort((a, b) => b[1] - a[1]).forEach(([n, v]) => { const d = el('div'); const dd = el('dd', null, (v < 0 ? '' : '+') + v);
         if (p) { const diff = v - (tNow[n] || 0); if (diff) dd.append(' ', el('span', 'tot', '(' + (diff > 0 ? '+' : '') + diff + ')')); }
         d.append(el('dt', null, n), dd); dl.append(d); });
       if (p) Object.keys(tNow).filter((n) => !(n in tShow)).forEach((n) => { const d = el('div'); d.append(el('dt', null, n), el('dd', null, '+0 ', el('span', 'tot', '(−' + tNow[n] + ')'))); dl.append(d); });

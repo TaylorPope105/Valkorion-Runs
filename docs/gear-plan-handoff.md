@@ -17,7 +17,7 @@ One JSON file named `<character>-gear-plan.json` (for example `aeneran-gear-plan
   - **`route`**: where to go, one line per dungeon/quest hub/AH, in the order to do them.
   - **`slots`**: an object keyed by these slot names only:
     `head neck shoulder back chest shirt tabard wrist hands waist legs feet f1 f2 t1 t2 main off ranged`
-    (`f1`/`f2` are the rings, `t1`/`t2` the trinkets, `main`/`off`/`ranged` the weapons). Leave out slots the plan doesn't change; they're shown as the current item.
+    (`f1`/`f2` are the rings, `t1`/`t2` the trinkets, `main`/`off`/`ranged` the weapons). Leave out slots the plan doesn't change: they carry over from the plan before it in the list, and the first plan starts from the character's current gear (read from the armory).
 - Each slot has:
   - **`item`**: exact in-game name. Use `""` for "leave empty" and say why in `why`.
   - **`quality`**: `poor`, `com`, `unc`, `rare` or `epic`.
