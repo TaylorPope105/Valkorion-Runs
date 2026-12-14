@@ -5,7 +5,8 @@ import sys, os, json, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(HERE, 'build_run_data.py')).read())
 SELF2 = open(os.path.abspath(__file__)).read()
-REGEN, MAXM = 16.6, 1245
+REGEN = 16.6
+MAXM = max(x[2] for x in MS['a'])  # his max mana, read from the log
 MS_COST, MS_CD = 108, 10.0
 MS_DMG = sum(h['amount'] for h in hits if h['spell'] == 'Multi-Shot') / max(1, len([c for c in casts if c['spell'] == 'Multi-Shot']))
 AS_HITS = [h['amount'] for h in hits if h['spell'] == 'Auto Shot']; AS_DMG = sum(AS_HITS) / len(AS_HITS); AS_INT = 1.55
@@ -112,6 +113,8 @@ for key, title, fn, how in spec:
         if not k: continue
         g = sum(h['amount'] for h in nh) - sum(h['amount'] for h in hits if h['pull'] == p['n']); tot += g; cnt += 1
         if best is None or g > best[1]: best = (p['n'], g, nc, nh, k)
+    if best is None:
+        xm.append(dict(imp=key, title=title, pull=0, label='none', dur_s=0, how='Nothing like this happened in this run.', changes=0, act_dmg=0, new_dmg=0, gain=0, gain_pct=0, act_end_mana=0, new_end_mana=0, run_gain=0, pulls_affected=0, start_mana=0, imm_casts=imm_n, imm_mana=imm_mana, pet_dps=round(PET_DPS, 1), as_dmg=round(AS_DMG), ms_dmg=round(MS_DMG))); continue
     n, g, nc, nh, k = best
     bonus = (MAXM - realm(n, P[n-1]['dur_s'])[0]) if key == 'drink' else 0
     ser, cs, a_d, w_d, a_end, w_end = build(n, nc, nh, bonus)

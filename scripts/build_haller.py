@@ -6,7 +6,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(HERE, 'build_run_data.py')).read())
 SELF4 = open(os.path.abspath(__file__)).read()
 WHO = {g: k for g, k in G.items()}
-LABEL = {'Tank': 'Abyssal (tank)', 'Aeneran': 'Aeneran', 'Ret': 'William', 'Hunter': 'Moray', 'Haller': 'Haller'}
+short = lambda k: NAMES[k].split('-')[0]
+LABEL = {'Tank': short('Tank') + ' (tank)', 'Aeneran': short('Aeneran'), 'Ret': short('Ret'), 'Hunter': short('Hunter'), 'Haller': short('Haller')}
 HEALS = ['Power Word: Shield', 'Renew', 'Heal', 'Lesser Heal']
 def hgrp(s): return s if s in HEALS else 'Other heals'
 def cgrp(s):
@@ -147,6 +148,8 @@ for key, title, fn, how in spec:
         lh = lost(p['n'], key, bad); run_saved += res['mana_saved']; run_lost += lh; run_n += len(bad)
         score = res['mana_saved'] - lh/3
         if best is None or score > best[0]: best = (score, p['n'], ser, cs, res, lh, len(bad))
+    if best is None:
+        xm.append(dict(imp=key, title=title, pull=0, label='none', dur_s=0, how='Nothing like this happened in this run.', changes=0, lost_heal=0, mana_saved=0, act_heal=0, new_heal=0, act_end=0, new_end=0, act_low=0, new_low=0, run_saved=0, run_lost=0, run_count=0, run_heals=0)); continue
     _, n, ser, cs, res, lh, k = best
     # the what-if healing line drops the lost effective healing from those casts at their times
     a = segs[n-1][0]
@@ -161,7 +164,8 @@ for key, title, fn, how in spec:
     xs += [dict(imp=key, **x) for x in ser]; xc += [dict(imp=key, **c) for c in cs]
 meta = [dict(label='build_haller.py', value=SELF4, type='code', lang='python'), dict(label='build_run_data.py', value=SELF, type='code', lang='python'),
         dict(label='Input', value=os.path.basename(LOG)), dict(label='Assumptions', value='What-ifs: regen 24 mana/s outside the 5-second rule; removed casts cost nothing and their effective healing is lost.')]
-out = dict(h_pulls=pulls, h_details=details, h_casts=hcasts, h_heals=hheals, h_mana=hmana, h_run_mana=run_mana, party_health=ph, party_taken=taken, hx_meta=xm, hx_series=xs, hx_casts=xc)
+party = [dict(who=LABEL[k], key=k, order=i) for i, k in enumerate(['Tank', 'Ret', 'Aeneran', 'Hunter', 'Haller']) if k in NAMES]
+out = dict(party=party, h_pulls=pulls, h_details=details, h_casts=hcasts, h_heals=hheals, h_mana=hmana, h_run_mana=run_mana, party_health=ph, party_taken=taken, hx_meta=xm, hx_series=xs, hx_casts=xc)
 for k, v in out.items(): json.dump(dict(rows=v, meta=meta), open(f'{OUT}/{k}.json', 'w'))
 for m in xm: print({k: v for k, v in m.items() if k != 'how'})
 print({k: len(v) for k, v in out.items()})

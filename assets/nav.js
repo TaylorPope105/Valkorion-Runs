@@ -16,7 +16,7 @@
     const sel = document.createElement('select'); sel.setAttribute('aria-label', 'Choose a run'); lab.append(sel); nav.append(lab);
     fetch(root + '/data/runs.json').then((r) => r.json()).then((runs) => {
       const cur = params.get('run') || runs[0].id;
-      runs.forEach((r) => { const o = new Option(r.date + ' · ' + r.dungeon, r.id); if (r.id === cur) o.selected = true; sel.append(o); });
+      runs.forEach((r) => { const o = new Option((r.label || r.date) + ' · ' + r.dungeon, r.id); if (r.id === cur) o.selected = true; sel.append(o); });
       sel.onchange = () => { location.search = '?run=' + encodeURIComponent(sel.value); };
     }).catch(() => {});
   }

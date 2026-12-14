@@ -194,7 +194,7 @@
 <script>
 const HG = ['Power Word: Shield', 'Renew', 'Heal', 'Lesser Heal', 'Other heals'];
 const CG = [...HG, 'Dispel', 'Damage spells', 'Wand', 'Buffs and utility'];
-const WHO = ['Abyssal (tank)', 'William', 'Aeneran', 'Moray', 'Haller'];
+const WHO = ['Abyssal (tank)', 'William', 'Aeneran', 'Moray', 'Haller'];  // replaced from party.json when a run has one
 const SHORT = {'Power Word: Shield': 'Shield', 'Renew': 'Renew', 'Heal': 'Heal', 'Lesser Heal': 'Lesser', 'Other heals': 'Other heal', 'Dispel': 'Dispel', 'Damage spells': 'Damage', 'Wand': 'Wand', 'Buffs and utility': 'Utility'};
 const hg = (s) => (HG.includes(s) ? s : 'Other heals');
 const fmt = d3.format(',');
@@ -317,7 +317,7 @@ dash.draw('detail', (el) => {
   const x = d3.scaleLinear().domain([0, end]).range([mL, W - mR]);
   const yl = d3.scaleBand().domain(CG).range([mT, mT + lanesH]);
   const yd = d3.scaleLinear().domain([0, d3.max(cum, (s) => s.tot) || 1]).nice().range([hTop + hH, hTop]);
-  const ym = d3.scaleLinear().domain([0, 2719]).range([manaTop + manaH, manaTop]);
+  const ym = d3.scaleLinear().domain([0, window.MAXMANA || 2719]).range([manaTop + manaH, manaTop]);
   const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', `Haller in pull ${r.n}: casts, healing so far by spell, and mana`);
   const lab = (yy, t) => svg.append('text').attr('x', mL + 4).attr('y', yy).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').text(t);
   const hv = svg.append('line').attr('y1', mT).attr('y2', manaTop + manaH).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
@@ -369,7 +369,7 @@ dash.draw('global', (el) => {
   const W = Math.max(280, el.clientWidth), mL = 48, mR = 10, mT = 18, dH = 220, gap = 22, manaH = 130, mB = 26, manaTop = mT + dH + gap, H = manaTop + manaH + mB;
   const x = d3.scaleLinear().domain([0, end]).range([mL, W - mR]);
   const yd = d3.scaleLinear().domain([0, d3.max(cum, (s) => s.tot) || 1]).nice().range([mT + dH, mT]);
-  const ym = d3.scaleLinear().domain([0, 2719]).range([manaTop + manaH, manaTop]);
+  const ym = d3.scaleLinear().domain([0, window.MAXMANA || 2719]).range([manaTop + manaH, manaTop]);
   const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Haller across the run: running healing by spell, and mana');
   svg.append('g').selectAll('rect').data(pulls).join('rect').attr('x', (r) => x(r.start_s)).attr('width', (r) => Math.max(2, x(r.start_s + r.dur_s) - x(r.start_s))).attr('y', mT).attr('height', manaTop + manaH - mT)
     .style('fill', (r) => (sel && r.n === sel.n ? 'var(--cds-chart-reference)' : 'var(--cds-chart-muted)')).style('opacity', (r) => (sel && r.n === sel.n ? 0.25 : 0.15));
@@ -415,7 +415,7 @@ dash.draw('exchart', (el) => {
   const x = d3.scaleLinear().domain([0, d3.max(all, (q) => q.t) || 1]).range([mL, W - mR]);
   const yl = d3.scaleBand().domain(CG).range([mT, mT + lanesH]);
   const yd = d3.scaleLinear().domain([0, d3.max(all, (q) => q.healing) || 1]).nice().range([dTop + dH, dTop]);
-  const ym = d3.scaleLinear().domain([0, 2719]).range([manaTop + manaH, manaTop]);
+  const ym = d3.scaleLinear().domain([0, window.MAXMANA || 2719]).range([manaTop + manaH, manaTop]);
   const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', (ver === 'actual' ? 'What happened' : 'What-if') + ': casts, healing so far and mana');
   svg.append('g').attr('class', 'grid').selectAll('line').data(CG).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', (g) => yl(g) + laneH / 2).attr('y2', (g) => yl(g) + laneH / 2);
   svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yl).tickSize(0).tickPadding(4).tickFormat((g) => SHORT[g])).call((g) => g.select('.domain').remove());
@@ -452,6 +452,10 @@ const STORY = {
     'All {run_count} of his Plague casts in Dalaran hit immune mobs, {run_saved} mana in all. Outside Dalaran it can still be worth it on mobs that can take it.']
 };
 dash.draw('exstory', (el) => {
+  { const mm = dash.data('hx_meta'), kk = (window.ad || window.hl || {}).imp; const rr = mm.status === 'ok' && kk ? mm.data.find((q) => q.imp === kk) : null;
+    const none = !!(rr && !rr.pull); const ex = document.getElementById('example');
+    if (ex) { ex.querySelectorAll('.ad-ex-pair, .ad-ex-res, .ad-hint').forEach((n) => { n.hidden = none; }); }
+    if (none) { const p = document.createElement('p'); p.textContent = 'Nothing like this happened in this run, so there is no example to show.'; el.replaceChildren(p); return; } }
   const m = dash.data('hx_meta'), e = dash.data('spell_eff'), k = window.hl.imp;
   if (!k || m.status !== 'ok' || e.status !== 'ok') { el.replaceChildren(); return; }
   const r = m.data.find((q) => q.imp === k); if (!r) { el.replaceChildren(); return; }
@@ -493,7 +497,7 @@ dash.draw('tdetail', (el) => {
   svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yh).tickValues([0, 50, 100]).tickFormat((v) => v + '%'));
   svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 80))).tickFormat((t) => t + ' s'));
   svg.append('text').attr('x', mL + 4).attr('y', hTop + 10).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').text('Health');
-  WHO.forEach((w) => { const pts = hp.filter((q) => q.who === w); if (pts.length) svg.append('path').datum(pts).attr('d', d3.line().x((q) => x(q.t)).y((q) => yh(q.pct))).style('fill', 'none').style('stroke', wcol(w)).style('stroke-width', w === 'Abyssal (tank)' ? 2.5 : 1.75); });
+  WHO.forEach((w) => { const pts = hp.filter((q) => q.who === w); if (pts.length) svg.append('path').datum(pts).attr('d', d3.line().x((q) => x(q.t)).y((q) => yh(q.pct))).style('fill', 'none').style('stroke', wcol(w)).style('stroke-width', w === WHO[0] ? 2.5 : 1.75); });
   const tip = document.createElement('div'); tip.className = 'ad-tip'; tip.hidden = true;
   const hv = svg.append('line').attr('y1', mT).attr('y2', hTop + hH).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
   svg.append('rect').attr('x', mL).attr('y', hTop).attr('width', W - mL - mR).attr('height', hH).style('fill', 'transparent')
@@ -512,7 +516,12 @@ dash.draw('tdetail', (el) => {
 <script>
 (function(){const RUN=new URLSearchParams(location.search).get('run')||'2026-12-13-dalaran';
 const IDS={"h_pulls": "h_pulls", "h_details": "h_details", "h_casts": "h_casts", "h_heals": "h_heals", "h_mana": "h_mana", "h_run_mana": "h_run_mana", "party_health": "party_health", "party_taken": "party_taken", "hx_meta": "hx_meta", "hx_series": "hx_series", "hx_casts": "hx_casts"};
-dashBoot(Object.fromEntries(Object.entries(IDS).map(([id,f])=>[id,'../data/runs/'+encodeURIComponent(RUN)+'/haller/'+f+'.json'])));})();
+const BASE='../data/runs/'+encodeURIComponent(RUN)+'/haller/';
+Promise.all([fetch(BASE+'h_run_mana.json').then((r)=>r.json()).catch(()=>null),fetch(BASE+'party.json').then((r)=>r.ok?r.json():null).catch(()=>null)]).then(([mj,pj])=>{
+if(mj){window.MAXMANA=Math.max(...mj.rows.map((q)=>q.mana))}
+if(pj){WHO.splice(0,WHO.length,...pj.rows.sort((a,b)=>a.order-b.order).map((q)=>q.who))}
+dashBoot(Object.fromEntries(Object.entries(IDS).map(([id,f])=>[id,'../data/runs/'+encodeURIComponent(RUN)+'/haller/'+f+'.json'])));});})();
 </script>
+<script src="../assets/compare.js"></script>
 </body>
 </html>

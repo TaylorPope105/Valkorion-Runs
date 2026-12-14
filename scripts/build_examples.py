@@ -6,7 +6,8 @@ import sys, os, json, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(HERE, 'build_run_data.py')).read())
 SELF2 = open(os.path.abspath(__file__)).read()
-REGEN, MAXM, FLAY_COST, FLAY_LEN = 24.0, 2419, 70, 3.0
+REGEN, FLAY_COST, FLAY_LEN = 24.0, 70, 3.0
+MAXM = max(x[2] for x in MS['a'])  # his max mana, read from the log
 # his average Mind Flay tick and Shadow Word: Pain tick, from the log
 ft = [h['amount'] for h in hits if h['spell'] == 'Mind Flay']; FLAY_TICK = sum(ft)/len(ft)
 st_ = [h['amount'] for h in hits if h['spell'] == 'Shadow Word: Pain' and h['tick']]; SWP_TICK = sum(st_)/len(st_)
@@ -120,7 +121,10 @@ spec = [
 ]
 meta_rows, ser_rows, cast_rows, used = [], [], [], []
 for key, title, fn, how in spec:
-    (n, g, nc, nh, k), tot = pick(fn, used); used.append(n)
+    best_, tot = pick(fn, used)
+    if best_ is None:
+        meta_rows.append(dict(imp=key, title=title, pull=0, label='none', dur_s=0, how='Nothing like this happened in this run.', changes=0, act_dmg=0, new_dmg=0, gain=0, gain_pct=0, act_end_mana=0, new_end_mana=0, run_gain=0)); continue
+    (n, g, nc, nh, k) = best_; used.append(n)
     ser, cs, a_d, w_d, a_end, w_end = build(n, nc, nh)
     p = P[n-1]
     meta_rows.append(dict(imp=key, title=title, pull=n, label=p['label'] if p['boss'] else 'Trash', dur_s=p['dur_s'], how=how, changes=k,

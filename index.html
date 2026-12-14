@@ -41,7 +41,7 @@ fetch('data/runs.json').then((r) => r.json()).then((runs) => {
     const tr = document.createElement('tr');
     const cell = (t, href) => { const td = document.createElement('td'); if (href) { const a = document.createElement('a'); a.href = href; a.textContent = t; td.append(a); } else td.textContent = t; tr.append(td); };
     const q = '?run=' + encodeURIComponent(r.id);
-    cell(r.date); cell(r.dungeon); cell(r.pulls); cell(r.minutes);
+    cell(r.label || r.date); cell(r.dungeon); cell(r.pulls); cell(r.minutes);
     cell(f(r.haller_healing), 'haller/runs.html' + q); cell(f(r.aeneran_damage), 'aeneran/runs.html' + q); cell(f(r.moray_damage), 'moray/runs.html' + q);
     tb.append(tr);
   });

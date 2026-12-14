@@ -1,11 +1,38 @@
 [
  {
+  "id": "2026-12-13-1702-dalaran",
+  "date": "2026-12-13",
+  "label": "Dec 13, evening (5:02 pm)",
+  "dungeon": "City of Dalaran",
+  "log": "logs/WoWCombatLog-121326_170237.txt",
+  "group": [
+   "Psyiick (warrior tank)",
+   "Battle (paladin)",
+   "Haller (healer)",
+   "Aeneran (shadow priest)",
+   "Moray (hunter)"
+  ],
+  "pulls": 23,
+  "minutes": 34,
+  "haller_healing": 87682,
+  "aeneran_damage": 96162,
+  "moray_damage": 55279
+ },
+ {
   "id": "2026-12-13-dalaran",
   "date": "2026-12-13",
+  "label": "Dec 13, afternoon (12:20 pm)",
   "dungeon": "City of Dalaran",
+  "log": "logs/WoWCombatLog-121326_122047.txt",
+  "group": [
+   "Abyssal (bear tank)",
+   "William (ret paladin)",
+   "Haller (healer)",
+   "Aeneran (shadow priest)",
+   "Moray (hunter)"
+  ],
   "pulls": 24,
   "minutes": 36,
-  "log": "logs/WoWCombatLog-121326_122047.txt",
   "haller_healing": 79684,
   "aeneran_damage": 95225,
   "moray_damage": 96803

@@ -258,6 +258,10 @@ const STORY = {
     'This is his smallest gain, about {run_gain} over the run, because he keeps Pain up well almost all the time; Pain is already his biggest source at {t:swp_dmg} damage. It matters most on big pulls, where a mob outlives its first Pain.']
 };
 dash.draw('exstory', (el) => {
+  { const mm = dash.data('ex_meta'), kk = (window.ad || window.hl || {}).imp; const rr = mm.status === 'ok' && kk ? mm.data.find((q) => q.imp === kk) : null;
+    const none = !!(rr && !rr.pull); const ex = document.getElementById('example');
+    if (ex) { ex.querySelectorAll('.ad-ex-pair, .ad-ex-res, .ad-hint').forEach((n) => { n.hidden = none; }); }
+    if (none) { const p = document.createElement('p'); p.textContent = 'Nothing like this happened in this run, so there is no example to show.'; el.replaceChildren(p); return; } }
   const m = dash.data('ex_meta'), t = dash.data('take'), k = window.ad.imp;
   if (!k || m.status !== 'ok' || t.status !== 'ok') { el.replaceChildren(); return; }
   const r = m.data.find((q) => q.imp === k), tr = t.data && t.data[0]; if (!r || !tr) { el.replaceChildren(); return; }
@@ -298,7 +302,7 @@ dash.draw('exchart', (el) => {
   const x = d3.scaleLinear().domain([0, d3.max(all, (q) => q.t) || 1]).range([mL, W - mR]);
   const yl = d3.scaleBand().domain(SPELLS).range([mT, mT + lanesH]);
   const yd = d3.scaleLinear().domain([0, d3.max(all, (q) => q.dmg) || 1]).nice().range([dmgTop + dmgH, dmgTop]);
-  const ym = d3.scaleLinear().domain([0, 2419]).range([manaTop + manaH, manaTop]);
+  const ym = d3.scaleLinear().domain([0, window.MAXMANA || 2419]).range([manaTop + manaH, manaTop]);
   const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
     .attr('aria-label', (ver === 'actual' ? 'What happened' : 'What-if') + ': his casts, total damage so far and mana over the pull');
   const short = {'Shadow Word: Pain': 'SW:P', 'Mind Blast': 'Blast', 'Mind Flay': 'Flay', 'Wand': 'Wand', 'Other': 'Other'};
@@ -624,7 +628,7 @@ dash.draw('global', (el) => {
   const manaTop = mT + dmgH + gap, H = manaTop + manaH + mB;
   const x = d3.scaleLinear().domain([0, end]).range([mL, W - mR]);
   const yd = d3.scaleLinear().domain([0, d3.max(cum, (s) => s.tot) || 1]).nice().range([mT + dmgH, mT]);
-  const ym = d3.scaleLinear().domain([0, 2419]).range([manaTop + manaH, manaTop]);
+  const ym = d3.scaleLinear().domain([0, window.MAXMANA || 2419]).range([manaTop + manaH, manaTop]);
   const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
     .attr('aria-label', 'Aeneran across the whole run: running damage total by source, and his mana');
   svg.append('g').selectAll('rect').data(pulls).join('rect')
@@ -679,7 +683,7 @@ dash.draw('detail', (el) => {
   const yd = d3.scaleLinear().domain([0, d3.max(cum, (s) => s.tot) || 1]).nice().range([dmgTop + dmgH, dmgTop]);
   const x = d3.scaleLinear().domain([0, end]).range([mL, W - mR]);
   const yl = d3.scaleBand().domain(SPELLS).range([mT, mT + lanesH]);
-  const ym = d3.scaleLinear().domain([0, 2419]).range([manaTop + manaH, manaTop]);
+  const ym = d3.scaleLinear().domain([0, window.MAXMANA || 2419]).range([manaTop + manaH, manaTop]);
   const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
     .attr('aria-label', `Aeneran in pull ${r.n}: a dot each time he started a spell or wand shot, and his mana`);
   const short = {'Shadow Word: Pain': 'SW: Pain', 'Mind Blast': 'Blast', 'Mind Flay': 'Flay', 'Wand': 'Wand', 'Other': 'Other'};
@@ -726,7 +730,11 @@ dash.draw('detail', (el) => {
 <script>
 (function(){const RUN=new URLSearchParams(location.search).get('run')||'2026-12-13-dalaran';
 const IDS={"pulls": "pulls", "details": "details", "aen_hits": "aen_hits", "aen_casts": "aen_casts", "aen_mana": "aen_mana", "ex_meta": "ex_meta", "ex_series": "ex_series", "ex_casts": "ex_casts", "aggro_hits": "aggro_hits", "aggro_health": "aggro_health", "aggro_opens": "aggro_opens", "healer_casts": "healer_casts", "healer_cost": "healer_cost", "run_mana": "mana"};
-dashBoot(Object.fromEntries(Object.entries(IDS).map(([id,f])=>[id,'../data/runs/'+encodeURIComponent(RUN)+'/aeneran/'+f+'.json'])));})();
+const BASE='../data/runs/'+encodeURIComponent(RUN)+'/aeneran/';
+Promise.all([fetch(BASE+'mana.json').then((r)=>r.json()).catch(()=>null),Promise.resolve(null)]).then(([mj,pj])=>{
+if(mj){window.MAXMANA=Math.max(...mj.rows.map((q)=>q.aeneran))}
+dashBoot(Object.fromEntries(Object.entries(IDS).map(([id,f])=>[id,'../data/runs/'+encodeURIComponent(RUN)+'/aeneran/'+f+'.json'])));});})();
 </script>
+<script src="../assets/compare.js"></script>
 </body>
 </html>

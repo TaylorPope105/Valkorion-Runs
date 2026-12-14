@@ -20,7 +20,10 @@ A static site (GitHub Pages) for Haller, Aeneran and Moray: gear plans, and inte
 ## Adding a run (by hand, until it's automated)
 
 1. Put the log in `logs/`.
-2. In `scripts/build_run_data.py` (and `scripts/hunter/build_run_data.py`), check `NAMES` matches the group.
+2. If the tank or paladin changed, set them for this run (the others are fixed in `NAMES` in `scripts/build_run_data.py` and `scripts/hunter/build_run_data.py`):
+   ```
+   export VALK_PARTY='{"Tank":"Psyiick-Alts-Normal-US","Ret":"Battle-Ajnin-Normal-US"}'
+   ```
 3. Run each builder into a new folder `data/runs/<yyyy-mm-dd-dungeon>/<name>/`:
    ```
    python3 scripts/build_haller.py logs/<log>.txt data/runs/<id>/haller
@@ -30,9 +33,14 @@ A static site (GitHub Pages) for Haller, Aeneran and Moray: gear plans, and inte
    python3 scripts/hunter/build_aggro.py           logs/<log>.txt data/runs/<id>/moray
    ```
    For Moray, rename the `who` value `Aeneran` → `Moray` in `details.json` and the `aeneran` column → `moray` in `mana.json` (the hunter scripts reuse the shadow priest's field names).
-4. Add the run to the top of `data/runs.json`.
+4. Write the run's summary (used for "Compared with the last run"):
+   ```
+   python3 scripts/summarize_run.py data/runs/<id>
+   ```
+5. Add the run to the top of `data/runs.json` with its id, date, label, dungeon, group, pulls, minutes and the three totals from `summary.json`.
 
 Notes:
-- Max-mana axes are hard-coded (Haller 2719, Aeneran 2419, Moray 1245); update them as characters level.
+- Max mana is read from each run's data, and Haller's party labels from `haller/party.json`.
+- Each run page shows a "Compared with the last run" card (`assets/compare.js`), comparing `summary.json` with the next-older run in `data/runs.json`.
 - Moray's "Bring Crouton" improvement card is known to be wrong: he has Lone Wolf (+20% damage without a pet).
 - Everything here is public, logs included.

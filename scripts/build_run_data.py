@@ -9,6 +9,8 @@ for line in open(LOG, encoding='utf-8', errors='replace'):
 # Edit these to match the group in the log: full names as they appear in it (Name-Realm-Normal-US).
 # Only 'Aeneran' is required; 'Haller' is the healer whose cost is measured, 'Tank' the tank.
 NAMES = {'Haller':'Haller-Valkorion-Normal-US','Tank':'Abyssal-Moonstorm-Normal-US','Hunter':'Moray-Valkorion-Normal-US','Aeneran':'Aeneran-Valkorion-Normal-US','Ret':'William-Sturgeon-Normal-US'}
+# Per-run overrides, e.g. VALK_PARTY='{"Tank":"Psyiick-Alts-Normal-US","Ret":"Battle-Ajnin-Normal-US"}'
+NAMES.update(json.loads(os.environ.get('VALK_PARTY', '{}')))
 G = {}
 for t, r in ev:
     for i in (1, 5):
@@ -96,7 +98,7 @@ details = [dict(pull=n, who=w, kind=k, spell=s, amount=v[0], casts=v[1]) for (n,
 mana = []; x = T0; end = segs[-1][1]+5
 while x <= end: mana.append(dict(t_s=round(x-T0), haller=at(MS['h'], x), aeneran=at(MS['a'], x))); x += 3
 meta = [dict(label='build_run_data.py', value=SELF, type='code', lang='python'), dict(label='Input', value=os.path.basename(LOG)),
-        dict(label='Party', value='Haller (healer), Aeneran (shadow), Abyssal (bear tank), Moray (hunter), William (ret paladin)')]
+        dict(label='Party', value=', '.join(f'{k}: {v.split("-")[0]}' for k, v in NAMES.items()))]
 json.dump(dict(rows=rows, meta=meta), open(f'{OUT}/pulls.json', 'w'))
 json.dump(dict(rows=details, meta=meta), open(f'{OUT}/details.json', 'w'))
 json.dump(dict(rows=mana, meta=meta), open(f'{OUT}/mana.json', 'w'))
