@@ -5,17 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Valkorion · Group runs and gear</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1797226523">
+<link rel="stylesheet" href="assets/site.css?v=1797226882">
 <style>
-  .splash{background:linear-gradient(180deg,#182b33,#13222a);border:1px solid var(--edge);border-radius:14px;padding:18px 20px;margin:0 0 26px}
+  .splash{background:linear-gradient(180deg,#182b33,#13222a);border:1px solid var(--edge);border-radius:14px;padding:18px 20px;margin:22px 0 26px}
   .splash h2{font-family:Cinzel,Georgia,serif;font-size:22px;margin:0 0 2px}.splash h3{font-size:15px;margin:0 0 10px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
   .sp-sub{color:var(--mute);font-size:13px;margin:0 0 14px}
-  .sp-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 18px}
-  .sp-c{background:var(--panel2);border:1px solid var(--edge);border-radius:10px;padding:12px 14px}
-  .sp-c .who{font-size:13px;color:var(--mute)}.sp-c .who b{color:var(--ink);font-size:15px}
-  .sp-c .it{font-size:17px;font-weight:600;margin:6px 0 2px}.sp-c .g{font-size:24px;font-weight:600;color:#43d453;font-variant-numeric:tabular-nums}
-  .sp-c .g small{font-size:12.5px;font-weight:400;color:var(--mute);margin-left:6px}
-  .sp-c .wh{font-size:13px;color:var(--mute);line-height:1.45}.sp-c .none{color:var(--mute);font-size:14px;margin-top:8px;line-height:1.45}
+  .nx{margin-top:14px;padding-top:12px;border-top:1px solid var(--edge)}
+  .nx .lab{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+  .nx .it{font-size:16px;font-weight:600;margin:4px 0 0}.nx .g{color:#43d453;font-weight:600;font-variant-numeric:tabular-nums;margin-left:6px}
+  .nx .wh{font-size:13px;color:var(--mute);line-height:1.45;margin-top:2px}.nx .none{color:var(--mute);font-size:13.5px;margin-top:4px}
   .q-unc{color:#4fdc5f}.q-rare{color:#4ea4ff}.q-epic{color:#c58cff}.q-com,.q-{color:var(--ink)}
   .tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--edge);color:var(--mute);margin-left:4px;vertical-align:1px}
   .tag.warn{border-color:#8a6a2a;color:#ffd27a}
@@ -31,34 +29,36 @@
 </style>
 </head>
 <body data-root="." data-kind="home">
-<script src="assets/nav.js?v=1797226523"></script>
+<script src="assets/nav.js?v=1797226882"></script>
 <main class="site-main home">
   <h1>Valkorion</h1>
   <p class="sub">Gear (read from the armory every 6 hours) and dungeon runs for Haller, Aeneran and Moray in WoW Forever. Run data comes from combat logs; gear from the armory and Haller’s planner.</p>
 
 
-  <section class="splash" id="splash" aria-label="Gear: what to go get next" hidden>
-    <h2>What to go get next</h2>
-    <p class="sp-sub" id="sp-sub"></p>
-    <div class="sp-top" id="sp-top"></div>
-    <div class="sp-place" id="sp-place"></div>
-  </section>
 
   <div class="cards">
     <section class="card" id="haller">
       <h2>Haller</h2><p class="role">Healing priest</p>
       <div class="links"><a class="btn" href="haller/gear.html">Gear planner</a><a class="btn" href="haller/runs.html">Runs</a></div>
+      <div class="nx" data-who="haller"></div>
     </section>
     <section class="card" id="aeneran">
       <h2>Aeneran</h2><p class="role">Shadow priest</p>
       <div class="links"><a class="btn" href="aeneran/gear.html">Gear</a><a class="btn" href="aeneran/runs.html">Runs</a></div>
+      <div class="nx" data-who="aeneran"></div>
     </section>
     <section class="card" id="moray">
       <h2>Moray</h2><p class="role">Hunter · Marksmanship, Lone Wolf</p>
       <div class="links"><a class="btn" href="moray/gear.html">Gear</a><a class="btn" href="moray/runs.html">Runs</a></div>
+      <div class="nx" data-who="moray"></div>
     </section>
   </div>
   <p style="margin:14px 0 0"><a class="btn" href="trends.html">Trends across runs</a></p>
+
+  <section class="splash" id="splash" aria-label="Best place for the group" hidden>
+    <h2>Best place for the group</h2>
+    <div id="sp-place"></div>
+  </section>
 
   <h2 style="font-family:Cinzel,Georgia,serif">Runs</h2>
   <table class="runs">
@@ -82,47 +82,39 @@ fetch('data/runs.json').then((r) => r.json()).then((runs) => {
 <script>
 fetch('data/splash.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
   const E = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-  const pct = (g) => (g == null ? '?' : '+' + g.toFixed(1) + '%');
-  const SLOT = {head: 'head', neck: 'neck', shoulder: 'shoulders', back: 'back', chest: 'chest', wrist: 'wrists', hands: 'hands', waist: 'waist', legs: 'legs', feet: 'feet',
-    f1: 'ring', f2: 'ring', t1: 'trinket', t2: 'trinket', main: 'main hand', off: 'off hand', ranged: 'ranged'};
-  const BASIS = {'planner sim': 'from the planner’s run simulation', 'plan text': 'from her gear plan', plan: 'from the gear plan'};
-  const lvlTag = (u, p) => (u.req && p && p.level && u.req > p.level ? ' · needs level ' + u.req : '');
-  document.getElementById('sp-sub').textContent = 'From each player’s Next Gear plan, against what they wear now. ' + d.note.replace(/^Gains are each item alone, against what the player wears now\. /, '');
-  const top = document.getElementById('sp-top');
+  const pct = (g) => (g == null ? '' : '+' + g.toFixed(1) + '%');
+  const SLOT = {head: 'Head', neck: 'Neck', shoulder: 'Shoulders', back: 'Back', chest: 'Chest', wrist: 'Wrists', hands: 'Hands', waist: 'Waist', legs: 'Legs', feet: 'Feet',
+    f1: 'Ring', f2: 'Ring', t1: 'Trinket', t2: 'Trinket', main: 'Main hand', off: 'Off hand', ranged: 'Ranged'};
   const PP = Object.fromEntries(d.people.map((p) => [p.name, p]));
+  const lvl = (u, p) => (u.req && p && p.level && u.req > p.level ? ' · needs level ' + u.req : '');
+  const where = (u) => u.source + (u.drop ? ' (' + u.drop + ')' : '');
+  // next item inside each character card
   d.people.forEach((p) => {
-    const c = E('div', 'sp-c'); const who = E('div', 'who'); who.append(E('b', null, p.name), ' · biggest upgrade'); c.append(who);
+    const box = document.querySelector(`.nx[data-who="${p.key}"]`); if (!box) return;
+    box.append(E('div', 'lab', 'Next upgrade'));
     const u = p.top;
-    if (!p.has_plan) c.append(E('div', 'none', 'No gear plan yet. When his Claude sends one, his biggest upgrade shows here.'));
-    else if (!u) c.append(E('div', 'none', 'Nothing left in Next Gear: everything planned is already worn.'));
-    else {
-      c.append(E('div', 'it q-' + (u.quality || ''), u.item));
-      const g = E('div', 'g', pct(u.gain)); g.append(E('small', null, p.metric)); c.append(g);
-      const wh = E('div', 'wh', SLOT[u.slot] ? SLOT[u.slot][0].toUpperCase() + SLOT[u.slot].slice(1) + ' · ' + u.source + (u.drop ? ' (' + u.drop + ')' : '') + lvlTag(u, p) : u.source);
-      if (u.basis && BASIS[u.basis]) { wh.append(E('br')); wh.append(BASIS[u.basis].replace('her', p.name === 'Haller' || p.name === 'Aeneran' ? 'his' : 'her')); }
-      wh.append(E('br')); wh.append(`${p.count} planned upgrade${p.count === 1 ? '' : 's'} in all, about +${p.total}% together (rough: gains overlap).`);
-      c.append(wh);
-    }
-    top.append(c);
+    if (!p.has_plan) { box.append(E('div', 'none', 'No gear plan yet.')); return; }
+    if (!u) { box.append(E('div', 'none', 'Everything planned is already worn.')); return; }
+    const it = E('div', 'it'); it.append(E('span', 'q-' + (u.quality || ''), u.item), E('span', 'g', pct(u.gain))); box.append(it);
+    box.append(E('div', 'wh', (SLOT[u.slot] ? SLOT[u.slot] + ' · ' : '') + where(u) + lvl(u, p)));
   });
-  const pl = document.getElementById('sp-place'); const places = d.places || [];
+  // best place for the group
+  const pl = document.getElementById('sp-place'), places = d.places || [];
   if (places.length) {
-    pl.append(E('h3', null, 'Best place for the group'));
     const b = places[0], box = E('div', 'sp-best');
     box.append(E('div', 'pl', b.place));
     box.append(E('div', 'sum', `Helps ${b.players.join(' and ')} · ${b.items.length} upgrade${b.items.length === 1 ? '' : 's'} · about ${pct(b.gain)} in all`));
     const ul = E('ul');
     b.items.slice().sort((x, y) => (y.gain || 0) - (x.gain || 0)).forEach((u) => { const li = E('li'); li.append(E('b', null, u.name + ': '), E('span', 'q-' + (u.quality || ''), u.item), ' ', E('span', 'pg', pct(u.gain)));
-      li.append(E('span', null, ' · ' + (u.how === 'quest' ? u.source.replace(/,\s*[^,]*$/, '') : u.source.split(',')[0]) + (u.drop ? ' (' + u.drop + ')' : '') + lvlTag(u, PP[u.name])));
+      li.append(E('span', null, ' · ' + (u.how === 'quest' ? u.source.replace(/,\s*[^,]*$/, '') : u.source.split(',')[0]) + (u.drop ? ' (' + u.drop + ')' : '') + lvl(u, PP[u.name])));
       if (u.how === 'rare spawn') li.append(E('span', 'tag warn', 'rare spawn'));
       ul.append(li); });
     box.append(ul);
     if (places.length > 1) { const more = E('div', 'sp-more'); places.slice(1, 4).forEach((x) => { const m = E('div'); m.append(E('b', null, x.place), E('br'), E('span', null, `${x.players.join(', ')} · ${x.items.length} item${x.items.length === 1 ? '' : 's'} · ${pct(x.gain)}`)); more.append(m); });
       box.append(E('div', 'sp-buy', 'Also worth a trip:')); box.append(more); }
     if ((d.buys || []).length) box.append(E('div', 'sp-buy', 'From the auction house: ' + d.buys.map((u) => `${u.item} for ${u.name} (${pct(u.gain)})`).join(', ') + '.'));
-    pl.append(box);
+    pl.append(box); document.getElementById('splash').hidden = false;
   }
-  document.getElementById('splash').hidden = false;
 }).catch(() => {});
 </script>
 </body>
