@@ -137,7 +137,7 @@ h2{font:700 24px/1.1 Cinzel,Georgia,serif;margin:0 0 14px}
 <main class="band"><div class="wrap">
 <h1>Healer Priest Gear Plan</h1>
 <p class="sub">Four tabs: what the priest wears now; Next Gear, everything in range at level 31 (City of Dalaran, Gnomeregan, earlier dungeons, quests and the auction house); Level 34, which adds Razorfen Kraul; and Level 36, which adds three Scarlet Monastery wings and The Drowned City. Hover or tap a slot to see the planned item, its stats, where it drops and the backups.</p>
-<section class="sum" aria-label="Upgrade summary"><div class="srow"><h4>Priority upgrades</h4><div class="schips" id="PRI"></div></div><div class="srow"><h4>Best location</h4><div id="LOC"></div></div><p class="snote">Current gear compared with Next Gear. Gain uses the live weights from the pull simulator below. Gains are per slot, so the lost Rotmender’s set bonus (10 Int) isn’t counted here.</p></section>
+<section class="sum" aria-label="Upgrade summary"><div class="srow"><h4>Priority upgrades</h4><div class="schips" id="PRI"></div></div><div class="srow"><h4>Best location</h4><div id="LOC"></div></div><p class="snote">Current gear compared with Next Gear. Gain is scored on a full dungeon run, from our Dalaran log. Gains are per slot, so the lost Rotmender’s set bonus (10 Int) isn’t counted here.</p></section>
 <div class="plans" role="group" aria-label="Choose a plan"><button class="pbtn" type="button" data-p="cur">Current gear</button><button class="pbtn" type="button" data-p="lvl27">Next Gear</button><button class="pbtn" type="button" data-p="lvl34">Level 34</button><button class="pbtn" type="button" data-p="lvl36">Level 36</button></div>
 <section class="doll" aria-label="Character panel">
 <div class="grid">
@@ -156,7 +156,7 @@ h2{font:700 24px/1.1 Cinzel,Georgia,serif;margin:0 0 14px}
 <section class="arm" id="ARM" aria-label="From the armory" hidden></section>
 </div></main>
 
-<section class="band sim" style="padding-top:0" aria-labelledby="simh"><div class="wrap">
+<section class="band sim" style="padding-top:0;display:none" aria-hidden="true" aria-labelledby="simh"><div class="wrap">
 <h2 id="simh">Dungeon run simulator</h2>
 <p class="sub">A whole dungeon run, calibrated on your City of Dalaran combat log (Dec 13). Each pull costs mana for the healing the group needs; you regenerate during pulls (Meditation) and between them; mana carries from pull to pull with no drinking, the way you played that run. Healing per mana, spell mix, regen and other mana use are all measured from the log. Gear changes scale your spells by their healing coefficients and change your mana pool and Spirit regen.</p>
 <div class="simgrid">
