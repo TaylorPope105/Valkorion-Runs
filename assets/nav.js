@@ -11,6 +11,7 @@
     g.append(a(root + '/' + k + '/gear.html', k === 'haller' ? 'Planner' : 'Gear', ch === k && kind === 'gear'), ' · ', a(root + '/' + k + '/runs.html' + (params.get('run') ? '?run=' + encodeURIComponent(params.get('run')) : ''), 'Runs', ch === k && kind === 'runs'));
     nav.append(g);
   });
+  { const t = a(root + '/trends.html', 'Trends', kind === 'trends'); const g = document.createElement('span'); g.className = 'grp'; g.append(t); nav.append(g); }
   if (kind === 'runs') {
     const lab = document.createElement('label'); lab.textContent = 'Run '; lab.style.marginLeft = 'auto';
     const sel = document.createElement('select'); sel.setAttribute('aria-label', 'Choose a run'); lab.append(sel); nav.append(lab);

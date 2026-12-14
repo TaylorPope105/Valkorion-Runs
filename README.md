@@ -55,6 +55,6 @@ python3 scripts/import_plan.py <file>.json     # checks it and saves data/plans/
 
 Commit and push. The plans appear as tabs next to Current gear on that character's Gear page. For Haller, plan ids `next`, `lvl34` and `lvl36` replace the planner's Next Gear, Level 34 and Level 36 tabs, and any other id adds a new tab; `"replaceAllPlans": true` in the file shows only the file's plans. Items not in the planner's catalogue are added from the file's tooltip stats.
 
-## Planned
+## Trends
 
-- **Trends view** (asked for on Dec 13): once there are 3 or more runs, add a view with one line per key number across all runs (Aeneran's wand shots and Mind Flay casts, Haller's overheal %, Moray's immune casts, damage/healing per second). Mention it to Haller when the third log is added.
+`trends.html` charts the key numbers from every run's `summary.json`, oldest to newest, coloured by dungeon. New runs appear on it automatically once they're in `data/runs.json`.

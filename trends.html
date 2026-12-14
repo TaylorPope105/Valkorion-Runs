@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valkorion · Trends across runs</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1797220899">
+<style>
+  .tr-main{max-width:1180px;margin:0 auto;padding:18px}
+  .tr-main h1{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:30px;margin:10px 0 4px}
+  .tr-main .sub{color:var(--mute);margin:0 0 18px;max-width:820px;line-height:1.5}
+  .tr-who{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:16px 18px;margin:0 0 18px}
+  .tr-who h2{font-size:20px;margin:0 0 2px}.tr-who .role{color:var(--mute);font-size:13px;margin:0 0 12px}
+  .tr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+  .tr-c{background:var(--panel2);border:1px solid var(--edge);border-radius:10px;padding:10px 12px 6px}
+  .tr-c .l{font-size:14px;font-weight:600}.tr-c .dir{color:var(--mute);font-size:12px}
+  .tr-c .now{font-size:13px;font-variant-numeric:tabular-nums;margin-top:2px}
+  .tr-c .good{color:#43d453}.tr-c .bad{color:#ff6b5e}.tr-c .flat{color:var(--mute)}
+  .tr-c svg{display:block;width:100%;height:auto;overflow:visible}
+  .tr-c svg text{font:11px Inter,system-ui,sans-serif;fill:var(--mute)}
+  .tr-c svg .val{fill:var(--ink);font-variant-numeric:tabular-nums}
+  .tr-key{display:flex;flex-wrap:wrap;gap:14px;color:var(--mute);font-size:13px;margin:0 0 14px}
+  .tr-key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+</style>
+</head>
+<body data-root="." data-kind="trends">
+<script src="assets/nav.js?v=1797220899"></script>
+<main class="tr-main">
+  <h1>Trends across runs</h1>
+  <p class="sub">One small chart per number, oldest run on the left and newest on the right. Dot colour is the dungeon. Per-second numbers are the fairest to compare; totals and mana numbers also grow with longer runs and bigger pulls, so a jump between dungeons isn’t always a habit changing.</p>
+  <div class="tr-key" id="key"></div>
+  <div id="out"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script>
+const WHO = [
+  ['haller', 'Haller', 'Healing priest', [
+    ['hps', 'Healing per second', 'up', 1], ['over_pct', 'Overheal', 'down', 1, '%'], ['mana_low', 'Lowest mana', 'up', 0],
+    ['renew_waste', 'Mana on wasted Renews', 'down', 0], ['shield_waste', 'Mana on shields that soaked nothing', 'down', 0], ['dispels', 'Dispels cast', null, 0]]],
+  ['aeneran', 'Aeneran', 'Shadow priest', [
+    ['dps', 'Damage per second', 'up', 1], ['flay_casts', 'Mind Flay casts', 'up', 0], ['wand_shots', 'Wand shots', 'down', 0],
+    ['melee_hits', 'Melee hits on him (aggro)', 'down', 0], ['fade_casts', 'Fades', 'up', 0], ['healer_mana', 'Healer mana spent on him', 'down', 0]]],
+  ['moray', 'Moray', 'Hunter · Marksmanship, Lone Wolf', [
+    ['dps', 'Damage per second', 'up', 1], ['immune_mana', 'Mana on immune mobs', 'down', 0], ['autoshot_gain_left', 'Damage lost to Auto Shot gaps', 'down', 0],
+    ['multishot_casts', 'Multi-Shot casts', 'up', 0], ['taken', 'Damage she took', 'down', 0], ['healer_mana', 'Healer mana spent on her', 'down', 0]]]
+];
+const DCOL = ['#6aa7ff', '#ffb347', '#43d453', '#c58cff', '#ff6b5e', '#4fd1c5'];
+const fmt = (v, dp) => Number(v).toLocaleString('en-US', {maximumFractionDigits: dp, minimumFractionDigits: dp});
+const short = (r) => { const m = /\(([^)]+)\)/.exec(r.label || ''); return (r.date || '').slice(5).replace('-', '/') + (m ? ' ' + m[1] : ''); };
+
+(async () => {
+  const runs = (await (await fetch('data/runs.json?v=' + Date.now())).json()).slice().reverse();  // oldest first
+  const sums = await Promise.all(runs.map((r) => fetch('data/runs/' + r.id + '/summary.json').then((x) => x.json()).catch(() => null)));
+  const dungeons = [...new Set(runs.map((r) => r.dungeon))];
+  const dc = (d) => DCOL[dungeons.indexOf(d) % DCOL.length];
+  document.getElementById('key').innerHTML = dungeons.map((d) => `<span><i style="background:${dc(d)}"></i>${d}</span>`).join('');
+  const out = document.getElementById('out');
+  for (const [k, name, role, metrics] of WHO) {
+    const sec = document.createElement('section'); sec.className = 'tr-who'; sec.id = k;
+    sec.innerHTML = `<h2>${name}</h2><p class="role">${role} · <a href="${k}/runs.html" style="color:var(--mute)">open the run pages</a></p><div class="tr-grid"></div>`;
+    out.append(sec);
+    const grid = sec.querySelector('.tr-grid');
+    for (const [f, label, dir, dp, unit] of metrics) {
+      const pts = runs.map((r, i) => ({r, i, v: sums[i] && sums[i][k] ? sums[i][k][f] : null})).filter((p) => p.v != null);
+      const c = document.createElement('div'); c.className = 'tr-c'; grid.append(c);
+      let nowTxt = '';
+      if (pts.length >= 2) {
+        const a = pts[pts.length - 2].v, b = pts[pts.length - 1].v, d = b - a;
+        const cls = !dir || d === 0 ? 'flat' : ((d > 0) === (dir === 'up') ? 'good' : 'bad');
+        nowTxt = `Latest ${fmt(b, dp)}${unit || ''} · <span class="${cls}">${d === 0 ? 'same as' : (d > 0 ? '▲ ' : '▼ ') + fmt(Math.abs(d), dp) + (unit || '') + ' vs'} the run before</span>`;
+      }
+      c.innerHTML = `<div class="l">${label}</div><div class="dir">${dir === 'up' ? 'Higher is better' : dir === 'down' ? 'Lower is better' : 'Neither better nor worse'}</div><div class="now">${nowTxt}</div>`;
+      const W = 300, H = 130, m = {l: 8, r: 8, t: 20, b: 30};
+      const x = d3.scalePoint().domain(runs.map((r) => r.id)).range([m.l + 22, W - m.r - 22]);
+      const ext = d3.extent(pts, (p) => p.v); const pad = (ext[1] - ext[0]) * 0.15 || Math.max(1, ext[1] * 0.1);
+      const y = d3.scaleLinear().domain([Math.max(0, ext[0] - pad), ext[1] + pad]).range([H - m.b, m.t]);
+      const svg = d3.select(c).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+        .attr('aria-label', `${name}: ${label} by run: ` + pts.map((p) => `${short(p.r)} ${p.r.dungeon} ${fmt(p.v, dp)}`).join('; '));
+      svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b).attr('stroke', 'var(--cds-chart-axis)');
+      svg.append('path').datum(pts).attr('fill', 'none').attr('stroke', '#c9d6db').attr('stroke-width', 1.5).attr('opacity', .6)
+        .attr('d', d3.line().x((p) => x(p.r.id)).y((p) => y(p.v)));
+      const g = svg.selectAll('g.p').data(pts).join('g');
+      g.append('circle').attr('cx', (p) => x(p.r.id)).attr('cy', (p) => y(p.v)).attr('r', 5).attr('fill', (p) => dc(p.r.dungeon))
+        .append('title').text((p) => `${p.r.label} · ${p.r.dungeon}: ${fmt(p.v, dp)}${unit || ''}`);
+      g.append('text').attr('class', 'val').attr('x', (p) => x(p.r.id)).attr('y', (p) => y(p.v) - 9).attr('text-anchor', 'middle').text((p) => fmt(p.v, dp) + (unit || ''));
+      svg.selectAll('text.xl').data(runs).join('text').attr('x', (r) => x(r.id)).attr('y', H - m.b + 14).attr('text-anchor', 'middle')
+        .text((r) => short(r).split(' ')[0]);
+      svg.selectAll('text.xl2').data(runs).join('text').attr('x', (r) => x(r.id)).attr('y', H - m.b + 26).attr('text-anchor', 'middle')
+        .text((r) => (/\(([^)]+)\)/.exec(r.label || '') || [, ''])[1]);
+    }
+  }
+})();
+</script>
+</body>
+</html>
