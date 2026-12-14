@@ -30,7 +30,7 @@ ranged:'<path d="M4 20 16 8" stroke="currentColor" stroke-width="2.2"/><path d="
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const svg = (s) => { const t = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); t.setAttribute('viewBox', '0 0 24 24'); t.setAttribute('fill', 'currentColor'); t.setAttribute('aria-hidden', 'true'); t.innerHTML = icoFor(s); return t; };
   const lines = (stats) => String(stats || '').split(/,\s(?=[+A-Z0-9(])/).filter(Boolean);
-  const totals = (items) => { const t = {}; items.forEach((it) => String((it && it.stats) || '').split(/,\s*/).forEach((l) => { const m = l.match(/^([+\-\u2212])(\d+) (.+)$/); if (m) t[m[3]] = (t[m[3]] || 0) + (m[1] === '+' ? 1 : -1) * +m[2]; })); return t; };
+  const totals = (items) => { const t = {}; items.forEach((it) => String((it && it.stats) || '').split(/,\s*/).forEach((l) => { const m = l.match(/^([+\-\u2212])(\d+) (.+)$/); if (m) { const k = m[3].replace(/\b(vs|Vs|VS)\b/, 'vs'); t[k] = (t[k] || 0) + (m[1] === '+' ? 1 : -1) * +m[2]; } })); return t; };
   const tip = el('div', 'tip'); tip.setAttribute('role', 'tooltip'); document.body.append(tip);
   const closeBtn = el('button', 'x', 'Close'); closeBtn.type = 'button'; closeBtn.onclick = () => hideTip();
   let pinned = null;
@@ -98,7 +98,7 @@ ranged:'<path d="M4 20 16 8" stroke="currentColor" stroke-width="2.2"/><path d="
       Object.entries(tShow).sort((a, b) => b[1] - a[1]).forEach(([n, v]) => { const d = el('div'); const dd = el('dd', null, (v < 0 ? '' : '+') + v);
         if (p) { const diff = v - (tNow[n] || 0); if (diff) dd.append(' ', el('span', 'tot', '(' + (diff > 0 ? '+' : '') + diff + ')')); }
         d.append(el('dt', null, n), dd); dl.append(d); });
-      if (p) Object.keys(tNow).filter((n) => !(n in tShow)).forEach((n) => { const d = el('div'); d.append(el('dt', null, n), el('dd', null, '+0 ', el('span', 'tot', '(−' + tNow[n] + ')'))); dl.append(d); });
+      if (p) Object.keys(tNow).filter((n) => !(n in tShow)).forEach((n) => { const d = el('div'); const dd = el('dd', null, '+0'); dd.append(' ', el('span', 'tot', '(−' + tNow[n] + ')')); d.append(el('dt', null, n), dd); dl.append(d); });
       mid.append(dl, el('div', 'basel', p ? 'Totals add up the plan’s tooltips; numbers in brackets are the change from current gear. ▲ marks a slot that changes.' : 'Gear totals add up the item tooltips (enchants not included). Health and mana are the armory’s own numbers.'));
       if (p && p.summary) mid.append(el('div', null, p.summary));
       if (p && p.route && p.route.length) { const ol = el('ol', 'route'); p.route.forEach((r) => ol.append(el('li', null, r))); mid.append(ol); }

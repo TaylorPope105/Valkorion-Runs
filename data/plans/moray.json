@@ -1,0 +1,186 @@
+{
+ "schema": "valkorion-gear-plan/1",
+ "character": "Moray",
+ "updated": "2026-12-13",
+ "author": "Moray's Claude",
+ "plans": [
+  {
+   "id": "next",
+   "label": "Next Gear",
+   "level": "32-34",
+   "summary": "The best damage gear Moray can wear at level 34 or lower, ranked for damage, not mana. Scored in attack power equivalents fitted to the Dec 13 Gnomeregan log (1 Agility = 2.3, 1 Intellect or Attack Power = 1, +1 ranged weapon DPS = 14). The full set is about +25% damage, an estimate good to roughly 30%.",
+   "route": [
+    "Stormwind: train Polearms at Woo Ping, Trade District (1g), before equipping Felbough Arm",
+    "City of Dalaran: Felbough Arm (Fel Ancient), Archmagister's Faceted Pendant (Shade of the Archmage), Unstable Crystalline Shoulderpads (Unstable Sentinel)",
+    "Excavation Site: Wetlands: Garb of Florid Feathers (Shadetooth)",
+    "Gnomeregan: Triprunner Dungarees (quest The Grand Betrayal)",
+    "Razorfen Kraul: Monkey Ring (quest Willix the Importer); Quilboar Blaster (quest The Crone of the Kraul) as a guaranteed stopgap gun",
+    "Scarlet Monastery Graveyard: Ironspine's Eye (Ironspine, rare spawn)",
+    "Scarlet Monastery Library: Dog Training Gloves (Houndmaster Loksey), Spellsever Crossbow (Arcanist Doan, needs level 34)",
+    "Blackfathom Deeps (optional): Cultist's Armguards (quest Blackfathom Villainy)"
+   ],
+   "slots": {
+    "ranged": {
+     "item": "Spellsever Crossbow",
+     "quality": "rare",
+     "stats": "40 - 60 Damage, Speed 2.40, +8 Attack Power, Equip: Chance on hit: Fires a bolt for 36 Physical damage and interrupts spellcasting for 5 sec.",
+     "source": "Arcanist Doan, Scarlet Monastery (Library)",
+     "req": 34,
+     "why": "Biggest single upgrade, about +9% damage: 20.9 DPS against 15.3 on the Concealed Hand Crossbow. It's a crossbow, so she needs no new weapon skill.",
+     "alternatives": [
+      {
+       "item": "Quilboar Blaster",
+       "stats": "37 - 68 Damage, Speed 2.80, +4 Agility, +4 Spirit",
+       "source": "Quest The Crone of the Kraul, Razorfen Kraul",
+       "why": "Guaranteed, about +5%. It's a gun: train Guns with Buliwyf Stonehand in Ironforge (10s) and level the skill first."
+      },
+      {
+       "item": "Glass Shooter",
+       "stats": "36 - 68 Damage, Speed 2.90, +12 Attack Power",
+       "source": "Dark Iron Ambassador (rare spawn), Gnomeregan",
+       "why": "About +4.5%. Gun, rare spawn."
+      },
+      {
+       "item": "Nightstalker Bow",
+       "stats": "Speed 1.70, 17.4 DPS, +3 Agility, +5 Shadow Resistance",
+       "source": "Blind Hunter (rare), Razorfen Kraul",
+       "why": "About +3%. A bow, so no new weapon skill needed."
+      },
+      {
+       "item": "Golemsight Long Gun",
+       "stats": "29 - 54 Damage, Speed 2.50, +6 Agility",
+       "source": "Relic Guardian, Excavation Site: Wetlands",
+       "why": "About +2.4%. Gun."
+      }
+     ]
+    },
+    "main": {
+     "item": "Felbough Arm",
+     "quality": "rare",
+     "stats": "69 - 104 Damage, Speed 3.00, +10 Agility, +9 Nature Resistance, Equip: +10 Hit Rating",
+     "source": "Fel Ancient, City of Dalaran",
+     "drop": "about 36%",
+     "req": 29,
+     "why": "About +3.5%. Worn for its stats: it replaces Big Bronze Knife and Meteor Shard, which add almost nothing. Needs Polearms training. The value of +10 Hit Rating is a guess (taken as about 1% hit).",
+     "alternatives": [
+      {
+       "item": "Loksey's Training Stick",
+       "stats": "+28 Attack Power",
+       "source": "Houndmaster Loksey, Scarlet Monastery (Library)",
+       "why": "About 0.5% worse. A staff: train Staves (10s) if she doesn't have it."
+      },
+      {
+       "item": "Armor Piercer",
+       "stats": "+11 Agility",
+       "source": "Razorfen Spearhide, Razorfen Kraul",
+       "why": "About 0.8% worse. Polearm."
+      }
+     ]
+    },
+    "off": {
+     "item": "",
+     "why": "Felbough Arm is two-handed."
+    },
+    "chest": {
+     "item": "Garb of Florid Feathers",
+     "quality": "rare",
+     "stats": "+9 Agility, +15 Intellect",
+     "source": "Shadetooth, Excavation Site: Wetlands",
+     "req": 26,
+     "why": "About +3.3% over Blackened Defias Armor. Intellect also adds attack power through Careful Aim."
+    },
+    "legs": {
+     "item": "Triprunner Dungarees",
+     "quality": "rare",
+     "stats": "+3 Strength, +18 Agility, +6 Stamina",
+     "source": "Quest The Grand Betrayal, Gnomeregan",
+     "req": 25,
+     "why": "About +2.1% over Worgpelt Leggings, and guaranteed.",
+     "alternatives": [
+      {
+       "item": "Ferine Leggings",
+       "stats": "+12 Intellect, +26 Attack Power",
+       "source": "Agathelos the Raging, Razorfen Kraul",
+       "why": "About 0.4% worse."
+      }
+     ]
+    },
+    "neck": {
+     "item": "Archmagister's Faceted Pendant",
+     "quality": "rare",
+     "stats": "+6 Intellect, +12 Attack Power",
+     "source": "Shade of the Archmage, City of Dalaran",
+     "drop": "about 38%",
+     "req": 30,
+     "why": "About +2%: the neck slot is empty now.",
+     "alternatives": [
+      {
+       "item": "Ghostshard Talisman",
+       "stats": "+9 Stamina, +14 Attack Power",
+       "source": "Azshir the Sleepless (rare), Scarlet Monastery (Graveyard)",
+       "why": "About 0.5% worse."
+      },
+      {
+       "item": "Thermaplugg Medal of Honor",
+       "stats": "+6 Stamina, +6 Spirit, +10 Attack Power",
+       "source": "Crowd Pummeler 9-60, Gnomeregan",
+       "why": "About 0.9% worse."
+      }
+     ]
+    },
+    "f1": {
+     "item": "Ironspine's Eye",
+     "quality": "rare",
+     "stats": "+9 Agility, +4 Strength",
+     "source": "Ironspine (rare spawn), Scarlet Monastery (Graveyard)",
+     "req": 30,
+     "why": "About +2%. Replaces The 1 Ring.",
+     "alternatives": [
+      {
+       "item": "Seal of Wrynn",
+       "stats": "+4 Stamina, +3 Spirit, +3 Agility, +3 Strength, +4 Intellect",
+       "source": "Quest An Audience with the King, Stormwind City",
+       "why": "Guaranteed, about +0.9% over The 1 Ring."
+      }
+     ]
+    },
+    "f2": {
+     "item": "Monkey Ring",
+     "quality": "unc",
+     "stats": "+5 Agility, +5 Spirit",
+     "source": "Quest Willix the Importer, Razorfen Kraul",
+     "req": 22,
+     "why": "Small, about +0.3% over Defias Renegade Ring, but free while she's in Razorfen Kraul for the gun quest."
+    },
+    "hands": {
+     "item": "Dog Training Gloves",
+     "quality": "rare",
+     "stats": "+24 Attack Power, +21 Attack Power vs Beasts",
+     "source": "Houndmaster Loksey, Scarlet Monastery (Library)",
+     "req": 31,
+     "why": "About +1.4% over Runebound Gloves."
+    },
+    "shoulder": {
+     "item": "Unstable Crystalline Shoulderpads",
+     "quality": "rare",
+     "stats": "+9 Agility, +6 Stamina, +2 Mana Regeneration per 5 sec",
+     "source": "Unstable Sentinel, City of Dalaran",
+     "drop": "about 33%",
+     "req": 28,
+     "why": "About +1.2% over Executioner Mantle."
+    },
+    "wrist": {
+     "item": "Cultist's Armguards",
+     "quality": "rare",
+     "stats": "+7 Stamina, +10 Attack Power",
+     "source": "Quest Blackfathom Villainy, Blackfathom Deeps",
+     "why": "About +0.7% over Black Wolf Bracers. Only if she hasn't done the quest. Required level not confirmed."
+    },
+    "t2": {
+     "item": "",
+     "why": "No damage trinket found at level 34 or lower."
+    }
+   }
+  }
+ ]
+}
