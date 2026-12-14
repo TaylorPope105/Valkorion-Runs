@@ -44,3 +44,7 @@ Notes:
 - Each run page shows a "Compared with the last run" card (`assets/compare.js`), comparing `summary.json` with the next-older run in `data/runs.json`.
 - Moray's "Bring Crouton" improvement card is known to be wrong: she has Lone Wolf (+20% damage without a pet).
 - Everything here is public, logs included.
+
+## Planned
+
+- **Trends view** (asked for on Dec 13): once there are 3 or more runs, add a view with one line per key number across all runs (Aeneran's wand shots and Mind Flay casts, Haller's overheal %, Moray's immune casts, damage/healing per second). Mention it to Haller when the third log is added.
