@@ -1,0 +1,38 @@
+# Reads the three characters' armory pages and commits any gear changes to data/gear/.
+# Runs every 6 hours, when this file or the script changes, and on demand (Actions tab → Update armory → Run workflow).
+name: Update armory
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
+  push:
+    branches: [main]
+    paths: ['scripts/fetch_armory.py', '.github/workflows/armory.yml']
+permissions:
+  contents: write
+concurrency:
+  group: armory
+  cancel-in-progress: false
+jobs:
+  armory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install a headless browser (used only if the page needs one)
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Read the armory
+        run: python scripts/fetch_armory.py
+      - name: Commit changes
+        run: |
+          git config user.name "armory-bot"
+          git config user.email "armory-bot@users.noreply.github.com"
+          git add data/gear
+          if git diff --cached --quiet; then echo "No gear changes."; exit 0; fi
+          git commit -m "Update armory gear"
+          git pull --rebase origin main
+          git push
