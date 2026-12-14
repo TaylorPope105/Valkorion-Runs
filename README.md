@@ -42,5 +42,5 @@ A static site (GitHub Pages) for Haller, Aeneran and Moray: gear plans, and inte
 Notes:
 - Max mana is read from each run's data, and Haller's party labels from `haller/party.json`.
 - Each run page shows a "Compared with the last run" card (`assets/compare.js`), comparing `summary.json` with the next-older run in `data/runs.json`.
-- Moray's "Bring Crouton" improvement card is known to be wrong: he has Lone Wolf (+20% damage without a pet).
+- Moray's "Bring Crouton" improvement card is known to be wrong: she has Lone Wolf (+20% damage without a pet).
 - Everything here is public, logs included.

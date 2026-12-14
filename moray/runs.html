@@ -94,15 +94,15 @@
     <dl class="ad-who">
       <div><dt>Who</dt><dd>Moray Valkorion, hunter (pet: Crouton)</dd></div>
       <div><dt>Where</dt><dd>City of Dalaran, Dec 13: 24 pulls with Haller (healer), Abyssal (tank), Moray (shadow priest) and William (ret paladin)</dd></div>
-      <div><dt>Why</dt><dd>See where his damage comes from, pull by pull and over time, where his mana goes, and what’s left on the table</dd></div>
+      <div><dt>Why</dt><dd>See where her damage comes from, pull by pull and over time, where her mana goes, and what’s left on the table</dd></div>
     </dl>
-    <p class="ad-lede">He did <b data-draw="sum" data-source="aen_summary" data-field="total" data-row="0" class="dash-skeleton">—</b> damage over <b data-draw="sum" data-source="aen_summary" data-field="pulls" data-row="0" class="dash-skeleton">—</b> pulls; his biggest was pull <b data-draw="sum" data-source="aen_summary" data-field="top_pull" data-row="0" class="dash-skeleton">—</b> at <b data-draw="sum" data-source="aen_summary" data-field="top_dmg" data-row="0" class="dash-skeleton">—</b>.</p>
+    <p class="ad-lede">She did <b data-draw="sum" data-source="aen_summary" data-field="total" data-row="0" class="dash-skeleton">—</b> damage over <b data-draw="sum" data-source="aen_summary" data-field="pulls" data-row="0" class="dash-skeleton">—</b> pulls; her biggest was pull <b data-draw="sum" data-source="aen_summary" data-field="top_pull" data-row="0" class="dash-skeleton">—</b> at <b data-draw="sum" data-source="aen_summary" data-field="top_dmg" data-row="0" class="dash-skeleton">—</b>.</p>
   </header>
   <div class="ad-tabs" role="tablist" aria-label="Views">
     <button class="ad-tab" role="tab" id="tab-pull" aria-controls="view-pull" aria-selected="true" data-view="view-pull"><b>Damage per Pull</b><small>Each pull’s total, and a pull second by second</small><span class="chev" aria-hidden="true">▾</span></button>
     <button class="ad-tab" role="tab" id="tab-time" aria-controls="view-time" aria-selected="false" data-view="view-time"><b>Damage by Time</b><small>Running damage by source across the whole run</small><span class="chev" aria-hidden="true">▾</span></button>
-    <button class="ad-tab" role="tab" id="tab-take" aria-controls="view-take" aria-selected="false" data-view="view-take"><b>Improvements</b><small>Changes that would raise his damage</small><span class="chev" aria-hidden="true">▾</span></button>
-    <button class="ad-tab" role="tab" id="tab-aggro" aria-controls="view-aggro" aria-selected="false" data-view="view-aggro"><b>Aggro</b><small>Pulls where mobs hit him, and damage he took</small><span class="chev" aria-hidden="true">▾</span></button>
+    <button class="ad-tab" role="tab" id="tab-take" aria-controls="view-take" aria-selected="false" data-view="view-take"><b>Improvements</b><small>Changes that would raise her damage</small><span class="chev" aria-hidden="true">▾</span></button>
+    <button class="ad-tab" role="tab" id="tab-aggro" aria-controls="view-aggro" aria-selected="false" data-view="view-aggro"><b>Aggro</b><small>Pulls where mobs hit her, and damage she took</small><span class="chev" aria-hidden="true">▾</span></button>
   </div>
   <div class="ad-panel" id="view-pull" role="tabpanel" aria-labelledby="tab-pull">
   <section class="ad-card" id="damage-by-pull" data-embeddable>
@@ -114,7 +114,7 @@
   <section class="ad-card" id="pull-detail" data-embeddable>
     <h2>Pull <span data-draw="pv" data-field="n">—</span><span data-draw="pv" data-field="label"></span>, second by second</h2>
     <p class="ad-facts"><span><b data-draw="pv" data-field="dur_s">—</b> s long</span><span><b data-draw="pv" data-field="a_dmg">—</b> damage</span><span><b data-draw="pv" data-field="a_dps">—</b> per second</span><span>lowest mana <b data-draw="pv" data-field="a_mana_low">—</b></span></p>
-    <p class="ad-hint">Each dot is the moment he started a spell or shot, one row per spell. Under that, how much damage each source had done so far, climbing as it lands; then his mana. Point at a dot for its target and mana cost.</p>
+    <p class="ad-hint">Each dot is the moment she started a spell or shot, one row per spell. Under that, how much damage each source had done so far, climbing as it lands; then her mana. Point at a dot for its target and mana cost.</p>
     <div class="ad-detail" data-draw="detail" data-source="aen_casts aen_hits aen_mana"></div>
   </section>
   </div>
@@ -130,17 +130,17 @@
     <section class="ad-card" id="takeaways">
       <h2>Improvements</h2>
       <div class="ad-takes">
-        <article class="ad-take" id="take-immune" data-imp="immune" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Stop casting into immunities</h3><p><b data-draw="cv" data-imp="immune" data-source="ex_meta" data-field="imm_casts" class="dash-skeleton">—</b> of his shots and stings hit mobs that were immune (mostly arcane creatures shrugging off Arcane Shot, stings and Hunter’s Mark): <b data-draw="cv" data-imp="immune" data-source="ex_meta" data-field="imm_mana" class="dash-skeleton">—</b> mana from a 1,245 bar, worth about <b data-draw="cv" data-imp="immune" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage as Multi-Shots.</p><span class="more">Show an example ▾</span></article>
-        <article class="ad-take" id="take-autoshot" data-imp="autoshot" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Keep Auto Shot going</h3><p>Auto Shot is most of his damage at about <b data-draw="cv" data-imp="autoshot" data-source="ex_meta" data-field="as_dmg" class="dash-skeleton">—</b> a shot, yet it stalled for 3.5+ seconds many times in <b data-draw="cv" data-imp="autoshot" data-source="ex_meta" data-field="pulls_affected" class="dash-skeleton">—</b> pulls; keeping it firing is worth about <b data-draw="cv" data-imp="autoshot" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage.</p><span class="more">Show an example ▾</span></article>
-        <article class="ad-take" id="take-pet" data-imp="pet" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Bring Crouton</h3><p>When his pet was out it did about <b data-draw="cv" data-imp="pet" data-source="ex_meta" data-field="pet_dps" class="dash-skeleton">—</b> damage per second; out for the whole run that’s about <b data-draw="cv" data-imp="pet" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> more damage.</p><span class="more">Show an example ▾</span></article>
-        <article class="ad-take" id="take-drink" data-imp="drink" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Start pulls with mana</h3><p>His mana ran near empty on several pulls and he sometimes went into the next one low; starting those at full and spending it on Multi-Shot adds about <b data-draw="cv" data-imp="drink" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage.</p><span class="more">Show an example ▾</span></article>
+        <article class="ad-take" id="take-immune" data-imp="immune" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Stop casting into immunities</h3><p><b data-draw="cv" data-imp="immune" data-source="ex_meta" data-field="imm_casts" class="dash-skeleton">—</b> of her shots and stings hit mobs that were immune (mostly arcane creatures shrugging off Arcane Shot, stings and Hunter’s Mark): <b data-draw="cv" data-imp="immune" data-source="ex_meta" data-field="imm_mana" class="dash-skeleton">—</b> mana from a 1,245 bar, worth about <b data-draw="cv" data-imp="immune" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage as Multi-Shots.</p><span class="more">Show an example ▾</span></article>
+        <article class="ad-take" id="take-autoshot" data-imp="autoshot" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Keep Auto Shot going</h3><p>Auto Shot is most of her damage at about <b data-draw="cv" data-imp="autoshot" data-source="ex_meta" data-field="as_dmg" class="dash-skeleton">—</b> a shot, yet it stalled for 3.5+ seconds many times in <b data-draw="cv" data-imp="autoshot" data-source="ex_meta" data-field="pulls_affected" class="dash-skeleton">—</b> pulls; keeping it firing is worth about <b data-draw="cv" data-imp="autoshot" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage.</p><span class="more">Show an example ▾</span></article>
+        <article class="ad-take" id="take-pet" data-imp="pet" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Bring Crouton</h3><p>When her pet was out it did about <b data-draw="cv" data-imp="pet" data-source="ex_meta" data-field="pet_dps" class="dash-skeleton">—</b> damage per second; out for the whole run that’s about <b data-draw="cv" data-imp="pet" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> more damage.</p><span class="more">Show an example ▾</span></article>
+        <article class="ad-take" id="take-drink" data-imp="drink" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Start pulls with mana</h3><p>Her mana ran near empty on several pulls and she sometimes went into the next one low; starting those at full and spending it on Multi-Shot adds about <b data-draw="cv" data-imp="drink" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage.</p><span class="more">Show an example ▾</span></article>
       </div>
       <div class="ad-ex" id="example" hidden>
         <h3>Pull <b data-draw="exv" data-source="ex_meta" data-field="pull">—</b> · <b data-draw="exv" data-source="ex_meta" data-field="label">—</b>: <span data-draw="exv" data-source="ex_meta" data-field="how"></span></h3>
-        <p class="ad-hint">Same pull, same scale. Dots are when he started each spell (ringed ones are the ones that changed), the red line is his total damage so far (dashed red in the what-if is what really happened), the lower line is his mana. The what-if keeps everything else he did.</p>
+        <p class="ad-hint">Same pull, same scale. Dots are when she started each spell (ringed ones are the ones that changed), the red line is her total damage so far (dashed red in the what-if is what really happened), the lower line is her mana. The what-if keeps everything else she did.</p>
         <div class="ad-ex-pair">
           <div><h4>What happened</h4><div class="ad-ex-chart" data-draw="exchart" data-ver="actual" data-source="ex_series ex_casts"></div></div>
-          <div><h4>If he had changed it</h4><div class="ad-ex-chart" data-draw="exchart" data-ver="whatif" data-source="ex_series ex_casts"></div></div>
+          <div><h4>If she had changed it</h4><div class="ad-ex-chart" data-draw="exchart" data-ver="whatif" data-source="ex_series ex_casts"></div></div>
         </div>
         <p class="ad-ex-res"><span>Damage <b data-draw="exv" data-source="ex_meta" data-field="act_dmg">—</b> → <b data-draw="exv" data-source="ex_meta" data-field="new_dmg">—</b> (+<b data-draw="exv" data-source="ex_meta" data-field="gain">—</b>, +<b data-draw="exv" data-source="ex_meta" data-field="gain_pct">—</b>%)</span><span>Mana at the end <b data-draw="exv" data-source="ex_meta" data-field="act_end_mana">—</b> → <b data-draw="exv" data-source="ex_meta" data-field="new_end_mana">—</b></span><span>Across the whole run: about +<b data-draw="exv" data-source="ex_meta" data-field="run_gain">—</b> damage</span></p>
         <div class="ad-ex-story" data-draw="exstory" data-source="ex_meta"></div>
@@ -150,19 +150,19 @@
   <div class="ad-panel" id="view-aggro" role="tabpanel" aria-labelledby="tab-aggro" hidden>
     <section class="ad-card" id="aggro-by-pull" data-embeddable>
       <h2>Damage Taken per Pull</h2>
-      <p class="ad-hint">One column per pull. Red is mobs hitting him in melee, which only happens when a mob is attacking him; grey is spell and area damage he was standing in. A ▲ marks pulls where one mob hit him 3+ times: he likely had aggro. Click a column to see it below.</p>
-      <div class="ad-legend"><span><i style="background:var(--rt-red)"></i>Melee hits (mob on him)</span><span><i style="background:var(--cds-chart-muted)"></i>Spells and area damage</span><span>▲ likely aggro</span></div>
+      <p class="ad-hint">One column per pull. Red is mobs hitting her in melee, which only happens when a mob is attacking her; grey is spell and area damage she was standing in. A ▲ marks pulls where one mob hit her 3+ times: she likely had aggro. Click a column to see it below.</p>
+      <div class="ad-legend"><span><i style="background:var(--rt-red)"></i>Melee hits (mob on her)</span><span><i style="background:var(--cds-chart-muted)"></i>Spells and area damage</span><span>▲ likely aggro</span></div>
       <div class="ad-chart" data-draw="achart" data-source="pulls aggro_pulls"></div>
     </section>
     <section class="ad-card" id="aggro-detail" data-embeddable>
-      <h2>Pull <span data-draw="av" data-field="n">—</span><span data-draw="av" data-field="label"></span>: hits he took</h2>
-      <p class="ad-facts"><span><b data-draw="av" data-field="taken">—</b> damage taken</span><span><b data-draw="av" data-field="melee_hits">—</b> melee hits</span><span>first hit by <b data-draw="av" data-field="top_mob">—</b></span><span>likely aggro: <b data-draw="av" data-field="likely">—</b></span><span>Haller spent <b data-draw="hv" data-field="mana">—</b> mana on him</span></p>
-      <p class="ad-hint">Dots are hits on him (red is melee, grey is spells), higher is bigger. The line is his health. The dashed line is when he cast his first spell of the pull; the pull starts when the tank first hits. Green marks under the health line are Haller’s heals and shields on him.</p>
+      <h2>Pull <span data-draw="av" data-field="n">—</span><span data-draw="av" data-field="label"></span>: hits she took</h2>
+      <p class="ad-facts"><span><b data-draw="av" data-field="taken">—</b> damage taken</span><span><b data-draw="av" data-field="melee_hits">—</b> melee hits</span><span>first hit by <b data-draw="av" data-field="top_mob">—</b></span><span>likely aggro: <b data-draw="av" data-field="likely">—</b></span><span>Haller spent <b data-draw="hv" data-field="mana">—</b> mana on her</span></p>
+      <p class="ad-hint">Dots are hits on her (red is melee, grey is spells), higher is bigger. The line is her health. The dashed line is when she cast her first spell of the pull; the pull starts when the tank first hits. Green marks under the health line are Haller’s heals and shields on her.</p>
       <div class="ad-detail" data-draw="adetail" data-source="aggro_hits aggro_health aggro_opens healer_casts"></div>
     </section>
     <section class="ad-card" id="healer-cost" data-embeddable>
       <h2>Cost to the Healer</h2>
-      <p class="ad-lede">During pulls Haller spent <b data-draw="hs" data-source="healer_sum" data-field="mana" data-row="0" class="dash-skeleton">—</b> mana on <b data-draw="hs" data-source="healer_sum" data-field="casts" data-row="0" class="dash-skeleton">—</b> casts keeping Moray up: <b data-draw="hs" data-source="healer_sum" data-field="healed" data-row="0" class="dash-skeleton">—</b> healing landed, <b data-draw="hs" data-source="healer_sum" data-field="overheal" data-row="0" class="dash-skeleton">—</b> was overheal (<b data-draw="hs" data-source="healer_sum" data-field="over_pct" data-row="0" class="dash-skeleton">—</b>%), and shields on him absorbed <b data-draw="hs" data-source="healer_sum" data-field="absorbed" data-row="0" class="dash-skeleton">—</b>.</p>
+      <p class="ad-lede">During pulls Haller spent <b data-draw="hs" data-source="healer_sum" data-field="mana" data-row="0" class="dash-skeleton">—</b> mana on <b data-draw="hs" data-source="healer_sum" data-field="casts" data-row="0" class="dash-skeleton">—</b> casts keeping Moray up: <b data-draw="hs" data-source="healer_sum" data-field="healed" data-row="0" class="dash-skeleton">—</b> healing landed, <b data-draw="hs" data-source="healer_sum" data-field="overheal" data-row="0" class="dash-skeleton">—</b> was overheal (<b data-draw="hs" data-source="healer_sum" data-field="over_pct" data-row="0" class="dash-skeleton">—</b>%), and shields on her absorbed <b data-draw="hs" data-source="healer_sum" data-field="absorbed" data-row="0" class="dash-skeleton">—</b>.</p>
       <p class="ad-hint">One column per pull: Haller’s mana spent on Moray, by spell. Click a column to open that pull above.</p>
       <div class="ad-legend" data-draw="hlegend" data-source="healer_cost"></div>
       <div class="ad-chart" data-draw="hchart" data-source="pulls healer_cost"></div>
@@ -175,12 +175,12 @@ const grp = (s) => (SPELLS.includes(s) ? s : 'Other');
 dash.calc('aen_summary', {
   inputs: ['pulls'],
   title: 'Moray totals',
-  description: 'His total damage, the pulls he was in, and his biggest pull.',
+  description: 'Her total damage, the pulls she was in, and her biggest pull.',
   fn: (pulls) => {
-    const his = pulls.filter((p) => Number(p.a_dmg) > 0);
-    if (!his.length) return [];
-    const top = his.reduce((a, p) => (Number(p.a_dmg) > Number(a.a_dmg) ? p : a));
-    return [{total: d3.sum(his, (p) => Number(p.a_dmg)), pulls: his.length, top_pull: top.n, top_dmg: Number(top.a_dmg)}];
+    const her = pulls.filter((p) => Number(p.a_dmg) > 0);
+    if (!her.length) return [];
+    const top = her.reduce((a, p) => (Number(p.a_dmg) > Number(a.a_dmg) ? p : a));
+    return [{total: d3.sum(her, (p) => Number(p.a_dmg)), pulls: her.length, top_pull: top.n, top_dmg: Number(top.a_dmg)}];
   }
 });
 const fmt = d3.format(',');
@@ -213,14 +213,14 @@ const col = (i) => dash.colors[i % dash.colors.length];
 
 
 const STORY = {
-  immune: ['In pull {pull} he put {changes} shots and stings into a mob that was immune to them, so that mana bought nothing. Leaving those out and spending only the mana it saves on Multi-Shot when it’s off cooldown takes the pull from {act_dmg} to {new_dmg} damage (+{gain_pct}%).',
+  immune: ['In pull {pull} she put {changes} shots and stings into a mob that was immune to them, so that mana bought nothing. Leaving those out and spending only the mana it saves on Multi-Shot when it’s off cooldown takes the pull from {act_dmg} to {new_dmg} damage (+{gain_pct}%).',
     'Over the run {imm_casts} casts hit immune mobs for {imm_mana} mana. On a 1,245 bar that is a lot: Multi-Shot does about {ms_dmg} a cast for 108 mana. In Dalaran, skip Arcane Shot, stings and Hunter’s Mark on the arcane and elemental mobs, and check for “Immune” text in other dungeons.'],
-  autoshot: ['In pull {pull} his Auto Shot stalled {changes} shots’ worth of time, in gaps that weren’t from Aimed Shot. Filling those gaps (up to 10 seconds each) takes the pull from {act_dmg} to {new_dmg} damage (+{gain_pct}%) at no mana cost.',
+  autoshot: ['In pull {pull} her Auto Shot stalled {changes} shots’ worth of time, in gaps that weren’t from Aimed Shot. Filling those gaps (up to 10 seconds each) takes the pull from {act_dmg} to {new_dmg} damage (+{gain_pct}%) at no mana cost.',
     'Across the run that’s about {run_gain} damage in {pulls_affected} pulls. Each shot does about {as_dmg}. Some gaps are real (moving, line of sight, waiting for the tank), so treat this as the ceiling: the habit is to keep Auto Shot toggled on and stay at range.'],
-  pet: ['Crouton was only out in the last pull, where it did about {pet_dps} damage per second. Out in pull {pull} it would have added about {gain} damage (+{gain_pct}%) with no mana from him.',
+  pet: ['Crouton was only out in the last pull, where it did about {pet_dps} damage per second. Out in pull {pull} it would have added about {gain} damage (+{gain_pct}%) with no mana from her.',
     'Across the run that’s about {run_gain} damage, the biggest single gain here, though it rests on one pull’s worth of pet data. A pet also pulls some hits off the group, so it can take healing too.'],
-  drink: ['Pull {pull} started with only {start_mana} mana, so he had little to spend. Starting at full and putting that mana into Multi-Shots when off cooldown adds {changes} casts and takes the pull from {act_dmg} to {new_dmg} damage (+{gain_pct}%).',
-    'Across the run that’s about {run_gain} damage. A quick drink between pulls when he is under about 40% is the habit; his max mana is small, so it empties fast.']
+  drink: ['Pull {pull} started with only {start_mana} mana, so she had little to spend. Starting at full and putting that mana into Multi-Shots when off cooldown adds {changes} casts and takes the pull from {act_dmg} to {new_dmg} damage (+{gain_pct}%).',
+    'Across the run that’s about {run_gain} damage. A quick drink between pulls when she is under about 40% is the habit; her max mana is small, so it empties fast.']
 };
 dash.draw('exstory', (el) => {
   { const mm = dash.data('ex_meta'), kk = (window.ad || window.hl || {}).imp; const rr = mm.status === 'ok' && kk ? mm.data.find((q) => q.imp === kk) : null;
@@ -263,7 +263,7 @@ dash.draw('exchart', (el) => {
   const yd = d3.scaleLinear().domain([0, d3.max(all, (q) => q.dmg) || 1]).nice().range([dmgTop + dmgH, dmgTop]);
   const ym = d3.scaleLinear().domain([0, window.MAXMANA || 1245]).range([manaTop + manaH, manaTop]);
   const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
-    .attr('aria-label', (ver === 'actual' ? 'What happened' : 'What-if') + ': his casts, total damage so far and mana over the pull');
+    .attr('aria-label', (ver === 'actual' ? 'What happened' : 'What-if') + ': her casts, total damage so far and mana over the pull');
   const short = {'Auto Shot': 'Auto', 'Aimed Shot': 'Aimed', 'Multi-Shot': 'Multi', 'Arcane Shot': 'Arcane', 'Other': 'Other'};
   svg.append('g').attr('class', 'grid').selectAll('line').data(SPELLS).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', (g) => yl(g) + laneH / 2).attr('y2', (g) => yl(g) + laneH / 2);
   svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yl).tickSize(0).tickPadding(4).tickFormat((g) => short[g])).call((g) => g.select('.domain').remove());
@@ -294,7 +294,7 @@ dash.draw('exchart', (el) => {
 dash.calc('aggro_pulls', {
   inputs: ['pulls', 'aggro_hits'],
   title: 'Damage taken per pull',
-  description: 'For each pull: melee and spell damage he took, melee hits, the mob that hit him most in melee, and whether one mob hit him 3+ times in melee (likely aggro).',
+  description: 'For each pull: melee and spell damage she took, melee hits, the mob that hit her most in melee, and whether one mob hit her 3+ times in melee (likely aggro).',
   fn: (pulls, hits) => pulls.map((p) => {
     const h = hits.filter((x) => x.pull === p.n), m = h.filter((x) => x.melee === true || x.melee === 'true');
     const byUnit = d3.rollup(m, (v) => v.length, (x) => x.mob + ' ' + x.unit);
@@ -363,7 +363,7 @@ dash.draw('adetail', (el) => {
   const yh = d3.scaleLinear().domain([0, Math.max(100, d3.max(hits, (q) => Number(q.amount)) || 0)]).nice().range([mT + hitH, mT]);
   const maxhp = d3.max(hp, (q) => Number(q.max)) || 1;
   const yp = d3.scaleLinear().domain([0, maxhp]).range([hpTop + hpH, hpTop]);
-  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', `Hits Moray took in pull ${r.n}, and his health`);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', `Hits Moray took in pull ${r.n}, and her health`);
   const lab = (yy, t) => svg.append('text').attr('x', mL + 4).attr('y', yy).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').text(t);
   svg.append('g').attr('class', 'grid').selectAll('line').data(yh.ticks(3)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', yh).attr('y2', yh);
   svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yh).ticks(3).tickFormat(d3.format('~s')));
@@ -373,7 +373,7 @@ dash.draw('adetail', (el) => {
   lab(mT + 10, 'Damage per hit'); lab(hpTop + 10, 'Health');
   if (op && op.first_cast != null) {
     svg.append('line').attr('x1', x(op.first_cast)).attr('x2', x(op.first_cast)).attr('y1', mT).attr('y2', hpTop + hpH).style('stroke', 'var(--color-fg-muted)').style('stroke-dasharray', '4 3');
-    svg.append('text').attr('x', x(op.first_cast) + 4).attr('y', hpTop - 6).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)').text('his first cast: ' + op.first_spell);
+    svg.append('text').attr('x', x(op.first_cast) + 4).attr('y', hpTop - 6).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)').text('her first cast: ' + op.first_spell);
   }
   svg.append('path').datum(hp).attr('d', d3.line().x((q) => x(q.t)).y((q) => yp(q.hp))).style('fill', 'none').style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 2);
   const tip = document.createElement('div'); tip.className = 'ad-tip'; tip.hidden = true;
@@ -386,7 +386,7 @@ dash.draw('adetail', (el) => {
   if (HC.status === 'ok') { const hc = HC.data.filter((q) => q.pull === r.n);
     svg.append('g').selectAll('path').data(hc).join('path').attr('d', d3.symbol(d3.symbolTriangle, 50)).attr('transform', (q) => `translate(${x(q.t)},${hpTop + hpH - 8})`)
       .style('fill', 'var(--color-success, #3a9a5b)').on('mousemove', (e, q) => show(e, [['Haller: ' + q.spell, q.t + ' s'], ['Mana', fmt(q.cost)]])).on('mouseleave', () => { tip.hidden = true; }); }
-  if (!hits.length) svg.append('text').attr('x', (mL + W) / 2).attr('y', mT + hitH / 2).attr('text-anchor', 'middle').style('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('Nothing hit him in this pull');
+  if (!hits.length) svg.append('text').attr('x', (mL + W) / 2).attr('y', mT + hitH / 2).attr('text-anchor', 'middle').style('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('Nothing hit her in this pull');
   svg.append('g').selectAll('circle').data(hits).join('circle').attr('cx', (q) => x(q.t)).attr('cy', (q) => yh(Number(q.amount))).attr('r', 5)
     .style('fill', (q) => (q.melee ? 'var(--rt-red)' : 'var(--cds-chart-muted)')).style('stroke', 'var(--color-panel)').style('stroke-width', 1.5)
     .on('mousemove', (e, q) => show(e, [[q.mob, q.spell], ['Damage', fmt(q.amount)], ['At', q.t + ' s']])).on('mouseleave', () => { tip.hidden = true; });
@@ -544,7 +544,7 @@ dash.draw('global', (el) => {
   const yd = d3.scaleLinear().domain([0, d3.max(cum, (s) => s.tot) || 1]).nice().range([mT + dmgH, mT]);
   const ym = d3.scaleLinear().domain([0, window.MAXMANA || 1245]).range([manaTop + manaH, manaTop]);
   const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
-    .attr('aria-label', 'Moray across the whole run: running damage total by source, and his mana');
+    .attr('aria-label', 'Moray across the whole run: running damage total by source, and her mana');
   svg.append('g').selectAll('rect').data(pulls).join('rect')
     .attr('x', (r) => x(r.start_s)).attr('width', (r) => Math.max(2, x(Number(r.start_s) + Number(r.dur_s)) - x(r.start_s)))
     .attr('y', mT).attr('height', manaTop + manaH - mT)
@@ -586,7 +586,7 @@ dash.draw('detail', (el) => {
   if ([c, m, hd].some((q) => q.status !== 'ok')) { el.textContent = [c, m, hd].some((q) => q.status === 'error') ? 'Couldn’t load this pull.' : ''; return; }
   const r = window.ad.cur(); if (!r) return;
   const casts = c.data.filter((q) => q.pull === r.n), mana = m.data.filter((q) => q.pull === r.n);
-  if (!casts.length) { const e = document.createElement('p'); e.className = 'ad-hint'; e.textContent = r.note || 'He cast nothing in this pull.'; el.replaceChildren(e); return; }
+  if (!casts.length) { const e = document.createElement('p'); e.className = 'ad-hint'; e.textContent = r.note || 'She cast nothing in this pull.'; el.replaceChildren(e); return; }
   const W = Math.max(280, el.clientWidth), narrow = W < 520, mL = narrow ? 52 : 130, mR = 10;
   const laneH = 26, mT = 6, gap = 22, dmgH = 180, manaH = 130, mB = 26;
   const lanesH = SPELLS.length * laneH, dmgTop = mT + lanesH + gap, manaTop = dmgTop + dmgH + gap, H = manaTop + manaH + mB;
@@ -599,7 +599,7 @@ dash.draw('detail', (el) => {
   const yl = d3.scaleBand().domain(SPELLS).range([mT, mT + lanesH]);
   const ym = d3.scaleLinear().domain([0, window.MAXMANA || 1245]).range([manaTop + manaH, manaTop]);
   const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
-    .attr('aria-label', `Moray in pull ${r.n}: a dot each time he started a spell or shot, and his mana`);
+    .attr('aria-label', `Moray in pull ${r.n}: a dot each time she started a spell or shot, and her mana`);
   const short = {'Auto Shot': 'Auto', 'Aimed Shot': 'Aimed', 'Multi-Shot': 'Multi', 'Arcane Shot': 'Arcane', 'Other': 'Other'};
   const hv = svg.append('line').attr('y1', mT).attr('y2', manaTop + manaH).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
   svg.append('g').attr('class', 'grid').selectAll('line').data(SPELLS).join('line')

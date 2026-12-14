@@ -98,8 +98,8 @@ def build(n, nc, nh, bonus=0):
     return ser, cs, sum(h['amount'] for h in oh), sum(h['amount'] for h in nh), ser[len(rm)-1]['mana'], ser[-1]['mana']
 spec = [('immune', 'Stop casting into immunities', immune, 'Every Hunter’s Mark, Serpent Sting, Arcane Shot, Concussive Shot and Scorpid Sting that hit an immune mob is left out, and only that saved mana goes on extra Multi-Shots when it’s off cooldown.'),
         ('autoshot', 'Keep Auto Shot going', autoshot, 'Each gap of over 3.5 s between Auto Shots (not caused by Aimed Shot) is filled with Auto Shots, up to 10 s per gap.'),
-        ('pet', 'Bring Crouton', pet, 'His pet adds the damage per second it did in the one pull it was out.'),
-        ('drink', 'Start pulls with mana', drink, 'He starts the pull at full mana instead of under 40%, and spends the extra on Multi-Shots.')]
+        ('pet', 'Bring Crouton', pet, 'Her pet adds the damage per second it did in the one pull it was out.'),
+        ('drink', 'Start pulls with mana', drink, 'She starts the pull at full mana instead of under 40%, and spends the extra on Multi-Shots.')]
 xm, xs, xc = [], [], []
 imm_mana = 0; imm_n = 0
 for n, lst in imm.items():

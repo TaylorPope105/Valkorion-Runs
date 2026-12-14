@@ -15,7 +15,7 @@
     moray: [
       ['dps', 'Damage per second', 'up', 1], ['damage', 'Total damage', 'up', 0], ['immune_casts', 'Casts into immune mobs', 'down', 0], ['immune_mana', 'Mana on immune mobs', 'down', 0],
       ['autoshot_gain_left', 'Damage lost to Auto Shot gaps', 'down', 0], ['low_start_pulls', 'Pulls started under 40% mana', 'down', 0], ['multishot_casts', 'Multi-Shot casts', 'up', 0],
-      ['taken', 'Damage he took', 'down', 0], ['healer_mana', 'Healer mana spent on him', 'down', 0]]
+      ['taken', 'Damage she took', 'down', 0], ['healer_mana', 'Healer mana spent on her', 'down', 0]]
   }[ch];
   if (!M) return;
   const css = document.createElement('style');
