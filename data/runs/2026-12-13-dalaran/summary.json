@@ -9,7 +9,12 @@
   "shield_waste": 1470,
   "plague_mana": 1050,
   "dispels": 21,
-  "combat_s": 1243
+  "combat_s": 1243,
+  "damage": 25347,
+  "wand_dmg": 19358,
+  "swp_dmg": 5078,
+  "swp_casts": 16,
+  "dps": 20.4
  },
  "aeneran": {
   "damage": 95225,

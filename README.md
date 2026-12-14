@@ -35,7 +35,7 @@ A static site (GitHub Pages) for Haller, Aeneran and Moray: gear plans, and inte
    For Moray, rename the `who` value `Aeneran` → `Moray` in `details.json` and the `aeneran` column → `moray` in `mana.json` (the hunter scripts reuse the shadow priest's field names).
 4. Write the run's summary (used for "Compared with the last run"):
    ```
-   python3 scripts/summarize_run.py data/runs/<id>
+   python3 scripts/summarize_run.py data/runs/<id> logs/<log>.txt
    ```
 5. Add the run to the top of `data/runs.json` with its id, date, label, dungeon, group, pulls, minutes and the three totals from `summary.json`.
 
