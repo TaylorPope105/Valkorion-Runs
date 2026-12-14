@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haller · Runs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="../assets/dash-shim.js"></script>
+</head>
+<body data-root=".." data-char="haller" data-kind="runs">
+<script src="../assets/nav.js"></script>
+<main class="site-main">
+<style>
+.ad{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.ad-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.ad-lede{margin:0;color:var(--color-fg-muted)}
+.ad-lede b{color:var(--color-fg);font-variant-numeric:tabular-nums}
+.ad-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.ad-card h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.ad-hint{margin:0 0 var(--cds-gap-sm);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ad-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--cds-text-secondary);margin-bottom:var(--cds-gap-sm);min-height:16px}
+.ad-legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:4px}
+
+.ad-chart{position:relative;min-height:320px;width:100%}
+.ad-detail{position:relative;min-height:460px;width:100%}
+.ad-detail svg{display:block;width:100%}
+.ad-detail .axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.ad-detail .axis path,.ad-detail .axis line{stroke:var(--cds-chart-axis)}
+.ad-detail .grid line{stroke:var(--cds-chart-grid)}
+.ad-chart .col{cursor:pointer}
+.ad-facts{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs) var(--cds-gap-lg);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-sm)}
+.ad-facts b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.ad-chart svg{display:block;width:100%}
+.ad-chart .axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.ad-chart .axis path,.ad-chart .axis line{stroke:var(--cds-chart-axis)}
+.ad-chart .grid line{stroke:var(--cds-chart-grid)}
+.ad-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-xs) var(--cds-pad-sm);font-size:var(--cds-font-size-caption);z-index:2;max-width:260px}
+.ad-toggles{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs);margin-bottom:var(--cds-gap-sm);min-height:28px}
+.ad-chip{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg);background:transparent;border:1px solid var(--color-border-line);border-radius:999px;padding:3px 10px;cursor:pointer}
+.ad-chip i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.ad-chip[aria-pressed="false"]{color:var(--color-fg-muted);opacity:.55}
+.ad-chip[aria-pressed="false"] i{background:transparent!important;border:1.5px solid var(--color-fg-muted)}
+.ad-head{display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.ad-who{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--cds-gap-sm) var(--cds-gap-lg);margin:0}
+.ad-who dt{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.04em}
+.ad-who dd{margin:2px 0 0}
+.ad-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--cds-gap-sm)}
+.ad-tab{font:inherit;text-align:left;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md) var(--cds-pad-lg);cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px var(--cds-gap-sm);transition:border-color .15s,background .15s}
+.ad-tab:hover{border-color:var(--color-fg-muted)}
+.ad-tab:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.ad-tab b{font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-heading)}
+.ad-tab small{grid-column:1;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ad-tab .chev{grid-row:1/span 2;grid-column:2;font-size:18px;color:var(--color-fg-muted);transition:transform .15s}
+.ad-tab[aria-selected="true"]{background:var(--color-fg);border-color:var(--color-fg);color:var(--color-panel)}
+.ad-tab[aria-selected="true"] small,.ad-tab[aria-selected="true"] .chev{color:var(--color-panel);opacity:.8}
+.ad-tab[aria-selected="true"] .chev{transform:rotate(180deg)}
+.ad-panel{display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.ad-panel[hidden]{display:none}
+.ad-takes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--cds-gap-md)}
+.ad-take h3{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.ad-take p{margin:0;color:var(--color-fg-muted)}
+.ad-take p b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.ad-take{cursor:pointer;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md);transition:border-color .15s,background .15s;position:relative}
+.ad-take:hover{border-color:var(--color-fg-muted)}
+.ad-take:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.ad-take .more{display:block;margin-top:var(--cds-gap-xs);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ad-take[aria-expanded="true"]{border-color:var(--color-fg);background:var(--cds-surface-popover)}
+.ad-take[aria-expanded="true"] .more{color:var(--color-fg)}
+.ad-ex{margin-top:var(--cds-gap-lg);display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.ad-ex[hidden]{display:none}
+.ad-ex h3{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.ad-ex-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-lg)}
+.ad-ex-pair h4{margin:0 0 var(--cds-gap-xs);font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.ad-ex{--rt-red:var(--color-danger,#d1453b)}
+.ad-ex-story{display:flex;flex-direction:column;gap:var(--cds-gap-sm);max-width:72ch}
+.ad-ex-story p{margin:0;line-height:1.5}
+.ad-ex-story b{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.ad-ex-chart{position:relative;min-height:300px;width:100%}
+.ad-ex-chart svg{display:block;width:100%}
+.ad-ex-chart .axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.ad-ex-chart .axis path,.ad-ex-chart .axis line{stroke:var(--cds-chart-axis)}
+.ad-ex-chart .grid line{stroke:var(--cds-chart-grid)}
+.ad-ex-res{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs) var(--cds-gap-lg);font-size:var(--cds-font-size-body);margin:0}
+.ad-ex-res b{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.ad{--rt-red:var(--color-danger,#d1453b)}
+.ad-tip div{display:flex;justify-content:space-between;gap:var(--cds-gap-md);font-variant-numeric:tabular-nums}
+.ad-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-body)}
+.ad-table th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);border-bottom:1px solid var(--color-border-line);padding:6px 8px}
+.ad-table td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);font-variant-numeric:tabular-nums}
+.ad-table td:not(:first-child),.ad-table th:not(:first-child){text-align:right}
+@media (max-width:520px){.ad-table{font-size:var(--cds-font-size-caption)}.ad-table td,.ad-table th{padding:4px}}
+.ad-segs{display:inline-flex;border:1px solid var(--color-border-line);border-radius:999px;overflow:hidden;margin-bottom:var(--cds-gap-sm);min-height:30px}
+.ad-seg{font:inherit;font-size:var(--cds-font-size-caption);background:transparent;color:var(--color-fg-muted);border:0;padding:5px 14px;cursor:pointer}
+.ad-seg+.ad-seg{border-left:1px solid var(--color-border-line)}
+.ad-seg[aria-pressed="true"]{background:var(--color-fg);color:var(--color-panel)}
+</style>
+<div class="ad">
+  <header class="ad-head" id="overview">
+    <h1 class="ad-title">Haller’s healing in City of Dalaran</h1>
+    <dl class="ad-who">
+      <div><dt>Who</dt><dd>Haller Valkorion, healing priest</dd></div>
+      <div><dt>Where</dt><dd>City of Dalaran, Dec 13: 24 pulls with Abyssal (tank), Aeneran (shadow priest), Moray (hunter) and William (ret paladin)</dd></div>
+      <div><dt>Why</dt><dd>See where the healing and mana went, which spells earn their mana, and what could be saved for the hard pulls</dd></div>
+    </dl>
+    <p class="ad-lede">He healed <b data-draw="hs" data-field="healing" class="dash-skeleton">—</b> (shields included) over <b data-draw="hs" data-field="pulls" class="dash-skeleton">—</b> pulls with <b data-draw="hs" data-field="over_pct" class="dash-skeleton">—</b>% overheal; his mana bottomed out at <b data-draw="hs" data-field="low" class="dash-skeleton">—</b> on pull <b data-draw="hs" data-field="low_pull" class="dash-skeleton">—</b>.</p>
+  </header>
+  <div class="ad-tabs" role="tablist" aria-label="Views">
+    <button class="ad-tab" role="tab" id="tab-pull" aria-controls="view-pull" aria-selected="true" data-view="view-pull"><b>Healing per Pull</b><small>Each pull’s healing, and a pull second by second</small><span class="chev" aria-hidden="true">▾</span></button>
+    <button class="ad-tab" role="tab" id="tab-time" aria-controls="view-time" aria-selected="false" data-view="view-time"><b>Healing by Time</b><small>Running healing by spell across the whole run</small><span class="chev" aria-hidden="true">▾</span></button>
+    <button class="ad-tab" role="tab" id="tab-take" aria-controls="view-take" aria-selected="false" data-view="view-take"><b>Improvements</b><small>Mana that could be saved for the hard pulls</small><span class="chev" aria-hidden="true">▾</span></button>
+    <button class="ad-tab" role="tab" id="tab-targets" aria-controls="view-targets" aria-selected="false" data-view="view-targets"><b>Targets</b><small>Who the healing and mana went to</small><span class="chev" aria-hidden="true">▾</span></button>
+  </div>
+
+  <div class="ad-panel" id="view-pull" role="tabpanel" aria-labelledby="tab-pull">
+    <section class="ad-card" id="healing-by-pull" data-embeddable>
+      <h2>Healing per Pull</h2>
+      <p class="ad-hint">One column per pull, in order; bold numbers are bosses. The faint cap on each column is overheal. Click a column to see that pull second by second below.</p>
+      <div class="ad-legend" data-draw="legend"></div>
+      <div class="ad-chart" data-draw="chart" data-source="h_pulls h_details"></div>
+    </section>
+    <section class="ad-card" id="pull-detail" data-embeddable>
+      <h2>Pull <span data-draw="pv" data-field="n">—</span><span data-draw="pv" data-field="label"></span>, second by second</h2>
+      <p class="ad-facts"><span><b data-draw="pv" data-field="dur_s">—</b> s long</span><span><b data-draw="pv" data-field="healing">—</b> healing</span><span><b data-draw="pv" data-field="overheal">—</b> overheal</span><span><b data-draw="pv" data-field="mana_spent">—</b> mana spent</span><span>mana <b data-draw="pv" data-field="mana_start">—</b> → lowest <b data-draw="pv" data-field="mana_low">—</b> → <b data-draw="pv" data-field="mana_end">—</b></span></p>
+      <p class="ad-hint">Top: a dot each time he started a spell, one row per kind. Middle: healing so far from each spell. Bottom: his mana.</p>
+      <div class="ad-detail" data-draw="detail" data-source="h_casts h_heals h_mana"></div>
+    </section>
+  </div>
+
+  <div class="ad-panel" id="view-time" role="tabpanel" aria-labelledby="tab-time" hidden>
+    <section class="ad-card" id="whole-run" data-embeddable>
+      <h2>Healing by Time</h2>
+      <p class="ad-hint">Each line climbs as that spell’s healing lands, across all 24 pulls. Switch to Overheal to see where healing was wasted, or Both to compare (overheal dashed). Click a spell to hide or show it; the scale adjusts. Shields can’t overheal, and shield left unused when it fades isn’t in the log. Shaded bands are pulls; click one to open it in Healing per Pull.</p>
+      <div class="ad-segs" role="group" aria-label="What to show" data-draw="gmode"></div>
+      <div class="ad-toggles" role="group" aria-label="Show or hide spells" data-draw="gtoggle"></div>
+      <div class="ad-detail" data-draw="global" data-source="h_pulls h_heals h_run_mana"></div>
+    </section>
+  </div>
+
+  <div class="ad-panel" id="view-take" role="tabpanel" aria-labelledby="tab-take" hidden>
+    <section class="ad-card" id="takeaways">
+      <h2>Improvements</h2>
+      <p class="ad-lede">Together these would have saved about <b data-draw="xs" data-field="saved" class="dash-skeleton">—</b> mana during pulls, about <b data-draw="xs" data-field="heals" class="dash-skeleton">—</b> Heals’ worth, for the hard pulls where you dipped low.</p>
+      <div class="ad-takes">
+        <article class="ad-take" id="take-renew" data-imp="renew" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Fewer wasted Renews</h3><p><b data-draw="xv" data-imp="renew" data-field="run_count">—</b> Renews during pulls overhealed more than they healed: <b data-draw="xv" data-imp="renew" data-field="run_saved">—</b> mana for <b data-draw="xv" data-imp="renew" data-field="run_lost">—</b> healing, when Heal and Lesser Heal return about three times as much per mana.</p><span class="more">Show an example ▾</span></article>
+        <article class="ad-take" id="take-shield" data-imp="shield" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Shields that soaked nothing</h3><p><b data-draw="xv" data-imp="shield" data-field="run_count">—</b> shields during pulls absorbed under 50 damage each, <b data-draw="xv" data-imp="shield" data-field="run_saved">—</b> mana for <b data-draw="xv" data-imp="shield" data-field="run_lost">—</b> absorbed; save Shield for whoever is actually being hit.</p><span class="more">Show an example ▾</span></article>
+        <article class="ad-take" id="take-plague" data-imp="plague" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Skip Devouring Plague in Dalaran</h3><p>Your <b data-draw="xv" data-imp="plague" data-field="run_count">—</b> Plague casts hit immune mobs: <b data-draw="xv" data-imp="plague" data-field="run_saved">—</b> mana for nothing.</p><span class="more">Show an example ▾</span></article>
+      </div>
+      <div class="ad-ex" id="example" hidden>
+        <h3>Pull <b data-draw="exv" data-field="pull">—</b> · <b data-draw="exv" data-field="label">—</b>: <span data-draw="exv" data-field="how"></span></h3>
+        <p class="ad-hint">Same pull, same scale. Dots are when he started each spell (ringed ones are the ones left out), the green line is healing so far (dashed in the what-if is what really happened), the lower line is his mana. Everything else stays as he played it.</p>
+        <div class="ad-ex-pair">
+          <div><h4>What happened</h4><div class="ad-ex-chart" data-draw="exchart" data-ver="actual" data-source="hx_series hx_casts"></div></div>
+          <div><h4>If he had changed it</h4><div class="ad-ex-chart" data-draw="exchart" data-ver="whatif" data-source="hx_series hx_casts"></div></div>
+        </div>
+        <p class="ad-ex-res"><span>Mana saved <b data-draw="exv" data-field="mana_saved">—</b></span><span>Healing given up <b data-draw="exv" data-field="lost_heal">—</b></span><span>Lowest mana <b data-draw="exv" data-field="act_low">—</b> → <b data-draw="exv" data-field="new_low">—</b></span><span>Mana at the end <b data-draw="exv" data-field="act_end">—</b> → <b data-draw="exv" data-field="new_end">—</b></span></p>
+        <div class="ad-ex-story" data-draw="exstory" data-source="hx_meta spell_eff"></div>
+      </div>
+    </section>
+    <section class="ad-card" id="spell-efficiency" data-embeddable>
+      <h2>Healing per mana, by spell</h2>
+      <p class="ad-hint">Effective healing (or shield absorbed) for each point of mana, over the whole run, pulls only.</p>
+      <table class="ad-table" data-source="spell_eff" data-row-key="spell">
+        <thead><tr><th data-field="spell">Spell</th><th data-field="casts">Casts</th><th data-field="mana">Mana</th><th data-field="healing">Healing</th><th data-field="over_pct">Overheal %</th><th data-field="per_mana">Per mana</th></tr></thead>
+        <tbody data-draw="efftable"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <div class="ad-panel" id="view-targets" role="tabpanel" aria-labelledby="tab-targets" hidden>
+    <section class="ad-card" id="where-it-went" data-embeddable>
+      <h2>Where your healing went</h2>
+      <p class="ad-hint">Whole run, pulls only. Healing includes shield absorbs.</p>
+      <table class="ad-table" data-source="targets" data-row-key="who">
+        <thead><tr><th data-field="who">Who</th><th data-field="taken">Damage taken</th><th data-field="healing">Healing from you</th><th data-field="over_pct">Overheal %</th><th data-field="mana">Your mana on them</th><th data-field="mana_pct">Share of your mana</th></tr></thead>
+        <tbody data-draw="ttable"></tbody>
+      </table>
+    </section>
+    <section class="ad-card" id="target-by-pull" data-embeddable>
+      <h2>Healing per Pull, by target</h2>
+      <p class="ad-hint">One column per pull, split by who received it. Click a column to see everyone’s health and your casts on them below.</p>
+      <div class="ad-legend" data-draw="plegend"></div>
+      <div class="ad-chart" data-draw="tchart" data-source="h_pulls h_heals"></div>
+    </section>
+    <section class="ad-card" id="target-detail" data-embeddable>
+      <h2>Pull <span data-draw="tv" data-field="n">—</span><span data-draw="tv" data-field="label"></span>: the party’s health</h2>
+      <p class="ad-hint">Top: a dot for each spell you cast on each person, colored by spell. Bottom: everyone’s health as a share of their max.</p>
+      <div class="ad-detail" data-draw="tdetail" data-source="h_casts party_health"></div>
+    </section>
+  </div>
+</div>
+<script>
+const HG = ['Power Word: Shield', 'Renew', 'Heal', 'Lesser Heal', 'Other heals'];
+const CG = [...HG, 'Dispel', 'Damage spells', 'Wand', 'Buffs and utility'];
+const WHO = ['Abyssal (tank)', 'William', 'Aeneran', 'Moray', 'Haller'];
+const SHORT = {'Power Word: Shield': 'Shield', 'Renew': 'Renew', 'Heal': 'Heal', 'Lesser Heal': 'Lesser', 'Other heals': 'Other heal', 'Dispel': 'Dispel', 'Damage spells': 'Damage', 'Wand': 'Wand', 'Buffs and utility': 'Utility'};
+const hg = (s) => (HG.includes(s) ? s : 'Other heals');
+const fmt = d3.format(',');
+const col = (i) => dash.colors[i % dash.colors.length];
+const ccol = (g) => (CG.indexOf(g) >= 0 ? col(CG.indexOf(g)) : 'var(--cds-chart-muted)');
+const wcol = (w) => col(Math.max(0, WHO.indexOf(w)));
+window.hl = window.hl || {sel: null, tsel: null, imp: null, off: new Set(), mode: 'heal'};
+const tipRows = (tip, lines) => tip.replaceChildren(...lines.map(([a, b]) => { const d = document.createElement('div'); const s1 = document.createElement('span'); s1.textContent = a; const s2 = document.createElement('span'); s2.textContent = b; d.append(s1, s2); return d; }));
+const place = (tip, e, el, W) => { const [px, py] = d3.pointer(e, el); tip.hidden = false; tip.style.left = Math.max(0, Math.min(px + 12, W - 240)) + 'px'; tip.style.top = Math.max(0, py - 60) + 'px'; };
+const ALL = ['legend', 'chart', 'pv', 'detail', 'gtoggle', 'gmode', 'global', 'xv', 'xs', 'exv', 'exchart', 'exstory', 'efftable', 'ttable', 'plegend', 'tchart', 'tv', 'tdetail'];
+
+document.querySelectorAll('.ad-tab').forEach((t) => t.addEventListener('click', () => {
+  document.querySelectorAll('.ad-tab').forEach((o) => { const on = o === t; o.setAttribute('aria-selected', String(on)); document.getElementById(o.dataset.view).hidden = !on; });
+  ALL.forEach((k) => dash.draw(k));
+}));
+document.querySelectorAll('.ad-take').forEach((c) => {
+  const go = () => {
+    const k = c.dataset.imp; window.hl.imp = window.hl.imp === k ? null : k;
+    document.querySelectorAll('.ad-take').forEach((o) => { const on = o.dataset.imp === window.hl.imp; o.setAttribute('aria-expanded', String(on)); o.querySelector('.more').textContent = on ? 'Hide example ▴' : 'Show an example ▾'; });
+    document.getElementById('example').hidden = !window.hl.imp;
+    ['exv', 'exchart', 'exstory'].forEach((d) => dash.draw(d));
+  };
+  c.addEventListener('click', go);
+  c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+});
+
+dash.calc('hsum', {
+  inputs: ['h_pulls'], title: 'Run summary',
+  description: 'Total healing (shields included), pulls, overheal share, and his lowest mana and which pull.',
+  fn: (pulls) => { if (!pulls.length) return []; const low = pulls.reduce((a, p) => (p.mana_low < a.mana_low ? p : a));
+    const h = d3.sum(pulls, (p) => p.healing), o = d3.sum(pulls, (p) => p.overheal);
+    return [{healing: h, pulls: pulls.length, over_pct: Math.round(100 * o / (h + o)), low: low.mana_low, low_pull: low.n}]; }
+});
+dash.calc('xsum', {
+  inputs: ['hx_meta'], title: 'Mana the improvements save',
+  description: 'Mana saved during pulls by all the improvements together, and how many 255-mana Heals that is.',
+  fn: (m) => [{saved: d3.sum(m, (r) => r.run_saved), heals: Math.round(d3.sum(m, (r) => r.run_saved) / 255)}]
+});
+dash.calc('spell_eff', {
+  inputs: ['h_details'], title: 'Healing per mana by spell',
+  description: 'For each healing spell over the whole run (pulls only): casts, mana, effective healing or absorb, overheal share, and healing per mana.',
+  fn: (det) => ['Lesser Heal', 'Flash Heal', 'Heal', 'Prayer of Healing', 'Power Word: Shield', 'Renew'].map((sp) => { const d = det.filter((x) => x.spell === sp);
+    const m = d3.sum(d, (x) => x.mana), h = d3.sum(d, (x) => x.healing), o = d3.sum(d, (x) => x.overheal);
+    return {spell: sp, casts: d3.sum(d, (x) => x.casts), mana: m, healing: h, over_pct: h + o ? Math.round(100 * o / (h + o)) : 0, per_mana: m ? Math.round(10 * h / m) / 10 : 0}; }).filter((r) => r.casts > 0)
+});
+dash.calc('targets', {
+  inputs: ['h_heals', 'h_casts', 'party_taken'], title: 'Where the healing went',
+  description: 'For each party member over the run (pulls only): damage taken, healing and absorbs from Haller, overheal share, and Haller’s mana spent on them and its share.',
+  fn: (heals, casts, taken) => { const tot = d3.sum(casts, (c) => c.cost);
+    return WHO.map((w) => { const h = heals.filter((x) => x.target === w), c = casts.filter((x) => x.target === w);
+      const eff = d3.sum(h, (x) => x.amount), ov = d3.sum(h, (x) => x.overheal), m = d3.sum(c, (x) => x.cost);
+      return {who: w, taken: d3.sum(taken.filter((x) => x.who === w), (x) => x.taken), healing: eff, over_pct: eff + ov ? Math.round(100 * ov / (eff + ov)) : 0, mana: m, mana_pct: tot ? Math.round(100 * m / tot) : 0}; }); }
+});
+window.hl.cur = () => { const p = dash.data('h_pulls'); if (p.status !== 'ok' || !p.data.length) return null;
+  if (window.hl.sel == null) window.hl.sel = p.data.reduce((a, r) => (r.mana_spent > a.mana_spent ? r : a)).n;
+  return p.data.find((r) => r.n === window.hl.sel) || p.data[0]; };
+window.hl.tcur = () => { const p = dash.data('h_pulls'); if (p.status !== 'ok' || !p.data.length) return null;
+  if (window.hl.tsel == null) window.hl.tsel = p.data.reduce((a, r) => (r.healing > a.healing ? r : a)).n;
+  return p.data.find((r) => r.n === window.hl.tsel) || p.data[0]; };
+
+const one = (name, src) => dash.draw(name, (el) => { const t = dash.data(src); if (t.status === 'loading') return; el.classList.remove('dash-skeleton');
+  const r = t.status === 'ok' && t.data && t.data[0]; el.dataset.source = src; el.dataset.row = '0'; el.textContent = r ? fmt(r[el.dataset.field]) : '—'; });
+one('hs', 'hsum'); one('xs', 'xsum');
+
+dash.draw('legend', (el) => { el.replaceChildren(...[...HG, 'Overheal'].map((g, i) => { const s = document.createElement('span'); const k = document.createElement('i'); k.style.background = g === 'Overheal' ? 'var(--cds-chart-muted)' : col(i); if (g === 'Overheal') k.style.opacity = '0.5'; s.append(k, g === 'Power Word: Shield' ? 'Shield (absorbed)' : g === 'Other heals' ? 'Other (Flash Heal, Prayer)' : g); return s; })); });
+dash.draw('plegend', (el) => { el.replaceChildren(...WHO.map((w) => { const s = document.createElement('span'); const k = document.createElement('i'); k.style.background = wcol(w); s.append(k, w); return s; })); });
+
+const pullCols = (el, rows, keys, colorOf, sel, onPick, tipFor, extra) => {
+  const stack = d3.stack().keys(keys)(rows);
+  const W = Math.max(280, el.clientWidth), H = 300, mT = 14, mB = 28, mL = 44, mR = 8;
+  const x = d3.scaleBand().domain(rows.map((r) => r.n)).range([mL, W - mR]).padding(0.18);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r._top) || 1]).nice().range([H - mB, mT]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', el.dataset.label || 'Per-pull columns');
+  svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(5)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', y).attr('y2', y);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('~s')));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).tickSize(0).tickPadding(6))
+    .selectAll('text').style('font-weight', (n) => (rows.find((q) => q.n === n).boss ? 'var(--cds-font-weight-bold)' : null)).style('fill', (n) => (sel && n === sel.n ? 'var(--color-fg)' : null));
+  const op = (n) => (!sel || n === sel.n ? 1 : 0.45);
+  svg.append('g').selectAll('g').data(stack).join('g').style('fill', (s, i) => colorOf(keys[i], i)).selectAll('rect').data((s) => s.map((v) => ({v, r: v.data}))).join('rect')
+    .attr('x', (o) => x(o.r.n)).attr('width', x.bandwidth()).attr('y', (o) => y(o.v[1])).attr('height', (o) => Math.max(0, y(o.v[0]) - y(o.v[1]))).style('opacity', (o) => op(o.r.n));
+  if (extra) extra(svg, x, y, op);
+  const tip = document.createElement('div'); tip.className = 'ad-tip'; tip.hidden = true;
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('class', 'col').attr('x', (r) => x(r.n) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', mT).attr('height', H - mT).style('fill', 'transparent')
+    .on('mousemove', (e, r) => { tipRows(tip, tipFor(r)); place(tip, e, el, W); }).on('mouseleave', () => { tip.hidden = true; }).on('click', (e, r) => onPick(r.n));
+  el.replaceChildren(svg.node(), tip);
+};
+
+dash.draw('chart', (el) => {
+  const p = dash.data('h_pulls'), d = dash.data('h_details');
+  if (p.status !== 'ok' || d.status !== 'ok') { el.textContent = (p.status === 'error' || d.status === 'error') ? 'Couldn’t load the pulls.' : ''; return; }
+  const rows = p.data.map((r) => { const o = {n: r.n, boss: r.boss, label: r.label, dur: r.dur_s, over: r.overheal, hps: r.hps}; HG.forEach((g) => { o[g] = 0; });
+    d.data.filter((x) => x.pull === r.n && x.healing > 0).forEach((x) => { o[hg(x.spell)] += x.healing; }); o.total = d3.sum(HG, (g) => o[g]); o._top = o.total + o.over; return o; });
+  el.dataset.label = 'Haller’s healing in each pull by spell, with overheal';
+  pullCols(el, rows, HG, (g, i) => col(i), window.hl.cur(), (n) => { window.hl.sel = n; ['chart', 'pv', 'detail', 'global'].forEach((k) => dash.draw(k)); },
+    (r) => [['Pull ' + r.n + (r.boss ? ' · ' + r.label : ''), r.dur + ' s'], ...HG.filter((g) => r[g] > 0).map((g) => [g, fmt(r[g])]), ['Total healing', fmt(r.total)], ['Overheal', fmt(r.over)], ['Per second', fmt(r.hps)]],
+    (svg, x, y, op) => svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.n)).attr('width', x.bandwidth()).attr('y', (r) => y(r._top)).attr('height', (r) => y(r.total) - y(r._top))
+      .style('fill', 'var(--cds-chart-muted)').style('opacity', (r) => 0.5 * op(r.n)));
+});
+
+const pvDraw = (name, cur, src) => dash.draw(name, (el) => {
+  const p = dash.data(src); const f = el.dataset.field;
+  if (p.status !== 'ok') { el.textContent = f === 'label' ? '' : '—'; return; }
+  const r = cur(); if (!r) { el.textContent = '—'; return; }
+  if (f === 'label' && !r.boss) { el.textContent = ''; return; }
+  const sp = document.createElement('span'); sp.dataset.source = src; sp.dataset.field = f; sp.dataset.where = 'n=' + r.n;
+  sp.textContent = typeof r[f] === 'number' ? fmt(r[f]) : r[f]; el.replaceChildren(...(f === 'label' ? [' · ', sp] : [sp]));
+});
+pvDraw('pv', () => window.hl.cur(), 'h_pulls'); pvDraw('tv', () => window.hl.tcur(), 'h_pulls');
+
+dash.draw('detail', (el) => {
+  const c = dash.data('h_casts'), hh = dash.data('h_heals'), m = dash.data('h_mana');
+  if ([c, hh, m].some((q) => q.status !== 'ok')) { el.textContent = [c, hh, m].some((q) => q.status === 'error') ? 'Couldn’t load this pull.' : ''; return; }
+  const r = window.hl.cur(); if (!r) return;
+  const casts = c.data.filter((q) => q.pull === r.n), heals = hh.data.filter((q) => q.pull === r.n).sort((a, b) => a.t - b.t), mana = m.data.filter((q) => q.pull === r.n);
+  const W = Math.max(280, el.clientWidth), narrow = W < 520, mL = narrow ? 56 : 130, mR = 10, laneH = 20, mT = 6, gap = 22, hH = 170, manaH = 120, mB = 26;
+  const lanesH = CG.length * laneH, hTop = mT + lanesH + gap, manaTop = hTop + hH + gap, H = manaTop + manaH + mB;
+  const end = Math.max(r.dur_s + 3, d3.max(casts, (q) => q.t) || 0, d3.max(heals, (q) => q.t) || 0);
+  const cum = HG.map((g) => { let tot = 0; const pts = [{t: 0, v: 0}]; heals.filter((q) => q.group === g).forEach((q) => { tot += q.amount; pts.push({t: q.t, v: tot}); }); pts.push({t: end, v: tot}); return {g, pts, tot}; }).filter((s) => s.tot > 0);
+  const valAt = (s, t) => { let v = 0; for (const q of s.pts) { if (q.t <= t) v = q.v; else break; } return v; };
+  const x = d3.scaleLinear().domain([0, end]).range([mL, W - mR]);
+  const yl = d3.scaleBand().domain(CG).range([mT, mT + lanesH]);
+  const yd = d3.scaleLinear().domain([0, d3.max(cum, (s) => s.tot) || 1]).nice().range([hTop + hH, hTop]);
+  const ym = d3.scaleLinear().domain([0, 2719]).range([manaTop + manaH, manaTop]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', `Haller in pull ${r.n}: casts, healing so far by spell, and mana`);
+  const lab = (yy, t) => svg.append('text').attr('x', mL + 4).attr('y', yy).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').text(t);
+  const hv = svg.append('line').attr('y1', mT).attr('y2', manaTop + manaH).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
+  svg.append('g').attr('class', 'grid').selectAll('line').data(CG).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', (g) => yl(g) + laneH / 2).attr('y2', (g) => yl(g) + laneH / 2);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yl).tickSize(0).tickPadding(6).tickFormat((g) => (narrow ? SHORT[g] : g))).call((g) => g.select('.domain').remove());
+  svg.append('g').attr('class', 'grid').selectAll('line').data(yd.ticks(3)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', yd).attr('y2', yd);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yd).ticks(3).tickFormat(d3.format('~s')));
+  svg.append('g').attr('class', 'grid').selectAll('line').data(ym.ticks(3)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', ym).attr('y2', ym);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(ym).ticks(3).tickFormat(d3.format('~s')));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 80))).tickFormat((t) => t + ' s'));
+  lab(hTop + 10, 'Healing so far, by spell'); lab(manaTop + 10, 'Mana');
+  svg.append('g').selectAll('path').data(cum).join('path').attr('d', (s) => d3.line().curve(d3.curveStepAfter).x((q) => x(q.t)).y((q) => yd(q.v))(s.pts)).style('fill', 'none').style('stroke', (s) => col(HG.indexOf(s.g))).style('stroke-width', 2);
+  svg.append('path').datum(mana).attr('d', d3.line().x((q) => x(q.t)).y((q) => ym(q.mana))).style('fill', 'none').style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 2);
+  const tip = document.createElement('div'); tip.className = 'ad-tip'; tip.hidden = true;
+  svg.append('rect').attr('x', mL).attr('y', hTop).attr('width', W - mL - mR).attr('height', manaTop + manaH - hTop).style('fill', 'transparent')
+    .on('mousemove', (e) => { const t = Math.max(0, x.invert(d3.pointer(e)[0])); hv.style('display', null).attr('x1', x(t)).attr('x2', x(t));
+      const mq = mana[Math.max(0, Math.min(mana.length - 1, d3.bisector((v) => v.t).center(mana, t)))];
+      const rows = cum.map((s) => [s.g, fmt(valAt(s, t))]); tipRows(tip, [['At ' + t.toFixed(1) + ' s', ''], ...rows, ['Mana', mq ? fmt(mq.mana) : '—']]); place(tip, e, el, W); })
+    .on('mouseleave', () => { tip.hidden = true; hv.style('display', 'none'); });
+  svg.append('g').selectAll('circle').data(casts).join('circle').attr('cx', (q) => x(q.t)).attr('cy', (q) => yl(q.group) + laneH / 2).attr('r', 5)
+    .style('fill', (q) => ccol(q.group)).style('stroke', 'var(--color-panel)').style('stroke-width', 1.5)
+    .on('mousemove', (e, q) => { hv.style('display', null).attr('x1', x(q.t)).attr('x2', x(q.t)); tipRows(tip, [[q.spell, q.t + ' s'], ...(q.target ? [['On', q.target]] : []), ['Mana', q.cost ? fmt(q.cost) : 'none']]); place(tip, e, el, W); })
+    .on('mouseleave', () => { tip.hidden = true; hv.style('display', 'none'); });
+  el.replaceChildren(svg.node(), tip);
+});
+
+dash.draw('gtoggle', (el) => { const off = window.hl.off;
+  el.replaceChildren(...[...HG, 'Mana'].map((g, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'ad-chip'; b.setAttribute('aria-pressed', String(!off.has(g)));
+    const k = document.createElement('i'); k.style.background = g === 'Mana' ? 'var(--cds-chart-reference)' : col(i); b.append(k, g === 'Power Word: Shield' ? 'Shield' : g);
+    b.onclick = () => { off.has(g) ? off.delete(g) : off.add(g); dash.draw('gtoggle'); dash.draw('global'); }; return b; })); });
+
+dash.draw('gmode', (el) => {
+  const opts = [['heal', 'Healing'], ['over', 'Overheal'], ['both', 'Both']];
+  el.replaceChildren(...opts.map(([k, t]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'ad-seg'; b.setAttribute('aria-pressed', String(window.hl.mode === k)); b.textContent = t;
+    b.onclick = () => { window.hl.mode = k; ['gmode', 'global'].forEach((d) => dash.draw(d)); }; return b; }));
+});
+dash.draw('global', (el) => {
+  const p = dash.data('h_pulls'), hh = dash.data('h_heals'), m = dash.data('h_run_mana');
+  if ([p, hh, m].some((q) => q.status !== 'ok')) { el.textContent = [p, hh, m].some((q) => q.status === 'error') ? 'Couldn’t load the run.' : ''; return; }
+  const pulls = p.data, sel = window.hl.cur(), st = new Map(pulls.map((r) => [r.n, r.start_s]));
+  const heals = hh.data.map((q) => ({...q, rt: st.get(q.pull) + q.t})).sort((a, b) => a.rt - b.rt);
+  const mana = m.data.map((q) => ({t: q.t_s, v: q.mana})), showMana = !window.hl.off.has('Mana');
+  const end = Math.max(d3.max(mana, (q) => q.t) || 0, d3.max(heals, (q) => q.rt) || 0);
+  const mode = window.hl.mode;
+  const series = (g, f, kind) => { let tot = 0; const pts = [{t: 0, v: 0}]; heals.filter((q) => q.group === g).forEach((q) => { tot += q[f]; pts.push({t: q.rt, v: tot}); }); pts.push({t: end, v: tot}); return {g, pts, tot, kind}; };
+  const vis = HG.filter((g) => !window.hl.off.has(g));
+  const cum = [...(mode !== 'over' ? vis.map((g) => series(g, 'amount', 'heal')) : []), ...(mode !== 'heal' ? vis.map((g) => series(g, 'overheal', 'over')) : [])].filter((s) => s.tot > 0);
+  const valAt = (s, t) => { let v = 0; for (const q of s.pts) { if (q.t <= t) v = q.v; else break; } return v; };
+  const W = Math.max(280, el.clientWidth), mL = 48, mR = 10, mT = 18, dH = 220, gap = 22, manaH = 130, mB = 26, manaTop = mT + dH + gap, H = manaTop + manaH + mB;
+  const x = d3.scaleLinear().domain([0, end]).range([mL, W - mR]);
+  const yd = d3.scaleLinear().domain([0, d3.max(cum, (s) => s.tot) || 1]).nice().range([mT + dH, mT]);
+  const ym = d3.scaleLinear().domain([0, 2719]).range([manaTop + manaH, manaTop]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Haller across the run: running healing by spell, and mana');
+  svg.append('g').selectAll('rect').data(pulls).join('rect').attr('x', (r) => x(r.start_s)).attr('width', (r) => Math.max(2, x(r.start_s + r.dur_s) - x(r.start_s))).attr('y', mT).attr('height', manaTop + manaH - mT)
+    .style('fill', (r) => (sel && r.n === sel.n ? 'var(--cds-chart-reference)' : 'var(--cds-chart-muted)')).style('opacity', (r) => (sel && r.n === sel.n ? 0.25 : 0.15));
+  svg.append('g').selectAll('text').data(pulls.filter((r) => x(r.start_s + r.dur_s) - x(r.start_s) > 12)).join('text').attr('x', (r) => x(r.start_s + r.dur_s / 2)).attr('y', mT - 5).attr('text-anchor', 'middle')
+    .style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').style('font-weight', (r) => (r.boss ? 'var(--cds-font-weight-bold)' : null)).text((r) => r.n);
+  const lab = (yy, t) => svg.append('text').attr('x', mL + 4).attr('y', yy).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').text(t);
+  svg.append('g').attr('class', 'grid').selectAll('line').data(yd.ticks(4)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', yd).attr('y2', yd);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yd).ticks(4).tickFormat(d3.format('~s')));
+  svg.append('g').attr('class', 'grid').selectAll('line').data(ym.ticks(3)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', ym).attr('y2', ym);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(ym).ticks(3).tickFormat(d3.format('~s')));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90))).tickFormat((t) => Math.round(t / 60) + ' min'));
+  lab(mT + 12, mode === 'heal' ? 'Healing so far, by spell' : mode === 'over' ? 'Overheal so far, by spell' : 'Healing (solid) and overheal (dashed) so far'); lab(manaTop + 12, 'Mana');
+  svg.append('g').selectAll('path').data(cum).join('path').attr('d', (s) => d3.line().curve(d3.curveStepAfter).x((q) => x(q.t)).y((q) => yd(q.v))(s.pts)).style('fill', 'none').style('stroke', (s) => col(HG.indexOf(s.g)))
+    .style('stroke-width', (s) => (s.kind === 'over' && mode === 'both' ? 1.75 : 2)).style('stroke-dasharray', (s) => (s.kind === 'over' && mode === 'both' ? '5 3' : null));
+  if (showMana) svg.append('path').datum(mana).attr('d', d3.line().x((q) => x(q.t)).y((q) => ym(q.v))).style('fill', 'none').style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 2);
+  const hv = svg.append('line').attr('y1', mT).attr('y2', manaTop + manaH).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
+  const tip = document.createElement('div'); tip.className = 'ad-tip'; tip.hidden = true;
+  svg.append('rect').attr('x', mL).attr('y', mT).attr('width', W - mL - mR).attr('height', manaTop + manaH - mT).style('fill', 'transparent').style('cursor', 'pointer')
+    .on('mousemove', (e) => { const t = Math.max(0, x.invert(d3.pointer(e)[0])); const pl = pulls.find((r) => t >= r.start_s && t <= r.start_s + r.dur_s);
+      const mq = mana[Math.max(0, Math.min(mana.length - 1, d3.bisector((q) => q.t).center(mana, t)))]; const rows = cum.map((s) => [s.g + (mode === 'both' ? (s.kind === 'over' ? ' overheal' : ' healing') : ''), valAt(s, t)]).sort((a, b) => b[1] - a[1]);
+      tipRows(tip, [[Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'), pl ? 'Pull ' + pl.n + (pl.boss ? ' · ' + pl.label : '') : 'between pulls'], ...rows.map(([g, v]) => [g, fmt(v)]), ...(mode !== 'both' && rows.length > 1 ? [['Total shown', fmt(d3.sum(rows, (q) => q[1]))]] : []), ...(showMana ? [['Mana', mq ? fmt(mq.v) : '—']] : [])]);
+      hv.style('display', null).attr('x1', x(t)).attr('x2', x(t)); place(tip, e, el, W); })
+    .on('mouseleave', () => { tip.hidden = true; hv.style('display', 'none'); })
+    .on('click', (e) => { const t = x.invert(d3.pointer(e)[0]); const pl = pulls.find((r) => t >= r.start_s - 3 && t <= r.start_s + r.dur_s + 3); if (pl) { window.hl.sel = pl.n; document.getElementById('tab-pull').click(); } });
+  el.replaceChildren(svg.node(), tip);
+});
+
+dash.draw('xv', (el) => { const m = dash.data('hx_meta'); if (m.status !== 'ok') { el.textContent = '—'; return; }
+  const r = m.data.find((q) => q.imp === el.dataset.imp); const sp = document.createElement('span'); sp.dataset.source = 'hx_meta'; sp.dataset.field = el.dataset.field; sp.dataset.where = 'imp=' + el.dataset.imp;
+  sp.textContent = r ? fmt(r[el.dataset.field]) : '—'; el.replaceChildren(sp); });
+dash.draw('exv', (el) => { const m = dash.data('hx_meta'), k = window.hl.imp; if (m.status !== 'ok' || !k) { el.textContent = '—'; return; }
+  const r = m.data.find((q) => q.imp === k); if (!r) { el.textContent = '—'; return; } const f = el.dataset.field;
+  const sp = document.createElement('span'); sp.dataset.source = 'hx_meta'; sp.dataset.field = f; sp.dataset.where = 'imp=' + k; sp.textContent = typeof r[f] === 'number' && f !== 'pull' ? fmt(r[f]) : r[f]; el.replaceChildren(sp); });
+dash.draw('exchart', (el) => {
+  const S = dash.data('hx_series'), C = dash.data('hx_casts'), k = window.hl.imp, ver = el.dataset.ver;
+  if (!k) { el.replaceChildren(); return; }
+  if (S.status !== 'ok' || C.status !== 'ok') { el.textContent = (S.status === 'error' || C.status === 'error') ? 'Couldn’t load the example.' : ''; return; }
+  const all = S.data.filter((q) => q.imp === k), ser = all.filter((q) => q.ver === ver), ca = C.data.filter((q) => q.imp === k);
+  const key = (q) => q.t + '|' + q.spell; const other = new Set(ca.filter((q) => q.ver !== ver).map(key));
+  const cs = ca.filter((q) => q.ver === ver).map((q) => ({...q, changed: !other.has(key(q))}));
+  const W = Math.max(280, el.clientWidth), mL = 50, mR = 10, mT = 4, laneH = 13, gap = 16, dH = 130, manaH = 80, mB = 24;
+  const lanesH = CG.length * laneH, dTop = mT + lanesH + gap, manaTop = dTop + dH + gap, H = manaTop + manaH + mB;
+  const x = d3.scaleLinear().domain([0, d3.max(all, (q) => q.t) || 1]).range([mL, W - mR]);
+  const yl = d3.scaleBand().domain(CG).range([mT, mT + lanesH]);
+  const yd = d3.scaleLinear().domain([0, d3.max(all, (q) => q.healing) || 1]).nice().range([dTop + dH, dTop]);
+  const ym = d3.scaleLinear().domain([0, 2719]).range([manaTop + manaH, manaTop]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', (ver === 'actual' ? 'What happened' : 'What-if') + ': casts, healing so far and mana');
+  svg.append('g').attr('class', 'grid').selectAll('line').data(CG).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', (g) => yl(g) + laneH / 2).attr('y2', (g) => yl(g) + laneH / 2);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yl).tickSize(0).tickPadding(4).tickFormat((g) => SHORT[g])).call((g) => g.select('.domain').remove());
+  svg.append('g').attr('class', 'grid').selectAll('line').data(yd.ticks(3)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', yd).attr('y2', yd);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yd).ticks(3).tickFormat(d3.format('~s')));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(ym).ticks(2).tickFormat(d3.format('~s')));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 80))).tickFormat((t) => t + ' s'));
+  const lab = (yy, t) => svg.append('text').attr('x', mL + 4).attr('y', yy).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').text(t);
+  lab(dTop + 10, 'Healing so far'); lab(manaTop + 10, 'Mana');
+  const green = 'var(--color-success, #2f9e5b)';
+  svg.append('path').datum(ser).attr('d', d3.line().curve(d3.curveStepAfter).x((q) => x(q.t)).y((q) => yd(q.healing))).style('fill', 'none').style('stroke', green).style('stroke-width', 2.5);
+  if (ver === 'whatif') svg.append('path').datum(all.filter((q) => q.ver === 'actual')).attr('d', d3.line().curve(d3.curveStepAfter).x((q) => x(q.t)).y((q) => yd(q.healing))).style('fill', 'none').style('stroke', green).style('opacity', 0.45).style('stroke-dasharray', '4 3').style('stroke-width', 1.5);
+  svg.append('path').datum(ser).attr('d', d3.line().x((q) => x(q.t)).y((q) => ym(q.mana))).style('fill', 'none').style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 2);
+  if (ver === 'whatif') svg.append('path').datum(all.filter((q) => q.ver === 'actual')).attr('d', d3.line().x((q) => x(q.t)).y((q) => ym(q.mana))).style('fill', 'none').style('stroke', 'var(--cds-chart-reference)').style('opacity', 0.4).style('stroke-dasharray', '4 3');
+  svg.append('g').selectAll('circle').data(cs).join('circle').attr('cx', (q) => x(q.t)).attr('cy', (q) => yl(q.group) + laneH / 2).attr('r', 4)
+    .style('fill', (q) => ccol(q.group)).style('stroke', (q) => (q.changed ? 'var(--color-fg)' : 'var(--color-panel)')).style('stroke-width', (q) => (q.changed ? 2 : 1));
+  if (ver === 'actual') { const gone = cs.filter((q) => !other.has(key(q)));
+    svg.append('g').selectAll('circle').data(gone).join('circle').attr('cx', (q) => x(q.t)).attr('cy', (q) => yl(q.group) + laneH / 2).attr('r', 7).style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-width', 1.5); }
+  const tip = document.createElement('div'); tip.className = 'ad-tip'; tip.hidden = true;
+  const hv = svg.append('line').attr('y1', mT).attr('y2', manaTop + manaH).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
+  svg.append('rect').attr('x', mL).attr('y', mT).attr('width', W - mL - mR).attr('height', manaTop + manaH - mT).style('fill', 'transparent')
+    .on('mousemove', (e) => { const t = Math.round(Math.max(0, x.invert(d3.pointer(e)[0]))); const q = ser.find((v) => v.t === t) || ser[ser.length - 1];
+      const near = cs.filter((c) => Math.abs(c.t - t) <= 1); tipRows(tip, [['At ' + q.t + ' s', ''], ['Healing so far', fmt(q.healing)], ['Mana', fmt(q.mana)], ...near.map((c) => [c.spell + (c.changed ? ' (left out)' : ''), c.t + ' s'])]);
+      hv.style('display', null).attr('x1', x(q.t)).attr('x2', x(q.t)); place(tip, e, el, W); })
+    .on('mouseleave', () => { tip.hidden = true; hv.style('display', 'none'); });
+  el.replaceChildren(svg.node(), tip);
+});
+const STORY = {
+  renew: ['In pull {pull} he put up {changes} Renews that mostly ticked on people who were already full. Leaving them out saves {mana_saved} mana and gives up only {lost_heal} healing, so his lowest mana in the pull goes from {act_low} to {new_low}.',
+    'Across the run, {run_count} Renews like these cost {run_saved} mana for {run_lost} healing, under 1 healing per mana. Lesser Heal returns {e:Lesser Heal} and Heal {e:Heal} per mana in this log, against {e:Renew} for Renew overall, so Renew is best kept for the tank on long pulls and topped-up allies are better left alone.'],
+  shield: ['In pull {pull} he shielded {changes} times on people who then took almost no damage before it wore off. Leaving those out saves {mana_saved} mana for {lost_heal} absorbed, and he ends the pull with {new_end} mana instead of {act_end}.',
+    'Across the run {run_count} shields like these cost {run_saved} mana for {run_lost} absorbed. Shield is still your workhorse on the tank, at {e:Power Word: Shield} absorbed per mana overall: the waste is shields on people who weren’t being hit.'],
+  plague: ['In pull {pull} his Devouring Plague hit a mob that was immune to it. Leaving it out saves {mana_saved} mana for nothing lost, and his lowest mana goes from {act_low} to {new_low}.',
+    'All {run_count} of his Plague casts in Dalaran hit immune mobs, {run_saved} mana in all. Outside Dalaran it can still be worth it on mobs that can take it.']
+};
+dash.draw('exstory', (el) => {
+  const m = dash.data('hx_meta'), e = dash.data('spell_eff'), k = window.hl.imp;
+  if (!k || m.status !== 'ok' || e.status !== 'ok') { el.replaceChildren(); return; }
+  const r = m.data.find((q) => q.imp === k); if (!r) { el.replaceChildren(); return; }
+  el.replaceChildren(...STORY[k].map((txt) => { const p = document.createElement('p');
+    txt.split(/(\{[^}]+\})/).forEach((part) => { const mm = part.match(/^\{(e:)?([^}]+)\}$/); if (!mm) { p.append(part); return; }
+      const b = document.createElement('b');
+      if (mm[1]) { const er = e.data.find((q) => q.spell === mm[2]); b.dataset.source = 'spell_eff'; b.dataset.field = 'per_mana'; b.dataset.where = 'spell=' + encodeURIComponent(mm[2]); b.textContent = er ? er.per_mana : '—'; }
+      else { b.dataset.source = 'hx_meta'; b.dataset.field = mm[2]; b.dataset.where = 'imp=' + k; b.textContent = fmt(r[mm[2]]); }
+      p.append(b); }); return p; }));
+});
+const table = (name, src, cols, fmts) => dash.draw(name, (tb) => { const t = dash.data(src); if (t.status !== 'ok') { tb.replaceChildren(); return; }
+  tb.replaceChildren(...t.data.map((r) => { const tr = document.createElement('tr'); cols.forEach((c, i) => { const td = document.createElement('td'); td.textContent = fmts[i] ? fmts[i](r[c]) : r[c]; tr.append(td); }); return tr; })); });
+table('efftable', 'spell_eff', ['spell', 'casts', 'mana', 'healing', 'over_pct', 'per_mana'], [null, fmt, fmt, fmt, (v) => v + '%', (v) => v]);
+table('ttable', 'targets', ['who', 'taken', 'healing', 'over_pct', 'mana', 'mana_pct'], [null, fmt, fmt, (v) => v + '%', fmt, (v) => v + '%']);
+
+dash.draw('tchart', (el) => {
+  const p = dash.data('h_pulls'), hh = dash.data('h_heals');
+  if (p.status !== 'ok' || hh.status !== 'ok') { el.textContent = (p.status === 'error' || hh.status === 'error') ? 'Couldn’t load the pulls.' : ''; return; }
+  const rows = p.data.map((r) => { const o = {n: r.n, boss: r.boss, label: r.label}; WHO.forEach((w) => { o[w] = 0; }); hh.data.filter((x) => x.pull === r.n).forEach((x) => { if (o[x.target] !== undefined) o[x.target] += x.amount; }); o._top = d3.sum(WHO, (w) => o[w]); return o; });
+  el.dataset.label = 'Haller’s healing in each pull by who received it';
+  pullCols(el, rows, WHO, (w) => wcol(w), window.hl.tcur(), (n) => { window.hl.tsel = n; ['tchart', 'tv', 'tdetail'].forEach((k) => dash.draw(k)); },
+    (r) => [['Pull ' + r.n + (r.boss ? ' · ' + r.label : ''), ''], ...WHO.filter((w) => r[w] > 0).map((w) => [w, fmt(r[w])]), ['Total', fmt(r._top)]]);
+});
+dash.draw('tdetail', (el) => {
+  const c = dash.data('h_casts'), ph = dash.data('party_health');
+  if (c.status !== 'ok' || ph.status !== 'ok') { el.textContent = (c.status === 'error' || ph.status === 'error') ? 'Couldn’t load this pull.' : ''; return; }
+  const r = window.hl.tcur(); if (!r) return;
+  const casts = c.data.filter((q) => q.pull === r.n && WHO.includes(q.target)), hp = ph.data.filter((q) => q.pull === r.n);
+  const W = Math.max(280, el.clientWidth), narrow = W < 520, mL = narrow ? 64 : 110, mR = 10, laneH = 22, mT = 6, gap = 22, hH = 200, mB = 26;
+  const lanesH = WHO.length * laneH, hTop = mT + lanesH + gap, H = hTop + hH + mB;
+  const end = Math.max(r.dur_s + 3, d3.max(hp, (q) => q.t) || 0);
+  const x = d3.scaleLinear().domain([0, end]).range([mL, W - mR]);
+  const yl = d3.scaleBand().domain(WHO).range([mT, mT + lanesH]);
+  const yh = d3.scaleLinear().domain([0, 100]).range([hTop + hH, hTop]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', `Pull ${r.n}: Haller's casts on each party member and everyone's health`);
+  svg.append('g').attr('class', 'grid').selectAll('line').data(WHO).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', (w) => yl(w) + laneH / 2).attr('y2', (w) => yl(w) + laneH / 2);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yl).tickSize(0).tickPadding(6).tickFormat((w) => (narrow ? w.split(' ')[0] : w))).call((g) => g.select('.domain').remove());
+  svg.append('g').attr('class', 'grid').selectAll('line').data([25, 50, 75, 100]).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', yh).attr('y2', yh);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yh).tickValues([0, 50, 100]).tickFormat((v) => v + '%'));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 80))).tickFormat((t) => t + ' s'));
+  svg.append('text').attr('x', mL + 4).attr('y', hTop + 10).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').text('Health');
+  WHO.forEach((w) => { const pts = hp.filter((q) => q.who === w); if (pts.length) svg.append('path').datum(pts).attr('d', d3.line().x((q) => x(q.t)).y((q) => yh(q.pct))).style('fill', 'none').style('stroke', wcol(w)).style('stroke-width', w === 'Abyssal (tank)' ? 2.5 : 1.75); });
+  const tip = document.createElement('div'); tip.className = 'ad-tip'; tip.hidden = true;
+  const hv = svg.append('line').attr('y1', mT).attr('y2', hTop + hH).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
+  svg.append('rect').attr('x', mL).attr('y', hTop).attr('width', W - mL - mR).attr('height', hH).style('fill', 'transparent')
+    .on('mousemove', (e) => { const t = x.invert(d3.pointer(e)[0]); hv.style('display', null).attr('x1', x(t)).attr('x2', x(t));
+      const rows = WHO.map((w) => { const pts = hp.filter((q) => q.who === w && q.t <= t); return [w, pts.length ? pts[pts.length - 1].pct + '%' : '—']; });
+      tipRows(tip, [['At ' + t.toFixed(1) + ' s', ''], ...rows]); place(tip, e, el, W); })
+    .on('mouseleave', () => { tip.hidden = true; hv.style('display', 'none'); });
+  svg.append('g').selectAll('circle').data(casts).join('circle').attr('cx', (q) => x(q.t)).attr('cy', (q) => yl(q.target) + laneH / 2).attr('r', 5)
+    .style('fill', (q) => ccol(q.group)).style('stroke', 'var(--color-panel)').style('stroke-width', 1.5)
+    .on('mousemove', (e, q) => { tipRows(tip, [[q.spell, q.t + ' s'], ['On', q.target], ['Mana', fmt(q.cost)]]); place(tip, e, el, W); }).on('mouseleave', () => { tip.hidden = true; });
+  el.replaceChildren(svg.node(), tip);
+});
+</script>
+
+</main>
+<script>
+(function(){const RUN=new URLSearchParams(location.search).get('run')||'2026-12-13-dalaran';
+const IDS={"h_pulls": "h_pulls", "h_details": "h_details", "h_casts": "h_casts", "h_heals": "h_heals", "h_mana": "h_mana", "h_run_mana": "h_run_mana", "party_health": "party_health", "party_taken": "party_taken", "hx_meta": "hx_meta", "hx_series": "hx_series", "hx_casts": "hx_casts"};
+dashBoot(Object.fromEntries(Object.entries(IDS).map(([id,f])=>[id,'../data/runs/'+encodeURIComponent(RUN)+'/haller/'+f+'.json'])));})();
+</script>
+</body>
+</html>

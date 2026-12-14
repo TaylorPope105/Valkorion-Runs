@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aeneran · Runs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="../assets/dash-shim.js"></script>
+</head>
+<body data-root=".." data-char="aeneran" data-kind="runs">
+<script src="../assets/nav.js"></script>
+<main class="site-main">
+<style>
+.ad{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.ad-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.ad-lede{margin:0;color:var(--color-fg-muted)}
+.ad-lede b{color:var(--color-fg);font-variant-numeric:tabular-nums}
+.ad-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.ad-card h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.ad-hint{margin:0 0 var(--cds-gap-sm);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ad-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--cds-text-secondary);margin-bottom:var(--cds-gap-sm);min-height:16px}
+.ad-legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:4px}
+
+.ad-chart{position:relative;min-height:320px;width:100%}
+.ad-detail{position:relative;min-height:460px;width:100%}
+.ad-detail svg{display:block;width:100%}
+.ad-detail .axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.ad-detail .axis path,.ad-detail .axis line{stroke:var(--cds-chart-axis)}
+.ad-detail .grid line{stroke:var(--cds-chart-grid)}
+.ad-chart .col{cursor:pointer}
+.ad-facts{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs) var(--cds-gap-lg);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-sm)}
+.ad-facts b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.ad-chart svg{display:block;width:100%}
+.ad-chart .axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.ad-chart .axis path,.ad-chart .axis line{stroke:var(--cds-chart-axis)}
+.ad-chart .grid line{stroke:var(--cds-chart-grid)}
+.ad-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-xs) var(--cds-pad-sm);font-size:var(--cds-font-size-caption);z-index:2;max-width:260px}
+.ad-toggles{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs);margin-bottom:var(--cds-gap-sm);min-height:28px}
+.ad-chip{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg);background:transparent;border:1px solid var(--color-border-line);border-radius:999px;padding:3px 10px;cursor:pointer}
+.ad-chip i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.ad-chip[aria-pressed="false"]{color:var(--color-fg-muted);opacity:.55}
+.ad-chip[aria-pressed="false"] i{background:transparent!important;border:1.5px solid var(--color-fg-muted)}
+.ad-head{display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.ad-who{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--cds-gap-sm) var(--cds-gap-lg);margin:0}
+.ad-who dt{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.04em}
+.ad-who dd{margin:2px 0 0}
+.ad-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--cds-gap-sm)}
+.ad-tab{font:inherit;text-align:left;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md) var(--cds-pad-lg);cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px var(--cds-gap-sm);transition:border-color .15s,background .15s}
+.ad-tab:hover{border-color:var(--color-fg-muted)}
+.ad-tab:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.ad-tab b{font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-heading)}
+.ad-tab small{grid-column:1;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ad-tab .chev{grid-row:1/span 2;grid-column:2;font-size:18px;color:var(--color-fg-muted);transition:transform .15s}
+.ad-tab[aria-selected="true"]{background:var(--color-fg);border-color:var(--color-fg);color:var(--color-panel)}
+.ad-tab[aria-selected="true"] small,.ad-tab[aria-selected="true"] .chev{color:var(--color-panel);opacity:.8}
+.ad-tab[aria-selected="true"] .chev{transform:rotate(180deg)}
+.ad-panel{display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.ad-panel[hidden]{display:none}
+.ad-takes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--cds-gap-md)}
+.ad-take h3{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.ad-take p{margin:0;color:var(--color-fg-muted)}
+.ad-take p b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.ad-take{cursor:pointer;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md);transition:border-color .15s,background .15s;position:relative}
+.ad-take:hover{border-color:var(--color-fg-muted)}
+.ad-take:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.ad-take .more{display:block;margin-top:var(--cds-gap-xs);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ad-take[aria-expanded="true"]{border-color:var(--color-fg);background:var(--cds-surface-popover)}
+.ad-take[aria-expanded="true"] .more{color:var(--color-fg)}
+.ad-ex{margin-top:var(--cds-gap-lg);display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.ad-ex[hidden]{display:none}
+.ad-ex h3{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.ad-ex-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-lg)}
+.ad-ex-pair h4{margin:0 0 var(--cds-gap-xs);font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.ad-ex{--rt-red:var(--color-danger,#d1453b)}
+.ad-ex-story{display:flex;flex-direction:column;gap:var(--cds-gap-sm);max-width:72ch}
+.ad-ex-story p{margin:0;line-height:1.5}
+.ad-ex-story b{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.ad-ex-chart{position:relative;min-height:300px;width:100%}
+.ad-ex-chart svg{display:block;width:100%}
+.ad-ex-chart .axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.ad-ex-chart .axis path,.ad-ex-chart .axis line{stroke:var(--cds-chart-axis)}
+.ad-ex-chart .grid line{stroke:var(--cds-chart-grid)}
+.ad-ex-res{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs) var(--cds-gap-lg);font-size:var(--cds-font-size-body);margin:0}
+.ad-ex-res b{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.ad{--rt-red:var(--color-danger,#d1453b)}
+.ad-tip div{display:flex;justify-content:space-between;gap:var(--cds-gap-md);font-variant-numeric:tabular-nums}
+</style>
+<div class="ad">
+  <header class="ad-head" id="overview">
+    <h1 class="ad-title">Aeneran’s damage in City of Dalaran</h1>
+    <dl class="ad-who">
+      <div><dt>Who</dt><dd>Aeneran Valkorion, shadow priest</dd></div>
+      <div><dt>Where</dt><dd>City of Dalaran, Dec 13: 24 pulls with Haller (healer), Abyssal (tank), Moray (hunter) and William (ret paladin)</dd></div>
+      <div><dt>Why</dt><dd>See where his damage comes from, pull by pull and over time, and whether his mana is what holds it back</dd></div>
+    </dl>
+    <p class="ad-lede">He did <b data-draw="sum" data-source="aen_summary" data-field="total" data-row="0" class="dash-skeleton">—</b> damage over <b data-draw="sum" data-source="aen_summary" data-field="pulls" data-row="0" class="dash-skeleton">—</b> pulls; his biggest was pull <b data-draw="sum" data-source="aen_summary" data-field="top_pull" data-row="0" class="dash-skeleton">—</b> at <b data-draw="sum" data-source="aen_summary" data-field="top_dmg" data-row="0" class="dash-skeleton">—</b>.</p>
+  </header>
+  <div class="ad-tabs" role="tablist" aria-label="Views">
+    <button class="ad-tab" role="tab" id="tab-pull" aria-controls="view-pull" aria-selected="true" data-view="view-pull"><b>Damage per Pull</b><small>Each pull’s total, and a pull second by second</small><span class="chev" aria-hidden="true">▾</span></button>
+    <button class="ad-tab" role="tab" id="tab-time" aria-controls="view-time" aria-selected="false" data-view="view-time"><b>Damage by Time</b><small>Running damage by source across the whole run</small><span class="chev" aria-hidden="true">▾</span></button>
+    <button class="ad-tab" role="tab" id="tab-take" aria-controls="view-take" aria-selected="false" data-view="view-take"><b>Improvements</b><small>Changes that would raise his damage or save the healer’s mana</small><span class="chev" aria-hidden="true">▾</span></button>
+    <button class="ad-tab" role="tab" id="tab-aggro" aria-controls="view-aggro" aria-selected="false" data-view="view-aggro"><b>Aggro</b><small>Pulls where mobs hit him, and damage he took</small><span class="chev" aria-hidden="true">▾</span></button>
+  </div>
+  <div class="ad-panel" id="view-pull" role="tabpanel" aria-labelledby="tab-pull">
+  <section class="ad-card" id="damage-by-pull" data-embeddable>
+    <h2>Damage per Pull</h2>
+    <p class="ad-hint">One column per pull, in order; bold numbers are bosses. Click a column to see that pull second by second below.</p>
+    <div class="ad-legend" data-draw="legend" data-source="details"></div>
+    <div class="ad-chart" data-draw="chart" data-source="pulls details"></div>
+  </section>
+  <section class="ad-card" id="pull-detail" data-embeddable>
+    <h2>Pull <span data-draw="pv" data-field="n">—</span><span data-draw="pv" data-field="label"></span>, second by second</h2>
+    <p class="ad-facts"><span><b data-draw="pv" data-field="dur_s">—</b> s long</span><span><b data-draw="pv" data-field="a_dmg">—</b> damage</span><span><b data-draw="pv" data-field="a_dps">—</b> per second</span><span>lowest mana <b data-draw="pv" data-field="a_mana_low">—</b></span></p>
+    <p class="ad-hint">Each dot is the moment he started a spell or wand shot, one row per spell. Under that, how much damage each source had done so far, climbing as it lands; then his mana. Point at a dot for its target and mana cost.</p>
+    <div class="ad-detail" data-draw="detail" data-source="aen_casts aen_hits aen_mana"></div>
+  </section>
+  </div>
+  <div class="ad-panel" id="view-time" role="tabpanel" aria-labelledby="tab-time" hidden>
+  <section class="ad-card" id="whole-run" data-embeddable>
+    <h2>Damage by Time</h2>
+    <p class="ad-hint">Each line climbs as that source's damage lands, across all 24 pulls. Click a source to hide or show it; the scale adjusts. Shaded bands are pulls; click one to open it in Damage per Pull.</p>
+    <div class="ad-toggles" role="group" aria-label="Show or hide damage sources" data-draw="gtoggle" data-source="aen_hits"></div>
+    <div class="ad-detail" data-draw="global" data-source="pulls aen_hits run_mana"></div>
+  </section>
+  </div>
+  <div class="ad-panel" id="view-take" role="tabpanel" aria-labelledby="tab-take" hidden>
+    <section class="ad-card" id="takeaways">
+      <h2>Improvements</h2>
+      <div class="ad-takes">
+        <article class="ad-take" id="take-flay" data-imp="flay" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Mind Flay instead of wand</h3><p>His <b data-draw="tk" data-source="take" data-field="wand_shots" data-row="0" class="dash-skeleton">—</b> wand shots did only <b data-draw="tk" data-source="take" data-field="wand_dmg" data-row="0" class="dash-skeleton">—</b> damage, while Mind Flay has no cooldown, costs <b data-draw="tk" data-source="take" data-field="flay_cost" data-row="0" class="dash-skeleton">—</b> mana and returns about <b data-draw="tk" data-source="take" data-field="flay_dpm" data-row="0" class="dash-skeleton">—</b> damage per mana, so channel it whenever he’s above roughly 40% mana and can stand still.</p><span class="more">Show an example ▾</span></article>
+        <article class="ad-take" id="take-spend" data-imp="spend" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>End pulls with less mana</h3><p>He refills between pulls, so mana still in the bar when a pull ends is damage he never did; spend it on Mind Flay in the last part of the fight.</p><span class="more">Show an example ▾</span></article>
+        <article class="ad-take" id="take-plague" data-imp="plague" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Skip Devouring Plague in Dalaran</h3><p>Nearly every mob there is immune to it, so <b data-draw="tk" data-source="take" data-field="plague_mana" data-row="0" class="dash-skeleton">—</b> mana went on <b data-draw="tk" data-source="take" data-field="plague_dmg" data-row="0" class="dash-skeleton">—</b> damage; that mana is about 50 more Mind Flays.</p><span class="more">Show an example ▾</span></article>
+        <article class="ad-take" id="take-swp" data-imp="swp" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Keep Shadow Word: Pain on every mob</h3><p>It’s his biggest source at <b data-draw="tk" data-source="take" data-field="swp_dmg" data-row="0" class="dash-skeleton">—</b> damage, and it fell off some targets mid-fight, so reapplying the moment it drops is the cheapest damage he has.</p><span class="more">Show an example ▾</span></article>
+        <article class="ad-take" id="take-fade" data-imp="fade" role="button" tabindex="0" aria-expanded="false" aria-controls="example-fade"><h3>Open with Fade</h3><p>He never cast Fade, yet mobs came onto him in <b data-draw="fv" data-source="fade_sum" data-field="pulls" data-row="0" class="dash-skeleton">—</b> pulls, costing <b data-draw="fv" data-source="fade_sum" data-field="taken" data-row="0" class="dash-skeleton">—</b> health and <b data-draw="fv" data-source="fade_sum" data-field="mana" data-row="0" class="dash-skeleton">—</b> of Haller’s mana that could have gone to the tank.</p><span class="more">Show an example ▾</span></article>
+      </div>
+      <div class="ad-ex" id="example-fade" hidden>
+        <h3>Pulls where a mob came onto him</h3>
+        <p class="ad-hint">What happened in each likely-aggro pull, and what Fade would have changed. Fade is free, lasts 10 seconds, comes back after 30, and doesn’t use his global cooldown.</p>
+        <div class="ad-chart" data-draw="fadechart" data-source="aggro_pulls healer_pulls aggro_opens" style="min-height:220px"></div>
+        <div class="ad-ex-story" data-draw="fadestory" data-source="fade_sum aggro_pulls healer_pulls aggro_opens"></div>
+      </div>
+      <div class="ad-ex" id="example" hidden>
+        <h3>Pull <b data-draw="exv" data-source="ex_meta" data-field="pull">—</b> · <b data-draw="exv" data-source="ex_meta" data-field="label">—</b>: <span data-draw="exv" data-source="ex_meta" data-field="how"></span></h3>
+        <p class="ad-hint">Same pull, same scale. Dots are when he started each spell (ringed ones are the ones that changed), the red line is his total damage so far (dashed red in the what-if is what really happened), the lower line is his mana. The what-if keeps everything else he did.</p>
+        <div class="ad-ex-pair">
+          <div><h4>What happened</h4><div class="ad-ex-chart" data-draw="exchart" data-ver="actual" data-source="ex_series ex_casts"></div></div>
+          <div><h4>If he had changed it</h4><div class="ad-ex-chart" data-draw="exchart" data-ver="whatif" data-source="ex_series ex_casts"></div></div>
+        </div>
+        <p class="ad-ex-res"><span>Damage <b data-draw="exv" data-source="ex_meta" data-field="act_dmg">—</b> → <b data-draw="exv" data-source="ex_meta" data-field="new_dmg">—</b> (+<b data-draw="exv" data-source="ex_meta" data-field="gain">—</b>, +<b data-draw="exv" data-source="ex_meta" data-field="gain_pct">—</b>%)</span><span>Mana at the end <b data-draw="exv" data-source="ex_meta" data-field="act_end_mana">—</b> → <b data-draw="exv" data-source="ex_meta" data-field="new_end_mana">—</b></span><span>Across the whole run: about +<b data-draw="exv" data-source="ex_meta" data-field="run_gain">—</b> damage<span data-draw="exnote"></span></span></p>
+        <div class="ad-ex-story" data-draw="exstory" data-source="ex_meta take"></div>
+      </div>
+    </section>
+  </div>
+  <div class="ad-panel" id="view-aggro" role="tabpanel" aria-labelledby="tab-aggro" hidden>
+    <section class="ad-card" id="aggro-by-pull" data-embeddable>
+      <h2>Damage Taken per Pull</h2>
+      <p class="ad-hint">One column per pull. Red is mobs hitting him in melee, which only happens when a mob is attacking him; grey is spell and area damage he was standing in. A ▲ marks pulls where one mob hit him 3+ times: he likely had aggro. Click a column to see it below.</p>
+      <div class="ad-legend"><span><i style="background:var(--rt-red)"></i>Melee hits (mob on him)</span><span><i style="background:var(--cds-chart-muted)"></i>Spells and area damage</span><span>▲ likely aggro</span></div>
+      <div class="ad-chart" data-draw="achart" data-source="pulls aggro_pulls"></div>
+    </section>
+    <section class="ad-card" id="aggro-detail" data-embeddable>
+      <h2>Pull <span data-draw="av" data-field="n">—</span><span data-draw="av" data-field="label"></span>: hits he took</h2>
+      <p class="ad-facts"><span><b data-draw="av" data-field="taken">—</b> damage taken</span><span><b data-draw="av" data-field="melee_hits">—</b> melee hits</span><span>first hit by <b data-draw="av" data-field="top_mob">—</b></span><span>likely aggro: <b data-draw="av" data-field="likely">—</b></span><span>Haller spent <b data-draw="hv" data-field="mana">—</b> mana on him</span></p>
+      <p class="ad-hint">Dots are hits on him (red is melee, grey is spells), higher is bigger. The line is his health. The dashed line is when he cast his first spell of the pull; the pull starts when the tank first hits. Green marks under the health line are Haller’s heals and shields on him.</p>
+      <div class="ad-detail" data-draw="adetail" data-source="aggro_hits aggro_health aggro_opens healer_casts"></div>
+    </section>
+    <section class="ad-card" id="healer-cost" data-embeddable>
+      <h2>Cost to the Healer</h2>
+      <p class="ad-lede">During pulls Haller spent <b data-draw="hs" data-source="healer_sum" data-field="mana" data-row="0" class="dash-skeleton">—</b> mana on <b data-draw="hs" data-source="healer_sum" data-field="casts" data-row="0" class="dash-skeleton">—</b> casts keeping Aeneran up: <b data-draw="hs" data-source="healer_sum" data-field="healed" data-row="0" class="dash-skeleton">—</b> healing landed, <b data-draw="hs" data-source="healer_sum" data-field="overheal" data-row="0" class="dash-skeleton">—</b> was overheal (<b data-draw="hs" data-source="healer_sum" data-field="over_pct" data-row="0" class="dash-skeleton">—</b>%), and shields on him absorbed <b data-draw="hs" data-source="healer_sum" data-field="absorbed" data-row="0" class="dash-skeleton">—</b>.</p>
+      <p class="ad-hint">One column per pull: Haller’s mana spent on Aeneran, by spell. Click a column to open that pull above.</p>
+      <div class="ad-legend" data-draw="hlegend" data-source="healer_cost"></div>
+      <div class="ad-chart" data-draw="hchart" data-source="pulls healer_cost"></div>
+    </section>
+  </div>
+</div>
+<script>
+const SPELLS = ['Shadow Word: Pain', 'Mind Blast', 'Mind Flay', 'Wand', 'Other'];
+const grp = (s) => (SPELLS.includes(s) ? s : 'Other');
+dash.calc('aen_summary', {
+  inputs: ['pulls'],
+  title: 'Aeneran totals',
+  description: 'His total damage, the pulls he was in, and his biggest pull.',
+  fn: (pulls) => {
+    const his = pulls.filter((p) => Number(p.a_dmg) > 0);
+    if (!his.length) return [];
+    const top = his.reduce((a, p) => (Number(p.a_dmg) > Number(a.a_dmg) ? p : a));
+    return [{total: d3.sum(his, (p) => Number(p.a_dmg)), pulls: his.length, top_pull: top.n, top_dmg: Number(top.a_dmg)}];
+  }
+});
+const fmt = d3.format(',');
+document.querySelectorAll('.ad-tab').forEach((t) => t.addEventListener('click', () => {
+  document.querySelectorAll('.ad-tab').forEach((o) => { const on = o === t; o.setAttribute('aria-selected', String(on)); document.getElementById(o.dataset.view).hidden = !on; });
+  ['chart', 'detail', 'global', 'gtoggle', 'exchart', 'achart', 'adetail', 'hchart', 'fadechart'].forEach((k) => dash.draw(k));
+}));
+window.ad = window.ad || {sel: null};
+window.ad.off = window.ad.off || new Set();
+window.ad.imp = window.ad.imp || null;
+window.ad.asel = window.ad.asel || null;
+document.querySelectorAll('.ad-take').forEach((c) => {
+  const go = () => {
+    const k = c.dataset.imp; window.ad.imp = window.ad.imp === k ? null : k;
+    document.querySelectorAll('.ad-take').forEach((o) => { const on = o.dataset.imp === window.ad.imp; o.setAttribute('aria-expanded', String(on)); o.querySelector('.more').textContent = on ? 'Hide example ▴' : 'Show an example ▾'; });
+    document.getElementById('example').hidden = !window.ad.imp || window.ad.imp === 'fade';
+    document.getElementById('example-fade').hidden = window.ad.imp !== 'fade';
+    ['exv', 'exnote', 'exchart', 'exstory', 'fadechart', 'fadestory'].forEach((d) => dash.draw(d));
+  };
+  c.addEventListener('click', go);
+  c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+});
+window.ad.pick = (n) => { window.ad.sel = n; ['chart', 'pv', 'detail', 'global'].forEach((k) => dash.draw(k)); };
+window.ad.cur = () => {
+  const p = dash.data('pulls'); if (p.status !== 'ok' || !p.data.length) return null;
+  if (window.ad.sel == null) window.ad.sel = p.data.reduce((a, r) => (Number(r.a_dmg) > Number(a.a_dmg) ? r : a)).n;
+  return p.data.find((r) => r.n === window.ad.sel) || p.data[0];
+};
+const gcol = (g) => col(Math.max(0, SPELLS.indexOf(g)));
+const col = (i) => dash.colors[i % dash.colors.length];
+
+dash.calc('take', {
+  inputs: ['aen_casts', 'aen_hits'],
+  title: 'Improvement figures',
+  description: 'Wand shots and damage, Mind Flay cost and damage per mana, Devouring Plague mana and damage, Shadow Word: Pain damage, over the whole run.',
+  fn: (casts, hits) => {
+    const n = (sp) => casts.filter((c) => c.spell === sp);
+    const mana = (sp) => d3.sum(n(sp), (c) => Number(c.cost));
+    const dmg = (sp) => d3.sum(hits.filter((h) => h.spell === sp), (h) => Number(h.amount));
+    const flay = n('Mind Flay');
+    return [{wand_shots: n('Wand').length, wand_dmg: dmg('Wand'), flay_cost: flay.length ? Math.round(mana('Mind Flay') / flay.length) : 0,
+      flay_dpm: mana('Mind Flay') ? Math.round(10 * dmg('Mind Flay') / mana('Mind Flay')) / 10 : 0,
+      plague_mana: mana('Devouring Plague'), plague_dmg: dmg('Devouring Plague'), swp_dmg: dmg('Shadow Word: Pain')}];
+  }
+});
+dash.draw('tk', (el) => {
+  const t = dash.data('take'); if (t.status === 'loading') return;
+  el.classList.remove('dash-skeleton');
+  const r = t.status === 'ok' && t.data && t.data[0];
+  el.textContent = r ? fmt(r[el.dataset.field]) : '—';
+});
+dash.draw('pfix', (el) => {
+  const p = dash.data('pulls'); if (p.status === 'loading') return;
+  el.classList.remove('dash-skeleton');
+  const n = Number(el.dataset.where.split('=')[1]);
+  const r = p.status === 'ok' && p.data.find((q) => q.n === n);
+  el.textContent = r ? fmt(r[el.dataset.field]) : '—';
+});
+
+const STORY = {
+  flay: ['In pull {pull}, a {dur_s}-second pull, he spent long stretches wanding while his mana sat well above 40%. Swapping those stretches for {changes} Mind Flay channels adds {gain} damage ({gain_pct}% more for the pull), and he still finishes with {new_end_mana} mana instead of {act_end_mana}, which he refills before the next pull anyway.',
+    'Across all 24 pulls the same rule adds about {run_gain} damage. Over the run his wand did {t:wand_dmg} damage from {t:wand_shots} shots, while Mind Flay returns about {t:flay_dpm} damage for every point of mana at {t:flay_cost} mana a channel, so mana he isn’t using is the cheapest damage he has.'],
+  spend: ['Pull {pull} ended with {act_end_mana} mana, and he regains most of that in the gap before the next pull, so it was never going to be used. Letting him keep channeling Mind Flay below the 40% line, down to what he gets back between pulls, adds {changes} channels and {gain} damage ({gain_pct}%), ending the pull at {new_end_mana}.',
+    'Together with the Mind Flay swap this is worth about {run_gain} damage over the run. The risk is a surprise add or a pull that runs long, so the 40% line is the safe habit and this is the push when the pull is clearly nearly over.'],
+  plague: ['In pull {pull} his Devouring Plague hit a mob that was immune to it, so the mana bought nothing. A Mind Flay in the same spot adds {gain} damage, and because Flay is so much cheaper he ends the pull with more mana, {new_end_mana} instead of {act_end_mana}.',
+    'Over the run his Plague casts cost {t:plague_mana} mana for {t:plague_dmg} damage, because only the Fel Ancient could take it. Swapping them for Mind Flay is worth about {run_gain} damage in Dalaran; Plague is still worth casting elsewhere, on mobs that aren’t immune.'],
+  swp: ['In pull {pull} Shadow Word: Pain fell off mobs that were still alive and stayed off for a while. Putting it back one second after each drop gives {changes} more ticks and {gain} damage ({gain_pct}%), for a little mana: he ends at {new_end_mana} instead of {act_end_mana}.',
+    'This is his smallest gain, about {run_gain} over the run, because he keeps Pain up well almost all the time; Pain is already his biggest source at {t:swp_dmg} damage. It matters most on big pulls, where a mob outlives its first Pain.']
+};
+dash.draw('exstory', (el) => {
+  const m = dash.data('ex_meta'), t = dash.data('take'), k = window.ad.imp;
+  if (!k || m.status !== 'ok' || t.status !== 'ok') { el.replaceChildren(); return; }
+  const r = m.data.find((q) => q.imp === k), tr = t.data && t.data[0]; if (!r || !tr) { el.replaceChildren(); return; }
+  el.replaceChildren(...STORY[k].map((txt) => {
+    const p = document.createElement('p');
+    txt.split(/(\{[^}]+\})/).forEach((part) => {
+      const mm = part.match(/^\{(t:)?(\w+)\}$/);
+      if (!mm) { p.append(part); return; }
+      const b = document.createElement('b');
+      if (mm[1]) { b.dataset.source = 'take'; b.dataset.field = mm[2]; b.dataset.row = '0'; b.textContent = fmt(tr[mm[2]]); }
+      else { b.dataset.source = 'ex_meta'; b.dataset.field = mm[2]; b.dataset.where = 'imp=' + k; b.textContent = fmt(r[mm[2]]); }
+      p.append(b);
+    });
+    return p;
+  }));
+});
+dash.draw('exv', (el) => {
+  const m = dash.data('ex_meta'); const k = window.ad.imp;
+  if (m.status !== 'ok' || !k) { el.textContent = '—'; return; }
+  const r = m.data.find((q) => q.imp === k); if (!r) { el.textContent = '—'; return; }
+  const f = el.dataset.field; const sp = document.createElement('span');
+  sp.dataset.source = 'ex_meta'; sp.dataset.field = f; sp.dataset.where = 'imp=' + k;
+  sp.textContent = f === 'label' ? r.label : typeof r[f] === 'number' ? fmt(r[f]) : r[f];
+  el.replaceChildren(sp);
+});
+dash.draw('exnote', (el) => { el.textContent = window.ad.imp === 'spend' ? ' (counts the Mind Flay swap too)' : ''; });
+dash.draw('exchart', (el) => {
+  const S = dash.data('ex_series'), C = dash.data('ex_casts'), k = window.ad.imp, ver = el.dataset.ver;
+  if (!k) { el.replaceChildren(); return; }
+  if (S.status !== 'ok' || C.status !== 'ok') { el.textContent = (S.status === 'error' || C.status === 'error') ? 'Couldn’t load the example.' : ''; return; }
+  const all = S.data.filter((q) => q.imp === k), ser = all.filter((q) => q.ver === ver);
+  const ca = C.data.filter((q) => q.imp === k);
+  const key = (q) => q.t + '|' + q.spell;
+  const other = new Set(ca.filter((q) => q.ver !== ver).map(key));
+  const cs = ca.filter((q) => q.ver === ver).map((q) => ({...q, changed: !other.has(key(q))}));
+  const W = Math.max(280, el.clientWidth), mL = 46, mR = 10, mT = 4, laneH = 14, gap = 16, dmgH = 130, manaH = 80, mB = 24;
+  const lanesH = SPELLS.length * laneH, dmgTop = mT + lanesH + gap, manaTop = dmgTop + dmgH + gap, H = manaTop + manaH + mB;
+  const x = d3.scaleLinear().domain([0, d3.max(all, (q) => q.t) || 1]).range([mL, W - mR]);
+  const yl = d3.scaleBand().domain(SPELLS).range([mT, mT + lanesH]);
+  const yd = d3.scaleLinear().domain([0, d3.max(all, (q) => q.dmg) || 1]).nice().range([dmgTop + dmgH, dmgTop]);
+  const ym = d3.scaleLinear().domain([0, 2419]).range([manaTop + manaH, manaTop]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', (ver === 'actual' ? 'What happened' : 'What-if') + ': his casts, total damage so far and mana over the pull');
+  const short = {'Shadow Word: Pain': 'SW:P', 'Mind Blast': 'Blast', 'Mind Flay': 'Flay', 'Wand': 'Wand', 'Other': 'Other'};
+  svg.append('g').attr('class', 'grid').selectAll('line').data(SPELLS).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', (g) => yl(g) + laneH / 2).attr('y2', (g) => yl(g) + laneH / 2);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yl).tickSize(0).tickPadding(4).tickFormat((g) => short[g])).call((g) => g.select('.domain').remove());
+  svg.append('g').attr('class', 'grid').selectAll('line').data(yd.ticks(3)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', yd).attr('y2', yd);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yd).ticks(3).tickFormat(d3.format('~s')));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(ym).ticks(2).tickFormat(d3.format('~s')));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 80))).tickFormat((t) => t + ' s'));
+  const lab = (yy, t) => svg.append('text').attr('x', mL + 4).attr('y', yy).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').text(t);
+  lab(dmgTop + 10, 'Damage so far'); lab(manaTop + 10, 'Mana');
+  svg.append('path').datum(ser).attr('d', d3.line().curve(d3.curveStepAfter).x((q) => x(q.t)).y((q) => yd(q.dmg))).style('fill', 'none').style('stroke', 'var(--rt-red)').style('stroke-width', 2.5);
+  if (ver === 'whatif') { const a = all.filter((q) => q.ver === 'actual'); svg.append('path').datum(a).attr('d', d3.line().curve(d3.curveStepAfter).x((q) => x(q.t)).y((q) => yd(q.dmg))).style('fill', 'none').style('stroke', 'var(--rt-red)').style('opacity', 0.45).style('stroke-dasharray', '4 3').style('stroke-width', 1.5); }
+  svg.append('path').datum(ser).attr('d', d3.line().x((q) => x(q.t)).y((q) => ym(q.mana))).style('fill', 'none').style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 2);
+  svg.append('g').selectAll('circle').data(cs).join('circle').attr('cx', (q) => x(q.t)).attr('cy', (q) => yl(q.group) + laneH / 2).attr('r', 4)
+    .style('fill', (q) => gcol(q.group)).style('stroke', (q) => (q.changed ? 'var(--color-fg)' : 'var(--color-panel)')).style('stroke-width', (q) => (q.changed ? 2 : 1));
+  const tip = document.createElement('div'); tip.className = 'ad-tip'; tip.hidden = true;
+  const hv = svg.append('line').attr('y1', mT).attr('y2', manaTop + manaH).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
+  svg.append('rect').attr('x', mL).attr('y', mT).attr('width', W - mL - mR).attr('height', manaTop + manaH - mT).style('fill', 'transparent')
+    .on('mousemove', (e) => { const t = Math.round(Math.max(0, x.invert(d3.pointer(e)[0]))); const q = ser.find((v) => v.t === t) || ser[ser.length - 1];
+      const near = cs.filter((c) => Math.abs(c.t - t) <= 1);
+      const lines = [['At ' + q.t + ' s', ''], ['Damage so far', fmt(q.dmg)], ['Mana', fmt(q.mana)], ...near.map((c) => [c.spell + (c.changed ? ' (changed)' : ''), c.t + ' s'])];
+      tip.replaceChildren(...lines.map(([a, b]) => { const dv = document.createElement('div'); const s1 = document.createElement('span'); s1.textContent = a; const s2 = document.createElement('span'); s2.textContent = b; dv.append(s1, s2); return dv; }));
+      tip.hidden = false; hv.style('display', null).attr('x1', x(q.t)).attr('x2', x(q.t));
+      const [px, py] = d3.pointer(e, el); tip.style.left = Math.max(0, Math.min(px + 12, W - 220)) + 'px'; tip.style.top = Math.max(0, py - 50) + 'px'; })
+    .on('mouseleave', () => { tip.hidden = true; hv.style('display', 'none'); });
+  el.replaceChildren(svg.node(), tip);
+});
+
+dash.calc('aggro_pulls', {
+  inputs: ['pulls', 'aggro_hits'],
+  title: 'Damage taken per pull',
+  description: 'For each pull: melee and spell damage he took, melee hits, the mob that hit him most in melee, and whether one mob hit him 3+ times in melee (likely aggro).',
+  fn: (pulls, hits) => pulls.map((p) => {
+    const h = hits.filter((x) => x.pull === p.n), m = h.filter((x) => x.melee === true || x.melee === 'true');
+    const byUnit = d3.rollup(m, (v) => v.length, (x) => x.mob + ' ' + x.unit);
+    const top = [...byUnit].sort((a, b) => b[1] - a[1])[0];
+    const first = h.slice().sort((a, b) => a.t - b.t)[0];
+    return {n: p.n, label: p.boss ? p.label : '', melee_dmg: d3.sum(m, (x) => Number(x.amount)), spell_dmg: d3.sum(h, (x) => Number(x.amount)) - d3.sum(m, (x) => Number(x.amount)),
+      taken: d3.sum(h, (x) => Number(x.amount)), melee_hits: m.length, top_mob: first ? first.mob : 'nothing', likely: top && top[1] >= 3 ? 'yes' : 'no'};
+  })
+});
+window.ad.acur = () => {
+  const a = dash.data('aggro_pulls'); if (a.status !== 'ok' || !a.data.length) return null;
+  if (window.ad.asel == null) window.ad.asel = a.data.reduce((x, r) => (r.taken > x.taken ? r : x)).n;
+  return a.data.find((r) => r.n === window.ad.asel) || a.data[0];
+};
+dash.draw('achart', (el) => {
+  const a = dash.data('aggro_pulls');
+  if (a.status !== 'ok') { el.textContent = a.status === 'error' ? 'Couldn’t load the pulls.' : ''; return; }
+  const rows = a.data, sel = window.ad.acur();
+  const W = Math.max(280, el.clientWidth), H = 300, mT = 22, mB = 28, mL = 44, mR = 8;
+  const x = d3.scaleBand().domain(rows.map((r) => r.n)).range([mL, W - mR]).padding(0.18);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.taken) || 1]).nice().range([H - mB, mT]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Damage Aeneran took in each pull, melee and spell');
+  svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(4)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', y).attr('y2', y);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('~s')));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).tickSize(0).tickPadding(6))
+    .selectAll('text').style('font-weight', (n) => (rows.find((q) => q.n === n).label ? 'var(--cds-font-weight-bold)' : null));
+  const op = (r) => (!sel || r.n === sel.n ? 1 : 0.45);
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.n)).attr('width', x.bandwidth())
+    .attr('y', (r) => y(r.spell_dmg)).attr('height', (r) => y(0) - y(r.spell_dmg)).style('fill', 'var(--cds-chart-muted)').style('opacity', op);
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.n)).attr('width', x.bandwidth())
+    .attr('y', (r) => y(r.taken)).attr('height', (r) => y(r.spell_dmg) - y(r.taken)).style('fill', 'var(--rt-red)').style('opacity', op);
+  svg.append('g').selectAll('text').data(rows.filter((r) => r.likely === 'yes')).join('text')
+    .attr('x', (r) => x(r.n) + x.bandwidth() / 2).attr('y', (r) => y(r.taken) - 5).attr('text-anchor', 'middle').style('fill', 'var(--rt-red)').style('font-size', '12px').text('▲');
+  const tip = document.createElement('div'); tip.className = 'ad-tip'; tip.hidden = true;
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('class', 'col')
+    .attr('x', (r) => x(r.n) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', mT).attr('height', H - mT).style('fill', 'transparent')
+    .on('mousemove', (e, r) => {
+      const lines = [['Pull ' + r.n + (r.label ? ' · ' + r.label : ''), ''], ['Melee', fmt(r.melee_dmg) + ' (' + r.melee_hits + ' hits)'], ['Spells', fmt(r.spell_dmg)], ['Total', fmt(r.taken)], ['Likely aggro', r.likely]];
+      tip.replaceChildren(...lines.map(([p, q]) => { const dv = document.createElement('div'); const s1 = document.createElement('span'); s1.textContent = p; const s2 = document.createElement('span'); s2.textContent = q; dv.append(s1, s2); return dv; }));
+      tip.hidden = false; const [px, py] = d3.pointer(e, el); tip.style.left = Math.max(0, Math.min(px + 12, W - 230)) + 'px'; tip.style.top = Math.max(0, py - 60) + 'px';
+    })
+    .on('mouseleave', () => { tip.hidden = true; })
+    .on('click', (e, r) => { window.ad.asel = r.n; ['achart', 'av', 'adetail', 'hv', 'hchart'].forEach((k) => dash.draw(k)); });
+  el.replaceChildren(svg.node(), tip);
+});
+dash.draw('av', (el) => {
+  const a = dash.data('aggro_pulls'); const f = el.dataset.field;
+  if (a.status !== 'ok') { el.textContent = f === 'label' ? '' : '—'; return; }
+  const r = window.ad.acur(); if (!r) { el.textContent = '—'; return; }
+  if (f === 'label' && !r.label) { el.textContent = ''; return; }
+  const sp = document.createElement('span'); sp.dataset.source = 'aggro_pulls'; sp.dataset.field = f; sp.dataset.where = 'n=' + r.n;
+  sp.textContent = typeof r[f] === 'number' ? fmt(r[f]) : r[f];
+  el.replaceChildren(...(f === 'label' ? [' · ', sp] : [sp]));
+});
+dash.draw('adetail', (el) => {
+  const H_ = dash.data('aggro_hits'), HP = dash.data('aggro_health'), O = dash.data('aggro_opens');
+  if ([H_, HP, O].some((q) => q.status !== 'ok')) { el.textContent = [H_, HP, O].some((q) => q.status === 'error') ? 'Couldn’t load this pull.' : ''; return; }
+  const r = window.ad.acur(); if (!r) return;
+  const hits = H_.data.filter((q) => q.pull === r.n).map((q) => ({...q, melee: q.melee === true || q.melee === 'true'}));
+  const hp = HP.data.filter((q) => q.pull === r.n), op = O.data.find((q) => q.pull === r.n);
+  const pr = dash.data('pulls'); const pl = pr.status === 'ok' ? pr.data.find((q) => q.n === r.n) : null;
+  const end = Math.max(pl ? Number(pl.dur_s) + 3 : 10, d3.max(hits, (q) => q.t) || 0, d3.max(hp, (q) => q.t) || 0);
+  const W = Math.max(280, el.clientWidth), mL = 48, mR = 10, mT = 8, hitH = 150, gap = 22, hpH = 130, mB = 26;
+  const hpTop = mT + hitH + gap, H = hpTop + hpH + mB;
+  const x = d3.scaleLinear().domain([0, end]).range([mL, W - mR]);
+  const yh = d3.scaleLinear().domain([0, Math.max(100, d3.max(hits, (q) => Number(q.amount)) || 0)]).nice().range([mT + hitH, mT]);
+  const maxhp = d3.max(hp, (q) => Number(q.max)) || 1;
+  const yp = d3.scaleLinear().domain([0, maxhp]).range([hpTop + hpH, hpTop]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', `Hits Aeneran took in pull ${r.n}, and his health`);
+  const lab = (yy, t) => svg.append('text').attr('x', mL + 4).attr('y', yy).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').text(t);
+  svg.append('g').attr('class', 'grid').selectAll('line').data(yh.ticks(3)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', yh).attr('y2', yh);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yh).ticks(3).tickFormat(d3.format('~s')));
+  svg.append('g').attr('class', 'grid').selectAll('line').data(yp.ticks(3)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', yp).attr('y2', yp);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yp).ticks(3).tickFormat(d3.format('~s')));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 80))).tickFormat((t) => t + ' s'));
+  lab(mT + 10, 'Damage per hit'); lab(hpTop + 10, 'Health');
+  if (op && op.first_cast != null) {
+    svg.append('line').attr('x1', x(op.first_cast)).attr('x2', x(op.first_cast)).attr('y1', mT).attr('y2', hpTop + hpH).style('stroke', 'var(--color-fg-muted)').style('stroke-dasharray', '4 3');
+    svg.append('text').attr('x', x(op.first_cast) + 4).attr('y', hpTop - 6).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg-muted)').text('his first cast: ' + op.first_spell);
+  }
+  svg.append('path').datum(hp).attr('d', d3.line().x((q) => x(q.t)).y((q) => yp(q.hp))).style('fill', 'none').style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 2);
+  const tip = document.createElement('div'); tip.className = 'ad-tip'; tip.hidden = true;
+  const show = (e, lines) => { tip.replaceChildren(...lines.map(([p, q]) => { const dv = document.createElement('div'); const s1 = document.createElement('span'); s1.textContent = p; const s2 = document.createElement('span'); s2.textContent = q; dv.append(s1, s2); return dv; }));
+    tip.hidden = false; const [px, py] = d3.pointer(e, el); tip.style.left = Math.max(0, Math.min(px + 12, W - 230)) + 'px'; tip.style.top = Math.max(0, py - 60) + 'px'; };
+  svg.append('rect').attr('x', mL).attr('y', hpTop).attr('width', W - mL - mR).attr('height', hpH).style('fill', 'transparent')
+    .on('mousemove', (e) => { const t = x.invert(d3.pointer(e)[0]); const q = hp[Math.max(0, Math.min(hp.length - 1, d3.bisector((v) => v.t).center(hp, t)))]; if (q) show(e, [['Health', fmt(q.hp) + ' / ' + fmt(q.max)], ['At', q.t + ' s']]); })
+    .on('mouseleave', () => { tip.hidden = true; });
+  const HC = dash.data('healer_casts');
+  if (HC.status === 'ok') { const hc = HC.data.filter((q) => q.pull === r.n);
+    svg.append('g').selectAll('path').data(hc).join('path').attr('d', d3.symbol(d3.symbolTriangle, 50)).attr('transform', (q) => `translate(${x(q.t)},${hpTop + hpH - 8})`)
+      .style('fill', 'var(--color-success, #3a9a5b)').on('mousemove', (e, q) => show(e, [['Haller: ' + q.spell, q.t + ' s'], ['Mana', fmt(q.cost)]])).on('mouseleave', () => { tip.hidden = true; }); }
+  if (!hits.length) svg.append('text').attr('x', (mL + W) / 2).attr('y', mT + hitH / 2).attr('text-anchor', 'middle').style('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('Nothing hit him in this pull');
+  svg.append('g').selectAll('circle').data(hits).join('circle').attr('cx', (q) => x(q.t)).attr('cy', (q) => yh(Number(q.amount))).attr('r', 5)
+    .style('fill', (q) => (q.melee ? 'var(--rt-red)' : 'var(--cds-chart-muted)')).style('stroke', 'var(--color-panel)').style('stroke-width', 1.5)
+    .on('mousemove', (e, q) => show(e, [[q.mob, q.spell], ['Damage', fmt(q.amount)], ['At', q.t + ' s']])).on('mouseleave', () => { tip.hidden = true; });
+  el.replaceChildren(svg.node(), tip);
+});
+
+const HSP = ['Renew', 'Power Word: Shield', 'Lesser Heal', 'Other'];
+const hgrp = (sp) => (HSP.includes(sp) ? sp : 'Other');
+dash.calc('healer_pulls', {
+  inputs: ['pulls', 'healer_cost'],
+  title: 'Healer mana on Aeneran per pull',
+  description: 'For each pull: Haller’s mana and casts spent on Aeneran, healing landed and overheal.',
+  fn: (pulls, cost) => pulls.map((p) => { const c = cost.filter((x) => x.pull === p.n);
+    return {n: p.n, mana: d3.sum(c, (x) => Number(x.mana)), casts: d3.sum(c, (x) => Number(x.casts)), healed: d3.sum(c, (x) => Number(x.healed)), overheal: d3.sum(c, (x) => Number(x.overheal)), absorbed: d3.sum(c, (x) => Number(x.absorbed))}; })
+});
+dash.calc('healer_sum', {
+  inputs: ['healer_cost'],
+  title: 'Healer cost of Aeneran, whole run',
+  description: 'Haller’s mana, casts, healing, overheal and shield absorbs on Aeneran during pulls.',
+  fn: (cost) => { const sum = (f) => d3.sum(cost, (x) => Number(x[f])); const h = sum('healed'), o = sum('overheal');
+    return [{mana: sum('mana'), casts: sum('casts'), healed: h, overheal: o, over_pct: h + o ? Math.round(100 * o / (h + o)) : 0, absorbed: sum('absorbed')}]; }
+});
+dash.calc('fade_sum', {
+  inputs: ['aggro_pulls', 'healer_pulls'],
+  title: 'Cost of the likely-aggro pulls',
+  description: 'How many pulls a mob came onto him, the damage he took in them, and Haller’s mana spent on him in them.',
+  fn: (ag, hp) => { const yes = ag.filter((r) => r.likely === 'yes'); const ns = new Set(yes.map((r) => r.n));
+    return [{pulls: yes.length, taken: d3.sum(yes, (r) => r.taken), melee: d3.sum(yes, (r) => r.melee_dmg), mana: d3.sum(hp.filter((r) => ns.has(r.n)), (r) => r.mana)}]; }
+});
+const num = (el, src, f, where, v) => { const b = document.createElement('b'); b.dataset.source = src; b.dataset.field = f; if (where) b.dataset.where = where; else b.dataset.row = '0'; b.textContent = fmt(v); return b; };
+const one = (name, src) => dash.draw(name, (el) => {
+  const t = dash.data(src); if (t.status === 'loading') return; el.classList.remove('dash-skeleton');
+  const r = t.status === 'ok' && t.data && t.data[0]; el.textContent = r ? fmt(r[el.dataset.field]) : '—';
+});
+one('hs', 'healer_sum'); one('fv', 'fade_sum');
+dash.draw('hv', (el) => {
+  const h = dash.data('healer_pulls'); const r = window.ad.acur ? window.ad.acur() : null;
+  if (h.status !== 'ok' || !r) { el.textContent = '—'; return; }
+  const q = h.data.find((x) => x.n === r.n); el.replaceChildren(num(el, 'healer_pulls', el.dataset.field, 'n=' + r.n, q ? q[el.dataset.field] : 0));
+});
+dash.draw('hlegend', (el) => {
+  el.replaceChildren(...HSP.map((g, i) => { const sp = document.createElement('span'); const k = document.createElement('i'); k.style.background = col(i); sp.append(k, g === 'Other' ? 'Other (Dispel Magic)' : g); return sp; }));
+});
+dash.draw('hchart', (el) => {
+  const p = dash.data('pulls'), c = dash.data('healer_cost');
+  if (p.status !== 'ok' || c.status !== 'ok') { el.textContent = (p.status === 'error' || c.status === 'error') ? 'Couldn’t load the healer data.' : ''; return; }
+  const sel = window.ad.acur();
+  const rows = p.data.map((r) => { const o = {n: r.n, boss: r.boss}; HSP.forEach((g) => { o[g] = 0; }); c.data.filter((x) => x.pull === r.n).forEach((x) => { o[hgrp(x.spell)] += Number(x.mana); }); o.total = d3.sum(HSP, (g) => o[g]); return o; });
+  const stack = d3.stack().keys(HSP)(rows);
+  const W = Math.max(280, el.clientWidth), H = 240, mT = 14, mB = 28, mL = 44, mR = 8;
+  const x = d3.scaleBand().domain(rows.map((r) => r.n)).range([mL, W - mR]).padding(0.18);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.total) || 1]).nice().range([H - mB, mT]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Haller’s mana spent on Aeneran in each pull, by spell');
+  svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(4)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', y).attr('y2', y);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('~s')));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).tickSize(0).tickPadding(6))
+    .selectAll('text').style('font-weight', (n) => (rows.find((q) => q.n === n).boss ? 'var(--cds-font-weight-bold)' : null));
+  svg.append('g').selectAll('g').data(stack).join('g').style('fill', (s_, i) => col(i)).selectAll('rect').data((s_) => s_.map((v) => ({v, r: v.data}))).join('rect')
+    .attr('x', (o) => x(o.r.n)).attr('width', x.bandwidth()).attr('y', (o) => y(o.v[1])).attr('height', (o) => Math.max(0, y(o.v[0]) - y(o.v[1]))).style('opacity', (o) => (!sel || o.r.n === sel.n ? 1 : 0.45));
+  const tip = document.createElement('div'); tip.className = 'ad-tip'; tip.hidden = true;
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('class', 'col').attr('x', (r) => x(r.n) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', mT).attr('height', H - mT).style('fill', 'transparent')
+    .on('mousemove', (e, r) => { const lines = [['Pull ' + r.n, ''], ...HSP.filter((g) => r[g] > 0).map((g) => [g, fmt(r[g]) + ' mana']), ['Total', fmt(r.total) + ' mana']];
+      tip.replaceChildren(...lines.map(([a_, b_]) => { const dv = document.createElement('div'); const s1 = document.createElement('span'); s1.textContent = a_; const s2 = document.createElement('span'); s2.textContent = b_; dv.append(s1, s2); return dv; }));
+      tip.hidden = false; const [px, py] = d3.pointer(e, el); tip.style.left = Math.max(0, Math.min(px + 12, W - 220)) + 'px'; tip.style.top = Math.max(0, py - 60) + 'px'; })
+    .on('mouseleave', () => { tip.hidden = true; })
+    .on('click', (e, r) => { window.ad.asel = r.n; ['achart', 'av', 'adetail', 'hv', 'hchart'].forEach((k) => dash.draw(k)); document.getElementById('aggro-detail').scrollIntoView({behavior: 'smooth', block: 'start'}); });
+  el.replaceChildren(svg.node(), tip);
+});
+dash.draw('fadechart', (el) => {
+  const a = dash.data('aggro_pulls'), h = dash.data('healer_pulls');
+  if (window.ad.imp !== 'fade') { el.replaceChildren(); return; }
+  if (a.status !== 'ok' || h.status !== 'ok') { el.textContent = ''; return; }
+  const rows = a.data.filter((r) => r.likely === 'yes').map((r) => ({...r, hmana: (h.data.find((q) => q.n === r.n) || {}).mana || 0}));
+  const series = [['Damage he took', (r) => r.taken, (r) => r.spell_dmg], ['Haller’s mana on him', (r) => r.hmana, null]];
+  const W = Math.max(280, el.clientWidth), H = 220, mT = 14, mB = 40, mL = 44, mR = 8;
+  const x0 = d3.scaleBand().domain(rows.map((r) => 'Pull ' + r.n)).range([mL, W - mR]).padding(0.25);
+  const x1 = d3.scaleBand().domain(['now', 'fade']).range([0, x0.bandwidth()]).padding(0.12);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.taken, r.hmana)) || 1]).nice().range([H - mB, mT]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Damage he took and healer mana on him in each likely-aggro pull, as it happened and with Fade');
+  svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(4)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', y).attr('y2', y);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('~s')));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x0).tickSize(0).tickPadding(6));
+  const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(${x0('Pull ' + r.n)},0)`);
+  const bw = x1.bandwidth() / 2;
+  [['now', (r) => r.taken, (r) => r.hmana], ['fade', (r) => r.spell_dmg, (r) => 0]].forEach(([k, dv, mv]) => {
+    g.append('rect').attr('x', x1(k)).attr('width', bw - 1).attr('y', (r) => y(dv(r))).attr('height', (r) => y(0) - y(dv(r))).style('fill', 'var(--rt-red)').style('opacity', k === 'now' ? 1 : 0.5);
+    g.append('rect').attr('x', x1(k) + bw).attr('width', bw - 1).attr('y', (r) => y(mv(r))).attr('height', (r) => y(0) - y(mv(r))).style('fill', col(1)).style('opacity', k === 'now' ? 1 : 0.5);
+    g.append('text').attr('x', x1(k) + x1.bandwidth() / 2).attr('y', H - mB + 30).attr('text-anchor', 'middle').style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').text(k === 'now' ? 'what happened' : 'with Fade');
+  });
+  const lg = svg.append('g').attr('transform', `translate(${mL + 4},${mT})`);
+  [['Damage he took', 'var(--rt-red)'], ['Haller’s mana on him', col(1)]].forEach(([t_, c_], i) => { lg.append('rect').attr('x', i * 160).attr('y', -10).attr('width', 10).attr('height', 10).style('fill', c_); lg.append('text').attr('x', i * 160 + 14).attr('y', -1).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').text(t_); });
+  el.replaceChildren(svg.node());
+});
+dash.draw('fadestory', (el) => {
+  const f = dash.data('fade_sum'), a = dash.data('aggro_pulls'), h = dash.data('healer_pulls'), o = dash.data('aggro_opens');
+  if (window.ad.imp !== 'fade' || [f, a, h, o].some((q) => q.status !== 'ok')) { el.replaceChildren(); return; }
+  const fs = f.data[0], rows = a.data.filter((r) => r.likely === 'yes');
+  const ps = rows.map((r) => { const op = o.data.find((q) => q.pull === r.n) || {}; const hp = h.data.find((q) => q.n === r.n) || {};
+    const p = document.createElement('p');
+    p.append('Pull ' + r.n + ': a ' + r.top_mob + ' was hitting him ');
+    p.append(num(p, 'aggro_opens', 'first_cast', 'pull=' + r.n, op.first_cast), ' s after his opener (' + (op.first_spell || 'none') + '), for ', num(p, 'aggro_pulls', 'melee_hits', 'n=' + r.n, r.melee_hits), ' melee hits and ', num(p, 'aggro_pulls', 'melee_dmg', 'n=' + r.n, r.melee_dmg), ' damage; Haller spent ', num(p, 'healer_pulls', 'mana', 'n=' + r.n, hp.mana || 0), ' mana on him that pull.');
+    return p; });
+  const sum = document.createElement('p');
+  sum.append('A Fade as he opens, or the moment a mob turns, would have kept those mobs on the tank: about ', num(sum, 'fade_sum', 'melee', null, fs.melee), ' less melee damage on him and most of the ', num(sum, 'fade_sum', 'mana', null, fs.mana), ' mana Haller spent on him in these pulls saved. The area and spell damage he stood in would still land, so the “with Fade” bars keep that part, and the healer mana shown as saved assumes a topped-up Aeneran needs nothing from Haller.');
+  el.replaceChildren(...ps, sum);
+});
+
+dash.draw('sum', (el) => {
+  const s = dash.data('aen_summary');
+  if (s.status === 'loading') return;
+  el.classList.remove('dash-skeleton');
+  const r = s.status === 'ok' && s.data && s.data[0];
+  el.textContent = r ? fmt(r[el.dataset.field]) : '—';
+});
+
+dash.draw('legend', (el) => {
+  el.replaceChildren(...SPELLS.map((s, i) => {
+    const sp = document.createElement('span'); const k = document.createElement('i'); k.style.background = col(i);
+    sp.append(k, s === 'Other' ? 'Other (Devouring Plague, trinket, utility)' : s); return sp;
+  }));
+});
+
+dash.draw('chart', (el) => {
+  const p = dash.data('pulls'), d = dash.data('details');
+  if (p.status !== 'ok' || d.status !== 'ok') { el.textContent = (p.status === 'error' || d.status === 'error') ? 'Couldn’t load the pulls.' : ''; return; }
+  const pulls = p.data, sel = window.ad.cur();
+  const by = new Map(pulls.map((r) => [r.n, Object.fromEntries(SPELLS.map((s) => [s, 0]))]));
+  d.data.forEach((r) => { if (r.who === 'Aeneran' && r.kind === 'damage' && by.has(r.pull)) by.get(r.pull)[grp(r.spell)] += Number(r.amount); });
+  const rows = pulls.map((r) => ({n: r.n, label: r.boss ? r.label : '', dmg: Number(r.a_dmg), dps: Number(r.a_dps), dur: Number(r.dur_s), note: r.note, ...by.get(r.n)}));
+  const stack = d3.stack().keys(SPELLS)(rows);
+  const W = Math.max(280, el.clientWidth), H = 320, mT = 18, mB = 28, mL = 44, mR = 8;
+  const x = d3.scaleBand().domain(rows.map((r) => r.n)).range([mL, W - mR]).padding(0.18);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.dmg) || 1]).nice().range([H - mB, mT]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Aeneran’s damage in each of the 24 pulls, split by spell');
+  svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(5)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', y).attr('y2', y);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('~s')));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).tickSize(0).tickPadding(6))
+    .selectAll('text').style('font-weight', (n) => (rows.find((q) => q.n === n).label ? 'var(--cds-font-weight-bold)' : null))
+    .style('fill', (n) => (sel && n === sel.n ? 'var(--color-fg)' : null));
+  const tip = document.createElement('div'); tip.className = 'ad-tip'; tip.hidden = true;
+  const show = (e, r) => {
+    const lines = [['Pull ' + r.n + (r.label ? ' · ' + r.label : ''), r.dur + ' s'], ...SPELLS.filter((s) => r[s] > 0).map((s) => [s, fmt(Math.round(r[s]))]), ['Total', fmt(r.dmg)], ['Per second', fmt(r.dps)]];
+    if (r.note) lines.push([r.note, '']);
+    tip.replaceChildren(...lines.map(([a, b]) => { const dv = document.createElement('div'); const s1 = document.createElement('span'); s1.textContent = a; const s2 = document.createElement('span'); s2.textContent = b; dv.append(s1, s2); return dv; }));
+    tip.hidden = false;
+    const [px, py] = d3.pointer(e, el);
+    tip.style.left = Math.max(0, Math.min(px + 12, W - 250)) + 'px'; tip.style.top = Math.max(0, Math.min(py - 40, H - 170)) + 'px';
+  };
+  svg.append('g').selectAll('g').data(stack).join('g').style('fill', (s, i) => col(i))
+    .selectAll('rect').data((s) => s.map((v) => ({v, r: v.data}))).join('rect')
+    .attr('x', (o) => x(o.r.n)).attr('width', x.bandwidth())
+    .attr('y', (o) => y(o.v[1])).attr('height', (o) => Math.max(0, y(o.v[0]) - y(o.v[1])))
+    .style('opacity', (o) => (!sel || o.r.n === sel.n ? 1 : 0.45));
+  if (x.bandwidth() >= 22) svg.append('g').selectAll('text').data(rows).join('text')
+    .attr('x', (r) => x(r.n) + x.bandwidth() / 2).attr('y', (r) => y(r.dmg) - 4).attr('text-anchor', 'middle')
+    .style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').text((r) => (r.dmg > 0 ? fmt(r.dps) : 'left'));
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('class', 'col')
+    .attr('x', (r) => x(r.n) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', mT).attr('height', H - mB - mT + mB)
+    .style('fill', 'transparent').on('mousemove', show).on('mouseleave', () => { tip.hidden = true; }).on('click', (e, r) => window.ad.pick(r.n));
+  el.replaceChildren(svg.node(), tip);
+});
+
+dash.draw('pv', (el) => {
+  const p = dash.data('pulls'); const f = el.dataset.field;
+  if (p.status !== 'ok') { el.textContent = f === 'label' ? '' : '—'; return; }
+  const r = window.ad.cur(); if (!r) { el.textContent = '—'; return; }
+  if (f === 'label' && !r.boss) { el.textContent = ''; return; }
+  const sp = document.createElement('span'); sp.dataset.source = 'pulls'; sp.dataset.field = f; sp.dataset.where = 'n=' + r.n;
+  sp.textContent = typeof r[f] === 'number' ? fmt(r[f]) : r[f];
+  el.replaceChildren(...(f === 'label' ? [' · ', sp] : [sp]));
+});
+
+dash.draw('gtoggle', (el) => {
+  const off = window.ad.off;
+  el.replaceChildren(...[...SPELLS, 'Mana'].map((g, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'ad-chip';
+    b.setAttribute('aria-pressed', String(!off.has(g)));
+    const k = document.createElement('i'); k.style.background = g === 'Mana' ? 'var(--cds-chart-reference)' : col(i);
+    b.append(k, g === 'Other' ? 'Other (Plague, trinket)' : g);
+    b.onclick = () => { off.has(g) ? off.delete(g) : off.add(g); dash.draw('gtoggle'); dash.draw('global'); };
+    return b;
+  }));
+});
+
+dash.draw('global', (el) => {
+  const p = dash.data('pulls'), hd = dash.data('aen_hits'), m = dash.data('run_mana');
+  if ([p, hd, m].some((q) => q.status !== 'ok')) { el.textContent = [p, hd, m].some((q) => q.status === 'error') ? 'Couldn’t load the run.' : ''; return; }
+  const pulls = p.data, sel = window.ad.cur();
+  const st = new Map(pulls.map((r) => [r.n, Number(r.start_s)]));
+  const hits = hd.data.map((q) => ({...q, rt: st.get(q.pull) + Number(q.t)})).sort((a, b) => a.rt - b.rt);
+  const mana = m.data.map((q) => ({t: Number(q.t_s), v: Number(q.aeneran)}));
+  const end = Math.max(d3.max(mana, (q) => q.t) || 0, d3.max(hits, (q) => q.rt) || 0);
+  const showMana = !window.ad.off.has('Mana');
+  const cum = SPELLS.filter((g) => !window.ad.off.has(g)).map((g) => { let tot = 0; const pts = [{t: 0, v: 0}]; hits.filter((q) => q.group === g).forEach((q) => { tot += Number(q.amount); pts.push({t: q.rt, v: tot}); }); pts.push({t: end, v: tot}); return {g, pts, tot}; }).filter((s) => s.tot > 0);
+  const valAt = (s, t) => { let v = 0; for (const q of s.pts) { if (q.t <= t) v = q.v; else break; } return v; };
+  const W = Math.max(280, el.clientWidth), mL = 48, mR = 10, mT = 18, dmgH = 220, gap = 22, manaH = 130, mB = 26;
+  const manaTop = mT + dmgH + gap, H = manaTop + manaH + mB;
+  const x = d3.scaleLinear().domain([0, end]).range([mL, W - mR]);
+  const yd = d3.scaleLinear().domain([0, d3.max(cum, (s) => s.tot) || 1]).nice().range([mT + dmgH, mT]);
+  const ym = d3.scaleLinear().domain([0, 2419]).range([manaTop + manaH, manaTop]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Aeneran across the whole run: running damage total by source, and his mana');
+  svg.append('g').selectAll('rect').data(pulls).join('rect')
+    .attr('x', (r) => x(r.start_s)).attr('width', (r) => Math.max(2, x(Number(r.start_s) + Number(r.dur_s)) - x(r.start_s)))
+    .attr('y', mT).attr('height', manaTop + manaH - mT)
+    .style('fill', (r) => (sel && r.n === sel.n ? 'var(--cds-chart-reference)' : 'var(--cds-chart-muted)')).style('opacity', (r) => (sel && r.n === sel.n ? 0.25 : 0.15));
+  svg.append('g').selectAll('text').data(pulls.filter((r) => x(Number(r.start_s) + Number(r.dur_s)) - x(r.start_s) > 12)).join('text')
+    .attr('x', (r) => x(Number(r.start_s) + Number(r.dur_s) / 2)).attr('y', mT - 5).attr('text-anchor', 'middle')
+    .style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').style('font-weight', (r) => (r.boss ? 'var(--cds-font-weight-bold)' : null)).text((r) => r.n);
+  const lab = (yy, t) => svg.append('text').attr('x', mL + 4).attr('y', yy).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').text(t);
+  svg.append('g').attr('class', 'grid').selectAll('line').data(yd.ticks(4)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', yd).attr('y2', yd);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yd).ticks(4).tickFormat(d3.format('~s')));
+  lab(mT + 12, 'Damage so far, by source');
+  svg.append('g').attr('class', 'grid').selectAll('line').data(ym.ticks(3)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', ym).attr('y2', ym);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(ym).ticks(3).tickFormat(d3.format('~s')));
+  lab(manaTop + 12, 'Mana');
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90))).tickFormat((t) => Math.round(t / 60) + ' min'));
+  svg.append('g').selectAll('path').data(cum).join('path').attr('d', (s) => d3.line().curve(d3.curveStepAfter).x((q) => x(q.t)).y((q) => yd(q.v))(s.pts))
+    .style('fill', 'none').style('stroke', (s) => gcol(s.g)).style('stroke-width', 2);
+  if (showMana) svg.append('path').datum(mana).attr('d', d3.line().x((q) => x(q.t)).y((q) => ym(q.v))).style('fill', 'none').style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 2);
+  const hv = svg.append('line').attr('y1', mT).attr('y2', manaTop + manaH).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
+  const tip = document.createElement('div'); tip.className = 'ad-tip'; tip.hidden = true;
+  svg.append('rect').attr('x', mL).attr('y', mT).attr('width', W - mL - mR).attr('height', manaTop + manaH - mT).style('fill', 'transparent').style('cursor', 'pointer')
+    .on('mousemove', (e) => {
+      const [px, py] = d3.pointer(e, el); const t = Math.max(0, x.invert(d3.pointer(e)[0]));
+      const pl = pulls.find((r) => t >= Number(r.start_s) && t <= Number(r.start_s) + Number(r.dur_s));
+      const mq = mana[Math.max(0, Math.min(mana.length - 1, d3.bisector((q) => q.t).center(mana, t)))];
+      const rows = cum.map((s) => [s.g, valAt(s, t)]).sort((a, b) => b[1] - a[1]);
+      const lines = [[Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'), pl ? 'Pull ' + pl.n + (pl.boss ? ' · ' + pl.label : '') : 'between pulls'], ...rows.map(([g, v]) => [g, fmt(v)]), ...(rows.length > 1 ? [['Total shown', fmt(d3.sum(rows, (q) => q[1]))]] : []), ...(showMana ? [['Mana', mq ? fmt(mq.v) : '—']] : [])];
+      tip.replaceChildren(...lines.map(([a, b]) => { const dv = document.createElement('div'); const s1 = document.createElement('span'); s1.textContent = a; const s2 = document.createElement('span'); s2.textContent = b; dv.append(s1, s2); return dv; }));
+      tip.hidden = false; hv.style('display', null).attr('x1', x(t)).attr('x2', x(t));
+      tip.style.left = Math.max(0, Math.min(px + 12, W - 240)) + 'px'; tip.style.top = Math.max(0, Math.min(py - 60, H - 190)) + 'px';
+    })
+    .on('mouseleave', () => { tip.hidden = true; hv.style('display', 'none'); })
+    .on('click', (e) => { const t = x.invert(d3.pointer(e)[0]); const pl = pulls.find((r) => t >= Number(r.start_s) - 3 && t <= Number(r.start_s) + Number(r.dur_s) + 3); if (pl) { window.ad.pick(pl.n); document.getElementById('tab-pull').click(); } });
+  el.replaceChildren(svg.node(), tip);
+});
+
+dash.draw('detail', (el) => {
+  const c = dash.data('aen_casts'), m = dash.data('aen_mana'), hd = dash.data('aen_hits');
+  if ([c, m, hd].some((q) => q.status !== 'ok')) { el.textContent = [c, m, hd].some((q) => q.status === 'error') ? 'Couldn’t load this pull.' : ''; return; }
+  const r = window.ad.cur(); if (!r) return;
+  const casts = c.data.filter((q) => q.pull === r.n), mana = m.data.filter((q) => q.pull === r.n);
+  if (!casts.length) { const e = document.createElement('p'); e.className = 'ad-hint'; e.textContent = r.note || 'He cast nothing in this pull.'; el.replaceChildren(e); return; }
+  const W = Math.max(280, el.clientWidth), narrow = W < 520, mL = narrow ? 52 : 130, mR = 10;
+  const laneH = 26, mT = 6, gap = 22, dmgH = 180, manaH = 130, mB = 26;
+  const lanesH = SPELLS.length * laneH, dmgTop = mT + lanesH + gap, manaTop = dmgTop + dmgH + gap, H = manaTop + manaH + mB;
+  const hits = hd.data.filter((q) => q.pull === r.n).sort((a, b) => a.t - b.t);
+  const end = Math.max(Number(r.dur_s) + 3, d3.max(casts, (q) => q.t) || 0, d3.max(hits, (q) => q.t) || 0);
+  const cum = SPELLS.map((g) => { let tot = 0; const pts = [{t: 0, v: 0}]; hits.filter((q) => q.group === g).forEach((q) => { tot += Number(q.amount); pts.push({t: q.t, v: tot}); }); pts.push({t: end, v: tot}); return {g, pts, tot}; }).filter((s) => s.tot > 0);
+  const valAt = (s, t) => { let v = 0; for (const p of s.pts) { if (p.t <= t) v = p.v; else break; } return v; };
+  const yd = d3.scaleLinear().domain([0, d3.max(cum, (s) => s.tot) || 1]).nice().range([dmgTop + dmgH, dmgTop]);
+  const x = d3.scaleLinear().domain([0, end]).range([mL, W - mR]);
+  const yl = d3.scaleBand().domain(SPELLS).range([mT, mT + lanesH]);
+  const ym = d3.scaleLinear().domain([0, 2419]).range([manaTop + manaH, manaTop]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', `Aeneran in pull ${r.n}: a dot each time he started a spell or wand shot, and his mana`);
+  const short = {'Shadow Word: Pain': 'SW: Pain', 'Mind Blast': 'Blast', 'Mind Flay': 'Flay', 'Wand': 'Wand', 'Other': 'Other'};
+  const hv = svg.append('line').attr('y1', mT).attr('y2', manaTop + manaH).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
+  svg.append('g').attr('class', 'grid').selectAll('line').data(SPELLS).join('line')
+    .attr('x1', mL).attr('x2', W - mR).attr('y1', (g) => yl(g) + yl.bandwidth() / 2).attr('y2', (g) => yl(g) + yl.bandwidth() / 2);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yl).tickSize(0).tickPadding(8).tickFormat((g) => (narrow ? short[g] : g)))
+    .call((g) => g.select('.domain').remove());
+  svg.append('g').attr('class', 'grid').selectAll('line').data(yd.ticks(4)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', yd).attr('y2', yd);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yd).ticks(4).tickFormat(d3.format('~s')));
+  svg.append('text').attr('x', mL + 4).attr('y', dmgTop + 10).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').text('Damage so far, by source');
+  svg.append('g').selectAll('path').data(cum).join('path').attr('d', (s) => d3.line().curve(d3.curveStepAfter).x((p) => x(p.t)).y((p) => yd(p.v))(s.pts))
+    .style('fill', 'none').style('stroke', (s) => gcol(s.g)).style('stroke-width', 2);
+  svg.append('rect').attr('x', mL).attr('y', dmgTop).attr('width', W - mL - mR).attr('height', dmgH).style('fill', 'transparent')
+    .on('mousemove', (e) => { const t = Math.max(0, x.invert(d3.pointer(e)[0])); hv.style('display', null).attr('x1', x(t)).attr('x2', x(t));
+      const rows = cum.map((s) => [s.g, valAt(s, t)]).sort((a, b) => b[1] - a[1]);
+      showTip(e, [['At ' + t.toFixed(1) + ' s', ''], ...rows.map(([g, v]) => [g, fmt(v)]), ['Total', fmt(d3.sum(rows, (q) => q[1]))]]); })
+    .on('mouseleave', () => { hv.style('display', 'none'); hide(); });
+  svg.append('g').attr('class', 'grid').selectAll('line').data(ym.ticks(4)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', ym).attr('y2', ym);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(ym).ticks(4).tickFormat(d3.format('~s')));
+  svg.append('text').attr('x', mL + 4).attr('y', manaTop + 10).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').text('Mana');
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 80))).tickFormat((t) => t + ' s'));
+  const tip = document.createElement('div'); tip.className = 'ad-tip'; tip.hidden = true;
+  const showTip = (e, lines) => {
+    tip.replaceChildren(...lines.map(([a, b]) => { const dv = document.createElement('div'); const s1 = document.createElement('span'); s1.textContent = a; const s2 = document.createElement('span'); s2.textContent = b; dv.append(s1, s2); return dv; }));
+    tip.hidden = false; const [px, py] = d3.pointer(e, el);
+    tip.style.left = Math.max(0, Math.min(px + 12, W - 240)) + 'px'; tip.style.top = Math.max(0, py - 60) + 'px';
+  };
+  const hide = () => { tip.hidden = true; };
+  svg.append('path').datum(mana).attr('d', d3.line().x((q) => x(q.t)).y((q) => ym(q.mana))).style('fill', 'none').style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 2);
+  svg.append('rect').attr('x', mL).attr('y', manaTop).attr('width', W - mL - mR).attr('height', manaH).style('fill', 'transparent')
+    .on('mousemove', (e) => { const t = x.invert(d3.pointer(e)[0]); const q = mana[Math.max(0, Math.min(mana.length - 1, d3.bisector((v) => v.t).center(mana, t)))]; if (!q) return; hv.style('display', null).attr('x1', x(q.t)).attr('x2', x(q.t)); showTip(e, [['Mana', fmt(q.mana)], ['At', q.t + ' s']]); })
+    .on('mouseleave', () => { hv.style('display', 'none'); hide(); });
+  svg.append('g').selectAll('circle').data(casts).join('circle')
+    .attr('cx', (q) => x(q.t)).attr('cy', (q) => yl(q.group) + yl.bandwidth() / 2).attr('r', 6)
+    .style('fill', (q) => gcol(q.group)).style('stroke', 'var(--color-panel)').style('stroke-width', 1.5)
+    .on('mousemove', (e, q) => { hv.style('display', null).attr('x1', x(q.t)).attr('x2', x(q.t)); showTip(e, [[q.spell, q.t + ' s'], ...(q.target ? [['On', q.target]] : []), ['Mana', q.cost ? fmt(q.cost) : 'none']]); })
+    .on('mouseleave', () => { hv.style('display', 'none'); hide(); });
+  el.replaceChildren(svg.node(), tip);
+});
+</script>
+
+</main>
+<script>
+(function(){const RUN=new URLSearchParams(location.search).get('run')||'2026-12-13-dalaran';
+const IDS={"pulls": "pulls", "details": "details", "aen_hits": "aen_hits", "aen_casts": "aen_casts", "aen_mana": "aen_mana", "ex_meta": "ex_meta", "ex_series": "ex_series", "ex_casts": "ex_casts", "aggro_hits": "aggro_hits", "aggro_health": "aggro_health", "aggro_opens": "aggro_opens", "healer_casts": "healer_casts", "healer_cost": "healer_cost", "run_mana": "mana"};
+dashBoot(Object.fromEntries(Object.entries(IDS).map(([id,f])=>[id,'../data/runs/'+encodeURIComponent(RUN)+'/aeneran/'+f+'.json'])));})();
+</script>
+</body>
+</html>

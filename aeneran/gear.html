@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aeneran · Gear</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root=".." data-char="aeneran" data-kind="gear">
+<script src="../assets/nav.js"></script>
+<main class="site-main home">
+  <h1 id="g-name">Aeneran</h1>
+  <p class="sub" id="g-sub"></p>
+  <p class="note" id="g-note" hidden></p>
+  <p id="g-stats"></p>
+  <table class="gear-table" id="g-table" hidden><thead><tr><th>Slot</th><th>Item</th><th>Stats</th></tr></thead><tbody></tbody></table>
+</main>
+<script>
+fetch('../data/gear/aeneran.json').then((r) => r.json()).then((g) => {
+  document.getElementById('g-name').textContent = g.name;
+  document.getElementById('g-sub').textContent = [g.role, g.level ? 'level ' + g.level : '', g.source].filter(Boolean).join(' · ');
+  if (g.note) { const n = document.getElementById('g-note'); n.textContent = g.note; n.hidden = false; }
+  document.getElementById('g-stats').textContent = g.stats || '';
+  if (g.slots && g.slots.length) {
+    const tb = document.querySelector('#g-table tbody'); document.getElementById('g-table').hidden = false;
+    g.slots.forEach((s) => { const tr = document.createElement('tr');
+      const a = document.createElement('td'); a.textContent = s.slot;
+      const b = document.createElement('td'); b.textContent = s.item; if (s.quality) b.className = 'q-' + s.quality;
+      const c = document.createElement('td'); c.textContent = s.stats; tr.append(a, b, c); tb.append(tr); });
+  }
+});
+</script>
+</body>
+</html>

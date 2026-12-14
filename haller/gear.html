@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../assets/site.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Healer Priest Gear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday hobby tool, calm and exact
+   IDEA the in-game character panel: slots down both sides, weapons along the bottom, tooltip on hover
+   PICTURE the paper doll itself, every slot filled with its planned item in quality colour
+   COLOUR fixed night palette: slate-teal stone ground, silver trim, item-quality blue and green, tooltip navy
+   TYPE Cinzel for the title and panel headings, Inter for items and stats
+   LAYOUT laptop: left slots | stat panel | right slots, weapons row beneath, source list below; phone: two slot columns, panel under them */
+:root{color-scheme:dark;--bg:#0e171b;--panel:#15232a;--panel2:#1b2c34;--edge:#2f4652;--trim:#8fa9b4;--ink:#e6eef1;--mute:#97aab2;--rare:#4fa2ff;--unc:#43d453;--plain:#d4dde1;--gold:#ffd24a;--tip:#0a0f1d;--tipedge:#5c6c8c;--equip:#3fe04f}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:700 clamp(28px,4vw,42px)/1.05 Cinzel,Georgia,serif;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+h2{font:700 24px/1.1 Cinzel,Georgia,serif;margin:0 0 14px}
+.sub{color:var(--mute);margin:0 0 22px;max-width:70ch}
+.doll{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--edge);border-radius:10px;padding:clamp(12px,2vw,22px);box-shadow:inset 0 0 0 3px #0b1316,inset 0 0 0 4px #33505d}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,1fr) minmax(0,1fr);gap:clamp(10px,2vw,24px)}
+.col{display:grid;gap:8px;align-content:start}
+.slot{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:4px;background:none;border:1px solid transparent;border-radius:8px;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.slot:hover,.slot:focus-visible,.slot.on{background:#ffffff0d;border-color:var(--edge);outline:none}
+.slot:focus-visible{box-shadow:0 0 0 2px var(--rare)}
+.right .slot{flex-direction:row-reverse;text-align:right}
+.ico{flex:none;width:48px;height:48px;border-radius:7px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2a3d47,#101a1f);border:2px solid var(--q,#3a4d57);box-shadow:inset 0 0 8px #000a;color:var(--q,#62757e)}
+.ico svg{width:28px;height:28px}
+.slot.empty .ico{border-style:dashed;opacity:.55}
+.txt{display:grid;line-height:1.25}
+.nm{font-weight:600;font-size:15px;color:var(--q,var(--mute))}
+.sl{font-size:13px;color:var(--mute)}
+.mid{background:#0b1418;border:1px solid var(--edge);border-radius:8px;padding:16px 18px;display:grid;gap:14px;align-content:start}
+.mid h3{font:700 18px/1.1 Cinzel,Georgia,serif;margin:0;text-align:center}
+.lvl{text-align:center;color:var(--mute);font-size:13px;margin-top:-8px}
+.stats{display:grid;gap:4px;margin:0}
+.stats div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #ffffff10;padding:3px 0}
+.stats dt{color:var(--mute)}
+.stats dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.stats .big dd{color:var(--equip);font-size:20px}
+.tot{color:var(--mute);font-weight:500;font-size:13px}
+.basel{color:var(--mute);font-size:12px;padding-top:4px}
+.setline{font-size:14px;color:var(--gold)}
+.setline span{display:block;color:var(--mute)}
+.route{margin:0;padding-left:20px;font-size:14px;color:var(--mute)}
+.route b{color:var(--ink);font-weight:600}
+.sum{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:14px 16px;margin:0 0 16px;display:grid;gap:10px}
+.srow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:start}
+.srow h4{margin:6px 0 0;font:700 15px/1.2 Cinzel,Georgia,serif}
+.schips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.chip{display:grid;gap:2px;text-align:left;background:#0b1418;border:1px solid var(--edge);border-radius:8px;padding:8px 10px;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+.chip:hover,.chip:focus-visible{border-color:var(--rare);outline:none}
+.chip b{color:var(--q);font-weight:600}
+.chip .g{color:var(--equip);font-weight:600;white-space:nowrap}
+.chip .r{color:var(--mute);font-size:13px}
+.locn{font-weight:600}
+.locn+div{color:var(--mute);font-size:14px}
+.snote{margin:0;color:var(--mute);font-size:13px}
+@media(max-width:600px){.srow{grid-template-columns:1fr;gap:6px}.srow h4{margin:0}}
+.simgrid{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:20px;align-items:start}
+.simin{display:grid;gap:12px}
+.simin fieldset{border:1px solid var(--edge);border-radius:10px;padding:10px 14px 12px;margin:0;background:var(--panel);display:grid;gap:8px}
+.simin legend{font:700 15px/1.2 Cinzel,Georgia,serif;padding:0 6px}
+.simin label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.simin input{width:96px;min-height:40px;font:16px Inter,system-ui,sans-serif;background:#0b1418;color:var(--ink);border:1px solid var(--edge);border-radius:6px;padding:4px 8px;text-align:right}
+.simin input:focus-visible{outline:2px solid var(--rare);outline-offset:1px}
+.sphead,.sprow{display:grid;grid-template-columns:56px repeat(4,minmax(0,1fr));gap:6px;align-items:center}
+.sphead span{font-size:12px;color:var(--mute);text-align:right}
+.sprow span{font-size:14px;font-weight:600}
+.sprow input{width:100%;padding:4px 6px}
+.presets{font-size:13px;margin-top:6px;color:var(--muted,#aaa)}
+.linkbtn{background:none;border:0;color:var(--rare);font:inherit;font-size:13px;cursor:pointer;padding:0;text-decoration:underline}
+.simsum{margin:0 0 10px;font-size:15px}
+.simt td,.simt th{text-align:right;white-space:nowrap}
+.simt td:first-child,.simt th:first-child{text-align:left;white-space:normal}
+.simt .ok{color:var(--equip);font-weight:600}
+.simt .bad{color:#ff7a6b;font-weight:600}
+.simt .hl td{font-weight:600}
+.wts{margin-top:14px}
+.wts h3{font:700 16px/1.2 Cinzel,Georgia,serif;margin:0 0 8px}
+.wts h3 .mu{font:400 13px Inter,system-ui,sans-serif}
+.wrow{display:flex;flex-wrap:wrap;gap:8px}
+.wchip{background:#0b1418;border:1px solid var(--edge);border-radius:8px;padding:6px 10px;font-size:14px}
+.wchip b{color:var(--equip);font-variant-numeric:tabular-nums}
+@media(max-width:820px){.simgrid{grid-template-columns:1fr}}
+.plans{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.pbtn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--edge);background:var(--panel);color:var(--mute);font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.pbtn[aria-pressed=true]{background:var(--rare);border-color:var(--rare);color:#06121f}
+.pbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.st{font-weight:600}.st-U{color:var(--equip)}.st-O{color:var(--gold)}.st-W{color:var(--mute)}
+.weap{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin-top:16px;padding-top:14px;border-top:1px solid var(--edge)}
+.weap .slot{width:auto;max-width:300px}
+.tip{position:fixed;z-index:20;width:min(340px,calc(100vw - 24px));max-height:min(80vh,640px);overflow:auto;background:var(--tip);border:1px solid var(--tipedge);border-radius:6px;padding:12px 14px;font-size:14px;line-height:1.4;box-shadow:0 10px 30px #000c;display:none}
+.tip.show{display:block}
+.tip .t{font-size:16px;font-weight:600}
+.tip .row{display:flex;justify-content:space-between;gap:10px}
+.tip .eq{color:var(--equip)}
+.tip .gold{color:var(--gold)}
+.tip .mu{color:var(--mute)}
+.tip .src{margin-top:8px;padding-top:8px;border-top:1px solid #ffffff1a}
+.tip .alts{margin-top:10px;padding-top:8px;border-top:1px solid #ffffff1a}
+.tip .alt{margin-top:6px}
+.tip .x{display:none;float:right;background:none;border:1px solid var(--tipedge);color:var(--ink);border-radius:6px;min-width:44px;min-height:36px;font:inherit;cursor:pointer}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--edge)}
+.tbl td{padding:8px 10px;border-bottom:1px solid #ffffff12;vertical-align:top}
+.tbl tr.grp td{background:var(--panel);font:700 16px/1.2 Cinzel,Georgia,serif;color:var(--ink);padding-top:14px}
+.tbl tr.who td{color:var(--mute);font-size:13px;padding:10px 10px 2px;border:0}
+.tbl .it{background:none;border:0;padding:0;font:inherit;font-weight:600;cursor:pointer;color:var(--q);text-align:left}
+.tbl .it:hover,.tbl .it:focus-visible{text-decoration:underline;outline:none}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:99px;border:1px solid var(--edge);color:var(--mute);white-space:nowrap}
+.tag.b{border-color:var(--equip);color:var(--equip)}
+.nw{white-space:nowrap}
+.note{color:var(--mute);font-size:13px;margin-top:14px}
+.scroll{overflow-x:auto}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mid{grid-column:1/-1;order:3}.sl{display:none}}
+@media(max-width:600px){.tip{left:12px!important;right:12px;top:auto!important;bottom:12px;width:auto;max-height:62vh}.tip .x{display:block}.ico{width:42px;height:42px}.nm{font-size:13px}.tbl{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:6px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 8px}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}.stack tr.grp td::before,.stack tr.who td::before{content:none}}
+@media(prefers-reduced-motion:no-preference){.tip.show{animation:fade .12s ease-out}@keyframes fade{from{opacity:0;transform:translateY(3px)}}}
+</style>
+</head>
+<body data-root=".." data-char="haller" data-kind="gear">
+<script src="../assets/nav.js"></script>
+<main class="band"><div class="wrap">
+<h1>Healer Priest Gear Plan</h1>
+<p class="sub">Four tabs: what the priest wears now; Next Gear, everything in range at level 31 (City of Dalaran, Gnomeregan, earlier dungeons, quests and the auction house); Level 34, which adds Razorfen Kraul; and Level 36, which adds three Scarlet Monastery wings and The Drowned City. Hover or tap a slot to see the planned item, its stats, where it drops and the backups.</p>
+<section class="sum" aria-label="Upgrade summary"><div class="srow"><h4>Priority upgrades</h4><div class="schips" id="PRI"></div></div><div class="srow"><h4>Best location</h4><div id="LOC"></div></div><p class="snote">Current gear compared with Next Gear. Gain uses the live weights from the pull simulator below. Gains are per slot, so the lost Rotmender’s set bonus (10 Int) isn’t counted here.</p></section>
+<div class="plans" role="group" aria-label="Choose a plan"><button class="pbtn" type="button" data-p="cur">Current gear</button><button class="pbtn" type="button" data-p="lvl27">Next Gear</button><button class="pbtn" type="button" data-p="lvl34">Level 34</button><button class="pbtn" type="button" data-p="lvl36">Level 36</button></div>
+<section class="doll" aria-label="Character panel">
+<div class="grid">
+<div class="col left" id="L"></div>
+<div class="mid">
+<h3 id="PL">Level 30 plan</h3>
+<div class="lvl" id="LV"></div>
+<dl class="stats" id="S"></dl>
+<div class="setline" id="SET"></div>
+<ol class="route" id="RT"></ol>
+</div>
+<div class="col right" id="R"></div>
+</div>
+<div class="weap" id="W"></div>
+</section>
+</div></main>
+
+<section class="band sim" style="padding-top:0" aria-labelledby="simh"><div class="wrap">
+<h2 id="simh">Dungeon run simulator</h2>
+<p class="sub">A whole dungeon run, calibrated on your City of Dalaran combat log (Dec 13). Each pull costs mana for the healing the group needs; you regenerate during pulls (Meditation) and between them; mana carries from pull to pull with no drinking, the way you played that run. Healing per mana, spell mix, regen and other mana use are all measured from the log. Gear changes scale your spells by their healing coefficients and change your mana pool and Spirit regen.</p>
+<div class="simgrid">
+<form class="simin" id="SIMF" autocomplete="off">
+<fieldset><legend>The run</legend>
+<label>Pulls in the run <input type="number" id="s_n" min="1" step="1" value="24"></label>
+<label>Pull length (s) <input type="number" id="s_T" min="5" step="1" value="52"></label>
+<label>Gap between pulls (s) <input type="number" id="s_G" min="0" step="1" value="39"></label>
+<label>Healing needed per second in combat <input type="number" id="s_X" min="0" step="1" value="69"></label>
+<label>Other mana per minute (dispels, DoTs, buffs) <input type="number" id="s_O" min="0" step="10" value="280"></label>
+<label>Mana drained by enemies (whole run) <input type="number" id="s_md" min="0" step="50" value="0"></label>
+<div class="presets">Presets: <button type="button" class="linkbtn" data-pre="log">Your Dalaran run (log)</button> · <button type="button" class="linkbtn" data-pre="fast">Faster chain (17 s gaps)</button> · <button type="button" class="linkbtn" data-pre="hard">Harder run (+50% healing)</button> · <button type="button" class="linkbtn" data-pre="boss">One boss (50 s)</button></div>
+</fieldset>
+<fieldset><legend>Party buffs (from the log)</legend>
+<label>Blessing of Wisdom (mp5) <input type="number" id="s_bow" min="0" step="1" value="18"></label>
+<label>Extra mana from buffs <input type="number" id="s_bm" min="0" step="10" value="400"></label>
+<label>Extra Spirit from buffs <input type="number" id="s_bs" min="0" step="1" value="19"></label>
+</fieldset>
+<fieldset><legend>Talents (points)</legend>
+<label>Meditation (regen while casting) <input type="number" id="t_med" min="0" max="3" step="1" value="3"></label>
+<label>Mental Strength (+Int %) <input type="number" id="t_ms" min="0" max="5" step="1" value="5"></label>
+</fieldset>
+<fieldset class="spells"><legend>Spells (measured in your log)</legend>
+<div class="sphead"><span></span><span>Healed per cast</span><span>Mana</span><span>Overheal %</span><span>Share of healing mana %</span></div>
+<div class="sprow"><span>Power Word: Shield</span><input type="number" id="p_e" value="357" aria-label="Shield absorbed per cast"><input type="number" id="p_c" value="210" aria-label="Shield mana"><input type="number" id="p_o" value="0" aria-label="Shield overheal"><input type="number" id="p_s" value="47" aria-label="Shield share"></div>
+<div class="sprow"><span>Renew</span><input type="number" id="r_e" value="534" aria-label="Renew healing per cast"><input type="number" id="r_c" value="170" aria-label="Renew mana"><input type="number" id="r_o" value="41" aria-label="Renew overheal"><input type="number" id="r_s" value="33" aria-label="Renew share"></div>
+<div class="sprow"><span>Heal</span><input type="number" id="h_e" value="811" aria-label="Heal healing per cast"><input type="number" id="h_c" value="255" aria-label="Heal mana"><input type="number" id="h_o" value="5" aria-label="Heal overheal"><input type="number" id="h_s" value="14" aria-label="Heal share"></div>
+<div class="sprow"><span>Lesser Heal</span><input type="number" id="l_e" value="316" aria-label="Lesser Heal healing per cast"><input type="number" id="l_c" value="75" aria-label="Lesser Heal mana"><input type="number" id="l_o" value="0" aria-label="Lesser Heal overheal"><input type="number" id="l_s" value="6" aria-label="Lesser Heal share"></div>
+<p class="snote">Healed per cast is before overheal, measured at your log gear (+122 healing). Other gear scales it by Classic-style coefficients: Shield 0.12, Renew 1.18 (with your Renew talents), Heal 0.86, Lesser Heal 0.43. In the log, 43% of combat time was outside the 5-second rule; that share shrinks as the healing needed goes up. Between pulls it was 81%. <button type="button" class="linkbtn" id="SIMR">Reset to your log</button></p>
+</fieldset>
+</form>
+<div class="simout">
+<p class="simsum" id="SIMS"></p>
+<div class="scroll"><table class="tbl simt" id="SIMT"></table></div>
+<div class="wts"><h3>Live stat weights <span class="mu">(healing-equivalent points per +1, from this run)</span></h3><div id="SIMW" class="wrow"></div>
+<p class="snote">Each weight is how much one more point raises the healing per second your current gear can sustain across the run, compared with one more point of healing. Stamina is a fixed 0.25 for survival; the run doesn't model you taking damage. These weights drive Priority upgrades above.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Where it all comes from</h2>
+<div class="scroll">
+<table class="tbl stack" id="T"><thead><tr><th>Item</th><th>Slot</th><th>Current</th><th>Next Gear</th><th>Level 34</th><th>Level 36</th><th>Drop rate</th></tr></thead><tbody></tbody></table>
+</div>
+<p class="note">Stats and drop rates come from WoW Forever community databases (November 2026). Rates are approximate and vary between sources; check the tooltip in-game before you roll.</p>
+</div></section>
+
+<div class="tip" id="TIP" role="tooltip"></div>
+
+<script>
+{
+const Q={rare:'var(--rare)',unc:'var(--unc)'};
+const I={
+hstaff:{loc:'Excavation Site: Wetlands',n:"Healer's Staff",q:'rare',bind:'BoP',slot:'Two-Hand',type:'Staff',sta:12,mp5:5,heal:67,dmg:22,req:24,src:{k:'quest',w:'Alliance quests',who:'Prehistoric Prism',note:'Loot the Titan Relic from Relic Guardian (Excavation Site), then hand it to High Explorer Magellas in the Hall of Explorers, Ironforge.'}},
+tendon:{n:'Tendonscraper Dagger',q:'rare',bind:'BoP',slot:'Main Hand',type:'Dagger',wd:'16–30 Damage',sp:'1.60',sta:5,hp5:8,both:36,req:28,src:{k:'boss',w:'City of Dalaran',who:'Lyn the Ignored',rate:'~19%',note:'Hidden boss: summoning him needs the Tome of Dalaran.'},use:'Pair with Ponderous Orb for about 47 healing.'},
+spine:{n:'Spine of the Devourer',q:'rare',bind:'BoP',slot:'Two-Hand',type:'Staff',wd:'59–90 Damage',sp:'3.60',sta:14,pen:3,both:36,req:28,src:{k:'boss',w:'City of Dalaran',who:'Mana Devourer',rate:'~25–33%'}},
+orb:{n:'Ponderous Orb',q:'rare',bind:'BoP',slot:'Held In Off-hand',type:'',int:2,spi:8,heal:11,dmg:4,req:30,src:{k:'boss',w:'City of Dalaran',who:'Shade of the Archmage',rate:'~22–26%'},use:'Only with a one-handed weapon.'},
+gaze:{n:"Raptor's Gaze",q:'rare',bind:'BoP',slot:'Held In Off-hand',type:'',sta:4,int:4,both:8,req:26,src:{k:'boss',w:'Excavation Site: Wetlands',who:'Shadetooth'},use:'Only with a one-handed weapon.'},
+wand:{n:'Wand of Mana Concentration',q:'rare',bind:'BoP',slot:'Ranged',type:'Wand',wd:'37–69 Arcane Damage',sp:'1.70',dps:'31.2',int:4,mp5:2,req:27,src:{k:'boss',w:'City of Dalaran',who:'Arcanic Enigma',rate:'~30–33%'}},
+robes:{n:"Violet Sorcerer's Robes",q:'rare',bind:'BoP',slot:'Chest',type:'Cloth',ar:49,int:15,both:9,x:['5% chance when hit to lower your threat for 10 sec.'],set:1,req:27,src:{k:'boss',w:'City of Dalaran',who:'Arcanic Enigma',rate:'~22–39%'}},
+mantle:{n:"Violet Sorcerer's Mantle",q:'rare',bind:'BoP',slot:'Shoulder',type:'Cloth',ar:38,int:9,pen:4,set:1,req:30,src:{k:'boss',w:'City of Dalaran',who:'Shade of the Archmage',rate:'~30–44%'}},
+legs:{n:"Violet Sorcerer's Leggings",q:'rare',bind:'BoE',slot:'Legs',type:'Cloth',int:13,set:1,req:29,src:{k:'trash',w:'City of Dalaran',who:'Trash (any mob, bind on equip)',rate:'~1%',note:'Mana Echoes, Arcane Elementals and Kirin Tor Necromancers. Check the auction house.'}},
+wraps:{n:"Violet Sorcerer's Wraps",q:'rare',bind:'BoE',slot:'Hands',type:'Cloth',ar:31,int:9,set:1,req:28,src:{k:'trash',w:'City of Dalaran',who:'Trash (any mob, bind on equip)',rate:'~1%',note:'Check the auction house.'}},
+sandals:{n:"Violet Sorcerer's Sandals",q:'rare',bind:'BoE',slot:'Feet',type:'Cloth',ar:34,sta:7,int:11,set:1,req:28,src:{k:'trash',w:'City of Dalaran',who:'Trash (any mob, bind on equip)',rate:'~1%',note:'Check the auction house.'}},
+grips:{n:'Ephemeral Grips',q:'rare',bind:'BoP',slot:'Hands',type:'Cloth',ar:31,sta:7,int:7,x:['+9 Shadow and Arcane spell damage (no healing).'],req:27,src:{k:'boss',w:'City of Dalaran',who:'Arcane Anomaly',rate:'~37–44%'}},
+rope:{n:'Blightleaf Rope',q:'rare',bind:'BoP',slot:'Waist',type:'Cloth',ar:28,int:10,hp5:5,both:7,req:29,src:{k:'boss',w:'City of Dalaran',who:'Fel Ancient',rate:'~33–50%'}},
+daewyn:{loc:'Excavation Site: Wetlands',n:"Daewyn's Girdle",bind:'BoP',slot:'Waist',type:'Cloth',ar:25,spi:6,both:7,req:24,src:{k:'quest',w:'Alliance quests',who:'Songblade Search → Fallen in the Fen',note:'Dorin Songblade, Lakeshire (Redridge). His brother lies in a hut past Shadetooth.'}},
+sash:{loc:'City of Dalaran',n:'Violet Sash',q:'unc',bind:'BoP',slot:'Waist',type:'Cloth',ar:27,int:9,both:6,req:24,src:{k:'quest',w:'Alliance quests',who:'Power Overwhelming',note:'High Sorcerer Andromath, Mage Quarter, Stormwind.'}},
+cloak:{loc:'City of Dalaran',n:"Vine Pruner's Cloak",q:'unc',bind:'BoP',slot:'Back',type:'Cloth',ar:24,sta:6,both:5,x:['+5 spell damage against Elementals.'],req:24,src:{k:'quest',w:'Alliance quests',who:'A Green Sample',note:'Shylamiir, Stormwind Park. Bring a Fel Infused Blossom from the Fel Ancient garden.'}},
+redwool:{n:'Red Wool Cloak',bind:'BoP',slot:'Back',type:'Cloth',ar:24,mp5:3,heal:9,dmg:3,req:26,src:{k:'boss',w:'The Stockade',who:'Bazil Thredd',rate:'~0.7% (early data)',note:'Owned.'}},
+dhband:{n:'Dark Horde Band',bind:'BoP',slot:'Finger',type:'',sta:6,both:6,req:21,src:{k:'boss',w:'The Stockade',who:'Targorr the Dread',note:'One source lists Bazil Thredd instead.'}},
+grave:{n:'Graveweave Bindings',q:'rare',bind:'BoP',slot:'Wrist',type:'Cloth',ar:21,str:6,mp5:2,both:5,req:26,src:{k:'boss',w:'City of Dalaran',who:'Atrexis the Grave Knight',rate:'~10–35%'}},
+glint:{n:'Glinteye Slippers',q:'rare',bind:'BoP',slot:'Feet',type:'Cloth',ar:33,sta:9,spi:6,both:7,req:26,src:{k:'boss',w:'Excavation Site: Wetlands',who:'Saltspine'}},
+seal:{n:"Runemender's Seal",q:'rare',bind:'BoP',uniq:1,slot:'Finger',type:'',int:6,spi:6,heal:9,dmg:3,req:27,src:{k:'boss',w:'City of Dalaran',who:'Arcane Anomaly',rate:'~30–33%'}},
+rpr:{n:'Ring of Power Regulation',q:'rare',bind:'BoP',slot:'Finger',type:'',mp5:3,both:6,req:28,src:{k:'boss',w:'Excavation Site: Wetlands',who:'Relic Guardian'}},
+curl:{loc:'Excavation Site: Wetlands',n:'Curl of Life',bind:'BoP',slot:'Finger',type:'',sta:5,both:5,req:24,src:{k:'quest',w:'Alliance quests',who:'Horrors in the Highland',note:"The Greenwarden, Wetlands, after his “Tramping Paws” chain."}},
+pend:{n:"Archmagister's Faceted Pendant",q:'rare',bind:'BoP',uniq:1,slot:'Neck',type:'',int:6,x:['+12 Attack Power (no use to you).','Use: +10% XP from Undead kills for 5 min (6 hr cooldown).'],req:30,src:{k:'boss',w:'City of Dalaran',who:'Shade of the Archmage',rate:'~33–38%'}},
+satchel:{loc:'Excavation Site: Wetlands',n:'Satchel of Potions',bind:'BoP',slot:'Trinket',type:'',x:['Use: A random potion effect (10 min cooldown).'],req:24,src:{k:'quest',w:'Alliance quests',who:'Lost in the Thicket Things → Heartwoven',note:'Caitlin Grassman, Menethil Harbor.'}}
+};
+Object.assign(I,{
+arobes:{n:'Robes of Arugal',q:'rare',bind:'BoP',slot:'Chest',type:'Cloth',ar:46,sta:5,spi:6,heal:18,dmg:6,x:['+8 Shadow Resistance.'],req:23,src:{k:'boss',w:'Shadowfang Keep',who:'Archmage Arugal'}},
+abelt:{n:'Belt of Arugal',q:'rare',bind:'BoP',slot:'Waist',type:'Cloth',ar:26,int:3,spi:5,both:9,x:['+2 Agility.'],req:23,src:{k:'boss',w:'Shadowfang Keep',who:'Archmage Arugal'}},
+odo:{n:"Odo's Ley Staff",q:'rare',bind:'BoP',slot:'Two-Hand',type:'Staff',sta:5,spi:12,heal:52,dmg:17,req:21,src:{k:'boss',w:'Shadowfang Keep',who:'Odo the Blindwatcher'}},
+apron:{n:'Bloody Apron',q:'rare',bind:'BoP',slot:'Chest',type:'Cloth',ar:42,sta:10,heal:13,dmg:4,req:19,src:{k:'boss',w:'Shadowfang Keep',who:'Razorclaw the Butcher'}},
+feline:{n:'Feline Mantle',q:'rare',bind:'BoP',slot:'Shoulder',type:'Cloth',ar:34,int:8,both:4,x:['+2 Agility.','Reduces falling damage.'],req:23,src:{k:'boss',w:'Shadowfang Keep',who:'Wolf Master Nandos'}},
+collar:{n:'Sorcerer Collar',q:'rare',bind:'BoP',slot:'Neck',type:'',int:2,spi:2,x:['Silence effects are 4% less likely to hit you.'],req:17,src:{k:'boss',w:'Shadowfang Keep',who:'Rethilgore'}},
+blind:{n:"Blindwatcher's Sight",q:'rare',bind:'BoP',slot:'Head',type:'Cloth',ar:35,x:['Disorient effects are 7% less likely to hit you.'],req:21,src:{k:'boss',w:'Shadowfang Keep',who:'Odo the Blindwatcher'},use:'Armor only: a placeholder until a real caster helm turns up.'},
+worgen:{n:'Worgenbane Talisman',q:'rare',bind:'BoP',slot:'Trinket',type:'',mp5:2,x:['Use: Stun a Worgen for 4 sec (5 min cooldown).'],req:21,src:{k:'boss',w:'Shadowfang Keep',who:'Commander Springvale'}}
+});
+Object.assign(I,{
+dsshoulder:{n:'Double-Stitched Woolen Shoulders',q:'unc',bind:'BoE',slot:'Shoulder',type:'Cloth',ar:27,sta:4,both:4,req:17,src:{k:'craft',w:'Crafted (Tailoring)',who:'Tailoring (110)'}},
+prelacy:{n:'Prelacy Cape',q:'unc',bind:'BoP',slot:'Back',type:'',ar:22,spi:3,heal:7,dmg:2,src:{k:'other',w:'Other',who:'Source not checked'}},
+rgarb:{n:"Rotmender's Garb",q:'rare',bind:'BoE',slot:'Chest',type:'Cloth',ar:41,int:10,heal:11,dmg:4,set:'rot',req:18,src:{k:'trash',w:'Ruins of Lordaeron',who:'Trash (bind on equip)'}},
+rgloves:{n:"Rotmender's Gloves",q:'rare',bind:'BoE',slot:'Hands',type:'Cloth',ar:25,int:3,spi:8,set:'rot',req:17,src:{k:'trash',w:'Ruins of Lordaeron',who:'Trash (bind on equip)'}},
+rsash:{n:"Rotmender's Sash",q:'rare',bind:'BoE',slot:'Waist',type:'Cloth',ar:22,sta:6,int:6,set:'rot',req:17,src:{k:'trash',w:'Ruins of Lordaeron',who:'Trash (bind on equip)'}},
+sanders:{n:"Captain Sanders' Shirt",q:'unc',bind:'BoP',slot:'Shirt',type:'',x:['Cosmetic.'],src:{k:'quest',w:'Alliance quests',who:"Captain Sanders' Hidden Treasure",note:'Westfall chain started by a rare treasure map drop.'}},
+bridge:{n:'Bridgebreaker Bindings',q:'rare',bind:'BoP',slot:'Wrist',type:'Cloth',ar:20,heal:9,dmg:3,x:['+7 Fire Resistance.'],req:24,src:{k:'boss',w:'The Stockade',who:'Kam Deepfury'}},
+hwpants:{n:'Heavy Woolen Pants',q:'unc',bind:'BoE',slot:'Legs',type:'Cloth',ar:31,spi:6,both:3,req:17,src:{k:'craft',w:'Crafted (Tailoring)',who:'Tailoring (110)'}},
+incin:{n:"Incinerator's Boots",q:'unc',bind:'BoP',slot:'Feet',type:'Cloth',ar:29,sta:3,int:6,src:{k:'quest',w:'Alliance quests',who:"WANTED: Incinerator Gar'im",note:'Elite wanted poster in Redridge Mountains.'}},
+ironwill:{n:'Ring of Iron Will',q:'unc',bind:'BoP',slot:'Finger',type:'',sta:4,spi:2,src:{k:'quest',w:'Alliance quests',who:'Howling in the Hills',note:'Verner Osgood, Lakeshire (Redridge), after A Baying of Gnolls.'}},
+sustain:{n:'Sustaining Ring',q:'unc',bind:'BoP',slot:'Finger',type:'',sta:4,hp5:4,src:{k:'quest',w:'Alliance quests',who:'Knowledge in the Deeps',note:'Blackfathom Deeps quest from Ironforge.'}},
+gravestone:{n:'Gravestone Scepter',q:'rare',bind:'BoP',slot:'Ranged',type:'Wand',wd:'30–57 Shadow Damage',sp:'1.50',dps:'29.0',spi:3,x:['Equip: Increases damage done by Shadow spells and effects by up to 6.'],src:{k:'quest',w:'Alliance quests',who:'Blackfathom Deeps dungeon quest',note:'Rare reward from a Blackfathom Deeps dungeon quest.'}},
+elders:{n:"Elder's Gloves",q:'unc',bind:'BoE',slot:'Hands',type:'Cloth',ar:28,sta:7,spi:4,heal:6,dmg:2,req:27,src:{k:'other',w:'World drop',who:'Level 29–35 mobs: Desolace, Stranglethorn, Arathi',rate:'AH ~15–26s',note:'Bind on equip: easiest to buy on the auction house.'}},
+sagephys:{n:"Sage's Circlet of the Physician",q:'unc',bind:'BoE',slot:'Head',type:'Cloth',sta:9,int:5,heal:8,dmg:3,req:26,src:{k:'other',w:'World drop',who:'Random-suffix world drop',rate:'AH ~50s',note:'Bind on equip. Check the suffix: only "of the Physician" has these stats.'}},
+sagepint:{n:"Sage's Pants of Intellect",q:'unc',bind:'BoE',slot:'Legs',type:'Cloth',int:12,req:27,src:{k:'other',w:'World drop',who:'Random-suffix world drop',rate:'AH ~22s',note:'Bind on equip. Check the suffix: "of Intellect". Stats entered from your AH tooltip.'}},
+sageheal:{n:"Sage's Pants of Healing",q:'unc',bind:'BoE',slot:'Legs',type:'Cloth',heal:26,dmg:9,req:27,src:{k:'other',w:'World drop',who:'Random-suffix world drop',rate:'AH ~3g',note:'Bind on equip. Stats entered from your AH tooltip.'}},
+azure:{n:'Azure Silk Pants',q:'unc',bind:'BoE',slot:'Legs',type:'Cloth',ar:36,int:6,req:23,src:{k:'craft',w:'Crafted (Tailoring)',who:'Tailoring (140)',rate:'AH ~13s',note:'Bind on equip.'}},
+silk:{n:'Silk Headband',q:'unc',bind:'BoE',slot:'Head',type:'Cloth',ar:36,sta:8,both:9,req:27,src:{k:'craft',w:'Crafted (Tailoring)',who:'Tailoring (135)',rate:'AH ~13s',note:'Bind on equip: plenty on the auction house.'}},
+westfall:{n:'Staff of Westfall',q:'rare',bind:'BoP',slot:'Two-Hand',type:'Staff',wd:'36–55 Damage',sp:'3.00',dps:'15.2',spi:6,int:5,heal:48,dmg:16,x:['+2% movement speed in Elwynn, Westfall, Redridge and the Deadmines.'],src:{k:'quest',w:'Alliance quests',who:'The Defias Brotherhood',note:'Final Deadmines quest, Westfall.'}}
+});
+const C={shirt:{l:'Shirt',none:'Cosmetic only.'},tabard:{l:'Tabard',none:'Cosmetic only.'}};
+Object.assign(I,{
+giga:{n:'Electromagnetic Gigaflux Reactivator',q:'rare',bind:'BoP',slot:'Head',type:'Cloth',ar:43,int:8,spi:9,both:8,x:['Use: Bolt of lightning at enemies in front of you for 189–209 Nature damage, then an electric barrier for 5 min (5 min cooldown).'],req:31,src:{k:'boss',w:'Gnomeregan',who:'Mekgineer Thermaplugg'}},
+oilrag:{n:'Spidertank Oilrag',q:'rare',bind:'BoP',slot:'Wrist',type:'Cloth',ar:22,mp5:3,both:9,req:29,src:{k:'boss',w:'Gnomeregan',who:'Electrocutioner 6000'}},
+lagnut:{n:'Electrocutioner Lagnut',q:'rare',bind:'BoP',slot:'Finger',type:'',sta:4,spi:7,heal:9,dmg:3,req:29,src:{k:'boss',w:'Gnomeregan',who:'Electrocutioner 6000'}},
+acidic:{n:'Acidic Walkers',q:'rare',bind:'BoP',slot:'Feet',type:'Cloth',ar:34,int:8,spi:4,both:5,x:['+5 Nature Resistance.'],req:27,src:{k:'boss',w:'Gnomeregan',who:'Viscous Fallout'}},
+royal:{n:'Royal Diplomatic Scepter',q:'rare',bind:'BoP',slot:'Main Hand',type:'Mace',sta:3,spi:7,heal:75,dmg:25,req:30,src:{k:'boss',w:'Gnomeregan',who:'Dark Iron Ambassador',note:'Rare spawn: not there every run.'},use:'Pair with Ponderous Orb.'},
+dsmantle:{n:'Death Speaker Mantle',q:'rare',bind:'BoP',slot:'Shoulder',type:'Cloth',ar:37,int:11,both:6,req:27,src:{k:'boss',w:'Razorfen Kraul',who:'Death Speaker Jargba'}},
+dsrobes:{n:'Death Speaker Robes',q:'rare',bind:'BoP',slot:'Chest',type:'Cloth',ar:48,sta:4,int:11,heal:20,dmg:7,req:26,src:{k:'boss',w:'Razorfen Kraul',who:'Death Speaker Jargba'}},
+dsscep:{n:'Death Speaker Scepter',q:'rare',bind:'BoP',slot:'Main Hand',type:'Mace',hp5:12,heal:68,x:['+28 Shadow spell damage.'],req:28,src:{k:'boss',w:'Razorfen Kraul',who:'Death Speaker Jargba'},use:'Pair with Ponderous Orb.'},
+batwing:{n:'Batwing Mantle',q:'rare',bind:'BoP',slot:'Shoulder',type:'Cloth',ar:38,int:11,both:6,x:['+3 Agility.'],req:29,src:{k:'boss',w:'Razorfen Kraul',who:'Blind Hunter',note:'Rare spawn.'}},
+thorn:{n:'Thornweaver Drape',q:'rare',bind:'BoP',slot:'Back',type:'Cloth',ar:24,spi:6,both:7,req:25,src:{k:'boss',w:'Razorfen Kraul',who:'Roogug'}},
+roogug:{n:"Roogug's Severed Head",q:'rare',bind:'BoP',slot:'Trinket',type:'',spi:6,x:['Use: Silence and horrify Swine within 15 yards for 5 sec (5 min cooldown).'],req:25,src:{k:'boss',w:'Razorfen Kraul',who:'Roogug'}},
+snake:{loc:'Razorfen Kraul',n:'Snake Hoop',q:'unc',bind:'BoP',slot:'Finger',type:'',int:5,both:6,req:22,src:{k:'quest',w:'Alliance quests',who:'Willix the Importer',note:'Escort Willix out of Razorfen Kraul (he is inside the dungeon). Either faction.'}},
+beryl:{loc:'Razorfen Kraul',n:'Berylline Pads',q:'unc',bind:'BoP',slot:'Shoulder',type:'Cloth',ar:39,sta:5,int:10,both:7,req:29,src:{k:'quest',w:'Alliance quests',who:'The Crone of the Kraul',note:'Falfindel Waywarder, Thalanaar (Feralas). Kill Charlga Razorflank and bring back her medallion.'}}
+});
+Object.assign(I,{
+pcloak:{n:'Priestess Cloak',q:'rare',bind:'BoP',slot:'Back',type:'Cloth',ar:29,int:9,mp5:4,heal:11,dmg:4,req:35,src:{k:'boss',w:'The Drowned City',who:"Var'Taka"}},
+briny:{n:'Briny Sash',q:'rare',bind:'BoP',slot:'Waist',type:'Cloth',ar:63,int:9,heal:26,dmg:9,req:35,src:{k:'boss',w:'The Drowned City',who:'Captain Dreadrise'}},
+blood:{n:'Bloodspine Staff',q:'rare',bind:'BoP',slot:'Two-Hand',type:'Staff',sta:12,int:11,spi:12,both:46,req:36,src:{k:'boss',w:'The Drowned City',who:'Deathless Marrow'}},
+rdrown:{n:'Robe of the Drowned',q:'rare',bind:'BoP',slot:'Chest',type:'Cloth',ar:58,sta:15,int:11,mp5:4,req:35,src:{k:'boss',w:'The Drowned City',who:'Primeval Elemental'}},
+lwalk:{n:'Library Walkers',q:'rare',bind:'BoP',slot:'Feet',type:'Cloth',ar:35,int:9,heal:13,dmg:5,req:34,src:{k:'boss',w:'Scarlet Monastery: Library',who:'Arcanist Doan'}},
+hypno:{n:'Hypnotic Blade',q:'rare',bind:'BoP',slot:'Main Hand',type:'Dagger',int:8,spi:3,both:44,req:34,src:{k:'boss',w:'Scarlet Monastery: Library',who:'Arcanist Doan'},use:'Pair with Ponderous Orb.'},
+bmantle:{n:'Bloodmage Mantle',q:'rare',bind:'BoP',slot:'Shoulder',type:'Cloth',ar:38,int:9,hp5:9,both:9,req:30,src:{k:'boss',w:'Scarlet Monastery: Graveyard',who:'Bloodmage Thalnos'}},
+shroud:{n:'Embalmed Shroud',q:'rare',bind:'BoP',slot:'Head',type:'Cloth',ar:42,sta:7,spi:12,heal:24,dmg:8,req:30,src:{k:'boss',w:'Scarlet Monastery: Graveyard',who:'Fallen Champion',note:'Rare spawn.'}}
+});
+Object.assign(I,{
+csp:{n:'Crimson Silk Pantaloons',q:'unc',bind:'BoE',slot:'Legs',type:'Cloth',int:13,both:8,req:34,src:{k:'craft',w:'Crafted (Tailoring)',who:'Tailoring (160)',rate:'AH',note:'Bind on equip, trainer recipe: should be easy to find on the auction house.'}},
+gss:{n:'Green Silken Shoulders',q:'unc',bind:'BoE',slot:'Shoulder',type:'Cloth',ar:36,int:11,both:8,req:31,src:{k:'craft',w:'Crafted (Tailoring)',who:'Tailoring (155)',rate:'AH',note:'Bind on equip.'}},
+ghw:{n:'Gilded Handwraps',q:'rare',bind:'BoE',slot:'Hands',type:'Cloth',ar:36,sta:9,int:7,heal:22,dmg:8,req:35,src:{k:'craft',w:'Crafted (Tailoring)',who:'Tailoring (165)',rate:'AH',note:'New WoW Forever recipe. Bind on equip: buy it or ask a tailor.'}},
+gslip:{n:'Gilded Slippers',q:'rare',bind:'BoP',slot:'Feet',type:'Cloth',ar:35,sta:6,int:7,spi:4,heal:20,dmg:7,req:30,src:{k:'craft',w:'Crafted (Tailoring)',who:'Tailoring (165)',note:'Bind on pickup: only if you are a tailor yourself.'}},
+beacon:{n:'Beacon of Hope',q:'rare',bind:'BoE',slot:'Held In Off-hand',type:'',spi:4,heal:22,dmg:8,req:33,src:{k:'other',w:'World drop',who:'Random world drop (bind on equip)',rate:'AH',note:'Rare world drop: check the auction house.'},use:'Only with a one-handed weapon.'},
+dfb:{n:'Deep Flora Bindings',q:'rare',bind:'BoE',slot:'Wrist',type:'Cloth',ar:25,sta:4,heal:20,dmg:7,req:34,src:{k:'trash',w:'The Drowned City',who:'Trash (bind on equip)',note:'Check the auction house.'}},
+toe:{n:"Sea Giant's Toe Ring",q:'unc',bind:'BoP',slot:'Finger',type:'',heal:18,dmg:6,req:30,src:{k:'other',w:'Vendors and reputation',who:'Gezzy Gunkgear, Booty Bay',rate:'Booty Bay Friendly',note:'Vendor item: needs Friendly with Booty Bay.'}},
+care:{n:"Caretaker's Cape",q:'rare',bind:'BoP',uniq:1,slot:'Back',type:'',ar:25,sta:6,spi:4,heal:13,dmg:4,req:28,src:{k:'other',w:'Vendors and reputation',who:'Illiyana Moonblaze, Ashenvale',rate:'Silverwing Sentinels Honored',note:'Warsong Gulch reputation vendor.'}}
+});
+Object.assign(I,{
+hiero:{n:'Ivycloth Mantle of the Hierophant',q:'unc',bind:'BoE',slot:'Shoulder',type:'Cloth',ar:30,sta:5,spi:3,heal:5,dmg:2,req:22,src:{k:'other',w:'World drop',who:'Random-suffix world drop',note:'Random-suffix world drop: stats taken from your in-game tooltip.'}}
+});
+Object.assign(I,{
+fds:{n:"Fallen Dragon's Scepter",q:'rare',bind:'BoP',slot:'Two-Hand',type:'Staff',wd:'54–81 Damage',sp:'3.40',dps:'19.9',int:11,spi:13,both:36,src:{k:'quest',w:'Alliance quests',who:'Stopping the Cycle',note:'Wetlands.'}}
+});
+Object.assign(I,{
+cryst:{n:'Crystal Starfire Medallion',q:'unc',bind:'BoE',slot:'Neck',type:'',sta:4,int:4,spi:3,req:26,src:{k:'other',w:'World drop',who:'Random world drop (bind on equip)',rate:'AH',note:'Bind on equip: check the auction house.'}},
+basowl:{n:'Basalt Necklace of the Owl',q:'unc',bind:'BoE',slot:'Neck',type:'',int:4,spi:4,req:27,src:{k:'other',w:'World drop',who:'Random-suffix world drop',rate:'AH',note:'Stats estimated (+4 Int, +4 Spirit): check the tooltip before buying.'}}
+});
+Object.assign(I,{
+sagepro:{n:"Sage's Circlet of the Prophet",q:'unc',bind:'BoE',slot:'Head',type:'Cloth',ar:36,int:9,spi:5,heal:8,dmg:3,req:26,src:{k:'other',w:'World drop',who:'Random-suffix world drop',rate:'AH',note:'Owned: bought on the auction house for 2g.'}}
+});
+Object.assign(I,{
+thalpro:{n:'Thallium Choker of the Prophet',q:'unc',bind:'BoE',slot:'Neck',type:'',int:6,spi:3,heal:6,dmg:2,req:31,src:{k:'other',w:'World drop',who:'Random-suffix world drop',rate:'AH (~2.25g)',note:'Stats from your auction house listing.'}},
+greenint:{n:'Greenstone Talisman of Intellect',q:'unc',bind:'BoE',slot:'Neck',type:'',int:8,req:30,src:{k:'other',w:'World drop',who:'Random-suffix world drop',rate:'AH (~2.7g)',note:'Stats from your auction house listing.'}}
+});
+Object.assign(I,{
+eseal:{n:'Enriched Seal',q:'rare',bind:'BoP',uniq:1,slot:'Trinket',type:'',sta:7,mp5:3,req:33,src:{k:'other',w:'Vendors and reputation',who:'Bryanna Embreeze (Theramore Expeditionary Force)',rate:'Friendly',note:'Reputation vendor, needs Friendly with the Theramore Expeditionary Force. Restores 6 more mana per 5 s in forest and grassland zones (not counted here).'}}
+});
+Object.assign(I,{
+gamn:{n:'Silk Mantle of Gamn',q:'unc',bind:'BoP',slot:'Shoulder',type:'Cloth',ar:31,int:6,spi:4,req:22,src:{k:'quest',w:'Alliance quests',who:'Uncovering the Past',note:'Owned.'}}
+});
+Object.assign(I,{
+prosig:{n:"Prospector's Signet",q:'unc',bind:'BoP',slot:'Finger',type:'',sta:4,int:4,src:{k:'quest',w:'Alliance quests',who:'Quest reward',note:'Owned.'}}
+});
+Object.assign(I,{
+ecowl:{n:"Enchanter's Cowl",q:'unc',bind:'BoE',slot:'Head',type:'Cloth',ar:37,int:10,both:6,req:28,src:{k:'craft',w:'Crafted (Tailoring)',who:'Tailoring (165)',rate:'AH',note:'Bind on equip.'}},
+gsarm:{n:'Green Silk Armor',q:'unc',bind:'BoE',slot:'Chest',type:'Cloth',ar:45,int:13,both:9,req:28,src:{k:'craft',w:'Crafted (Tailoring)',who:'Tailoring (165)',rate:'AH',note:'Bind on equip.'}},
+csbelt:{n:'Crimson Silk Belt',q:'unc',bind:'BoE',slot:'Waist',type:'Cloth',ar:26,int:7,both:6,req:30,src:{k:'craft',w:'Crafted (Tailoring)',who:'Tailoring (175)',rate:'AH',note:'Bind on equip.'}},
+booten:{n:'Boots of the Enchanter',q:'unc',bind:'BoE',slot:'Feet',type:'Cloth',ar:32,spi:8,both:5,req:30,src:{k:'craft',w:'Crafted (Tailoring)',who:'Tailoring (175)',rate:'AH',note:'Bind on equip.'}},
+esslip:{n:'Earthen Silk Slippers',q:'unc',bind:'BoE',slot:'Feet',type:'Cloth',ar:33,spi:7,heal:17,dmg:6,req:31,src:{k:'craft',w:'Crafted (Tailoring)',who:'Tailoring (175)',rate:'AH',note:'Bind on equip.'}},
+strleg:{n:'Stromgarde Librarian Leggings',q:'unc',bind:'BoP',slot:'Legs',type:'Cloth',ar:43,sta:6,int:9,both:9,src:{k:'quest',w:'Alliance quests',who:'Stromgarde Badges',note:'Arathi Highlands.'}},
+ladimore:{n:'Ladimore Heirloom Ring',q:'unc',bind:'BoP',slot:'Finger',type:'',int:6,both:5,src:{k:'quest',w:'Alliance quests',who:"A Daughter's Love",note:'Duskwood.'}},
+thmedal:{n:'Thermaplugg Medal of Honor',q:'rare',bind:'BoP',slot:'Neck',type:'',sta:6,spi:6,req:29,src:{k:'boss',w:'Gnomeregan',who:'Crowd Pummeler 9-60'}},
+kaleido:{n:'Kaleidoscope Chain',q:'unc',bind:'BoE',slot:'Neck',type:'',sta:4,int:4,spi:4,req:30,src:{k:'other',w:'World drop',who:'Random world drop (bind on equip)',rate:'AH'}},
+magmantle:{n:"Magician's Mantle",q:'unc',bind:'BoE',slot:'Shoulder',type:'Cloth',ar:32,int:9,both:5,req:20,src:{k:'other',w:'World drop',who:'Random world drop (bind on equip)',rate:'AH'}},
+resmantle:{n:'Resilient Mantle',q:'unc',bind:'BoE',slot:'Shoulder',type:'Cloth',ar:33,int:9,req:27,src:{k:'other',w:'World drop',who:'Random world drop (bind on equip)',rate:'AH'}},
+stonecl:{n:'Stonecloth Epaulets',q:'unc',bind:'BoE',slot:'Shoulder',type:'Cloth',ar:36,sta:4,int:9,req:31,src:{k:'other',w:'World drop',who:'Random world drop (bind on equip)',rate:'AH'}},
+nightsky:{n:'Nightsky Mantle',q:'unc',bind:'BoE',slot:'Shoulder',type:'Cloth',ar:35,int:8,spi:5,req:30,src:{k:'other',w:'World drop',who:'Random world drop (bind on equip)',rate:'AH'}},
+mhonor:{n:'Mantle of Honor',q:'unc',bind:'BoP',slot:'Shoulder',type:'Cloth',ar:35,int:7,spi:7,src:{k:'quest',w:'Alliance quests',who:'Bride of the Embalmer',note:'Duskwood (elite).'}},
+beguiler:{n:'Beguiler Robes',q:'rare',bind:'BoE',slot:'Chest',type:'Cloth',ar:50,int:12,spi:8,both:9,req:29,src:{k:'other',w:'World drop',who:'Random world drop (bind on equip)',rate:'AH',note:'Scarlet Monastery trash drop, bind on equip.'}},
+civinad:{n:'Civinad Robes',q:'rare',bind:'BoP',slot:'Chest',type:'Cloth',ar:54,sta:7,spi:12,heal:26,dmg:9,src:{k:'quest',w:'Alliance quests',who:'Rig Wars',note:'Gnomeregan quest.'}},
+repcape:{n:"Repairman's Cape",q:'unc',bind:'BoP',slot:'Back',type:'',ar:22,int:3,spi:5,heal:6,dmg:2,src:{k:'quest',w:'Alliance quests',who:'Data Rescue',note:'Gnomeregan quest.'}},
+hydrocane:{n:'Hydrocane',q:'rare',bind:'BoP',slot:'Two-Hand',type:'Staff',both:36,req:27,src:{k:'boss',w:'Gnomeregan',who:'Viscous Fallout'}}
+});
+const PLANS={
+cur:{label:'Current gear',lvl:'What the priest is wearing now',
+ route:'<li>Items gathered from quests, crafting, Ruins of Lordaeron and the Stockade.</li><li>Compare with the Level 27 plan to see what to chase next.</li>',
+ P:{
+ head:{l:'Head',b:'sagepro'},
+ neck:{l:'Neck',none:'Nothing equipped.'},
+ shoulder:{l:'Shoulder',b:'gss'},
+ back:{l:'Back',b:'redwool'},
+ chest:{l:'Chest',b:'rgarb'},
+ shirt:{l:'Shirt',b:'sanders'},
+ tabard:{l:'Tabard',none:'Nothing equipped.'},
+ wrist:{l:'Wrist',b:'bridge'},
+ hands:{l:'Hands',b:'rgloves'},
+ waist:{l:'Waist',b:'rsash'},
+ legs:{l:'Legs',b:'sagepint'},
+ feet:{l:'Feet',b:'glint'},
+ f1:{l:'Finger',b:'curl'},
+ f2:{l:'Finger',b:'rpr'},
+ t1:{l:'Trinket',b:'worgen'},
+ t2:{l:'Trinket',b:'satchel'},
+ main:{l:'Main Hand',b:'hstaff'},
+ off:{l:'Off Hand',none:"Healer's Staff is two-handed."},
+ ranged:{l:'Ranged',b:'gravestone'}}},
+lvl27:{label:'Next Gear',lvl:'Level 31, scored on your Dalaran run (chained pulls, no drinking)',
+ route:'<li><b>Gnomeregan</b>: Civinad Robes (quest Rig Wars), Spidertank Oilrag (Electrocutioner 6000), Electrocutioner Lagnut (Electrocutioner 6000), Thermaplugg Medal of Honor (Crowd Pummeler 9-60).</li><li><b>City of Dalaran</b>: Runemender’s Seal (Arcane Anomaly), Wand of Mana Concentration (Arcanic Enigma).</li><li><b>Quest</b>: Daewyn’s Girdle (Songblade Search → Fallen in the Fen, Redridge).</li><li><b>Auction house</b>: Earthen Silk Slippers (31), Sage’s Pants of Healing (~3g) or the cheap crafted Heavy Woolen Pants.</li><li><b>Keep</b>: Sage’s Circlet of the Prophet, Silk Mantle of Gamn, Red Wool Cloak, Rotmender’s Gloves, Healer’s Staff.</li><li>Held for later: Razorfen Kraul, Scarlet Monastery, The Drowned City.</li>',
+ P:{...C,
+ head:{l:'Head',b:'sagepro',a:['giga','ecowl'],why:'Owned. The Gnomeregan Gigaflux Reactivator is only about 1% better.'},
+ neck:{l:'Neck',b:'thmedal',a:['thalpro','kaleido','cryst'],why:'Crowd Pummeler 9-60 in Gnomeregan: +6 Spirit and +6 Stamina. Thallium Choker of the Prophet is within 0.5% on a run and better on a single boss.'},
+ shoulder:{l:'Shoulder',b:'gamn',a:['mhonor','nightsky','gss'],why:'Owned. Mantle of Honor (Duskwood elite quest) is about 1% better. Green Silken Shoulders no longer win once Spirit counts over a run.'},
+ back:{l:'Back',b:'redwool',a:['repcape','care'],why:'Owned. Still the best: 3 mp5 matters even more over a run.'},
+ chest:{l:'Chest',b:'civinad',a:['beguiler','robes','rgarb'],why:'Rig Wars quest (Gnomeregan): +12 Spirit and +26 healing. About 5% better than Violet Sorcerer’s Robes or Rotmender’s Garb across a run.'},
+ wrist:{l:'Wrist',b:'oilrag',a:['grave','bridge'],why:'Electrocutioner 6000 in Gnomeregan: 3 mp5 and +9 spell power.'},
+ hands:{l:'Hands',b:'rgloves',a:['elders','wraps','grips'],why:'Owned. Its +8 Spirit beats Ephemeral Grips across a run.'},
+ waist:{l:'Waist',b:'daewyn',a:['abelt','rope','rsash'],why:'Quest (Songblade Search → Fallen in the Fen, Redridge): +6 Spirit and +7 spell power. Belt of Arugal (Shadowfang Keep) ties it.'},
+ legs:{l:'Legs',b:'sageheal',a:['hwpants','sagepint'],why:'AH (~3g): +26 healing. Heavy Woolen Pants (cheap crafted, +6 Spirit) score the same over a run.'},
+ feet:{l:'Feet',b:'esslip',a:['glint','booten','sandals'],why:'Crafted, bind on equip, needs 31: +7 Spirit and +17 healing.'},
+ f1:{l:'Finger',b:'lagnut',a:['rpr','tranq','curl'],why:'Electrocutioner 6000 in Gnomeregan: +7 Spirit and +9 healing. Ring of Power Regulation is within 0.5%.'},
+ f2:{l:'Finger',b:'seal',a:['rpr','tranq'],why:'Arcane Anomaly in City of Dalaran: +6 Int, +6 Spirit, +9 healing.'},
+ t1:{l:'Trinket',b:'worgen'},
+ t2:{l:'Trinket',b:'satchel'},
+ main:{l:'Main Hand',b:'hstaff',a:['royal','odo','fds'],why:'Owned. Its 5 mp5 makes it the best weapon across a run. Fallen Dragon’s Scepter is better only for a single boss pull.'},
+ off:{l:'Off Hand',none:"Left empty: Healer's Staff is two-handed.",a:['orb']},
+ ranged:{l:'Ranged',b:'wand',a:['gravestone'],why:'Arcanic Enigma in City of Dalaran: +4 Int and 2 mp5.'}}},
+};
+PLANS.lvl34={label:'Level 34',lvl:'Next Gear complete, then Razorfen Kraul',
+ route:'<li>Starts from a completed Next Gear plan.</li><li><b>Razorfen Kraul</b> (29–38): Roogug’s Severed Head (backup trinket), Snake Hoop (backup ring).</li><li><b>Auction house</b>: Crimson Silk Pantaloons (crafted, bind on equip) replace the ~1% Violet Leggings.</li><li><b>Theramore Expeditionary Force</b> (Friendly, needs 33): Enriched Seal trinket.</li><li>On hold: Scarlet Monastery.</li>',
+ P:{...PLANS.lvl27.P,
+ head:{l:'Head',b:'sagepro',a:['giga','sagephys','silk'],why:'Owned. +9 Int, +5 Spirit and +8 healing: ties the Gnomeregan Gigaflux Reactivator, so that farm is optional.'},
+ shoulder:{l:'Shoulder',b:'gss',a:['dsmantle','batwing','beryl'],why:'Carried over from Next Gear: Green Silken Shoulders still edge out Death Speaker Mantle with your Discipline talents, so the Razorfen farm is optional.'},
+ back:{l:'Back',b:'redwool',a:['care','thorn'],why:'Carried over: its 3 mp5 beats Thornweaver Drape and Caretaker’s Cape.'},
+ wrist:{l:'Wrist',b:'oilrag',a:['dfb','grave'],why:'+1 mp5 and +4 healing over Graveweave. Deep Flora Bindings (bind on equip) are about equal.'},
+ legs:{l:'Legs',b:'csp',a:['legs','sagepint'],why:'Same Int as Violet Leggings plus 8 healing. You drop to 2/5 Violet and lose the +10 Spirit bonus, but it still scores slightly higher, and it is a cheap crafted item instead of a ~1% drop.'},
+ feet:{l:'Feet',b:'esslip',a:['sandals','gslip','incin'],why:'Carried over. Violet Sorcerer’s Sandals (~1% drop) are about 2% better if you find them.'},
+ f1:{l:'Finger',b:'seal',a:['snake','lagnut','toe'],why:'Carried over. Snake Hoop (Willix quest) is the backup.'},
+ f2:{l:'Finger',b:'ladimore',a:['snake','rpr'],why:'Carried over from Next Gear. Snake Hoop (Willix escort, Razorfen Kraul) is about equal.'},
+ hands:{l:'Hands',b:'grips',a:['wraps'],why:'Carried over. Violet Sorcerer’s Wraps (~1% bind-on-equip) are about 2% better if one shows up on the AH.'},
+ t2:{l:'Trinket',b:'eseal',a:['roogug','satchel'],why:'3 mp5 and +7 Stamina beat Roogug’s +6 Spirit. Needs level 33 and Friendly with the Theramore Expeditionary Force.'},
+ main:{l:'Main Hand',b:'royal',a:['fds','hstaff','dsscep'],why:'With Ponderous Orb, about 3% better than your owned staffs. Dark Iron Ambassador is a rare spawn, so use Fallen Dragon’s Scepter or Healer’s Staff until he shows up.'},
+ off:{l:'Off Hand',b:'orb',a:['beacon'],why:'From City of Dalaran. Needed with the one-handed Royal Diplomatic Scepter. Beacon of Hope (bind-on-equip world drop) is about the same.'}}};
+PLANS.lvl36={label:'Level 36',lvl:'Level 34 complete, then Scarlet Monastery (Graveyard, Library, Armory) and The Drowned City',
+ route:'<li>Starts from a completed Level 34 plan.</li><li><b>The Drowned City</b> (35–40): Priestess Cloak from Var’Taka and Briny Sash from Captain Dreadrise. These two are the biggest gains.</li><li><b>Scarlet Monastery: Library</b>: Library Walkers from Arcanist Doan. A guaranteed boss, so you no longer need to farm Violet Sandals.</li><li><b>Graveyard and Armory</b>: nothing beats your Level 34 gear. Herod’s Band of Crimson Light (Armory) needs level 37.</li><li><b>Auction house</b>: Gilded Handwraps (crafted, bind on equip) replace Ephemeral Grips.</li><li>On hold: Scarlet Monastery Cathedral.</li>',
+ P:{...PLANS.lvl34.P,
+ back:{l:'Back',b:'pcloak',a:['redwool'],why:'+9 Int and 1 more mp5 than Red Wool Cloak: the single biggest upgrade on this tab.'},
+ waist:{l:'Waist',b:'briny',a:['rope'],why:'+19 healing for 1 less Int than Blightleaf Rope.'},
+ hands:{l:'Hands',b:'ghw',a:['grips'],why:'Crafted, bind on equip: +22 healing and +2 Stamina over Ephemeral Grips. Ask a tailor or check the AH.'},
+ feet:{l:'Feet',b:'lwalk',a:['sandals'],why:'Scores slightly higher than Violet Sandals even though you drop to 2/5 Violet and lose the +10 Spirit bonus, and it comes from a boss instead of a ~1% trash drop.'},
+ chest:{l:'Chest',b:'robes',a:['rdrown'],why:'Carried over. Robe of the Drowned scored a little lower.'},
+ shoulder:{l:'Shoulder',b:'gss',a:['dsmantle','bmantle','batwing'],why:'Carried over. Bloodmage Mantle (Graveyard) is close behind.'},
+ head:{l:'Head',b:'sagepro',a:['giga','sagephys','silk'],why:'Owned. +9 Int, +5 Spirit and +8 healing: ties the Gnomeregan Gigaflux Reactivator, so that farm is optional.'},
+ main:{l:'Main Hand',b:'blood',a:['royal','fds','hstaff'],why:'Bloodspine Staff (Deathless Marrow, guaranteed boss) is about 1–2% better than your owned staffs. Royal Diplomatic Scepter with Ponderous Orb is about 1% better again, but its boss is a rare spawn.'},
+ off:{l:'Off Hand',none:"Left empty: Bloodspine Staff is two-handed.",a:['orb']}}};
+let plan=PLANS[location.hash.slice(1)]?location.hash.slice(1):'cur';
+let P=PLANS[plan].P;
+const ICO={
+head:'<path d="M4 15a8 8 0 0 1 16 0v4h-4v-3H8v3H4z"/>',
+neck:'<path d="M6 3c0 6 2.6 9 6 9s6-3 6-9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="16" r="3.2"/>',
+shoulder:'<path d="M2 15c0-5 4.5-8 10-8s10 3 10 8l-3 2-2-3H7l-2 3z"/>',
+back:'<path d="M7 3h10l3 18-8-3-8 3z"/>',
+chest:'<path d="M8 3l4 2 4-2 4 4-3 3v11H7V10L4 7z"/>',
+shirt:'<path d="M8 3l4 2 4-2 4 4-3 3v11H7V10L4 7z" opacity=".5"/>',
+tabard:'<path d="M7 3h10v18l-5-3-5 3z"/>',
+wrist:'<path d="M6 6h12v12H6z"/><path d="M6 10h12M6 14h12" stroke="#0008" stroke-width="1.5"/>',
+hands:'<path d="M8 21v-7L5 10l2-1 2 2V4h2v6V3h2v7V4h2v8l2-3 2 1-3 5v6z"/>',
+waist:'<path d="M2 9h20v6H2z"/><path d="M10 8h4v8h-4z" fill="none" stroke="#0009" stroke-width="1.6"/>',
+legs:'<path d="M7 3h10l1 18h-4l-2-11-2 11H6z"/>',
+feet:'<path d="M8 3h5v10l7 3v5H6z"/>',
+f:'<circle cx="12" cy="14" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3l3 4h-6z"/>',
+t:'<path d="M12 2l2.6 6.4L21 9l-5 4.2L17.6 20 12 16.4 6.4 20 8 13.2 3 9l6.4-.6z"/>',
+main:'<path d="M5 21 17 8" stroke="currentColor" stroke-width="2.4"/><circle cx="18" cy="6" r="3.4"/>',
+off:'<circle cx="12" cy="10" r="6"/><path d="M8 18h8l-1 3H9z"/>',
+ranged:'<path d="M4 20 16 8" stroke="currentColor" stroke-width="2.2"/><path d="M18 2l1.2 3.3L22 6l-2.8.7L18 10l-1.2-3.3L14 6l2.8-.7z"/>'
+};
+const icoFor=k=>ICO[k]||ICO[k[0]];
+const L=['head','neck','shoulder','back','chest','shirt','tabard','wrist'],R=['hands','waist','legs','feet','f1','f2','t1','t2'],W=['main','off','ranged'];
+const qc=it=>Q[it.q]||'var(--plain)';
+const qn={rare:'Rare',unc:'Uncommon'};
+const statLines=it=>[['str','Strength'],['sta','Stamina'],['int','Intellect'],['spi','Spirit']].filter(([k])=>it[k]).map(([k,n])=>`<div>+${it[k]} ${n}</div>`).join('');
+const equip=it=>{
+ const e=[];
+ if(it.both)e.push(`Equip: Increases damage and healing done by magical spells and effects by up to ${it.both}.`);
+ if(it.heal)e.push(`Equip: Increases healing done by up to ${it.heal} and damage done by up to ${it.dmg} for all magical spells and effects.`);
+ if(it.mp5)e.push(`Equip: Restores ${it.mp5} mana per 5 sec.`);
+ if(it.hp5)e.push(`Equip: Restores ${it.hp5} health per 5 sec.`);
+ if(it.pen)e.push(`Equip: Increases spell penetration by ${it.pen}.`);
+ (it.x||[]).forEach(t=>e.push(t));
+ return e.map(t=>`<div class="eq">${t}</div>`).join('');
+};
+const srcLine=it=>{const s=it.src;if(s.k==='craft'||s.k==='other')return `<div class="gold">${s.w}</div><div class="mu">${s.who}${s.rate?' · '+s.rate:''}</div>${s.note?`<div class="mu">${s.note}</div>`:''}`;return `<div class="gold">${s.k==='quest'?'Quest: ':''}${s.who}</div><div class="mu">${s.k==='quest'?s.note:s.w+(s.rate?' · '+s.rate:'')}</div>${s.k!=='quest'&&s.note?`<div class="mu">${s.note}</div>`:''}`};
+const SETS={violet:{n:"Violet Sorcerer's Vestments",b:'(2) +5 Arcane Resistance · (3) +10 Spirit · (4) and (5) trigger on damaging spells, so they add little for a healer',bonus:{spi:10}},rot:{n:"Rotmender's Raiment",b:'(2) +5 Shadow Resistance · (3) +10 Intellect · (4) mana back when low · (5) healing spells can add a small heal over time',bonus:{int:10}}};
+const setOf=it=>it.set===1?'violet':it.set;
+let planned=[],setC={};
+const full=it=>`<div class="t" style="color:${qc(it)}">${it.n}</div>
+<div>${it.bind==='BoE'?'Binds when equipped':'Binds when picked up'}${it.uniq?'<br>Unique':''}</div>
+<div class="row"><span>${it.slot}</span><span>${it.type}</span></div>
+${it.wd?`<div class="row"><span>${it.wd}</span><span>Speed ${it.sp}</span></div>${it.dps?`<div>(${it.dps} damage per second)</div>`:''}`:''}
+${it.ar?`<div>${it.ar} Armor</div>`:''}${statLines(it)}${equip(it)}
+${it.set?`<div class="gold" style="margin-top:6px">${SETS[setOf(it)].n} (${setC[setOf(it)]||0}/5 in this tab)</div><div class="mu">${SETS[setOf(it)].b}</div>`:''}
+${it.req?`<div style="margin-top:4px">Requires Level ${it.req}</div>`:''}
+<div class="src">${srcLine(it)}</div>${it.use?`<div class="mu" style="margin-top:4px">${it.use}</div>`:''}`;
+const brief=it=>{const b=[];['int','spi','sta'].forEach(k=>it[k]&&b.push(`+${it[k]} ${({int:'Int',spi:'Spi',sta:'Stam'})[k]}`));if(it.heal)b.push(`+${it.heal} healing`);if(it.both)b.push(`+${it.both} spell power`);if(it.mp5)b.push(`${it.mp5} mp5`);return b.join(', ')};
+const slotTip=k=>{const p=P[k];const head=p.b?full(I[p.b]):`<div class="t">${p.l}</div><div class="mu">${p.none}</div>`;
+ const alts=(p.a||[]).map(id=>{const it=I[id];return `<div class="alt"><span style="color:${qc(it)};font-weight:600">${it.n}</span> <span class="mu">(${brief(it)||it.slot})</span><div class="mu">${it.src.k==='quest'?'Quest: '+it.src.who:it.src.who+' · '+it.src.w+(it.src.rate?' · '+it.src.rate:'')}${it.use?'. '+it.use:''}</div></div>`}).join('');
+ const st=status(k),cu=PLANS.cur.P[k];const cmp=st==='Upgrade'&&cu?`<div class="alts"><div class="gold">Replaces</div><div class="mu">${cu.b?I[cu.b].n+' ('+(brief(I[cu.b])||'no stats')+')':'Empty slot'}</div></div>`:st==='On hold'?'<div class="alts mu">On hold: Rotmender\u2019s comparison still to do.</div>':'';
+ return `<button class="x" type="button" aria-label="Close">Close</button>${head}${cmp}${p.why?`<div class="mu" style="margin-top:6px">${p.why}</div>`:''}${alts?`<div class="alts"><div class="gold">Backups</div>${alts}</div>`:''}`};
+const status=k=>{if(plan!=='lvl27')return '';const p=P[k],c=PLANS.cur.P[k];if(p.hold)return 'On hold';if(!p.b)return '';if(c&&c.b===p.b)return 'Wearing';return 'Upgrade'};
+const tile=k=>{const p=P[k],it=p.b&&I[p.b],st=status(k);return `<button class="slot${it?'':' empty'}" type="button" id="s-${k}" data-k="${k}" style="--q:${it?qc(it):'#4a5d66'}"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icoFor(k)}</svg></span><span class="txt"><span class="nm">${it?it.n:p.l}</span><span class="sl">${st?`<b class="st st-${st[0]}">${st}</b> · `:''}${it?p.l+' · '+(it.src.k==='quest'?'Quest':it.src.k==='craft'?'Crafted':it.src.k==='other'?(it.src.w==='Other'?'Source not checked':it.src.w):it.src.who):(p.b?'':'Empty')}</span></span></button>`};
+const $=id=>document.getElementById(id);
+const role=(pk,id)=>{const pp=PLANS[pk].P;return Object.values(pp).some(p=>p.b===id)?'Best':Object.values(pp).some(p=>(p.a||[]).includes(id))?'Backup':''};
+const slotIn=(pk,id)=>{const pp=PLANS[pk].P;return Object.keys(pp).find(k=>pp[k].b===id||(pp[k].a||[]).includes(id))};
+const order={'Shadowfang Keep':['Rethilgore','Razorclaw the Butcher','Odo the Blindwatcher','Commander Springvale','Wolf Master Nandos','Archmage Arugal'],'Excavation Site: Wetlands':['Saltspine','Shadetooth','Relic Guardian'],'The Stockade':['Targorr the Dread','Kam Deepfury','Hamhock','Bazil Thredd','Dextren Ward'],'City of Dalaran':['Atrexis the Grave Knight','Lyn the Ignored','Arcane Anomaly','Arcanic Enigma','Fel Ancient','Mana Devourer','Shade of the Archmage','Trash (any mob, bind on equip)'],'Razorfen Kraul':['Roogug','Aggem Thorncurse','Death Speaker Jargba','Blind Hunter'],'Gnomeregan':['Viscous Fallout','Electrocutioner 6000','Crowd Pummeler 9-60','Dark Iron Ambassador','Mekgineer Thermaplugg'],'Scarlet Monastery: Graveyard':['Bloodmage Thalnos','Fallen Champion'],'Scarlet Monastery: Library':['Arcanist Doan'],'The Drowned City':["Var'Taka",'Captain Dreadrise','Primeval Elemental','Deathless Marrow','Trash (bind on equip)'],'Ruins of Lordaeron':['Trash (bind on equip)'],'Alliance quests':[],'Crafted (Tailoring)':['Tailoring (110)','Tailoring (135)','Tailoring (140)','Tailoring (155)','Tailoring (160)','Tailoring (165)','Tailoring (175)'],'World drop':["Level 29–35 mobs: Desolace, Stranglethorn, Arathi",'Random-suffix world drop','Random world drop (bind on equip)'],'Vendors and reputation':['Gezzy Gunkgear, Booty Bay','Illiyana Moonblaze, Ashenvale','Bryanna Embreeze (Theramore Expeditionary Force)'],'Other':['Source not checked']};
+const tip=$('TIP');let cur=null,pinned=false;
+const place=el=>{if(innerWidth<=600)return;const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let x=el.closest('.right')?r.left-w-10:r.right+10;if(x<12)x=Math.min(r.left,innerWidth-w-12);if(x+w>innerWidth-12)x=innerWidth-w-12;let y=Math.max(12,Math.min(r.top,innerHeight-h-12));tip.style.left=x+'px';tip.style.top=y+'px'};
+const show=(el,pin)=>{if(cur)cur.classList.remove('on');cur=el;pinned=!!pin;el.classList.add('on');tip.innerHTML=slotTip(el.dataset.k);tip.classList.add('show');el.setAttribute('aria-describedby','TIP');place(el)};
+const hide=()=>{if(cur){cur.classList.remove('on');cur.removeAttribute('aria-describedby')}cur=null;pinned=false;tip.classList.remove('show')};
+const render=()=>{
+ hide();P=PLANS[plan].P;
+ planned=Object.values(P).map(p=>p.b).filter(Boolean);
+ setC={};planned.forEach(id=>{const k=setOf(I[id]);if(k)setC[k]=(setC[k]||0)+1});
+ const bon=k=>Object.keys(setC).reduce((a,sk)=>a+(setC[sk]>=3?(SETS[sk].bonus[k]||0):0),0);
+ $('L').innerHTML=L.map(tile).join('');$('R').innerHTML=R.map(tile).join('');$('W').innerHTML=W.map(tile).join('');
+ const sum=k=>planned.reduce((a,id)=>a+(I[id][k]||0),0);
+ const heal=planned.reduce((a,id)=>a+(I[id].heal||I[id].both||0),0);
+ $('S').innerHTML=[['+Healing',heal,1],['Intellect',sum('int')+bon('int'),0,'int'],['Spirit',sum('spi')+bon('spi'),0,'spi'],['Stamina',sum('sta'),0,'sta'],['Mana per 5 sec',sum('mp5')]].map(([n,v,b,k])=>`<div class="${b?'big':''}"><dt>${n}</dt><dd>${k?`+${v} <span class="tot">(${v+BASE[k]} total)</span>`:v}</dd></div>`).join('')+'<div class="basel">Totals add level 31 base stats (Int 62, Stam 33, base mana 649: estimated from the level 30 armory; Spirit 72 is an estimate, since the armory does not show it). Buffs not included.</div>';
+ const sl=Object.keys(setC).filter(k=>setC[k]>=2).map(k=>`${SETS[k].n} ${setC[k]}/5<span>${k==='violet'?'+5 Arcane Resistance':'+5 Shadow Resistance'}${setC[k]>=3?(k==='violet'?', +10 Spirit':', +10 Intellect')+' (counted above)':''}</span>`);
+ $('SET').innerHTML=sl.length?sl.join(''):'<span>No set bonus in this tab</span>';
+ $('PL').textContent=plan==='lvl34'?'Level 34 plan':plan==='lvl36'?'Level 36 plan':PLANS[plan].label;$('LV').textContent=PLANS[plan].lvl;$('RT').innerHTML=PLANS[plan].route;
+ document.querySelectorAll('.pbtn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===plan));
+ document.querySelectorAll('.slot').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{if(!pinned)show(el)});
+  el.addEventListener('mouseleave',()=>{if(!pinned)hide()});
+  el.addEventListener('focus',()=>{if(!pinned)show(el)});
+  el.addEventListener('blur',()=>{if(!pinned)hide()});
+  el.addEventListener('click',e=>{e.stopPropagation();if(pinned&&cur===el)hide();else show(el,true)});
+ });
+ let rows='';
+ const owned=new Set(Object.values(PLANS.cur.P).map(p=>p.b).filter(Boolean));
+ Object.keys(order).forEach(w=>{
+  const ids=Object.keys(I).filter(id=>I[id].src.w===w&&!owned.has(id));if(!ids.length)return;
+  rows+=`<tr class="grp"><td colspan="7">${w}</td></tr>`;
+  const whos=order[w].length?order[w]:[...new Set(ids.map(id=>I[id].src.who))];
+  whos.forEach(who=>{const g=ids.filter(id=>I[id].src.who===who);if(!g.length)return;
+   rows+=`<tr class="who"><td colspan="7">${w==='Alliance quests'?'Quest: '+who+'. '+I[g[0]].src.note:who+(who==='Lyn the Ignored'?' (hidden boss)':'')}</td></tr>`;
+   g.forEach(id=>{const it=I[id];const t=pk=>{const r=role(pk,id);if(pk==='cur')return r?'<span class="tag b">Wearing</span>':'<span class="mu">–</span>';return r?`<span class="tag${r==='Best'?' b':''}">${r}</span>`:'<span class="mu">–</span>'};
+    rows+=`<tr><td data-l="Item"><button class="it" type="button" data-id="${id}" style="--q:${qc(it)}">${it.n}</button></td><td data-l="Slot">${it.slot}</td><td data-l="Current">${t('cur')}</td><td data-l="Next Gear">${t('lvl27')}</td><td data-l="Level 34">${t('lvl34')}</td><td data-l="Level 36">${t('lvl36')}</td><td data-l="Drop rate" class="nw">${it.src.k==='quest'?'Quest reward':it.src.k==='craft'?'Crafted':it.src.k==='other'?(it.src.rate||'–'):(it.src.rate||'Not reported')}</td></tr>`})});
+ });
+ if(owned.size)rows+=`<tr class="grp"><td colspan="7">Already owned (hidden from this list)</td></tr><tr class="who"><td colspan="7">${[...owned].filter(id=>I[id]).map(id=>I[id].n).join(', ')}</td></tr>`;
+ $('T').tBodies[0].innerHTML=rows;
+};
+tip.addEventListener('click',e=>{e.stopPropagation();if(e.target.classList.contains('x'))hide()});
+document.addEventListener('click',()=>{if(pinned)hide()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+addEventListener('resize',()=>{if(cur)place(cur)});
+addEventListener('scroll',()=>{if(cur&&innerWidth>600)place(cur)},{passive:true});
+const BASE={str:26,agi:28,sta:33,int:62,spi:72};
+let W8={heal:1,mp5:1.5,int:0.5,spi:0.5,sta:0.25,hp5:0.1};
+const BASEMANA=649;
+const rawTotals=pk=>{const P0=PLANS[pk].P,ids=Object.values(P0).map(p=>p.b).filter(Boolean),sc={};ids.forEach(id=>{const k=setOf(I[id]);if(k)sc[k]=(sc[k]||0)+1});const g=k=>ids.reduce((a,id)=>a+(k==='heal'?(I[id].heal||I[id].both||0):(I[id][k]||0)),0);return {heal:g('heal'),int:g('int')+((sc.rot||0)>=3?10:0),spi:g('spi')+((sc.violet||0)>=3?10:0),mp5:g('mp5'),sta:g('sta')}};
+let TALG={ms:0,med:0,bs:0,bm:0};
+const H_LOG=122;
+const charOf=r=>{const Int=Math.round((BASE.int+r.int)*(1+0.02*(TALG.ms||0))),Spi=BASE.spi+r.spi+(TALG.bs||0);return {heal:r.heal,Int,Spi,mp5:r.mp5,mana:BASEMANA+Math.min(Int,20)+15*Math.max(Int-20,0)+(TALG.bm||0),regen:(13+Spi/4)/2}};
+const SIMDEF={s_n:24,s_T:52,s_G:39,s_X:69,s_O:280,s_md:0,s_bow:18,s_bm:400,s_bs:19,t_med:3,t_ms:5,p_e:357,p_c:210,p_o:0,p_s:47,r_e:534,r_c:170,r_o:41,r_s:33,h_e:811,h_c:255,h_o:5,h_s:14,l_e:316,l_c:75,l_o:0,l_s:6};
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:SIMDEF[id]};
+const SPK={p:0.12,r:1.18,h:0.86,l:0.43};
+const readSim=()=>{const t=k=>Math.max(0,num('t_'+k));TALG={med:Math.min(3,t('med')),ms:Math.min(5,t('ms')),bs:Math.max(0,num('s_bs')),bm:Math.max(0,num('s_bm'))};
+ const sp=['p','r','h','l'].map(k=>({k,e:Math.max(0,num(k+'_e')),c:Math.max(1,num(k+'_c')),o:Math.min(95,Math.max(0,num(k+'_o')))/100,s:Math.max(0,num(k+'_s'))}));
+ const ss=sp.reduce((a,x)=>a+x.s,0)||1;sp.forEach(x=>x.s/=ss);
+ return {n:Math.max(1,Math.round(num('s_n'))),T:Math.max(5,num('s_T')),G:Math.max(0,num('s_G')),X:Math.max(0,num('s_X')),O:Math.max(0,num('s_O'))/60,md:Math.max(0,num('s_md')),bow:Math.max(0,num('s_bow')),medF:0.5*TALG.med/3,sp}};
+const hpm=(ch,sc)=>sc.sp.reduce((a,x)=>a+x.s*(x.e+SPK[x.k]*(ch.heal-H_LOG))*(1-x.o)/x.c,0);
+const runRun=(ch,sc,X)=>{
+ const H=Math.max(0.01,hpm(ch,sc)),fIn=Math.min(1,Math.max(0,1-X/120.7)),fOut=0.81,base=(ch.mp5+sc.bow)/5;
+ const rIn=base+ch.regen*(fIn+sc.medF*(1-fIn)),rOut=base+ch.regen*(fOut+sc.medF*(1-fOut));
+ const costIn=X/H+sc.O,drain=sc.md/sc.n;
+ let m=ch.mana,lo=m,spent=0;
+ for(let i=0;i<sc.n;i++){m+=sc.T*(rIn-costIn)-drain;spent+=sc.T*costIn+drain;if(m<lo)lo=m;if(i<sc.n-1){m=Math.min(ch.mana,m+sc.G*(rOut-sc.O));spent+=sc.G*sc.O;if(m<lo)lo=m}}
+ return {H,rIn,rOut,low:lo,end:m,ok:lo>=0,spent}};
+const sustain=(ch,sc)=>{let lo=0,hi=1000;for(let i=0;i<40;i++){const m=(lo+hi)/2;runRun(ch,sc,m).ok?lo=m:hi=m}return lo};
+const f0=n=>Math.round(n).toLocaleString();
+const simRun=()=>{
+ const sc=readSim(),tabs=[['cur','Current gear'],['lvl27','Next Gear'],['lvl34','Level 34'],['lvl36','Level 36']];
+ const rs=tabs.map(([pk,l])=>{const raw=rawTotals(pk),ch=charOf(raw),r=runRun(ch,sc,sc.X);return {pk,l,raw,ch,r,sus:sustain(ch,sc)}});
+ const mins=Math.round((sc.n*sc.T+(sc.n-1)*sc.G)/60);
+ $('SIMS').innerHTML=`The run: <b>${sc.n}</b> pulls of <b>${f0(sc.T)} s</b> with <b>${f0(sc.G)} s</b> gaps (about ${mins} min), no drinking. At <b>${f0(sc.X)}</b> healing per second in combat, the group needs <b>${f0(sc.X*sc.T*sc.n)}</b> healing in total.`;
+ const row=(lab,fn,cls='')=>`<tr class="${cls}"><td>${lab}</td>${rs.map(x=>`<td>${fn(x)}</td>`).join('')}</tr>`;
+ $('SIMT').innerHTML=`<thead><tr><th></th>${rs.map(x=>`<th>${x.l}</th>`).join('')}</tr></thead><tbody>`+
+  row('+Healing',x=>x.raw.heal)+row('Mana pool (with buffs)',x=>f0(x.ch.mana))+row('Spirit (with buffs)',x=>f0(x.ch.Spi))+
+  row('Regen per 5 s: in combat / between pulls',x=>`${f0(x.r.rIn*5)} / ${f0(x.r.rOut*5)}`)+
+  row('Healing per mana',x=>x.r.H.toFixed(2))+
+  row('Lowest mana in the run',x=>x.r.ok?`<span class="ok">${f0(x.r.low)}</span>`:`<span class="bad">Out of mana</span>`)+
+  row('Max healing per second you can sustain',x=>`<b>${x.sus.toFixed(1)}</b>`,'hl')+'</tbody>';
+ const ch=rs[0],D=10,base=ch.sus,dlt=k=>{const r2={...ch.raw};r2[k]+=D;return (sustain(charOf(r2),sc)-base)/D};
+ const dh=dlt('heal')||1e-9,w={heal:1,int:dlt('int')/dh,spi:dlt('spi')/dh,mp5:dlt('mp5')/dh};
+ W8={heal:1,int:Math.max(0,w.int),spi:Math.max(0,w.spi),mp5:Math.max(0,w.mp5),sta:0.25,hp5:0.1};
+ $('SIMW').innerHTML=[['+1 Healing',1],['+1 Intellect',W8.int],['+1 Spirit',W8.spi],['+1 mp5',W8.mp5],['+1 Stamina (fixed)',0.25]].map(([n,v])=>`<span class="wchip">${n} = <b>${v.toFixed(2)}</b></span>`).join('');
+ try{localStorage.setItem('hpsim2',JSON.stringify(Object.fromEntries(Object.keys(SIMDEF).map(k=>[k,$(k).value]))))}catch(e){}
+ summary();
+};
+try{const sv=JSON.parse(localStorage.getItem('hpsim2')||'null');if(sv)Object.keys(SIMDEF).forEach(k=>{if(sv[k]!==undefined&&$(k))$(k).value=sv[k]})}catch(e){}
+$('SIMF').addEventListener('input',simRun);
+$('SIMF').addEventListener('submit',e=>e.preventDefault());
+$('SIMR').addEventListener('click',e=>{e.stopPropagation();Object.keys(SIMDEF).forEach(k=>$(k).value=SIMDEF[k]);simRun()});
+const PRESETS={log:{s_n:24,s_T:52,s_G:39,s_X:69,s_O:280,s_md:0},fast:{s_n:24,s_T:52,s_G:17,s_X:69,s_O:280,s_md:0},hard:{s_n:24,s_T:52,s_G:39,s_X:104,s_O:280,s_md:0},boss:{s_n:1,s_T:50,s_G:0,s_X:69,s_O:280,s_md:200}};
+document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const p=PRESETS[b.dataset.pre];Object.keys(p).forEach(k=>$(k).value=p[k]);simRun()}));
+
+const val=it=>it?Object.keys(W8).reduce((a,k)=>a+(k==='heal'?(it.heal||it.both||0):(it[k]||0))*W8[k],0):0;
+const delta=(a,b)=>{const g=k=>k==='heal'?(a.heal||a.both||0)-(b?(b.heal||b.both||0):0):(a[k]||0)-(b?(b[k]||0):0);const n={heal:'healing',mp5:'mp5',int:'Int',spi:'Spirit',sta:'Stam'};return Object.keys(n).map(k=>[k,g(k)]).filter(([,v])=>v).map(([k,v])=>`${v>0?'+':''}${v} ${n[k]}`).join(', ')};
+const summary=()=>{
+ const N=PLANS.lvl27.P,C0=PLANS.cur.P;
+ const ups=Object.keys(N).filter(k=>N[k].b&&!N[k].hold&&(!C0[k]||C0[k].b!==N[k].b)).map(k=>{const it=I[N[k].b],c=C0[k]&&C0[k].b?I[C0[k].b]:null;return {k,it,c,gain:val(it)-val(c)}}).filter(u=>u.gain>0||!u.c);
+ const top=[...ups].sort((a,b)=>b.gain-a.gain).slice(0,3);
+ $('PRI').innerHTML=top.map(u=>`<button class="chip" type="button" data-k="${u.k}" style="--q:${qc(u.it)}"><span><b>${u.it.n}</b> <span class="g">+${u.gain.toFixed(1)}</span></span><span class="r">${delta(u.it,u.c)}</span><span class="r">Replaces ${u.c?u.c.n:'an empty slot'} · ${u.it.loc||u.it.src.w}</span></button>`).join('');
+ const by={};ups.forEach(u=>{const l=u.it.loc||u.it.src.w;(by[l]=by[l]||{n:0,g:0,items:[]});by[l].n++;by[l].g+=u.gain;by[l].items.push(u.it.n)});
+ const ls=Object.entries(by).sort((a,b)=>b[1].n-a[1].n||b[1].g-a[1].g);
+ if(ls.length){const [l,v]=ls[0],r=ls[1];
+  $('LOC').innerHTML=`<div class="locn">${l}: ${v.n} upgrades</div><div>${v.items.join(', ')}.${r?` Next: ${r[0]} with ${r[1].n}${r[1].n===v.n?' (tied on count, smaller gains)':''}.`:''}</div>`}
+};
+$('PRI').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;e.stopPropagation();setPlan('lvl27');const el=$('s-'+b.dataset.k);el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setTimeout(()=>show(el,true),350)});
+const setPlan=p=>{if(!PLANS[p])return;plan=p;try{history.replaceState(null,'','#'+p)}catch(e){location.hash=p}render()};
+document.querySelectorAll('.pbtn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setPlan(b.dataset.p)}));
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(PLANS[h]&&h!==plan){plan=h;render()}});
+$('T').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;e.stopPropagation();const id=b.dataset.id;let k=slotIn(plan,id);if(!k){const o=Object.keys(PLANS).find(pk=>slotIn(pk,id));if(o){k=slotIn(o,id);setPlan(o)}}if(!k)return;const el=$('s-'+k);el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setTimeout(()=>show(el,true),350)});
+render();simRun();
+}
+</script>
+</body>
+</html>

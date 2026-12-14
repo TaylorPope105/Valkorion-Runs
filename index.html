@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valkorion · Group runs and gear</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-root="." data-kind="home">
+<script src="assets/nav.js"></script>
+<main class="site-main home">
+  <h1>Valkorion</h1>
+  <p class="sub">Gear and dungeon runs for Haller, Aeneran and Moray in WoW Forever. Run data comes from combat logs; gear from the armory and Haller’s planner.</p>
+
+  <div class="cards">
+    <section class="card" id="haller">
+      <h2>Haller</h2><p class="role">Healing priest</p>
+      <div class="links"><a class="btn" href="haller/gear.html">Gear planner</a><a class="btn" href="haller/runs.html">Runs</a></div>
+    </section>
+    <section class="card" id="aeneran">
+      <h2>Aeneran</h2><p class="role">Shadow priest</p>
+      <div class="links"><a class="btn" href="aeneran/gear.html">Gear</a><a class="btn" href="aeneran/runs.html">Runs</a></div>
+    </section>
+    <section class="card" id="moray">
+      <h2>Moray</h2><p class="role">Hunter · Marksmanship, Lone Wolf</p>
+      <div class="links"><a class="btn" href="moray/gear.html">Gear</a><a class="btn" href="moray/runs.html">Runs</a></div>
+    </section>
+  </div>
+
+  <h2 style="font-family:Cinzel,Georgia,serif">Runs</h2>
+  <table class="runs">
+    <thead><tr><th>Date</th><th>Dungeon</th><th>Pulls</th><th>Minutes</th><th>Haller healing</th><th>Aeneran damage</th><th>Moray damage</th></tr></thead>
+    <tbody id="runs"></tbody>
+  </table>
+</main>
+<script>
+fetch('data/runs.json').then((r) => r.json()).then((runs) => {
+  const tb = document.getElementById('runs'), f = (n) => Number(n).toLocaleString('en-US');
+  runs.forEach((r) => {
+    const tr = document.createElement('tr');
+    const cell = (t, href) => { const td = document.createElement('td'); if (href) { const a = document.createElement('a'); a.href = href; a.textContent = t; td.append(a); } else td.textContent = t; tr.append(td); };
+    const q = '?run=' + encodeURIComponent(r.id);
+    cell(r.date); cell(r.dungeon); cell(r.pulls); cell(r.minutes);
+    cell(f(r.haller_healing), 'haller/runs.html' + q); cell(f(r.aeneran_damage), 'aeneran/runs.html' + q); cell(f(r.moray_damage), 'moray/runs.html' + q);
+    tb.append(tr);
+  });
+});
+</script>
+</body>
+</html>

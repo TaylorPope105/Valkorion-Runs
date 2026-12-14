@@ -1,0 +1,113 @@
+{
+ "name": "Aeneran Valkorion",
+ "role": "Shadow priest",
+ "level": 27,
+ "asOf": "2026-11-21",
+ "source": "Armory snapshot (Nov 21, 2026)",
+ "note": "This is an old snapshot from level 27. He's about level 31 now, so several slots have changed. It gets replaced when his armory is next read.",
+ "stats": "Health 833 \u00b7 Mana 1,514 \u00b7 Int 83 \u00b7 Stam 67 \u00b7 Spell power 45 \u00b7 Crit 2.92%",
+ "slots": [
+  {
+   "slot": "Head",
+   "item": "Shadow Circlet",
+   "quality": "rare",
+   "stats": "+10 Stam, +11 Shadow damage"
+  },
+  {
+   "slot": "Neck",
+   "item": "\u2014",
+   "quality": "",
+   "stats": ""
+  },
+  {
+   "slot": "Shoulder",
+   "item": "Double-Stitched Woolen Shoulders",
+   "quality": "unc",
+   "stats": "+4 Stam, +4 spell power"
+  },
+  {
+   "slot": "Back",
+   "item": "Silver-thread Cloak",
+   "quality": "unc",
+   "stats": "+4 Int, +2 Spirit"
+  },
+  {
+   "slot": "Chest",
+   "item": "Shimmering Armor of the Owl",
+   "quality": "unc",
+   "stats": "+6 Int, +6 Spirit"
+  },
+  {
+   "slot": "Wrist",
+   "item": "Aetherwisp Bracers",
+   "quality": "rare",
+   "stats": "+3 spell power, +30 armor"
+  },
+  {
+   "slot": "Hands",
+   "item": "Shadow Gloves",
+   "quality": "rare",
+   "stats": "+3 Int, +4 Stam, +7 Shadow damage"
+  },
+  {
+   "slot": "Waist",
+   "item": "Novice Arcanist's Sash",
+   "quality": "rare",
+   "stats": "+3 Int, +3 Stam, +4 spell power"
+  },
+  {
+   "slot": "Legs",
+   "item": "Heavy Woolen Pants",
+   "quality": "unc",
+   "stats": "+6 Spirit, +3 spell power"
+  },
+  {
+   "slot": "Feet",
+   "item": "Spidersilk Boots",
+   "quality": "rare",
+   "stats": "+4 Int, +4 Stam, +7 spell power"
+  },
+  {
+   "slot": "Finger",
+   "item": "Volcanic Rock Ring",
+   "quality": "unc",
+   "stats": "+3 Int, +1 Stam"
+  },
+  {
+   "slot": "Finger",
+   "item": "Ring of Iron Will",
+   "quality": "unc",
+   "stats": "+4 Stam, +2 Spirit"
+  },
+  {
+   "slot": "Trinket",
+   "item": "Cursed Murloc Eye",
+   "quality": "rare",
+   "stats": "Spells and attacks deal 2 Shadow damage"
+  },
+  {
+   "slot": "Trinket",
+   "item": "\u2014",
+   "quality": "",
+   "stats": ""
+  },
+  {
+   "slot": "Main hand",
+   "item": "Leaden Mace of the Sorcerer",
+   "quality": "unc",
+   "stats": "+4 Int, +3 Stam, +24 spell power"
+  },
+  {
+   "slot": "Off hand",
+   "item": "Totem of Infliction",
+   "quality": "unc",
+   "stats": "1% chance when struck: 75\u2013125 Shadow damage"
+  },
+  {
+   "slot": "Wand",
+   "item": "Gravestone Scepter",
+   "quality": "rare",
+   "stats": "30\u201357 Shadow, 1.50 speed, +3 Spirit, +6 Shadow damage"
+  }
+ ]
+}
