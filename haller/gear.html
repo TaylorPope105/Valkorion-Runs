@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="../assets/site.css?v=202612132120">
+<link rel="stylesheet" href="../assets/site.css?v=202612132132">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Healer Priest Gear</title>
@@ -133,7 +133,7 @@ h2{font:700 24px/1.1 Cinzel,Georgia,serif;margin:0 0 14px}
 </style>
 </head>
 <body data-root=".." data-char="haller" data-kind="gear">
-<script src="../assets/nav.js?v=202612132120"></script>
+<script src="../assets/nav.js?v=202612132132"></script>
 <main class="band"><div class="wrap">
 <h1>Healer Priest Gear Plan</h1>
 <p class="sub">Four tabs: what the priest wears now; Next Gear, everything in range at level 31 (City of Dalaran, Gnomeregan, earlier dungeons, quests and the auction house); Level 34, which adds Razorfen Kraul; and Level 36, which adds three Scarlet Monastery wings and The Drowned City. Hover or tap a slot to see the planned item, its stats, where it drops and the backups.</p>
@@ -641,6 +641,7 @@ render();simRun();
         };
         const SK = {head: 'Head', neck: 'Neck', shoulder: 'Shoulder', back: 'Back', chest: 'Chest', shirt: 'Shirt', tabard: 'Tabard', wrist: 'Wrist', hands: 'Hands', waist: 'Waist', legs: 'Legs', feet: 'Feet', f1: 'Finger', f2: 'Finger', t1: 'Trinket', t2: 'Trinket', main: 'Main Hand', off: 'Off Hand', ranged: 'Ranged'};
         const bar = document.querySelector('.plans');
+        if (pd.replaceAllPlans) Object.keys(PLANS).forEach((key) => { if (key !== 'cur' && !(pd.plans || []).some((p) => (TAB[p.id] || p.id) === key)) { delete PLANS[key]; const ob = bar.querySelector('[data-p="' + key + '"]'); if (ob) ob.remove(); } });
         (pd.plans || []).forEach((p) => {
           const key = TAB[p.id] || p.id;
           if (!PLANS[key]) { PLANS[key] = {label: p.label, lvl: '', route: '', P: JSON.parse(JSON.stringify(PLANS.cur.P))};

@@ -3,6 +3,7 @@
   "character": "Aeneran",
   "updated": "2026-12-13",
   "author": "Aeneran's Claude",
+  "replaceAllPlans": false,
   "plans": [
     {
       "id": "next",

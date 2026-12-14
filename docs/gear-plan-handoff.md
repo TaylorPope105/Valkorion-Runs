@@ -9,7 +9,7 @@ One JSON file named `<character>-gear-plan.json` (for example `aeneran-gear-plan
 ## Rules
 
 - **`schema`** must be `"valkorion-gear-plan/1"`. **`character`** is `Haller`, `Aeneran` or `Moray`. **`updated`** is today's date (YYYY-MM-DD). **`author`** says who wrote it.
-- **`plans`** is a list, in the order the tabs should appear. Each plan has:
+- **`plans`** is a list, in the order the tabs should appear. Use as many or as few plans as fit how you plan this character: one "Next Gear", or a plan per level band, or plans split by dungeon. There's no fixed set. Each plan has:
   - **`id`**: short, lowercase, no spaces (`next`, `lvl34`, `lvl36`). For Haller, use `next`, `lvl34` and `lvl36` to replace the planner's Next Gear, Level 34 and Level 36 tabs.
   - **`label`**: the tab's name ("Next Gear", "Level 34").
   - **`level`**: the level range it's for, as text.

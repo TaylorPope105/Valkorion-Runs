@@ -53,7 +53,7 @@ Each character's own Claude can write their gear plans into one JSON file: give 
 python3 scripts/import_plan.py <file>.json     # checks it and saves data/plans/<character>.json
 ```
 
-Commit and push. The plans appear as tabs next to Current gear on that character's Gear page. For Haller, plan ids `next`, `lvl34` and `lvl36` replace the planner's Next Gear, Level 34 and Level 36 tabs, and any other id adds a new tab. Items not in the planner's catalogue are added from the file's tooltip stats.
+Commit and push. The plans appear as tabs next to Current gear on that character's Gear page. For Haller, plan ids `next`, `lvl34` and `lvl36` replace the planner's Next Gear, Level 34 and Level 36 tabs, and any other id adds a new tab; `"replaceAllPlans": true` in the file shows only the file's plans. Items not in the planner's catalogue are added from the file's tooltip stats.
 
 ## Planned
 
