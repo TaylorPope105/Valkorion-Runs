@@ -46,7 +46,8 @@
     const [a, b] = await Promise.all([get(cur.id), get(prev.id)]);
     const A = a[ch], B = b[ch];
     if (!A || !B) { sub.textContent = 'No data for ' + who + ' in one of the two runs.'; return; }
-    sub.textContent = `${cur.label} against ${prev.label}. Green is better, red is worse. Runs differ in length and group (this one ${Math.round(A.combat_s / 60)} min in combat, last one ${Math.round(B.combat_s / 60)} min), so per-second numbers are the fairest comparison.`;
+    const dd = cur.dungeon !== prev.dungeon;
+    sub.textContent = `${cur.label}${dd ? ' (' + cur.dungeon + ')' : ''} against ${prev.label}${dd ? ' (' + prev.dungeon + ')' : ''}. Green is better, red is worse. ${dd ? 'Different dungeons, so take the totals with a pinch of salt. ' : ''}Runs differ in length and group (this one ${Math.round(A.combat_s / 60)} min in combat, last one ${Math.round(B.combat_s / 60)} min), so per-second numbers are the fairest comparison.`;
     const grid = document.createElement('div'); grid.className = 'cmp-grid';
     M.forEach(([k, label, better, dp, unit]) => {
       if (!(k in A) || !(k in B)) return;

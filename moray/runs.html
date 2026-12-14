@@ -6,12 +6,12 @@
 <title>Moray · Runs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=202612132137">
+<link rel="stylesheet" href="../assets/site.css?v=1797220621">
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="../assets/dash-shim.js?v=202612132137"></script>
+<script src="../assets/dash-shim.js?v=1797220621"></script>
 </head>
 <body data-root=".." data-char="moray" data-kind="runs">
-<script src="../assets/nav.js?v=202612132137"></script>
+<script src="../assets/nav.js?v=1797220621"></script>
 <main class="site-main">
 <style>
 .ad{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
@@ -121,7 +121,7 @@
   <div class="ad-panel" id="view-time" role="tabpanel" aria-labelledby="tab-time" hidden>
   <section class="ad-card" id="whole-run" data-embeddable>
     <h2>Damage by Time</h2>
-    <p class="ad-hint">Each line climbs as that source's damage lands, across all 24 pulls. Click a source to hide or show it; the scale adjusts. Shaded bands are pulls; click one to open it in Damage per Pull.</p>
+    <p class="ad-hint">Each line climbs as that source's damage lands, across every pull. Click a source to hide or show it; the scale adjusts. Shaded bands are pulls; click one to open it in Damage per Pull.</p>
     <div class="ad-toggles" role="group" aria-label="Show or hide damage sources" data-draw="gtoggle" data-source="aen_hits"></div>
     <div class="ad-detail" data-draw="global" data-source="pulls aen_hits run_mana"></div>
   </section>
@@ -130,7 +130,7 @@
     <section class="ad-card" id="takeaways">
       <h2>Improvements</h2>
       <div class="ad-takes">
-        <article class="ad-take" id="take-immune" data-imp="immune" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Stop casting into immunities</h3><p><b data-draw="cv" data-imp="immune" data-source="ex_meta" data-field="imm_casts" class="dash-skeleton">—</b> of her shots and stings hit mobs that were immune (mostly arcane creatures shrugging off Arcane Shot, stings and Hunter’s Mark): <b data-draw="cv" data-imp="immune" data-source="ex_meta" data-field="imm_mana" class="dash-skeleton">—</b> mana from a 1,245 bar, worth about <b data-draw="cv" data-imp="immune" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage as Multi-Shots.</p><span class="more">Show an example ▾</span></article>
+        <article class="ad-take" id="take-immune" data-imp="immune" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Stop casting into immunities</h3><p><b data-draw="cv" data-imp="immune" data-source="ex_meta" data-field="imm_casts" class="dash-skeleton">—</b> of her shots and stings hit mobs that were immune (Arcane Shot, stings and Hunter’s Mark on mobs that shrug them off): <b data-draw="cv" data-imp="immune" data-source="ex_meta" data-field="imm_mana" class="dash-skeleton">—</b> mana from her small mana bar, worth about <b data-draw="cv" data-imp="immune" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage as Multi-Shots.</p><span class="more">Show an example ▾</span></article>
         <article class="ad-take" id="take-autoshot" data-imp="autoshot" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Keep Auto Shot going</h3><p>Auto Shot is most of her damage at about <b data-draw="cv" data-imp="autoshot" data-source="ex_meta" data-field="as_dmg" class="dash-skeleton">—</b> a shot, yet it stalled for 3.5+ seconds many times in <b data-draw="cv" data-imp="autoshot" data-source="ex_meta" data-field="pulls_affected" class="dash-skeleton">—</b> pulls; keeping it firing is worth about <b data-draw="cv" data-imp="autoshot" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage.</p><span class="more">Show an example ▾</span></article>
         <article class="ad-take" id="take-pet" data-imp="pet" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Bring Crouton</h3><p>When her pet was out it did about <b data-draw="cv" data-imp="pet" data-source="ex_meta" data-field="pet_dps" class="dash-skeleton">—</b> damage per second; out for the whole run that’s about <b data-draw="cv" data-imp="pet" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> more damage.</p><span class="more">Show an example ▾</span></article>
         <article class="ad-take" id="take-drink" data-imp="drink" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Start pulls with mana</h3><p>Her mana ran near empty on several pulls and she sometimes went into the next one low; starting those at full and spending it on Multi-Shot adds about <b data-draw="cv" data-imp="drink" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage.</p><span class="more">Show an example ▾</span></article>
@@ -214,7 +214,7 @@ const col = (i) => dash.colors[i % dash.colors.length];
 
 const STORY = {
   immune: ['In pull {pull} she put {changes} shots and stings into a mob that was immune to them, so that mana bought nothing. Leaving those out and spending only the mana it saves on Multi-Shot when it’s off cooldown takes the pull from {act_dmg} to {new_dmg} damage (+{gain_pct}%).',
-    'Over the run {imm_casts} casts hit immune mobs for {imm_mana} mana. On a 1,245 bar that is a lot: Multi-Shot does about {ms_dmg} a cast for 108 mana. In Dalaran, skip Arcane Shot, stings and Hunter’s Mark on the arcane and elemental mobs, and check for “Immune” text in other dungeons.'],
+    'Over the run {imm_casts} casts hit immune mobs for {imm_mana} mana. On her mana bar that is a lot: Multi-Shot does about {ms_dmg} a cast for 108 mana. When a mob shows “Immune”, stop putting Arcane Shot, stings and Hunter’s Mark on that kind of mob for the rest of the run.'],
   autoshot: ['In pull {pull} her Auto Shot stalled {changes} shots’ worth of time, in gaps that weren’t from Aimed Shot. Filling those gaps (up to 10 seconds each) takes the pull from {act_dmg} to {new_dmg} damage (+{gain_pct}%) at no mana cost.',
     'Across the run that’s about {run_gain} damage in {pulls_affected} pulls. Each shot does about {as_dmg}. Some gaps are real (moving, line of sight, waiting for the tank), so treat this as the ceiling: the habit is to keep Auto Shot toggled on and stay at range.'],
   pet: ['Crouton was only out in the last pull, where it did about {pet_dps} damage per second. Out in pull {pull} it would have added about {gain} damage (+{gain_pct}%) with no mana from her.',
@@ -476,7 +476,7 @@ dash.draw('chart', (el) => {
   const x = d3.scaleBand().domain(rows.map((r) => r.n)).range([mL, W - mR]).padding(0.18);
   const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.dmg) || 1]).nice().range([H - mB, mT]);
   const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
-    .attr('aria-label', 'Moray’s damage in each of the 24 pulls, split by spell');
+    .attr('aria-label', 'Moray’s damage in each pull, split by spell');
   svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(5)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', y).attr('y2', y);
   svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('~s')));
   svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).tickSize(0).tickPadding(6))
@@ -649,6 +649,6 @@ Promise.all([fetch(BASE+'mana.json').then((r)=>r.json()).catch(()=>null),Promise
 if(mj){window.MAXMANA=Math.max(...mj.rows.map((q)=>q.moray))}
 dashBoot(Object.fromEntries(Object.entries(IDS).map(([id,f])=>[id,'../data/runs/'+encodeURIComponent(RUN)+'/moray/'+f+'.json'])));});})();
 </script>
-<script src="../assets/compare.js?v=202612132137"></script>
+<script src="../assets/compare.js?v=1797220621"></script>
 </body>
 </html>

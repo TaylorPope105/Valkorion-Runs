@@ -116,7 +116,7 @@ def floor_for(n):
 spec = [
  ('flay', 'Mind Flay instead of wand', lambda n: swap_wand(n, 0.4*MAXM, False), 'Each stretch of wanding swapped for a Mind Flay channel while he stays above 40% mana.'),
  ('spend', 'End pulls with less mana', lambda n: swap_wand(n, floor_for(n), False), 'Wand time swapped for Mind Flay all the way down to the mana he gets back before the next pull, instead of stopping at 40%.'),
- ('plague', 'Skip Devouring Plague in Dalaran', plague, 'Each Devouring Plague the mob was immune to swapped for a Mind Flay.'),
+ ('plague', 'Skip Devouring Plague on immune mobs', plague, 'Each Devouring Plague the mob was immune to swapped for a Mind Flay.'),
  ('swp', 'Keep Shadow Word: Pain on every mob', swp, 'Shadow Word: Pain put back 1 second after it fell off a mob that was still alive.'),
 ]
 meta_rows, ser_rows, cast_rows, used = [], [], [], []

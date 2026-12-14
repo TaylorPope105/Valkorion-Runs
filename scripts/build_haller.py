@@ -137,7 +137,7 @@ def lost(n, kind, bad):
     return 0
 spec = [('renew', 'Fewer wasted Renews', renew_drop, 'Every Renew that healed less than it overhealed is left out.'),
         ('shield', 'Shields that soaked nothing', shield_drop, 'Every Power Word: Shield that absorbed under 50 damage is left out.'),
-        ('plague', 'Skip Devouring Plague in Dalaran', plague_drop, 'His Devouring Plague casts, which hit immune mobs, are left out.')]
+        ('plague', 'Skip Devouring Plague on immune mobs', plague_drop, 'His Devouring Plague casts, which hit immune mobs, are left out.')]
 xm, xs, xc = [], [], []
 for key, title, fn, how in spec:
     best = None; run_saved = 0; run_lost = 0; run_n = 0

@@ -6,12 +6,12 @@
 <title>Aeneran · Runs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=202612132137">
+<link rel="stylesheet" href="../assets/site.css?v=1797220621">
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="../assets/dash-shim.js?v=202612132137"></script>
+<script src="../assets/dash-shim.js?v=1797220621"></script>
 </head>
 <body data-root=".." data-char="aeneran" data-kind="runs">
-<script src="../assets/nav.js?v=202612132137"></script>
+<script src="../assets/nav.js?v=1797220621"></script>
 <main class="site-main">
 <style>
 .ad{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
@@ -121,7 +121,7 @@
   <div class="ad-panel" id="view-time" role="tabpanel" aria-labelledby="tab-time" hidden>
   <section class="ad-card" id="whole-run" data-embeddable>
     <h2>Damage by Time</h2>
-    <p class="ad-hint">Each line climbs as that source's damage lands, across all 24 pulls. Click a source to hide or show it; the scale adjusts. Shaded bands are pulls; click one to open it in Damage per Pull.</p>
+    <p class="ad-hint">Each line climbs as that source's damage lands, across every pull. Click a source to hide or show it; the scale adjusts. Shaded bands are pulls; click one to open it in Damage per Pull.</p>
     <div class="ad-toggles" role="group" aria-label="Show or hide damage sources" data-draw="gtoggle" data-source="aen_hits"></div>
     <div class="ad-detail" data-draw="global" data-source="pulls aen_hits run_mana"></div>
   </section>
@@ -132,7 +132,7 @@
       <div class="ad-takes">
         <article class="ad-take" id="take-flay" data-imp="flay" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Mind Flay instead of wand</h3><p>His <b data-draw="tk" data-source="take" data-field="wand_shots" data-row="0" class="dash-skeleton">—</b> wand shots did only <b data-draw="tk" data-source="take" data-field="wand_dmg" data-row="0" class="dash-skeleton">—</b> damage, while Mind Flay has no cooldown, costs <b data-draw="tk" data-source="take" data-field="flay_cost" data-row="0" class="dash-skeleton">—</b> mana and returns about <b data-draw="tk" data-source="take" data-field="flay_dpm" data-row="0" class="dash-skeleton">—</b> damage per mana, so channel it whenever he’s above roughly 40% mana and can stand still.</p><span class="more">Show an example ▾</span></article>
         <article class="ad-take" id="take-spend" data-imp="spend" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>End pulls with less mana</h3><p>He refills between pulls, so mana still in the bar when a pull ends is damage he never did; spend it on Mind Flay in the last part of the fight.</p><span class="more">Show an example ▾</span></article>
-        <article class="ad-take" id="take-plague" data-imp="plague" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Skip Devouring Plague in Dalaran</h3><p>Nearly every mob there is immune to it, so <b data-draw="tk" data-source="take" data-field="plague_mana" data-row="0" class="dash-skeleton">—</b> mana went on <b data-draw="tk" data-source="take" data-field="plague_dmg" data-row="0" class="dash-skeleton">—</b> damage; that mana is about 50 more Mind Flays.</p><span class="more">Show an example ▾</span></article>
+        <article class="ad-take" id="take-plague" data-imp="plague" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Skip Devouring Plague on immune mobs</h3><p>Many mobs were immune to it, so <b data-draw="tk" data-source="take" data-field="plague_mana" data-row="0" class="dash-skeleton">—</b> mana went on <b data-draw="tk" data-source="take" data-field="plague_dmg" data-row="0" class="dash-skeleton">—</b> damage; that mana is about 50 more Mind Flays.</p><span class="more">Show an example ▾</span></article>
         <article class="ad-take" id="take-swp" data-imp="swp" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Keep Shadow Word: Pain on every mob</h3><p>It’s his biggest source at <b data-draw="tk" data-source="take" data-field="swp_dmg" data-row="0" class="dash-skeleton">—</b> damage, and it fell off some targets mid-fight, so reapplying the moment it drops is the cheapest damage he has.</p><span class="more">Show an example ▾</span></article>
         <article class="ad-take" id="take-fade" data-imp="fade" role="button" tabindex="0" aria-expanded="false" aria-controls="example-fade"><h3>Open with Fade</h3><p>He never cast Fade, yet mobs came onto him in <b data-draw="fv" data-source="fade_sum" data-field="pulls" data-row="0" class="dash-skeleton">—</b> pulls, costing <b data-draw="fv" data-source="fade_sum" data-field="taken" data-row="0" class="dash-skeleton">—</b> health and <b data-draw="fv" data-source="fade_sum" data-field="mana" data-row="0" class="dash-skeleton">—</b> of Haller’s mana that could have gone to the tank.</p><span class="more">Show an example ▾</span></article>
       </div>
@@ -249,11 +249,11 @@ dash.draw('pfix', (el) => {
 
 const STORY = {
   flay: ['In pull {pull}, a {dur_s}-second pull, he spent long stretches wanding while his mana sat well above 40%. Swapping those stretches for {changes} Mind Flay channels adds {gain} damage ({gain_pct}% more for the pull), and he still finishes with {new_end_mana} mana instead of {act_end_mana}, which he refills before the next pull anyway.',
-    'Across all 24 pulls the same rule adds about {run_gain} damage. Over the run his wand did {t:wand_dmg} damage from {t:wand_shots} shots, while Mind Flay returns about {t:flay_dpm} damage for every point of mana at {t:flay_cost} mana a channel, so mana he isn’t using is the cheapest damage he has.'],
+    'Across every pull the same rule adds about {run_gain} damage. Over the run his wand did {t:wand_dmg} damage from {t:wand_shots} shots, while Mind Flay returns about {t:flay_dpm} damage for every point of mana at {t:flay_cost} mana a channel, so mana he isn’t using is the cheapest damage he has.'],
   spend: ['Pull {pull} ended with {act_end_mana} mana, and he regains most of that in the gap before the next pull, so it was never going to be used. Letting him keep channeling Mind Flay below the 40% line, down to what he gets back between pulls, adds {changes} channels and {gain} damage ({gain_pct}%), ending the pull at {new_end_mana}.',
     'Together with the Mind Flay swap this is worth about {run_gain} damage over the run. The risk is a surprise add or a pull that runs long, so the 40% line is the safe habit and this is the push when the pull is clearly nearly over.'],
   plague: ['In pull {pull} his Devouring Plague hit a mob that was immune to it, so the mana bought nothing. A Mind Flay in the same spot adds {gain} damage, and because Flay is so much cheaper he ends the pull with more mana, {new_end_mana} instead of {act_end_mana}.',
-    'Over the run his Plague casts cost {t:plague_mana} mana for {t:plague_dmg} damage, because only the Fel Ancient could take it. Swapping them for Mind Flay is worth about {run_gain} damage in Dalaran; Plague is still worth casting elsewhere, on mobs that aren’t immune.'],
+    'Over the run his Plague casts cost {t:plague_mana} mana for {t:plague_dmg} damage, much of it on mobs immune to it. Swapping those for Mind Flay is worth about {run_gain} damage; Plague is still worth casting elsewhere, on mobs that aren’t immune.'],
   swp: ['In pull {pull} Shadow Word: Pain fell off mobs that were still alive and stayed off for a while. Putting it back one second after each drop gives {changes} more ticks and {gain} damage ({gain_pct}%), for a little mana: he ends at {new_end_mana} instead of {act_end_mana}.',
     'This is his smallest gain, about {run_gain} over the run, because he keeps Pain up well almost all the time; Pain is already his biggest source at {t:swp_dmg} damage. It matters most on big pulls, where a mob outlives its first Pain.']
 };
@@ -562,7 +562,7 @@ dash.draw('chart', (el) => {
   const x = d3.scaleBand().domain(rows.map((r) => r.n)).range([mL, W - mR]).padding(0.18);
   const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.dmg) || 1]).nice().range([H - mB, mT]);
   const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
-    .attr('aria-label', 'Aeneran’s damage in each of the 24 pulls, split by spell');
+    .attr('aria-label', 'Aeneran’s damage in each pull, split by spell');
   svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(5)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', y).attr('y2', y);
   svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('~s')));
   svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).tickSize(0).tickPadding(6))
@@ -735,6 +735,6 @@ Promise.all([fetch(BASE+'mana.json').then((r)=>r.json()).catch(()=>null),Promise
 if(mj){window.MAXMANA=Math.max(...mj.rows.map((q)=>q.aeneran))}
 dashBoot(Object.fromEntries(Object.entries(IDS).map(([id,f])=>[id,'../data/runs/'+encodeURIComponent(RUN)+'/aeneran/'+f+'.json'])));});})();
 </script>
-<script src="../assets/compare.js?v=202612132137"></script>
+<script src="../assets/compare.js?v=1797220621"></script>
 </body>
 </html>

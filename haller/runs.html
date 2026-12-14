@@ -6,12 +6,12 @@
 <title>Haller · Runs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=202612132137">
+<link rel="stylesheet" href="../assets/site.css?v=1797220621">
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="../assets/dash-shim.js?v=202612132137"></script>
+<script src="../assets/dash-shim.js?v=1797220621"></script>
 </head>
 <body data-root=".." data-char="haller" data-kind="runs">
-<script src="../assets/nav.js?v=202612132137"></script>
+<script src="../assets/nav.js?v=1797220621"></script>
 <main class="site-main">
 <style>
 .ad{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
@@ -132,7 +132,7 @@
   <div class="ad-panel" id="view-time" role="tabpanel" aria-labelledby="tab-time" hidden>
     <section class="ad-card" id="whole-run" data-embeddable>
       <h2>Healing by Time</h2>
-      <p class="ad-hint">Each line climbs as that spell’s healing lands, across all 24 pulls. Switch to Overheal to see where healing was wasted, or Both to compare (overheal dashed). Click a spell to hide or show it; the scale adjusts. Shields can’t overheal, and shield left unused when it fades isn’t in the log. Shaded bands are pulls; click one to open it in Healing per Pull.</p>
+      <p class="ad-hint">Each line climbs as that spell’s healing lands, across every pull. Switch to Overheal to see where healing was wasted, or Both to compare (overheal dashed). Click a spell to hide or show it; the scale adjusts. Shields can’t overheal, and shield left unused when it fades isn’t in the log. Shaded bands are pulls; click one to open it in Healing per Pull.</p>
       <div class="ad-segs" role="group" aria-label="What to show" data-draw="gmode"></div>
       <div class="ad-toggles" role="group" aria-label="Show or hide spells" data-draw="gtoggle"></div>
       <div class="ad-detail" data-draw="global" data-source="h_pulls h_heals h_run_mana"></div>
@@ -146,7 +146,7 @@
       <div class="ad-takes">
         <article class="ad-take" id="take-renew" data-imp="renew" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Fewer wasted Renews</h3><p><b data-draw="xv" data-imp="renew" data-field="run_count">—</b> Renews during pulls overhealed more than they healed: <b data-draw="xv" data-imp="renew" data-field="run_saved">—</b> mana for <b data-draw="xv" data-imp="renew" data-field="run_lost">—</b> healing, when Heal and Lesser Heal return about three times as much per mana.</p><span class="more">Show an example ▾</span></article>
         <article class="ad-take" id="take-shield" data-imp="shield" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Shields that soaked nothing</h3><p><b data-draw="xv" data-imp="shield" data-field="run_count">—</b> shields during pulls absorbed under 50 damage each, <b data-draw="xv" data-imp="shield" data-field="run_saved">—</b> mana for <b data-draw="xv" data-imp="shield" data-field="run_lost">—</b> absorbed; save Shield for whoever is actually being hit.</p><span class="more">Show an example ▾</span></article>
-        <article class="ad-take" id="take-plague" data-imp="plague" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Skip Devouring Plague in Dalaran</h3><p>Your <b data-draw="xv" data-imp="plague" data-field="run_count">—</b> Plague casts hit immune mobs: <b data-draw="xv" data-imp="plague" data-field="run_saved">—</b> mana for nothing.</p><span class="more">Show an example ▾</span></article>
+        <article class="ad-take" id="take-plague" data-imp="plague" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Skip Devouring Plague on immune mobs</h3><p>Your <b data-draw="xv" data-imp="plague" data-field="run_count">—</b> Plague casts hit immune mobs: <b data-draw="xv" data-imp="plague" data-field="run_saved">—</b> mana for nothing.</p><span class="more">Show an example ▾</span></article>
       </div>
       <div class="ad-ex" id="example" hidden>
         <h3>Pull <b data-draw="exv" data-field="pull">—</b> · <b data-draw="exv" data-field="label">—</b>: <span data-draw="exv" data-field="how"></span></h3>
@@ -449,7 +449,7 @@ const STORY = {
   shield: ['In pull {pull} he shielded {changes} times on people who then took almost no damage before it wore off. Leaving those out saves {mana_saved} mana for {lost_heal} absorbed, and he ends the pull with {new_end} mana instead of {act_end}.',
     'Across the run {run_count} shields like these cost {run_saved} mana for {run_lost} absorbed. Shield is still your workhorse on the tank, at {e:Power Word: Shield} absorbed per mana overall: the waste is shields on people who weren’t being hit.'],
   plague: ['In pull {pull} his Devouring Plague hit a mob that was immune to it. Leaving it out saves {mana_saved} mana for nothing lost, and his lowest mana goes from {act_low} to {new_low}.',
-    'All {run_count} of his Plague casts in Dalaran hit immune mobs, {run_saved} mana in all. Outside Dalaran it can still be worth it on mobs that can take it.']
+    '{run_count} of his Plague casts this run hit immune mobs, {run_saved} mana in all. It’s still worth casting on mobs that can take it.']
 };
 dash.draw('exstory', (el) => {
   { const mm = dash.data('hx_meta'), kk = (window.ad || window.hl || {}).imp; const rr = mm.status === 'ok' && kk ? mm.data.find((q) => q.imp === kk) : null;
@@ -522,6 +522,6 @@ if(mj){window.MAXMANA=Math.max(...mj.rows.map((q)=>q.mana))}
 if(pj){WHO.splice(0,WHO.length,...pj.rows.sort((a,b)=>a.order-b.order).map((q)=>q.who))}
 dashBoot(Object.fromEntries(Object.entries(IDS).map(([id,f])=>[id,'../data/runs/'+encodeURIComponent(RUN)+'/haller/'+f+'.json'])));});})();
 </script>
-<script src="../assets/compare.js?v=202612132137"></script>
+<script src="../assets/compare.js?v=1797220621"></script>
 </body>
 </html>

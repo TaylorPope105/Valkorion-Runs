@@ -1,5 +1,24 @@
 [
  {
+  "id": "2026-12-13-1857-gnomeregan",
+  "date": "2026-12-13",
+  "label": "Dec 13, night (6:57 pm)",
+  "dungeon": "Gnomeregan",
+  "log": "logs/WoWCombatLog-121326_185738.txt",
+  "group": [
+   "Licson (warrior tank)",
+   "Chadwick (paladin)",
+   "Haller (healer)",
+   "Aeneran (shadow priest)",
+   "Moray (hunter)"
+  ],
+  "pulls": 49,
+  "minutes": 54,
+  "haller_healing": 66860,
+  "aeneran_damage": 138692,
+  "moray_damage": 115770
+ },
+ {
   "id": "2026-12-13-1702-dalaran",
   "date": "2026-12-13",
   "label": "Dec 13, evening (5:02 pm)",
