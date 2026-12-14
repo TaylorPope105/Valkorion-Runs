@@ -584,6 +584,44 @@ document.querySelectorAll('.pbtn').forEach(b=>b.addEventListener('click',e=>{e.s
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(PLANS[h]&&h!==plan){plan=h;render()}});
 $('T').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;e.stopPropagation();const id=b.dataset.id;let k=slotIn(plan,id);if(!k){const o=Object.keys(PLANS).find(pk=>slotIn(pk,id));if(o){k=slotIn(o,id);setPlan(o)}}if(!k)return;const el=$('s-'+k);el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setTimeout(()=>show(el,true),350)});
 render();simRun();
+
+// --- Current gear from the armory (data/gear/haller.json, refreshed every 6 hours on GitHub) ---
+(async () => {
+  try {
+    const g = await fetch('../data/gear/haller.json').then((r) => r.json());
+    const norm = (x) => String(x || '').toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z0-9']+/g, ' ').trim();
+    const byName = {}; Object.entries(I).forEach(([id, it]) => { byName[norm(it.n)] = id; });
+    const SL = {head: ['head', 'Head'], neck: ['neck', 'Neck'], shoulder: ['shoulder', 'Shoulder'], back: ['back', 'Back'], chest: ['chest', 'Chest'], shirt: ['shirt', 'Shirt'], tabard: ['tabard', 'Tabard'],
+      wrist: ['wrist', 'Wrist'], hand: ['hands', 'Hands'], waist: ['waist', 'Waist'], leg: ['legs', 'Legs'], foot: ['feet', 'Feet'], leftFinger: ['f1', 'Finger'], rightFinger: ['f2', 'Finger'],
+      leftTrinket: ['t1', 'Trinket'], rightTrinket: ['t2', 'Trinket'], weapon: ['main', 'Main Hand'], offhand: ['off', 'Off Hand'], ranged: ['ranged', 'Ranged']};
+    const fromArmory = (s, slotLabel) => {
+      const it = {n: s.item, q: ['unc', 'rare', 'epic'].includes(s.quality) ? s.quality : 'com', bind: '', slot: slotLabel, type: '', req: s.req || 0,
+        src: {k: 'other', w: 'Armory', who: 'Read from the armory', rate: '', note: 'Added automatically from the armory; stats from its tooltip.'}};
+      const add = (k, v) => { it[k] = (it[k] || 0) + v; };
+      String(s.stats || '').split(/,\s*/).forEach((line) => {
+        if (/^Enchanted:/.test(line)) return;
+        const m = line.match(/^\+(\d+) (.+)$/); if (!m) return; const v = +m[1], what = m[2];
+        if (what === 'Intellect') add('int', v); else if (what === 'Spirit') add('spi', v); else if (what === 'Stamina') add('sta', v);
+        else if (what === 'Strength') add('str', v); else if (what === 'Agility') add('agi', v); else if (what === 'Spell Power') add('both', v);
+        else if (what === 'Spell Healing') add('heal', v); else if (what === 'Spell Damage') add('dmg', v);
+        else if (/^Mana Regeneration per 5 sec/.test(what)) add('mp5', v);
+      });
+      return it;
+    };
+    const P = PLANS.cur.P, unknown = [];
+    (g.slots || []).forEach((s) => {
+      const m = SL[s.key]; if (!m) return; const [key, label] = m;
+      if (!s.item) { P[key] = {l: (P[key] || {}).l || label, none: 'Nothing equipped.'}; return; }
+      let id = byName[norm(s.item)];
+      if (!id) { id = 'arm_' + String(s.id || norm(s.item)).replace(/\W/g, '_'); I[id] = fromArmory(s, label); unknown.push(s.item); }
+      P[key] = {l: (P[key] || {}).l || label, b: id};
+    });
+    if (P.main && P.main.b && I[P.main.b] && I[P.main.b].slot === 'Two-Hand' && !(g.slots || []).some((s) => s.key === 'offhand' && s.item)) P.off = {l: 'Off Hand', none: I[P.main.b].n + ' is two-handed.'};
+    const when = g.armoryUpdated ? new Date(g.armoryUpdated).toLocaleString() : 'recently';
+    PLANS.cur.lvl = 'From the armory (level ' + g.level + '), updated ' + when + (unknown.length ? '. New to the catalogue: ' + unknown.join(', ') : '');
+    render(); simRun();
+  } catch (e) { console.warn('Armory sync skipped:', e); }
+})();
 }
 </script>
 </body>
