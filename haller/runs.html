@@ -514,7 +514,7 @@ dash.draw('tdetail', (el) => {
 
 </main>
 <script>
-(function(){const RUN=new URLSearchParams(location.search).get('run')||'2026-12-13-dalaran';
+(async function(){const RUN=new URLSearchParams(location.search).get('run')||(await fetch('../data/runs.json').then((r)=>r.json()).then((rs)=>rs[0].id));
 const IDS={"h_pulls": "h_pulls", "h_details": "h_details", "h_casts": "h_casts", "h_heals": "h_heals", "h_mana": "h_mana", "h_run_mana": "h_run_mana", "party_health": "party_health", "party_taken": "party_taken", "hx_meta": "hx_meta", "hx_series": "hx_series", "hx_casts": "hx_casts"};
 const BASE='../data/runs/'+encodeURIComponent(RUN)+'/haller/';
 Promise.all([fetch(BASE+'h_run_mana.json').then((r)=>r.json()).catch(()=>null),fetch(BASE+'party.json').then((r)=>r.ok?r.json():null).catch(()=>null)]).then(([mj,pj])=>{

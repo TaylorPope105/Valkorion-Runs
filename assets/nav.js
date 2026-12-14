@@ -18,6 +18,22 @@
       const cur = params.get('run') || runs[0].id;
       runs.forEach((r) => { const o = new Option((r.label || r.date) + ' · ' + r.dungeon, r.id); if (r.id === cur) o.selected = true; sel.append(o); });
       sel.onchange = () => { location.search = '?run=' + encodeURIComponent(sel.value); };
+      // big run buttons at the top of the page
+      const css = document.createElement('style');
+      css.textContent = `.runbar{max-width:1180px;margin:18px auto 0;padding:0 18px}.runbar h2{font:600 13px/1.2 Inter,system-ui,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin:0 0 8px}
+      .runbar .list{display:flex;flex-wrap:wrap;gap:8px}.runbar a{display:grid;gap:2px;min-width:200px;padding:9px 14px;border-radius:10px;border:1px solid var(--edge);background:var(--panel);color:var(--ink);text-decoration:none}
+      .runbar a:hover{border-color:var(--mute)}.runbar a[aria-current="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+      .runbar b{font-weight:600}.runbar small{opacity:.75;font-size:12.5px}`;
+      document.head.append(css);
+      const bar = document.createElement('section'); bar.className = 'runbar'; bar.setAttribute('aria-label', 'Runs');
+      const h = document.createElement('h2'); h.textContent = 'Choose a run (' + runs.length + ')';
+      const list = document.createElement('div'); list.className = 'list';
+      runs.forEach((r) => { const x = document.createElement('a'); x.href = '?run=' + encodeURIComponent(r.id); if (r.id === cur) x.setAttribute('aria-current', 'true');
+        const t = document.createElement('b'); t.textContent = (r.label || r.date) + ' · ' + r.dungeon;
+        const sm = document.createElement('small'); sm.textContent = r.pulls + ' pulls · ' + r.minutes + ' min · ' + (r.group || []).slice(0, 2).map((g) => g.split(' ')[0]).join(' & ') + (r.group && r.group.length ? ' + us' : '');
+        x.append(t, sm); list.append(x); });
+      bar.append(h, list);
+      const m = document.querySelector('main'); if (m) m.before(bar);
     }).catch(() => {});
   }
   b.prepend(nav);
