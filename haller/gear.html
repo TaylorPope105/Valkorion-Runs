@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="../assets/site.css?v=1797226115">
+<link rel="stylesheet" href="../assets/site.css?v=1797226523">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Healer Priest Gear</title>
@@ -133,7 +133,7 @@ h2{font:700 24px/1.1 Cinzel,Georgia,serif;margin:0 0 14px}
 </style>
 </head>
 <body data-root=".." data-char="haller" data-kind="gear">
-<script src="../assets/nav.js?v=1797226115"></script>
+<script src="../assets/nav.js?v=1797226523"></script>
 <main class="band"><div class="wrap">
 <h1>Healer Priest Gear Plan</h1>
 <p class="sub">Four tabs: what the priest wears now; Next Gear, everything in range at level 31 (City of Dalaran, Gnomeregan, earlier dungeons, quests and the auction house); Level 34, which adds Razorfen Kraul; and Level 36, which adds three Scarlet Monastery wings and The Drowned City. Hover or tap a slot to see the planned item, its stats, where it drops and the backups.</p>
@@ -591,6 +591,8 @@ document.querySelectorAll('.pbtn').forEach(b=>b.addEventListener('click',e=>{e.s
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(PLANS[h]&&h!==plan){plan=h;render()}});
 $('T').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;e.stopPropagation();const id=b.dataset.id;let k=slotIn(plan,id);if(!k){const o=Object.keys(PLANS).find(pk=>slotIn(pk,id));if(o){k=slotIn(o,id);setPlan(o)}}if(!k)return;const el=$('s-'+k);el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setTimeout(()=>show(el,true),350)});
 render();simRun();
+// Read by scripts/build_splash.js to score upgrades with the same simulation.
+window.__planner={PLANS,I,rawTotals,charOf,runRun,sustain,readSim};
 
 // --- Current gear from the armory (data/gear/haller.json, refreshed every 6 hours on GitHub) ---
 (async () => {
@@ -681,6 +683,7 @@ render();simRun();
     }
     render(); simRun();
   } catch (e) { console.warn('Armory sync skipped:', e); }
+  window.__plannerReady = true;
 })();
 }
 </script>

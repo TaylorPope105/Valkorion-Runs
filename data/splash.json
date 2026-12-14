@@ -1,0 +1,393 @@
+{
+ "built": "2026-12-14T05:34Z",
+ "people": [
+  {
+   "key": "haller",
+   "name": "Haller",
+   "role": "Healing priest",
+   "metric": "sustainable healing per second over a run",
+   "level": 33,
+   "has_plan": true,
+   "top": {
+    "who": "haller",
+    "name": "Haller",
+    "slot": "neck",
+    "item": "Thermaplugg Medal of Honor",
+    "quality": "rare",
+    "source": "Crowd Pummeler 9-60, Gnomeregan",
+    "drop": "",
+    "req": 29,
+    "owned": false,
+    "gain": 2.5,
+    "basis": "planner sim",
+    "place": "Gnomeregan",
+    "kind": "dungeon",
+    "how": "drop"
+   },
+   "count": 6,
+   "total": 10.4
+  },
+  {
+   "key": "aeneran",
+   "name": "Aeneran",
+   "role": "Shadow priest",
+   "metric": "damage per second",
+   "level": 32,
+   "has_plan": false,
+   "top": null,
+   "count": 0,
+   "total": 0
+  },
+  {
+   "key": "moray",
+   "name": "Moray",
+   "role": "Hunter",
+   "metric": "damage per second",
+   "level": 31,
+   "has_plan": true,
+   "top": {
+    "who": "moray",
+    "name": "Moray",
+    "slot": "ranged",
+    "item": "Spellsever Crossbow",
+    "quality": "rare",
+    "source": "Arcanist Doan, Scarlet Monastery (Library)",
+    "drop": "",
+    "req": 34,
+    "owned": false,
+    "gain": 9.0,
+    "basis": "plan text",
+    "place": "Scarlet Monastery: Library",
+    "kind": "dungeon",
+    "how": "drop"
+   },
+   "count": 12,
+   "total": 27.0
+  }
+ ],
+ "places": [
+  {
+   "place": "Gnomeregan",
+   "kind": "dungeon",
+   "items": [
+    {
+     "who": "haller",
+     "name": "Haller",
+     "slot": "neck",
+     "item": "Thermaplugg Medal of Honor",
+     "quality": "rare",
+     "source": "Crowd Pummeler 9-60, Gnomeregan",
+     "drop": "",
+     "req": 29,
+     "owned": false,
+     "gain": 2.5,
+     "basis": "planner sim",
+     "place": "Gnomeregan",
+     "kind": "dungeon",
+     "how": "drop"
+    },
+    {
+     "who": "haller",
+     "name": "Haller",
+     "slot": "wrist",
+     "item": "Spidertank Oilrag",
+     "quality": "rare",
+     "source": "Electrocutioner 6000, Gnomeregan",
+     "drop": "",
+     "req": 29,
+     "owned": false,
+     "gain": 2.5,
+     "basis": "planner sim",
+     "place": "Gnomeregan",
+     "kind": "dungeon",
+     "how": "drop"
+    },
+    {
+     "who": "haller",
+     "name": "Haller",
+     "slot": "f1",
+     "item": "Electrocutioner Lagnut",
+     "quality": "rare",
+     "source": "Electrocutioner 6000, Gnomeregan",
+     "drop": "",
+     "req": 29,
+     "owned": false,
+     "gain": 0.6,
+     "basis": "planner sim",
+     "place": "Gnomeregan",
+     "kind": "dungeon",
+     "how": "drop"
+    },
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "legs",
+     "item": "Triprunner Dungarees",
+     "quality": "rare",
+     "source": "Quest The Grand Betrayal, Gnomeregan",
+     "drop": "",
+     "req": 25,
+     "owned": false,
+     "gain": 2.1,
+     "basis": "plan text",
+     "place": "Gnomeregan",
+     "kind": "dungeon",
+     "how": "quest"
+    }
+   ],
+   "players": [
+    "Haller",
+    "Moray"
+   ],
+   "gain": 7.7,
+   "per_player": {
+    "Haller": 5.6,
+    "Moray": 2.1
+   }
+  },
+  {
+   "place": "Scarlet Monastery: Library",
+   "kind": "dungeon",
+   "items": [
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "ranged",
+     "item": "Spellsever Crossbow",
+     "quality": "rare",
+     "source": "Arcanist Doan, Scarlet Monastery (Library)",
+     "drop": "",
+     "req": 34,
+     "owned": false,
+     "gain": 9.0,
+     "basis": "plan text",
+     "place": "Scarlet Monastery: Library",
+     "kind": "dungeon",
+     "how": "drop"
+    },
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "hands",
+     "item": "Dog Training Gloves",
+     "quality": "rare",
+     "source": "Houndmaster Loksey, Scarlet Monastery (Library)",
+     "drop": "",
+     "req": 31,
+     "owned": false,
+     "gain": 1.4,
+     "basis": "plan text",
+     "place": "Scarlet Monastery: Library",
+     "kind": "dungeon",
+     "how": "drop"
+    }
+   ],
+   "players": [
+    "Moray"
+   ],
+   "gain": 10.4,
+   "per_player": {
+    "Moray": 10.4
+   }
+  },
+  {
+   "place": "City of Dalaran",
+   "kind": "dungeon",
+   "items": [
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "main",
+     "item": "Felbough Arm",
+     "quality": "rare",
+     "source": "Fel Ancient, City of Dalaran",
+     "drop": "about 36%",
+     "req": 29,
+     "owned": false,
+     "gain": 3.5,
+     "basis": "plan text",
+     "place": "City of Dalaran",
+     "kind": "dungeon",
+     "how": "drop"
+    },
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "neck",
+     "item": "Archmagister's Faceted Pendant",
+     "quality": "rare",
+     "source": "Shade of the Archmage, City of Dalaran",
+     "drop": "about 38%",
+     "req": 30,
+     "owned": false,
+     "gain": 2.0,
+     "basis": "plan text",
+     "place": "City of Dalaran",
+     "kind": "dungeon",
+     "how": "drop"
+    },
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "shoulder",
+     "item": "Unstable Crystalline Shoulderpads",
+     "quality": "rare",
+     "source": "Unstable Sentinel, City of Dalaran",
+     "drop": "about 33%",
+     "req": 28,
+     "owned": false,
+     "gain": 1.2,
+     "basis": "plan text",
+     "place": "City of Dalaran",
+     "kind": "dungeon",
+     "how": "drop"
+    }
+   ],
+   "players": [
+    "Moray"
+   ],
+   "gain": 6.7,
+   "per_player": {
+    "Moray": 6.7
+   }
+  },
+  {
+   "place": "Excavation Site: Wetlands",
+   "kind": "dungeon",
+   "items": [
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "chest",
+     "item": "Garb of Florid Feathers",
+     "quality": "rare",
+     "source": "Shadetooth, Excavation Site: Wetlands",
+     "drop": "",
+     "req": 26,
+     "owned": false,
+     "gain": 3.3,
+     "basis": "plan text",
+     "place": "Excavation Site: Wetlands",
+     "kind": "dungeon",
+     "how": "drop"
+    }
+   ],
+   "players": [
+    "Moray"
+   ],
+   "gain": 3.3,
+   "per_player": {
+    "Moray": 3.3
+   }
+  },
+  {
+   "place": "Blackfathom Deeps",
+   "kind": "dungeon",
+   "items": [
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "wrist",
+     "item": "Cultist's Armguards",
+     "quality": "rare",
+     "source": "Quest Blackfathom Villainy, Blackfathom Deeps",
+     "drop": "",
+     "req": null,
+     "owned": false,
+     "gain": 0.7,
+     "basis": "plan text",
+     "place": "Blackfathom Deeps",
+     "kind": "dungeon",
+     "how": "quest"
+    },
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "t2",
+     "item": "Cursed Murloc Eye",
+     "quality": "rare",
+     "source": "Gelihast, Blackfathom Deeps",
+     "drop": "about 31%",
+     "req": 24,
+     "owned": false,
+     "gain": 1.5,
+     "basis": "plan text",
+     "place": "Blackfathom Deeps",
+     "kind": "dungeon",
+     "how": "drop"
+    }
+   ],
+   "players": [
+    "Moray"
+   ],
+   "gain": 2.2,
+   "per_player": {
+    "Moray": 2.2
+   }
+  },
+  {
+   "place": "Duskwood",
+   "kind": "zone",
+   "items": [
+    {
+     "who": "haller",
+     "name": "Haller",
+     "slot": "shoulder",
+     "item": "Mantle of Honor",
+     "quality": "unc",
+     "source": "Quest: Bride of the Embalmer (Duskwood (elite))",
+     "drop": "",
+     "req": null,
+     "owned": false,
+     "gain": 2.0,
+     "basis": "planner sim",
+     "place": "Duskwood",
+     "kind": "zone",
+     "how": "quest"
+    }
+   ],
+   "players": [
+    "Haller"
+   ],
+   "gain": 2.0,
+   "per_player": {
+    "Haller": 2.0
+   }
+  }
+ ],
+ "buys": [
+  {
+   "who": "haller",
+   "name": "Haller",
+   "slot": "legs",
+   "item": "Sage's Pants of Healing",
+   "quality": "unc",
+   "source": "Auction house (world drop)",
+   "drop": "AH ~3g",
+   "req": 27,
+   "owned": false,
+   "gain": 1.4,
+   "basis": "planner sim",
+   "place": "Auction house",
+   "kind": "buy",
+   "how": "buy"
+  },
+  {
+   "who": "haller",
+   "name": "Haller",
+   "slot": "feet",
+   "item": "Earthen Silk Slippers",
+   "quality": "unc",
+   "source": "Crafted (Tailoring)",
+   "drop": "AH",
+   "req": 31,
+   "owned": false,
+   "gain": 1.4,
+   "basis": "planner sim",
+   "place": "Auction house",
+   "kind": "buy",
+   "how": "buy"
+  }
+ ],
+ "note": "Gains are each item alone, against what the player wears now. Healer gains are sustainable healing per second over a run; damage dealers’ are damage per second."
+}

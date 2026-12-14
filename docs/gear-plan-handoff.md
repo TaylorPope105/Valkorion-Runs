@@ -26,6 +26,7 @@ One JSON file named `<character>-gear-plan.json` (for example `aeneran-gear-plan
   - **`drop`** (optional): drop chance or price as text.
   - **`req`** (optional): required level, a number.
   - **`owned`** (optional): `true` if the player already has it.
+  - **`gain_pct`** (asked for on every upgrade): how much better this one item makes the character than what they wear now in that slot, as a number of percent, e.g. `3.5` for about +3.5%. Score it on a full dungeon run with the rest of their current gear unchanged: damage per second for damage dealers, sustainable healing per second over a run for healers. Use `0` for slots that don't change, and leave it out for empty slots. The site's front page uses it to show each player's biggest upgrade and the best place for the whole group to go.
   - **`why`**: one short reason for the pick.
   - **`alternatives`** (optional): backups, each with `item`, `stats`, `source`, `why`.
 - **Use the player's in-game tooltips over websites** when they differ, and say in `why` when a number is a guess.

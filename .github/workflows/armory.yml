@@ -7,7 +7,7 @@ on:
     - cron: '23 */6 * * *'
   push:
     branches: [main]
-    paths: ['scripts/fetch_armory.py', '.github/workflows/armory.yml']
+    paths: ['scripts/fetch_armory.py', 'scripts/build_splash.py', 'data/plans/**', '.github/workflows/armory.yml']
 permissions:
   contents: write
 concurrency:
@@ -27,12 +27,14 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Read the armory
         run: python scripts/fetch_armory.py
+      - name: Rebuild the front-page splash (biggest upgrades, best place for the group)
+        run: CI=1 python scripts/build_splash.py
       - name: Commit changes
         run: |
           git config user.name "armory-bot"
           git config user.email "armory-bot@users.noreply.github.com"
-          git add data/gear
+          git add data/gear data/splash.json
           if git diff --cached --quiet; then echo "No gear changes."; exit 0; fi
-          git commit -m "Update armory gear"
+          git commit -m "Update armory gear and splash"
           git pull --rebase origin main
           git push

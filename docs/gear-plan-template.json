@@ -23,6 +23,7 @@
           "drop": "about 15%",
           "req": 25,
           "owned": true,
+          "gain_pct": 2.5,
           "why": "Short reason this is the pick.",
           "alternatives": [
             { "item": "Backup item", "stats": "+8 Intellect, +6 Spell Power", "source": "Quest name, Zone", "why": "About 2% worse." }
