@@ -1,0 +1,469 @@
+{
+ "schema": "valkorion-gear-plan/1",
+ "character": "Aeneran",
+ "updated": "2026-12-14",
+ "author": "Aeneran's Claude",
+ "plans": [
+  {
+   "id": "next",
+   "label": "Next Gear",
+   "level": "32-34",
+   "summary": "Upgrades in reach now. Picks are scored by shadow damage: spell power and Shadow damage first, then Intellect, Spirit and mana regeneration, with Stamina last.",
+   "route": [
+    "Craft now (Tailoring 150): Black Slippers.",
+    "Razorfen Kraul: quest Willix the Importer (Snake Hoop); Blind Hunter rare spawn (Stygian Bone Amulet).",
+    "City of Dalaran: Arcane Anomaly (Ephemeral Grips).",
+    "Scarlet Monastery: Graveyard for Bloodmage Thalnos (Orb of the Forgotten Seer), then Library at 34 for Arcanist Doan (Hypnotic Blade)."
+   ],
+   "slots": {
+    "neck": {
+     "item": "Stygian Bone Amulet",
+     "quality": "rare",
+     "stats": "+4 Stamina, +5 Spell Power, Up to 12 more spell damage against Undead",
+     "source": "Blind Hunter (rare spawn), Razorfen Kraul",
+     "req": 29,
+     "why": "5 spell power and 4 Stamina beat the Archmagister’s Pendant’s 6 Int. Blind Hunter is a rare spawn in Razorfen Kraul; the Pendant is the fallback. Guardian’s Emblem (bind on equip) is better still if the AH has one.",
+     "alternatives": [
+      {
+       "item": "Archmagister's Faceted Pendant",
+       "stats": "+6 Intellect, +12 Attack Power (no use to you), Use: +10% XP from Undead kills for 5 min (6 hr cooldown)",
+       "source": "Shade of the Archmage, City of Dalaran",
+       "why": "About 4.3 points behind on shadow weights."
+      },
+      {
+       "item": "Guardian's Emblem",
+       "stats": "+8 Stamina, +6 Spell Power",
+       "source": "Source unknown (check the AH) (Bind on equip, one source. Ask the AH for the tooltip and price)",
+       "why": "About 2.0 points ahead on paper; see the main pick for why it wins."
+      },
+      {
+       "item": "Sorcerer Collar",
+       "stats": "+2 Intellect, +2 Spirit, Silence effects are 4% less likely to hit you",
+       "source": "Rethilgore, Shadowfang Keep",
+       "why": "About 5.4 points behind on shadow weights."
+      }
+     ]
+    },
+    "hands": {
+     "item": "Ephemeral Grips",
+     "quality": "rare",
+     "stats": "31 Armor, +7 Stamina, +7 Intellect, +9 Shadow Damage, Also +9 Arcane damage",
+     "source": "Arcane Anomaly, City of Dalaran",
+     "drop": "~37–44%",
+     "req": 27,
+     "why": "+2 Shadow damage, +4 Int and +3 Stamina over your Shadow Gloves. A ~37–44% drop.",
+     "alternatives": [
+      {
+       "item": "Shadow Gloves",
+       "stats": "23 Armor, +4 Stamina, +3 Intellect, +7 Shadow Damage",
+       "source": "Crafted (Tailoring 75)",
+       "why": "About 3.9 points behind on shadow weights."
+      },
+      {
+       "item": "Town Clerk's Mittens",
+       "stats": "26 Armor, +7 Intellect, +3 Spell Power",
+       "source": "Quest: Crime and Punishment (Stockade quest reward)",
+       "why": "About 7.8 points behind on shadow weights."
+      }
+     ]
+    },
+    "feet": {
+     "item": "Black Slippers",
+     "quality": "rare",
+     "stats": "35 Armor, +6 Stamina, +7 Intellect, +4 Spirit, +13 Shadow Damage",
+     "source": "Crafted (Tailoring 150)",
+     "req": 30,
+     "why": "Tailoring 150, level 30: you can craft these now. +13 Shadow damage over your Spidersilk Boots, your biggest single upgrade.",
+     "alternatives": [
+      {
+       "item": "Spidersilk Boots",
+       "stats": "29 Armor, +4 Stamina, +4 Intellect, +7 Spell Power",
+       "source": "Crafted (Tailoring 125)",
+       "why": "About 6.9 points behind on shadow weights."
+      },
+      {
+       "item": "Glinteye Slippers",
+       "stats": "33 Armor, +9 Stamina, +6 Spirit, +7 Spell Power",
+       "source": "Saltspine, Excavation Site: Wetlands",
+       "why": "About 7.3 points behind on shadow weights."
+      }
+     ]
+    },
+    "f1": {
+     "item": "Snake Hoop",
+     "quality": "unc",
+     "stats": "+5 Intellect, +6 Spell Power",
+     "source": "Quest: Willix the Importer (Razorfen Kraul: escort Willix out. Choose Snake Hoop)",
+     "req": 22,
+     "why": "5 Int and 6 spell power from a Razorfen Kraul quest: edges out Dark Horde Band.",
+     "alternatives": [
+      {
+       "item": "Dark Horde Band",
+       "stats": "+6 Stamina, +6 Spell Power",
+       "source": "Targorr the Dread, The Stockade",
+       "why": "About 0.1 points ahead on paper; see the main pick for why it wins."
+      }
+     ]
+    },
+    "main": {
+     "item": "Hypnotic Blade",
+     "quality": "rare",
+     "stats": "17–32 Damage, (17.5 damage per second), +8 Intellect, +3 Spirit, +44 Spell Power",
+     "source": "Arcanist Doan, Scarlet Monastery: Library",
+     "drop": "~43–48%",
+     "req": 34,
+     "why": "Level 34. With the Orb: 56 spell power and 8 Int, against the Scepter’s 36 spell power, 11 Int and 13 Spirit.",
+     "alternatives": [
+      {
+       "item": "Fallen Dragon's Scepter",
+       "stats": "54–81 Damage, (19.9 damage per second), +11 Intellect, +13 Spirit, +36 Spell Power",
+       "source": "Quest: Stopping the Cycle (Elite. Howin Kindfeather, Wetlands 49.4, 42.1, after Death to the Dragonmaw. Kill the warlocks, then the Subdued Dragonspawn at the Dragonmaw Gates)",
+       "why": "About 7.1 points behind on shadow weights."
+      },
+      {
+       "item": "Swinetusk Shank",
+       "stats": "+40 Spell Power",
+       "source": "Agathelos the Raging, Razorfen Kraul",
+       "why": "About 6.3 points behind on shadow weights."
+      }
+     ]
+    },
+    "off": {
+     "item": "Orb of the Forgotten Seer",
+     "quality": "rare",
+     "stats": "+12 Spell Power",
+     "source": "Bloodmage Thalnos, Scarlet Monastery: Graveyard",
+     "drop": "~50%",
+     "req": 33,
+     "why": "+12.0 points over an empty slot on the page’s shadow weights.",
+     "alternatives": [
+      {
+       "item": "Raptor's Gaze",
+       "stats": "+4 Stamina, +4 Intellect, +8 Spell Power",
+       "source": "Shadetooth, Excavation Site: Wetlands",
+       "why": "About 1.8 points behind on shadow weights."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "lvl35",
+   "label": "Level 35",
+   "level": "35",
+   "summary": "Everything wearable by 35: Scarlet Monastery, Razorfen Kraul and Tailoring up to 165, scored the same way.",
+   "route": [
+    "Tailoring 126 → 165: Black Slippers (150, level 30), Green Silken Shoulders (145), Long Silken Cloak (150), Robe of Power (155), Black Handwraps (165, level 35).",
+    "Razorfen Kraul: quests Willix the Importer (Snake Hoop) and The Crone of the Kraul (Berylline Pads); Blind Hunter for the amulet.",
+    "Scarlet Monastery: Graveyard for the Orb (Thalnos) and Necrotic Wand (Azshir); Library at 34 for the Hypnotic Blade (Doan)."
+   ],
+   "slots": {
+    "neck": {
+     "item": "Stygian Bone Amulet",
+     "quality": "rare",
+     "stats": "+4 Stamina, +5 Spell Power, Up to 12 more spell damage against Undead",
+     "source": "Blind Hunter (rare spawn), Razorfen Kraul",
+     "req": 29,
+     "why": "+5.4 points over Sorcerer Collar on the page’s shadow weights.",
+     "alternatives": [
+      {
+       "item": "Guardian's Emblem",
+       "stats": "+8 Stamina, +6 Spell Power",
+       "source": "Source unknown (check the AH) (Bind on equip, one source. Ask the AH for the tooltip and price)",
+       "why": "About 2.0 points ahead on paper; see the main pick for why it wins."
+      },
+      {
+       "item": "Archmagister's Faceted Pendant",
+       "stats": "+6 Intellect, +12 Attack Power (no use to you), Use: +10% XP from Undead kills for 5 min (6 hr cooldown)",
+       "source": "Shade of the Archmage, City of Dalaran",
+       "why": "About 4.3 points behind on shadow weights."
+      }
+     ]
+    },
+    "hands": {
+     "item": "Black Handwraps",
+     "quality": "rare",
+     "stats": "36 Armor, +9 Stamina, +7 Intellect, +14 Shadow Damage",
+     "source": "Crafted (Tailoring 165)",
+     "req": 35,
+     "why": "Tailoring 165, level 35: +5 Shadow damage and +2 Stamina over Ephemeral Grips.",
+     "alternatives": [
+      {
+       "item": "Ephemeral Grips",
+       "stats": "31 Armor, +7 Stamina, +7 Intellect, +9 Shadow Damage, Also +9 Arcane damage",
+       "source": "Arcane Anomaly, City of Dalaran",
+       "why": "About 5.5 points behind on shadow weights."
+      }
+     ]
+    },
+    "feet": {
+     "item": "Black Slippers",
+     "quality": "rare",
+     "stats": "35 Armor, +6 Stamina, +7 Intellect, +4 Spirit, +13 Shadow Damage",
+     "source": "Crafted (Tailoring 150)",
+     "req": 30,
+     "why": "Tailoring 150, level 30: +13 Shadow damage over your Spidersilk Boots. Your biggest cheap upgrade once Tailoring reaches 150.",
+     "alternatives": [
+      {
+       "item": "Spidersilk Boots",
+       "stats": "29 Armor, +4 Stamina, +4 Intellect, +7 Spell Power",
+       "source": "Crafted (Tailoring 125)",
+       "why": "About 6.9 points behind on shadow weights."
+      },
+      {
+       "item": "Glinteye Slippers",
+       "stats": "33 Armor, +9 Stamina, +6 Spirit, +7 Spell Power",
+       "source": "Saltspine, Excavation Site: Wetlands",
+       "why": "About 7.3 points behind on shadow weights."
+      }
+     ]
+    },
+    "f1": {
+     "item": "Snake Hoop",
+     "quality": "unc",
+     "stats": "+5 Intellect, +6 Spell Power",
+     "source": "Quest: Willix the Importer (Razorfen Kraul: escort Willix out. Choose Snake Hoop)",
+     "req": 22,
+     "why": "+6.0 points over Azora's Will on the page’s shadow weights.",
+     "alternatives": [
+      {
+       "item": "Dark Horde Band",
+       "stats": "+6 Stamina, +6 Spell Power",
+       "source": "Targorr the Dread, The Stockade",
+       "why": "About 0.1 points ahead on paper; see the main pick for why it wins."
+      }
+     ]
+    },
+    "main": {
+     "item": "Hypnotic Blade",
+     "quality": "rare",
+     "stats": "17–32 Damage, (17.5 damage per second), +8 Intellect, +3 Spirit, +44 Spell Power",
+     "source": "Arcanist Doan, Scarlet Monastery: Library",
+     "drop": "~43–48%",
+     "req": 34,
+     "why": "Level 34. With the Orb: 56 spell power and 8 Int, against the Scepter’s 36 spell power, 11 Int and 13 Spirit.",
+     "alternatives": [
+      {
+       "item": "Fallen Dragon's Scepter",
+       "stats": "54–81 Damage, (19.9 damage per second), +11 Intellect, +13 Spirit, +36 Spell Power",
+       "source": "Quest: Stopping the Cycle (Elite. Howin Kindfeather, Wetlands 49.4, 42.1, after Death to the Dragonmaw. Kill the warlocks, then the Subdued Dragonspawn at the Dragonmaw Gates)",
+       "why": "About 7.1 points behind on shadow weights."
+      },
+      {
+       "item": "Swinetusk Shank",
+       "stats": "+40 Spell Power",
+       "source": "Agathelos the Raging, Razorfen Kraul",
+       "why": "About 6.3 points behind on shadow weights."
+      }
+     ]
+    },
+    "off": {
+     "item": "Orb of the Forgotten Seer",
+     "quality": "rare",
+     "stats": "+12 Spell Power",
+     "source": "Bloodmage Thalnos, Scarlet Monastery: Graveyard",
+     "drop": "~50%",
+     "req": 33,
+     "why": "+12.0 points over an empty slot on the page’s shadow weights.",
+     "alternatives": [
+      {
+       "item": "Raptor's Gaze",
+       "stats": "+4 Stamina, +4 Intellect, +8 Spell Power",
+       "source": "Shadetooth, Excavation Site: Wetlands",
+       "why": "About 1.8 points behind on shadow weights."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "lvl40",
+   "label": "Level 40",
+   "level": "36-40",
+   "summary": "Everything wearable by 40: Razorfen Downs, Scarlet Monastery Cathedral, Uldaman and Krol’dok Stronghold. Stats are from Forever databases, not tooltips, so treat them as unconfirmed until you see them in game.",
+   "route": [
+    "Razorfen Downs (36+): Mordresh Fire Eye (Deathmage Sash, Lifeless Skull), Amnennar (Robes of the Lich, backup), quest Bring the Light (Purified Ring).",
+    "Scarlet Monastery Cathedral (39): Whitemane for the Triune Amulet.",
+    "Uldaman (39): Obsidian Sentinel for the White Obsidian Wand.",
+    "Krol'dok Stronghold (40): Twilight Commander Zarmok drops both Shadecaster's Leggings and the Shadowlight Athame.",
+    "Quests: Strahnbrad Mystery (Brilliant Cloak), Greater Friend of the Library (Philanthropist's Ring)."
+   ],
+   "slots": {
+    "neck": {
+     "item": "Triune Amulet",
+     "quality": "rare",
+     "stats": "+7 Stamina, +7 Spirit, +8 Spell Power",
+     "source": "High Inquisitor Whitemane, Scarlet Monastery: Cathedral",
+     "drop": "~33–37%",
+     "req": 39,
+     "why": "Level 39. 8 spell power with Spirit and Stamina, about twice the Stygian Bone Amulet.",
+     "alternatives": [
+      {
+       "item": "Stygian Bone Amulet",
+       "stats": "+4 Stamina, +5 Spell Power, Up to 12 more spell damage against Undead",
+       "source": "Blind Hunter (rare spawn), Razorfen Kraul",
+       "why": "About 3.8 points behind on shadow weights."
+      }
+     ]
+    },
+    "back": {
+     "item": "Brilliant Cloak",
+     "quality": "rare",
+     "stats": "27 Armor, +5 Stamina, +5 Intellect, +6 Spell Power",
+     "source": "Quest: Strahnbrad Mystery (Alterac Mountains. Starts from a Singed Note dropped by Syndicate casters; level 36 quest)",
+     "why": "Strahnbrad Mystery quest. Small step over the Long Silken Cloak (+5 Stamina).",
+     "alternatives": [
+      {
+       "item": "Long Silken Cloak",
+       "stats": "24 Armor, +5 Intellect, +6 Spell Power",
+       "source": "Crafted (Tailoring 150)",
+       "why": "About 1.3 points behind on shadow weights."
+      }
+     ]
+    },
+    "hands": {
+     "item": "Black Handwraps",
+     "quality": "rare",
+     "stats": "36 Armor, +9 Stamina, +7 Intellect, +14 Shadow Damage",
+     "source": "Crafted (Tailoring 165)",
+     "req": 35,
+     "why": "+9.4 points over Shadow Gloves on the page’s shadow weights.",
+     "alternatives": [
+      {
+       "item": "Ephemeral Grips",
+       "stats": "31 Armor, +7 Stamina, +7 Intellect, +9 Shadow Damage, Also +9 Arcane damage",
+       "source": "Arcane Anomaly, City of Dalaran",
+       "why": "About 5.5 points behind on shadow weights."
+      }
+     ]
+    },
+    "waist": {
+     "item": "Deathmage Sash",
+     "quality": "rare",
+     "stats": "33 Armor, +15 Intellect, +7 Spell Power",
+     "source": "Mordresh Fire Eye, Razorfen Downs",
+     "req": 36,
+     "why": "Level 36. +5 Int over Blightleaf Rope.",
+     "alternatives": [
+      {
+       "item": "Blightleaf Rope",
+       "stats": "28 Armor, +10 Intellect, +7 Spell Power, +5 Health Regeneration per 5 sec",
+       "source": "Fel Ancient, City of Dalaran",
+       "why": "About 1.4 points behind on shadow weights."
+      }
+     ]
+    },
+    "legs": {
+     "item": "Shadecaster's Leggings",
+     "quality": "rare",
+     "stats": "57 Armor, +21 Stamina, +10 Intellect, +13 Shadow Damage",
+     "source": "Twilight Commander Zarmok, Krol'dok Stronghold",
+     "req": 40,
+     "why": "Level 40. +14 Stamina and +3 Int over Shadow Leggings, almost the same Shadow damage.",
+     "alternatives": [
+      {
+       "item": "Shadow Leggings",
+       "stats": "41 Armor, +7 Stamina, +7 Intellect, +5 Spirit, +14 Shadow Damage",
+       "source": "Crafted (Tailoring 125)",
+       "why": "About 3.4 points behind on shadow weights."
+      }
+     ]
+    },
+    "feet": {
+     "item": "Black Slippers",
+     "quality": "rare",
+     "stats": "35 Armor, +6 Stamina, +7 Intellect, +4 Spirit, +13 Shadow Damage",
+     "source": "Crafted (Tailoring 150)",
+     "req": 30,
+     "why": "+6.9 points over Spidersilk Boots on the page’s shadow weights.",
+     "alternatives": [
+      {
+       "item": "Spidersilk Boots",
+       "stats": "29 Armor, +4 Stamina, +4 Intellect, +7 Spell Power",
+       "source": "Crafted (Tailoring 125)",
+       "why": "About 6.9 points behind on shadow weights."
+      }
+     ]
+    },
+    "f1": {
+     "item": "Philanthropist's Ring",
+     "quality": "rare",
+     "stats": "+5 Intellect, +10 Spell Power",
+     "source": "Quest: Greater Friend of the Library (Choice of reward. New in Forever)",
+     "why": "10 spell power: the best ring here.",
+     "alternatives": [
+      {
+       "item": "Snake Hoop",
+       "stats": "+5 Intellect, +6 Spell Power",
+       "source": "Quest: Willix the Importer (Razorfen Kraul: escort Willix out. Choose Snake Hoop)",
+       "why": "About 4.0 points behind on shadow weights."
+      }
+     ]
+    },
+    "f2": {
+     "item": "Purified Ring",
+     "quality": "rare",
+     "stats": "+12 Intellect, +5 Spell Power",
+     "source": "Quest: Bring the Light (Razorfen Downs, Alliance. Required level not listed)",
+     "why": "+12 Int and 5 spell power.",
+     "alternatives": [
+      {
+       "item": "Ring of Power Regulation",
+       "stats": "+6 Spell Power, +3 Mana Regeneration per 5 sec",
+       "source": "Relic Guardian, Excavation Site: Wetlands",
+       "why": "About 1.6 points behind on shadow weights."
+      }
+     ]
+    },
+    "main": {
+     "item": "Shadowlight Athame",
+     "quality": "rare",
+     "stats": "25–48 Damage, (20.3 damage per second), +9 Stamina, +5 Intellect, +52 Spell Power",
+     "source": "Twilight Commander Zarmok, Krol'dok Stronghold",
+     "req": 40,
+     "why": "Level 40. 52 spell power, 8 more than the Hypnotic Blade.",
+     "alternatives": [
+      {
+       "item": "Hypnotic Blade",
+       "stats": "17–32 Damage, (17.5 damage per second), +8 Intellect, +3 Spirit, +44 Spell Power",
+       "source": "Arcanist Doan, Scarlet Monastery: Library",
+       "why": "About 9.4 points behind on shadow weights."
+      }
+     ]
+    },
+    "off": {
+     "item": "Mordresh's Lifeless Skull",
+     "quality": "rare",
+     "stats": "+5 Spirit, +16 Shadow Damage",
+     "source": "Mordresh Fire Eye, Razorfen Downs",
+     "req": 36,
+     "why": "Level 36. 16 Shadow damage against the Orb’s 12 spell power.",
+     "alternatives": [
+      {
+       "item": "Orb of the Forgotten Seer",
+       "stats": "+12 Spell Power",
+       "source": "Bloodmage Thalnos, Scarlet Monastery: Graveyard",
+       "why": "About 4.0 points behind on shadow weights."
+      }
+     ]
+    },
+    "ranged": {
+     "item": "White Obsidian Wand",
+     "quality": "rare",
+     "stats": "49–92 Arcane Damage, (41.5 damage per second), +6 Spell Power, Equip: chance on hit to reduce the mana cost of your next spell within 10 sec by 24",
+     "source": "Obsidian Sentinel, Uldaman",
+     "req": 39,
+     "why": "Level 39. 41.5 damage per second against 33.2.",
+     "alternatives": [
+      {
+       "item": "Necrotic Wand",
+       "stats": "32–61 Shadow Damage, (33.2 damage per second), +3 Spell Power, +4 Shadow Resistance, Equip: Increases healing done by up to 9",
+       "source": "Azshir the Sleepless (rare spawn), Scarlet Monastery: Graveyard",
+       "why": "About 4.3 points behind on shadow weights."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

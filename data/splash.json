@@ -1,5 +1,5 @@
 {
- "built": "2026-12-14T19:48Z",
+ "built": "2026-12-14T21:31Z",
  "people": [
   {
    "key": "haller",
@@ -22,10 +22,11 @@
     "basis": "planner sim",
     "place": "Gnomeregan",
     "kind": "dungeon",
-    "how": "drop"
+    "how": "drop",
+    "why": "Electrocutioner 6000 in Gnomeregan: 3 mp5 and +9 spell power."
    },
-   "count": 5,
-   "total": 1.7
+   "count": 4,
+   "total": 4.7
   },
   {
    "key": "aeneran",
@@ -33,9 +34,25 @@
    "role": "Shadow priest",
    "metric": "damage per second",
    "level": 33,
-   "has_plan": false,
-   "top": null,
-   "count": 0,
+   "has_plan": true,
+   "top": {
+    "who": "aeneran",
+    "name": "Aeneran",
+    "slot": "feet",
+    "item": "Black Slippers",
+    "quality": "rare",
+    "source": "Crafted (Tailoring 150)",
+    "drop": "",
+    "req": 30,
+    "owned": false,
+    "gain": null,
+    "basis": null,
+    "place": "Auction house",
+    "kind": "buy",
+    "how": "buy",
+    "why": "Tailoring 150, level 30: you can craft these now. +13 Shadow damage over your Spidersilk Boots, your biggest single upgrade."
+   },
+   "count": 6,
    "total": 0
   },
   {
@@ -59,13 +76,163 @@
     "basis": "plan text",
     "place": "Scarlet Monastery: Library",
     "kind": "dungeon",
-    "how": "drop"
+    "how": "drop",
+    "why": "Biggest single upgrade, about +9% damage: 20.9 DPS against 15.3 on the Concealed Hand Crossbow. It's a crossbow, so she needs no new weapon skill."
    },
    "count": 12,
    "total": 27.0
   }
  ],
  "places": [
+  {
+   "place": "Scarlet Monastery: Library",
+   "kind": "dungeon",
+   "items": [
+    {
+     "who": "aeneran",
+     "name": "Aeneran",
+     "slot": "main",
+     "item": "Hypnotic Blade",
+     "quality": "rare",
+     "source": "Arcanist Doan, Scarlet Monastery: Library",
+     "drop": "~43–48%",
+     "req": 34,
+     "owned": false,
+     "gain": null,
+     "basis": null,
+     "place": "Scarlet Monastery: Library",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "Level 34. With the Orb: 56 spell power and 8 Int, against the Scepter’s 36 spell power, 11 Int and 13 Spirit."
+    },
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "ranged",
+     "item": "Spellsever Crossbow",
+     "quality": "rare",
+     "source": "Arcanist Doan, Scarlet Monastery (Library)",
+     "drop": "",
+     "req": 34,
+     "owned": false,
+     "gain": 9.0,
+     "basis": "plan text",
+     "place": "Scarlet Monastery: Library",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "Biggest single upgrade, about +9% damage: 20.9 DPS against 15.3 on the Concealed Hand Crossbow. It's a crossbow, so she needs no new weapon skill."
+    },
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "hands",
+     "item": "Dog Training Gloves",
+     "quality": "rare",
+     "source": "Houndmaster Loksey, Scarlet Monastery (Library)",
+     "drop": "",
+     "req": 31,
+     "owned": false,
+     "gain": 1.4,
+     "basis": "plan text",
+     "place": "Scarlet Monastery: Library",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "About +1.4% over Runebound Gloves."
+    }
+   ],
+   "players": [
+    "Aeneran",
+    "Moray"
+   ],
+   "gain": 10.4,
+   "per_player": {
+    "Aeneran": 0,
+    "Moray": 10.4
+   }
+  },
+  {
+   "place": "City of Dalaran",
+   "kind": "dungeon",
+   "items": [
+    {
+     "who": "aeneran",
+     "name": "Aeneran",
+     "slot": "hands",
+     "item": "Ephemeral Grips",
+     "quality": "rare",
+     "source": "Arcane Anomaly, City of Dalaran",
+     "drop": "~37–44%",
+     "req": 27,
+     "owned": false,
+     "gain": null,
+     "basis": null,
+     "place": "City of Dalaran",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "+2 Shadow damage, +4 Int and +3 Stamina over your Shadow Gloves. A ~37–44% drop."
+    },
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "main",
+     "item": "Felbough Arm",
+     "quality": "rare",
+     "source": "Fel Ancient, City of Dalaran",
+     "drop": "about 36%",
+     "req": 29,
+     "owned": false,
+     "gain": 3.5,
+     "basis": "plan text",
+     "place": "City of Dalaran",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "About +3.5%. Worn for its stats: it replaces Big Bronze Knife and Meteor Shard, which add almost nothing. Needs Polearms training. The value of +10 Hit Rating is a guess (taken as about 1% hit)."
+    },
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "neck",
+     "item": "Archmagister's Faceted Pendant",
+     "quality": "rare",
+     "source": "Shade of the Archmage, City of Dalaran",
+     "drop": "about 38%",
+     "req": 30,
+     "owned": false,
+     "gain": 2.0,
+     "basis": "plan text",
+     "place": "City of Dalaran",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "About +2%: the neck slot is empty now."
+    },
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "shoulder",
+     "item": "Unstable Crystalline Shoulderpads",
+     "quality": "rare",
+     "source": "Unstable Sentinel, City of Dalaran",
+     "drop": "about 33%",
+     "req": 28,
+     "owned": false,
+     "gain": 1.2,
+     "basis": "plan text",
+     "place": "City of Dalaran",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "About +1.2% over Executioner Mantle."
+    }
+   ],
+   "players": [
+    "Aeneran",
+    "Moray"
+   ],
+   "gain": 6.7,
+   "per_player": {
+    "Aeneran": 0,
+    "Moray": 6.7
+   }
+  },
   {
    "place": "Gnomeregan",
    "kind": "dungeon",
@@ -84,7 +251,8 @@
      "basis": "planner sim",
      "place": "Gnomeregan",
      "kind": "dungeon",
-     "how": "drop"
+     "how": "drop",
+     "why": "Crowd Pummeler 9-60 in Gnomeregan: +6 Spirit and +6 Stamina. Thallium Choker of the Prophet is within 0.5% on a run and better on a single boss."
     },
     {
      "who": "haller",
@@ -100,7 +268,8 @@
      "basis": "planner sim",
      "place": "Gnomeregan",
      "kind": "dungeon",
-     "how": "drop"
+     "how": "drop",
+     "why": "Electrocutioner 6000 in Gnomeregan: 3 mp5 and +9 spell power."
     },
     {
      "who": "haller",
@@ -116,7 +285,8 @@
      "basis": "planner sim",
      "place": "Gnomeregan",
      "kind": "dungeon",
-     "how": "drop"
+     "how": "drop",
+     "why": "Electrocutioner 6000 in Gnomeregan: +7 Spirit and +9 healing. Ring of Power Regulation is within 0.5%."
     },
     {
      "who": "moray",
@@ -132,7 +302,8 @@
      "basis": "plan text",
      "place": "Gnomeregan",
      "kind": "dungeon",
-     "how": "quest"
+     "how": "quest",
+     "why": "About +2.1% over Worgpelt Leggings, and guaranteed."
     }
    ],
    "players": [
@@ -146,109 +317,118 @@
    }
   },
   {
-   "place": "Scarlet Monastery: Library",
+   "place": "Scarlet Monastery: Graveyard",
    "kind": "dungeon",
    "items": [
     {
-     "who": "moray",
-     "name": "Moray",
-     "slot": "ranged",
-     "item": "Spellsever Crossbow",
+     "who": "aeneran",
+     "name": "Aeneran",
+     "slot": "off",
+     "item": "Orb of the Forgotten Seer",
      "quality": "rare",
-     "source": "Arcanist Doan, Scarlet Monastery (Library)",
-     "drop": "",
-     "req": 34,
+     "source": "Bloodmage Thalnos, Scarlet Monastery: Graveyard",
+     "drop": "~50%",
+     "req": 33,
      "owned": false,
-     "gain": 9.0,
-     "basis": "plan text",
-     "place": "Scarlet Monastery: Library",
+     "gain": null,
+     "basis": null,
+     "place": "Scarlet Monastery: Graveyard",
      "kind": "dungeon",
-     "how": "drop"
+     "how": "drop",
+     "why": "+12.0 points over an empty slot on the page’s shadow weights."
     },
     {
      "who": "moray",
      "name": "Moray",
-     "slot": "hands",
-     "item": "Dog Training Gloves",
+     "slot": "f1",
+     "item": "Ironspine's Eye",
      "quality": "rare",
-     "source": "Houndmaster Loksey, Scarlet Monastery (Library)",
+     "source": "Ironspine (rare spawn), Scarlet Monastery (Graveyard)",
      "drop": "",
-     "req": 31,
-     "owned": false,
-     "gain": 1.4,
-     "basis": "plan text",
-     "place": "Scarlet Monastery: Library",
-     "kind": "dungeon",
-     "how": "drop"
-    }
-   ],
-   "players": [
-    "Moray"
-   ],
-   "gain": 10.4,
-   "per_player": {
-    "Moray": 10.4
-   }
-  },
-  {
-   "place": "City of Dalaran",
-   "kind": "dungeon",
-   "items": [
-    {
-     "who": "moray",
-     "name": "Moray",
-     "slot": "main",
-     "item": "Felbough Arm",
-     "quality": "rare",
-     "source": "Fel Ancient, City of Dalaran",
-     "drop": "about 36%",
-     "req": 29,
-     "owned": false,
-     "gain": 3.5,
-     "basis": "plan text",
-     "place": "City of Dalaran",
-     "kind": "dungeon",
-     "how": "drop"
-    },
-    {
-     "who": "moray",
-     "name": "Moray",
-     "slot": "neck",
-     "item": "Archmagister's Faceted Pendant",
-     "quality": "rare",
-     "source": "Shade of the Archmage, City of Dalaran",
-     "drop": "about 38%",
      "req": 30,
      "owned": false,
      "gain": 2.0,
      "basis": "plan text",
-     "place": "City of Dalaran",
+     "place": "Scarlet Monastery: Graveyard",
      "kind": "dungeon",
-     "how": "drop"
+     "how": "rare spawn",
+     "why": "About +2%. Replaces The 1 Ring."
+    }
+   ],
+   "players": [
+    "Aeneran",
+    "Moray"
+   ],
+   "gain": 2.0,
+   "per_player": {
+    "Aeneran": 0,
+    "Moray": 2.0
+   }
+  },
+  {
+   "place": "Razorfen Kraul",
+   "kind": "dungeon",
+   "items": [
+    {
+     "who": "aeneran",
+     "name": "Aeneran",
+     "slot": "neck",
+     "item": "Stygian Bone Amulet",
+     "quality": "rare",
+     "source": "Blind Hunter (rare spawn), Razorfen Kraul",
+     "drop": "",
+     "req": 29,
+     "owned": false,
+     "gain": null,
+     "basis": null,
+     "place": "Razorfen Kraul",
+     "kind": "dungeon",
+     "how": "rare spawn",
+     "why": "5 spell power and 4 Stamina beat the Archmagister’s Pendant’s 6 Int. Blind Hunter is a rare spawn in Razorfen Kraul; the Pendant is the fallback. Guardian’s Emblem (bind on equip) is better still if the AH has one."
+    },
+    {
+     "who": "aeneran",
+     "name": "Aeneran",
+     "slot": "f1",
+     "item": "Snake Hoop",
+     "quality": "unc",
+     "source": "Quest: Willix the Importer (Razorfen Kraul: escort Willix out. Choose Snake Hoop)",
+     "drop": "",
+     "req": 22,
+     "owned": false,
+     "gain": null,
+     "basis": null,
+     "place": "Razorfen Kraul",
+     "kind": "dungeon",
+     "how": "quest",
+     "why": "5 Int and 6 spell power from a Razorfen Kraul quest: edges out Dark Horde Band."
     },
     {
      "who": "moray",
      "name": "Moray",
-     "slot": "shoulder",
-     "item": "Unstable Crystalline Shoulderpads",
-     "quality": "rare",
-     "source": "Unstable Sentinel, City of Dalaran",
-     "drop": "about 33%",
-     "req": 28,
+     "slot": "f2",
+     "item": "Monkey Ring",
+     "quality": "unc",
+     "source": "Quest Willix the Importer, Razorfen Kraul",
+     "drop": "",
+     "req": 22,
      "owned": false,
-     "gain": 1.2,
+     "gain": 0.3,
      "basis": "plan text",
-     "place": "City of Dalaran",
+     "place": "Razorfen Kraul",
      "kind": "dungeon",
-     "how": "drop"
+     "how": "quest",
+     "why": "Small, about +0.3% over Defias Renegade Ring, but free while she's in Razorfen Kraul for the gun quest."
     }
    ],
    "players": [
+    "Aeneran",
     "Moray"
    ],
-   "gain": 6.7,
+   "gain": 0.3,
    "per_player": {
-    "Moray": 6.7
+    "Aeneran": 0,
+    "Moray": 0.3
    }
   },
   {
@@ -269,7 +449,8 @@
      "basis": "plan text",
      "place": "Excavation Site: Wetlands",
      "kind": "dungeon",
-     "how": "drop"
+     "how": "drop",
+     "why": "About +3.3% over Blackened Defias Armor. Intellect also adds attack power through Careful Aim."
     }
    ],
    "players": [
@@ -279,98 +460,25 @@
    "per_player": {
     "Moray": 3.3
    }
-  },
-  {
-   "place": "Blackfathom Deeps",
-   "kind": "dungeon",
-   "items": [
-    {
-     "who": "moray",
-     "name": "Moray",
-     "slot": "wrist",
-     "item": "Cultist's Armguards",
-     "quality": "rare",
-     "source": "Quest Blackfathom Villainy, Blackfathom Deeps",
-     "drop": "",
-     "req": null,
-     "owned": false,
-     "gain": 0.7,
-     "basis": "plan text",
-     "place": "Blackfathom Deeps",
-     "kind": "dungeon",
-     "how": "quest"
-    },
-    {
-     "who": "moray",
-     "name": "Moray",
-     "slot": "t2",
-     "item": "Cursed Murloc Eye",
-     "quality": "rare",
-     "source": "Gelihast, Blackfathom Deeps",
-     "drop": "about 31%",
-     "req": 24,
-     "owned": false,
-     "gain": 1.5,
-     "basis": "plan text",
-     "place": "Blackfathom Deeps",
-     "kind": "dungeon",
-     "how": "drop"
-    }
-   ],
-   "players": [
-    "Moray"
-   ],
-   "gain": 2.2,
-   "per_player": {
-    "Moray": 2.2
-   }
-  },
-  {
-   "place": "Scarlet Monastery: Graveyard",
-   "kind": "dungeon",
-   "items": [
-    {
-     "who": "moray",
-     "name": "Moray",
-     "slot": "f1",
-     "item": "Ironspine's Eye",
-     "quality": "rare",
-     "source": "Ironspine (rare spawn), Scarlet Monastery (Graveyard)",
-     "drop": "",
-     "req": 30,
-     "owned": false,
-     "gain": 2.0,
-     "basis": "plan text",
-     "place": "Scarlet Monastery: Graveyard",
-     "kind": "dungeon",
-     "how": "rare spawn"
-    }
-   ],
-   "players": [
-    "Moray"
-   ],
-   "gain": 2.0,
-   "per_player": {
-    "Moray": 2.0
-   }
   }
  ],
  "buys": [
   {
-   "who": "haller",
-   "name": "Haller",
-   "slot": "legs",
-   "item": "Sage's Pants of Healing",
-   "quality": "unc",
-   "source": "Auction house (world drop)",
-   "drop": "AH ~3g",
-   "req": 27,
+   "who": "aeneran",
+   "name": "Aeneran",
+   "slot": "feet",
+   "item": "Black Slippers",
+   "quality": "rare",
+   "source": "Crafted (Tailoring 150)",
+   "drop": "",
+   "req": 30,
    "owned": false,
-   "gain": -3.0,
-   "basis": "planner sim",
+   "gain": null,
+   "basis": null,
    "place": "Auction house",
    "kind": "buy",
-   "how": "buy"
+   "how": "buy",
+   "why": "Tailoring 150, level 30: you can craft these now. +13 Shadow damage over your Spidersilk Boots, your biggest single upgrade."
   }
  ],
  "note": "Gains are each item alone, against what the player wears now. Healer gains are sustainable healing per second over a run; damage dealers’ are damage per second."

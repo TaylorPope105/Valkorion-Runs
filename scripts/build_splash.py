@@ -99,15 +99,17 @@ for key, name, role, metric in CHARS:
         if isinstance(s.get('gain_pct'), (int, float)): gain, basis = float(s['gain_pct']), 'plan'
         elif key == 'haller' and sim and slot in sim and norm(sim[slot]['item']) == norm(it): gain, basis = sim[slot]['pct'], 'planner sim'
         elif pct_from_why(s.get('why')) is not None: gain, basis = pct_from_why(s.get('why')), 'plan text'
+        if gain is not None and gain <= 0: continue  # not an upgrade any more (current gear already as good)
         place, kind = place_of(s.get('source'))
         upgrades.append(dict(who=key, name=name, slot=slot, item=it, quality=s.get('quality', ''), source=s.get('source', ''), drop=s.get('drop', ''),
                              req=s.get('req'), owned=bool(s.get('owned')), gain=round(gain, 1) if gain is not None else None, basis=basis,
-                             place=place, kind=kind, how=how_of(s.get('source'))))
+                             place=place, kind=kind, how=how_of(s.get('source')), why=s.get('why', '')))
 for p in people:
     mine = [u for u in upgrades if u['who'] == p['key']]
     p['count'] = len(mine)
     ranked = sorted([u for u in mine if u['gain'] is not None], key=lambda u: -u['gain'])
-    p['top'] = ranked[0] if ranked else (mine[0] if mine else None)
+    # no gains at all: take the one the plan calls the biggest, else the first listed
+    p['top'] = ranked[0] if ranked else (next((u for u in mine if re.search(r'biggest', u.get('why', ''), re.I)), None) or (mine[0] if mine else None))
     p['total'] = round(sum(u['gain'] or 0 for u in mine), 1)
 # places: everything not already owned and not bought
 by = {}
