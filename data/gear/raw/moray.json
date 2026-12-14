@@ -337,8 +337,7 @@
         },
         "name": "Blackened Defias Gloves",
         "id": 10401
-       },
-       "is_equipped": true
+       }
       },
       {
        "item": {
@@ -353,8 +352,7 @@
      "effects": [
       {
        "required_count": 2,
-       "is_active": true,
-       "display_string": "Set: +5 Arcane Resistance."
+       "display_string": "(2) Set: +5 Arcane Resistance."
       },
       {
        "required_count": 3,
@@ -369,11 +367,11 @@
        "display_string": "(5) Set: Increased Daggers +1."
       }
      ],
-     "display_string": "Defias Leather (2/5)"
+     "display_string": "Defias Leather (1/5)"
     },
     "durability": {
-     "value": 72,
-     "display_string": "Durability 72 / 90"
+     "value": 61,
+     "display_string": "Durability 61 / 90"
     }
    },
    "foot": {
@@ -521,61 +519,44 @@
      }
     },
     "durability": {
-     "value": 32,
-     "display_string": "Durability 32 / 40"
+     "value": 30,
+     "display_string": "Durability 30 / 40"
     }
    },
    "hand": {
-    "id": 10401,
+    "id": 279849,
     "item": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/10401?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/279849?namespace=static-forever-us"
      },
-     "id": 10401
+     "id": 279849
     },
-    "enchantments": [
-     {
-      "display_string": "Enchanted: Stamina +2 and Armor +16",
-      "source_item": {
-       "key": {
-        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/2313?namespace=static-forever-us"
-       },
-       "name": "Medium Armor Kit",
-       "id": 2313
-      },
-      "enchantment_id": 8481,
-      "enchantment_slot": {
-       "id": 0,
-       "type": "PERMANENT"
-      }
-     }
-    ],
     "slot": {
      "type": "HANDS",
      "name": "Hands"
     },
     "quantity": 1,
-    "context": 1,
+    "context": 11,
     "quality": {
-     "type": "RARE",
-     "name": "Rare"
+     "type": "UNCOMMON",
+     "name": "Uncommon"
     },
-    "name": "Blackened Defias Gloves",
+    "name": "Runebound Gloves",
     "media": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/10401?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/279849?namespace=static-forever-us"
      },
-     "id": 10401,
+     "id": 279849,
      "content": {
       "_links": {
        "self": {
-        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/10401?namespace=static-forever-us"
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/279849?namespace=static-forever-us"
        }
       },
       "assets": [
        {
         "key": "icon",
-        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132952.jpg"
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132949.jpg"
        }
       ]
      }
@@ -599,37 +580,21 @@
      "name": "Hands"
     },
     "binding": {
-     "type": "ON_EQUIP",
-     "name": "Binds when equipped"
+     "type": "ON_ACQUIRE",
+     "name": "Binds when picked up"
     },
     "armor": {
-     "value": 52
+     "value": 64
     },
     "stats": [
-     {
-      "type": {
-       "type": "STRENGTH",
-       "name": "Strength"
-      },
-      "value": 6,
-      "display": {
-       "display_string": "+6 Strength",
-       "color": {
-        "r": 255,
-        "g": 255,
-        "b": 255,
-        "a": 1
-       }
-      }
-     },
      {
       "type": {
        "type": "STAMINA",
        "name": "Stamina"
       },
-      "value": 2,
+      "value": 7,
       "display": {
-       "display_string": "+2 Stamina",
+       "display_string": "+7 Stamina",
        "color": {
         "r": 255,
         "g": 255,
@@ -637,104 +602,54 @@
         "a": 1
        }
       }
+     },
+     {
+      "type": {
+       "type": "ATTACK_POWER",
+       "name": "Attack Power"
+      },
+      "value": 12,
+      "display": {
+       "display_string": "+12 Attack Power",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
+     },
+     {
+      "type": {
+       "type": "SPIRIT",
+       "name": "Spirit"
+      },
+      "value": 4,
+      "display": {
+       "display_string": "+4 Spirit",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
      }
     ],
     "sell_price": {
-     "value": 374,
+     "value": 1938,
      "display_strings": {
       "header": "Sell Price:",
       "gold": "0",
-      "silver": "3",
-      "copper": "74"
+      "silver": "19",
+      "copper": "38"
      }
-    },
-    "requirements": {
-     "level": {
-      "value": 14,
-      "display_string": "Requires Level 14"
-     }
-    },
-    "set": {
-     "item_set": {
-      "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-set/161?namespace=static-forever-us"
-      },
-      "name": "Defias Leather",
-      "id": 161
-     },
-     "items": [
-      {
-       "item": {
-        "key": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/10399?namespace=static-forever-us"
-        },
-        "name": "Blackened Defias Armor",
-        "id": 10399
-       },
-       "is_equipped": true
-      },
-      {
-       "item": {
-        "key": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/10403?namespace=static-forever-us"
-        },
-        "name": "Blackened Defias Belt",
-        "id": 10403
-       }
-      },
-      {
-       "item": {
-        "key": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/10402?namespace=static-forever-us"
-        },
-        "name": "Blackened Defias Boots",
-        "id": 10402
-       }
-      },
-      {
-       "item": {
-        "key": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/10401?namespace=static-forever-us"
-        },
-        "name": "Blackened Defias Gloves",
-        "id": 10401
-       },
-       "is_equipped": true
-      },
-      {
-       "item": {
-        "key": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/10400?namespace=static-forever-us"
-        },
-        "name": "Blackened Defias Leggings",
-        "id": 10400
-       }
-      }
-     ],
-     "effects": [
-      {
-       "required_count": 2,
-       "is_active": true,
-       "display_string": "Set: +5 Arcane Resistance."
-      },
-      {
-       "required_count": 3,
-       "display_string": "(3) Set: +15 Attack Power against Humanoids."
-      },
-      {
-       "required_count": 4,
-       "display_string": "(4) Set: Grants your melee attacks a 5% chance when striking from behind to hit a vital point, causing the target to Bleed for 80 to 98 Physical damage over 5 sec."
-      },
-      {
-       "required_count": 5,
-       "display_string": "(5) Set: Increased Daggers +1."
-      }
-     ],
-     "display_string": "Defias Leather (2/5)"
     },
     "durability": {
-     "value": 25,
-     "display_string": "Durability 25 / 30"
+     "value": 30,
+     "display_string": "Durability 30 / 30"
     }
    },
    "head": {
@@ -849,8 +764,8 @@
      }
     },
     "durability": {
-     "value": 37,
-     "display_string": "Durability 37 / 50"
+     "value": 29,
+     "display_string": "Durability 29 / 50"
     }
    },
    "leftFinger": {
@@ -1243,8 +1158,8 @@
      }
     },
     "durability": {
-     "value": 55,
-     "display_string": "Durability 55 / 70"
+     "value": 51,
+     "display_string": "Durability 51 / 70"
     }
    },
    "offhand": {
@@ -1373,8 +1288,8 @@
      }
     },
     "durability": {
-     "value": 52,
-     "display_string": "Durability 52 / 60"
+     "value": 51,
+     "display_string": "Durability 51 / 60"
     }
    },
    "ranged": {
@@ -1491,8 +1406,8 @@
      }
     },
     "durability": {
-     "value": 61,
-     "display_string": "Durability 61 / 75"
+     "value": 45,
+     "display_string": "Durability 45 / 75"
     }
    },
    "rightFinger": {
@@ -1789,44 +1704,44 @@
      }
     },
     "durability": {
-     "value": 52,
-     "display_string": "Durability 52 / 60"
+     "value": 47,
+     "display_string": "Durability 47 / 60"
     }
    },
    "waist": {
-    "id": 3562,
+    "id": 273041,
     "item": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/3562?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273041?namespace=static-forever-us"
      },
-     "id": 3562
+     "id": 273041
     },
     "slot": {
      "type": "WAIST",
      "name": "Waist"
     },
     "quantity": 1,
-    "context": 11,
+    "context": 1,
     "quality": {
      "type": "RARE",
      "name": "Rare"
     },
-    "name": "Belt of Vindication",
+    "name": "Slitherwrap Girdle",
     "media": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/3562?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273041?namespace=static-forever-us"
      },
-     "id": 3562,
+     "id": 273041,
      "content": {
       "_links": {
        "self": {
-        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/3562?namespace=static-forever-us"
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273041?namespace=static-forever-us"
        }
       },
       "assets": [
        {
         "key": "icon",
-        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132494.jpg"
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132504.jpg"
        }
       ]
      }
@@ -1854,7 +1769,7 @@
      "name": "Binds when picked up"
     },
     "armor": {
-     "value": 57
+     "value": 61
     },
     "stats": [
      {
@@ -1862,9 +1777,9 @@
        "type": "AGILITY",
        "name": "Agility"
       },
-      "value": 7,
+      "value": 9,
       "display": {
-       "display_string": "+7 Agility",
+       "display_string": "+9 Agility",
        "color": {
         "r": 255,
         "g": 255,
@@ -1878,9 +1793,9 @@
        "type": "STAMINA",
        "name": "Stamina"
       },
-      "value": 3,
+      "value": 6,
       "display": {
-       "display_string": "+3 Stamina",
+       "display_string": "+6 Stamina",
        "color": {
         "r": 255,
         "g": 255,
@@ -1890,18 +1805,36 @@
       }
      }
     ],
+    "spells": [
+     {
+      "spell": {
+       "key": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/spell/1292706?namespace=static-forever-us"
+       },
+       "name": "Mana Drain",
+       "id": 1292706
+      },
+      "description": "Equip: When struck in combat, drain 2 mana from the attacker."
+     }
+    ],
     "sell_price": {
-     "value": 1234,
+     "value": 1732,
      "display_strings": {
       "header": "Sell Price:",
       "gold": "0",
-      "silver": "12",
-      "copper": "34"
+      "silver": "17",
+      "copper": "32"
+     }
+    },
+    "requirements": {
+     "level": {
+      "value": 28,
+      "display_string": "Requires Level 28"
      }
     },
     "durability": {
-     "value": 32,
-     "display_string": "Durability 32 / 35"
+     "value": 31,
+     "display_string": "Durability 31 / 35"
     }
    },
    "weapon": {
@@ -2016,8 +1949,8 @@
      }
     },
     "durability": {
-     "value": 34,
-     "display_string": "Durability 34 / 40"
+     "value": 29,
+     "display_string": "Durability 29 / 40"
     }
    },
    "wrist": {
@@ -2151,8 +2084,8 @@
      }
     },
     "durability": {
-     "value": 31,
-     "display_string": "Durability 31 / 35"
+     "value": 29,
+     "display_string": "Durability 29 / 35"
     }
    }
   },
@@ -2164,10 +2097,10 @@
   },
   "isRemix": false,
   "lastUpdatedTimestamp": {
-   "epoch": 1797203606000,
-   "iso8601": "2026-12-13T23:13:26Z"
+   "epoch": 1797221641000,
+   "iso8601": "2026-12-14T04:14:01Z"
   },
-  "level": 31,
+  "level": 32,
   "media": {
    "main-sd-raw": {
     "url": "https://render.worldofwarcraft.com/forever-us/character/6921/93/39937885-main-sd-raw.png"
@@ -2195,7 +2128,7 @@
     "icon": {
      "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132187.jpg"
     },
-    "level": 28,
+    "level": 29,
     "name": "Crouton",
     "render": {
      "height": 600,
@@ -2221,7 +2154,7 @@
        "id": 2945,
        "maxSkillPoints": 225,
        "name": "Leatherworking",
-       "skillPoints": 146
+       "skillPoints": 149
       }
      ]
     },
@@ -2255,7 +2188,7 @@
        "id": 2939,
        "maxSkillPoints": 150,
        "name": "Cooking",
-       "skillPoints": 92
+       "skillPoints": 134
       }
      ]
     },
@@ -2324,7 +2257,7 @@
     },
     "id": "marksmanship",
     "name": "Marksmanship",
-    "spentPoints": 22,
+    "spentPoints": 23,
     "talents": [
      {
       "cast": "Passive",
@@ -2398,13 +2331,13 @@
      },
      {
       "cast": "Passive",
-      "description": "Afflicting a target with Serpent Sting allows 25% of your Mana Regeneration to continue while casting for 15 sec, increased to 50% when Rapid Killing is consumed.",
+      "description": "Afflicting a target with Serpent Sting allows 50% of your Mana Regeneration to continue while casting for 15 sec, increased to 100% when Rapid Killing is consumed.",
       "icon": {
        "url": "https://render.worldofwarcraft.com/forever-us/icons/56/236201.jpg"
       },
       "id": 134464,
       "name": "Rapid Recuperation",
-      "rank": 1
+      "rank": 2
      }
     ]
    }
@@ -2417,7 +2350,7 @@
       "slug": "health",
       "value": {
        "type": "WHOLE",
-       "value": 1757
+       "value": 1903
       }
      },
      {
@@ -2425,7 +2358,7 @@
       "slug": "mana",
       "value": {
        "type": "WHOLE",
-       "value": 1095
+       "value": 1155
       }
      },
      {
@@ -2470,11 +2403,11 @@
       "value": {
        "max": {
         "type": "WHOLE",
-        "value": 69.79678
+        "value": 71.98178
        },
        "min": {
         "type": "WHOLE",
-        "value": 55.996788
+        "value": 58.181786
        },
        "type": "RANGE"
       }
@@ -2484,7 +2417,7 @@
       "slug": "attack-power",
       "value": {
        "type": "WHOLE",
-       "value": 263
+       "value": 277
       }
      },
      {
@@ -2506,7 +2439,7 @@
        "slug": "health",
        "value": {
         "type": "WHOLE",
-        "value": 1757
+        "value": 1903
        }
       },
       {
@@ -2514,7 +2447,7 @@
        "slug": "mana",
        "value": {
         "type": "WHOLE",
-        "value": 1095
+        "value": 1155
        }
       },
       {
@@ -2560,19 +2493,19 @@
        "details": {
         "base": {
          "type": "WHOLE",
-         "value": 31
+         "value": 32
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 21
+         "value": 15
         },
         "effective": {
          "type": "WHOLE",
-         "value": 52
+         "value": 47
         },
         "rating": {
          "type": "WHOLE",
-         "value": 52
+         "value": 47
         },
         "type": "ENHANCED"
        },
@@ -2580,26 +2513,26 @@
        "slug": "strength",
        "value": {
         "type": "WHOLE",
-        "value": 52
+        "value": 47
        }
       },
       {
        "details": {
         "base": {
          "type": "WHOLE",
-         "value": 69
+         "value": 71
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 38
+         "value": 40
         },
         "effective": {
          "type": "WHOLE",
-         "value": 107
+         "value": 111
         },
         "rating": {
          "type": "WHOLE",
-         "value": 107
+         "value": 111
         },
         "type": "ENHANCED"
        },
@@ -2607,14 +2540,14 @@
        "slug": "agility",
        "value": {
         "type": "WHOLE",
-        "value": 107
+        "value": 111
        }
       },
       {
        "details": {
         "base": {
          "type": "WHOLE",
-         "value": 37
+         "value": 38
         },
         "bonus": {
          "type": "WHOLE",
@@ -2622,11 +2555,11 @@
         },
         "effective": {
          "type": "WHOLE",
-         "value": 38
+         "value": 39
         },
         "rating": {
          "type": "WHOLE",
-         "value": 38
+         "value": 39
         },
         "type": "ENHANCED"
        },
@@ -2634,26 +2567,26 @@
        "slug": "intellect",
        "value": {
         "type": "WHOLE",
-        "value": 38
+        "value": 39
        }
       },
       {
        "details": {
         "base": {
          "type": "WHOLE",
-         "value": 49
+         "value": 51
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 59
+         "value": 65
         },
         "effective": {
          "type": "WHOLE",
-         "value": 108
+         "value": 116
         },
         "rating": {
          "type": "WHOLE",
-         "value": 108
+         "value": 116
         },
         "type": "ENHANCED"
        },
@@ -2661,7 +2594,7 @@
        "slug": "stamina",
        "value": {
         "type": "WHOLE",
-        "value": 108
+        "value": 116
        }
       }
      ]
@@ -2693,7 +2626,7 @@
        "slug": "critical-strike",
        "value": {
         "type": "PERCENTAGE",
-        "value": 9.0749
+        "value": 8.940099
        }
       },
       {
@@ -2755,7 +2688,7 @@
        "slug": "bonus-armor",
        "value": {
         "type": "WHOLE",
-        "value": 100
+        "value": 84
        }
       },
       {
@@ -2830,11 +2763,11 @@
        "value": {
         "max": {
          "type": "WHOLE",
-         "value": 69.79678
+         "value": 71.98178
         },
         "min": {
          "type": "WHOLE",
-         "value": 55.996788
+         "value": 58.181786
         },
         "type": "RANGE"
        }
@@ -2844,7 +2777,7 @@
        "slug": "attack-power",
        "value": {
         "type": "WHOLE",
-        "value": 263
+        "value": 277
        }
       },
       {
@@ -2860,7 +2793,7 @@
        "slug": "attack-dps",
        "value": {
         "type": "DECIMAL",
-        "value": 33.103573
+        "value": 34.253574
        }
       }
      ]
@@ -2881,7 +2814,7 @@
        "slug": "mana-regen",
        "value": {
         "type": "DECIMAL",
-        "value": 63
+        "value": 66
        }
       }
      ]
@@ -2893,19 +2826,19 @@
        "details": {
         "base": {
          "type": "WHOLE",
-         "value": 100
+         "value": 84
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 770
+         "value": 794
         },
         "effective": {
          "type": "WHOLE",
-         "value": 870
+         "value": 878
         },
         "rating": {
          "type": "WHOLE",
-         "value": 870
+         "value": 878
         },
         "type": "ENHANCED"
        },
@@ -2913,7 +2846,7 @@
        "slug": "armor",
        "value": {
         "type": "WHOLE",
-        "value": 870
+        "value": 878
        }
       },
       {
@@ -2940,7 +2873,7 @@
        "slug": "dodge",
        "value": {
         "type": "PERCENTAGE",
-        "value": 9.0991
+        "value": 8.9491005
        }
       },
       {
@@ -2967,7 +2900,7 @@
        "slug": "parry",
        "value": {
         "type": "PERCENTAGE",
-        "value": 4.4
+        "value": 4.28
        }
       },
       {
@@ -3006,7 +2939,7 @@
      "slug": "health",
      "value": {
       "type": "WHOLE",
-      "value": 1757
+      "value": 1903
      }
     },
     {
@@ -3014,26 +2947,26 @@
      "slug": "mana",
      "value": {
       "type": "WHOLE",
-      "value": 1095
+      "value": 1155
      }
     },
     {
      "details": {
       "base": {
        "type": "WHOLE",
-       "value": 31
+       "value": 32
       },
       "bonus": {
        "type": "WHOLE",
-       "value": 21
+       "value": 15
       },
       "effective": {
        "type": "WHOLE",
-       "value": 52
+       "value": 47
       },
       "rating": {
        "type": "WHOLE",
-       "value": 52
+       "value": 47
       },
       "type": "ENHANCED"
      },
@@ -3041,14 +2974,14 @@
      "slug": "strength",
      "value": {
       "type": "WHOLE",
-      "value": 52
+      "value": 47
      }
     },
     {
      "details": {
       "base": {
        "type": "WHOLE",
-       "value": 37
+       "value": 38
       },
       "bonus": {
        "type": "WHOLE",
@@ -3056,11 +2989,11 @@
       },
       "effective": {
        "type": "WHOLE",
-       "value": 38
+       "value": 39
       },
       "rating": {
        "type": "WHOLE",
-       "value": 38
+       "value": 39
       },
       "type": "ENHANCED"
      },
@@ -3068,26 +3001,26 @@
      "slug": "intellect",
      "value": {
       "type": "WHOLE",
-      "value": 38
+      "value": 39
      }
     },
     {
      "details": {
       "base": {
        "type": "WHOLE",
-       "value": 69
+       "value": 71
       },
       "bonus": {
        "type": "WHOLE",
-       "value": 38
+       "value": 40
       },
       "effective": {
        "type": "WHOLE",
-       "value": 107
+       "value": 111
       },
       "rating": {
        "type": "WHOLE",
-       "value": 107
+       "value": 111
       },
       "type": "ENHANCED"
      },
@@ -3095,26 +3028,26 @@
      "slug": "agility",
      "value": {
       "type": "WHOLE",
-      "value": 107
+      "value": 111
      }
     },
     {
      "details": {
       "base": {
        "type": "WHOLE",
-       "value": 49
+       "value": 51
       },
       "bonus": {
        "type": "WHOLE",
-       "value": 59
+       "value": 65
       },
       "effective": {
        "type": "WHOLE",
-       "value": 108
+       "value": 116
       },
       "rating": {
        "type": "WHOLE",
-       "value": 108
+       "value": 116
       },
       "type": "ENHANCED"
      },
@@ -3122,7 +3055,7 @@
      "slug": "stamina",
      "value": {
       "type": "WHOLE",
-      "value": 108
+      "value": 116
      }
     },
     {
@@ -3149,26 +3082,26 @@
      "slug": "critical-strike",
      "value": {
       "type": "PERCENTAGE",
-      "value": 9.0749
+      "value": 8.940099
      }
     },
     {
      "details": {
       "base": {
        "type": "WHOLE",
-       "value": 41
+       "value": 42
       },
       "bonus": {
        "type": "WHOLE",
-       "value": 10
+       "value": 14
       },
       "effective": {
        "type": "WHOLE",
-       "value": 51
+       "value": 56
       },
       "rating": {
        "type": "WHOLE",
-       "value": 51
+       "value": 56
       },
       "type": "ENHANCED"
      },
@@ -3176,7 +3109,7 @@
      "slug": "spirit",
      "value": {
       "type": "WHOLE",
-      "value": 51
+      "value": 56
      }
     }
    ]
@@ -3547,8 +3480,7 @@
          },
          "name": "Blackened Defias Gloves",
          "id": 10401
-        },
-        "is_equipped": true
+        }
        },
        {
         "item": {
@@ -3563,8 +3495,7 @@
       "effects": [
        {
         "required_count": 2,
-        "is_active": true,
-        "display_string": "Set: +5 Arcane Resistance."
+        "display_string": "(2) Set: +5 Arcane Resistance."
        },
        {
         "required_count": 3,
@@ -3579,11 +3510,11 @@
         "display_string": "(5) Set: Increased Daggers +1."
        }
       ],
-      "display_string": "Defias Leather (2/5)"
+      "display_string": "Defias Leather (1/5)"
      },
      "durability": {
-      "value": 72,
-      "display_string": "Durability 72 / 90"
+      "value": 61,
+      "display_string": "Durability 61 / 90"
      }
     },
     "foot": {
@@ -3731,61 +3662,44 @@
       }
      },
      "durability": {
-      "value": 32,
-      "display_string": "Durability 32 / 40"
+      "value": 30,
+      "display_string": "Durability 30 / 40"
      }
     },
     "hand": {
-     "id": 10401,
+     "id": 279849,
      "item": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/10401?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/279849?namespace=static-forever-us"
       },
-      "id": 10401
+      "id": 279849
      },
-     "enchantments": [
-      {
-       "display_string": "Enchanted: Stamina +2 and Armor +16",
-       "source_item": {
-        "key": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/2313?namespace=static-forever-us"
-        },
-        "name": "Medium Armor Kit",
-        "id": 2313
-       },
-       "enchantment_id": 8481,
-       "enchantment_slot": {
-        "id": 0,
-        "type": "PERMANENT"
-       }
-      }
-     ],
      "slot": {
       "type": "HANDS",
       "name": "Hands"
      },
      "quantity": 1,
-     "context": 1,
+     "context": 11,
      "quality": {
-      "type": "RARE",
-      "name": "Rare"
+      "type": "UNCOMMON",
+      "name": "Uncommon"
      },
-     "name": "Blackened Defias Gloves",
+     "name": "Runebound Gloves",
      "media": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/10401?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/279849?namespace=static-forever-us"
       },
-      "id": 10401,
+      "id": 279849,
       "content": {
        "_links": {
         "self": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/10401?namespace=static-forever-us"
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/279849?namespace=static-forever-us"
         }
        },
        "assets": [
         {
          "key": "icon",
-         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132952.jpg"
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132949.jpg"
         }
        ]
       }
@@ -3809,37 +3723,21 @@
       "name": "Hands"
      },
      "binding": {
-      "type": "ON_EQUIP",
-      "name": "Binds when equipped"
+      "type": "ON_ACQUIRE",
+      "name": "Binds when picked up"
      },
      "armor": {
-      "value": 52
+      "value": 64
      },
      "stats": [
-      {
-       "type": {
-        "type": "STRENGTH",
-        "name": "Strength"
-       },
-       "value": 6,
-       "display": {
-        "display_string": "+6 Strength",
-        "color": {
-         "r": 255,
-         "g": 255,
-         "b": 255,
-         "a": 1
-        }
-       }
-      },
       {
        "type": {
         "type": "STAMINA",
         "name": "Stamina"
        },
-       "value": 2,
+       "value": 7,
        "display": {
-        "display_string": "+2 Stamina",
+        "display_string": "+7 Stamina",
         "color": {
          "r": 255,
          "g": 255,
@@ -3847,104 +3745,54 @@
          "a": 1
         }
        }
+      },
+      {
+       "type": {
+        "type": "ATTACK_POWER",
+        "name": "Attack Power"
+       },
+       "value": 12,
+       "display": {
+        "display_string": "+12 Attack Power",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
+      },
+      {
+       "type": {
+        "type": "SPIRIT",
+        "name": "Spirit"
+       },
+       "value": 4,
+       "display": {
+        "display_string": "+4 Spirit",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
       }
      ],
      "sell_price": {
-      "value": 374,
+      "value": 1938,
       "display_strings": {
        "header": "Sell Price:",
        "gold": "0",
-       "silver": "3",
-       "copper": "74"
+       "silver": "19",
+       "copper": "38"
       }
-     },
-     "requirements": {
-      "level": {
-       "value": 14,
-       "display_string": "Requires Level 14"
-      }
-     },
-     "set": {
-      "item_set": {
-       "key": {
-        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-set/161?namespace=static-forever-us"
-       },
-       "name": "Defias Leather",
-       "id": 161
-      },
-      "items": [
-       {
-        "item": {
-         "key": {
-          "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/10399?namespace=static-forever-us"
-         },
-         "name": "Blackened Defias Armor",
-         "id": 10399
-        },
-        "is_equipped": true
-       },
-       {
-        "item": {
-         "key": {
-          "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/10403?namespace=static-forever-us"
-         },
-         "name": "Blackened Defias Belt",
-         "id": 10403
-        }
-       },
-       {
-        "item": {
-         "key": {
-          "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/10402?namespace=static-forever-us"
-         },
-         "name": "Blackened Defias Boots",
-         "id": 10402
-        }
-       },
-       {
-        "item": {
-         "key": {
-          "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/10401?namespace=static-forever-us"
-         },
-         "name": "Blackened Defias Gloves",
-         "id": 10401
-        },
-        "is_equipped": true
-       },
-       {
-        "item": {
-         "key": {
-          "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/10400?namespace=static-forever-us"
-         },
-         "name": "Blackened Defias Leggings",
-         "id": 10400
-        }
-       }
-      ],
-      "effects": [
-       {
-        "required_count": 2,
-        "is_active": true,
-        "display_string": "Set: +5 Arcane Resistance."
-       },
-       {
-        "required_count": 3,
-        "display_string": "(3) Set: +15 Attack Power against Humanoids."
-       },
-       {
-        "required_count": 4,
-        "display_string": "(4) Set: Grants your melee attacks a 5% chance when striking from behind to hit a vital point, causing the target to Bleed for 80 to 98 Physical damage over 5 sec."
-       },
-       {
-        "required_count": 5,
-        "display_string": "(5) Set: Increased Daggers +1."
-       }
-      ],
-      "display_string": "Defias Leather (2/5)"
      },
      "durability": {
-      "value": 25,
-      "display_string": "Durability 25 / 30"
+      "value": 30,
+      "display_string": "Durability 30 / 30"
      }
     },
     "head": {
@@ -4059,8 +3907,8 @@
       }
      },
      "durability": {
-      "value": 37,
-      "display_string": "Durability 37 / 50"
+      "value": 29,
+      "display_string": "Durability 29 / 50"
      }
     },
     "leftFinger": {
@@ -4453,8 +4301,8 @@
       }
      },
      "durability": {
-      "value": 55,
-      "display_string": "Durability 55 / 70"
+      "value": 51,
+      "display_string": "Durability 51 / 70"
      }
     },
     "offhand": {
@@ -4583,8 +4431,8 @@
       }
      },
      "durability": {
-      "value": 52,
-      "display_string": "Durability 52 / 60"
+      "value": 51,
+      "display_string": "Durability 51 / 60"
      }
     },
     "ranged": {
@@ -4701,8 +4549,8 @@
       }
      },
      "durability": {
-      "value": 61,
-      "display_string": "Durability 61 / 75"
+      "value": 45,
+      "display_string": "Durability 45 / 75"
      }
     },
     "rightFinger": {
@@ -4999,44 +4847,44 @@
       }
      },
      "durability": {
-      "value": 52,
-      "display_string": "Durability 52 / 60"
+      "value": 47,
+      "display_string": "Durability 47 / 60"
      }
     },
     "waist": {
-     "id": 3562,
+     "id": 273041,
      "item": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/3562?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273041?namespace=static-forever-us"
       },
-      "id": 3562
+      "id": 273041
      },
      "slot": {
       "type": "WAIST",
       "name": "Waist"
      },
      "quantity": 1,
-     "context": 11,
+     "context": 1,
      "quality": {
       "type": "RARE",
       "name": "Rare"
      },
-     "name": "Belt of Vindication",
+     "name": "Slitherwrap Girdle",
      "media": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/3562?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273041?namespace=static-forever-us"
       },
-      "id": 3562,
+      "id": 273041,
       "content": {
        "_links": {
         "self": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/3562?namespace=static-forever-us"
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273041?namespace=static-forever-us"
         }
        },
        "assets": [
         {
          "key": "icon",
-         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132494.jpg"
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132504.jpg"
         }
        ]
       }
@@ -5064,7 +4912,7 @@
       "name": "Binds when picked up"
      },
      "armor": {
-      "value": 57
+      "value": 61
      },
      "stats": [
       {
@@ -5072,9 +4920,9 @@
         "type": "AGILITY",
         "name": "Agility"
        },
-       "value": 7,
+       "value": 9,
        "display": {
-        "display_string": "+7 Agility",
+        "display_string": "+9 Agility",
         "color": {
          "r": 255,
          "g": 255,
@@ -5088,9 +4936,9 @@
         "type": "STAMINA",
         "name": "Stamina"
        },
-       "value": 3,
+       "value": 6,
        "display": {
-        "display_string": "+3 Stamina",
+        "display_string": "+6 Stamina",
         "color": {
          "r": 255,
          "g": 255,
@@ -5100,18 +4948,36 @@
        }
       }
      ],
+     "spells": [
+      {
+       "spell": {
+        "key": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/spell/1292706?namespace=static-forever-us"
+        },
+        "name": "Mana Drain",
+        "id": 1292706
+       },
+       "description": "Equip: When struck in combat, drain 2 mana from the attacker."
+      }
+     ],
      "sell_price": {
-      "value": 1234,
+      "value": 1732,
       "display_strings": {
        "header": "Sell Price:",
        "gold": "0",
-       "silver": "12",
-       "copper": "34"
+       "silver": "17",
+       "copper": "32"
+      }
+     },
+     "requirements": {
+      "level": {
+       "value": 28,
+       "display_string": "Requires Level 28"
       }
      },
      "durability": {
-      "value": 32,
-      "display_string": "Durability 32 / 35"
+      "value": 31,
+      "display_string": "Durability 31 / 35"
      }
     },
     "weapon": {
@@ -5226,8 +5092,8 @@
       }
      },
      "durability": {
-      "value": 34,
-      "display_string": "Durability 34 / 40"
+      "value": 29,
+      "display_string": "Durability 29 / 40"
      }
     },
     "wrist": {
@@ -5361,8 +5227,8 @@
       }
      },
      "durability": {
-      "value": 31,
-      "display_string": "Durability 31 / 35"
+      "value": 29,
+      "display_string": "Durability 29 / 35"
      }
     }
    },
@@ -5374,10 +5240,10 @@
    },
    "isRemix": false,
    "lastUpdatedTimestamp": {
-    "epoch": 1797203606000,
-    "iso8601": "2026-12-13T23:13:26Z"
+    "epoch": 1797221641000,
+    "iso8601": "2026-12-14T04:14:01Z"
    },
-   "level": 31,
+   "level": 32,
    "media": {
     "main-sd-raw": {
      "url": "https://render.worldofwarcraft.com/forever-us/character/6921/93/39937885-main-sd-raw.png"
@@ -5405,7 +5271,7 @@
      "icon": {
       "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132187.jpg"
      },
-     "level": 28,
+     "level": 29,
      "name": "Crouton",
      "render": {
       "height": 600,
@@ -5431,7 +5297,7 @@
         "id": 2945,
         "maxSkillPoints": 225,
         "name": "Leatherworking",
-        "skillPoints": 146
+        "skillPoints": 149
        }
       ]
      },
@@ -5465,7 +5331,7 @@
         "id": 2939,
         "maxSkillPoints": 150,
         "name": "Cooking",
-        "skillPoints": 92
+        "skillPoints": 134
        }
       ]
      },
@@ -5534,7 +5400,7 @@
      },
      "id": "marksmanship",
      "name": "Marksmanship",
-     "spentPoints": 22,
+     "spentPoints": 23,
      "talents": [
       {
        "cast": "Passive",
@@ -5608,13 +5474,13 @@
       },
       {
        "cast": "Passive",
-       "description": "Afflicting a target with Serpent Sting allows 25% of your Mana Regeneration to continue while casting for 15 sec, increased to 50% when Rapid Killing is consumed.",
+       "description": "Afflicting a target with Serpent Sting allows 50% of your Mana Regeneration to continue while casting for 15 sec, increased to 100% when Rapid Killing is consumed.",
        "icon": {
         "url": "https://render.worldofwarcraft.com/forever-us/icons/56/236201.jpg"
        },
        "id": 134464,
        "name": "Rapid Recuperation",
-       "rank": 1
+       "rank": 2
       }
      ]
     }
@@ -5627,7 +5493,7 @@
        "slug": "health",
        "value": {
         "type": "WHOLE",
-        "value": 1757
+        "value": 1903
        }
       },
       {
@@ -5635,7 +5501,7 @@
        "slug": "mana",
        "value": {
         "type": "WHOLE",
-        "value": 1095
+        "value": 1155
        }
       },
       {
@@ -5680,11 +5546,11 @@
        "value": {
         "max": {
          "type": "WHOLE",
-         "value": 69.79678
+         "value": 71.98178
         },
         "min": {
          "type": "WHOLE",
-         "value": 55.996788
+         "value": 58.181786
         },
         "type": "RANGE"
        }
@@ -5694,7 +5560,7 @@
        "slug": "attack-power",
        "value": {
         "type": "WHOLE",
-        "value": 263
+        "value": 277
        }
       },
       {
@@ -5716,7 +5582,7 @@
         "slug": "health",
         "value": {
          "type": "WHOLE",
-         "value": 1757
+         "value": 1903
         }
        },
        {
@@ -5724,7 +5590,7 @@
         "slug": "mana",
         "value": {
          "type": "WHOLE",
-         "value": 1095
+         "value": 1155
         }
        },
        {
@@ -5770,19 +5636,19 @@
         "details": {
          "base": {
           "type": "WHOLE",
-          "value": 31
+          "value": 32
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 21
+          "value": 15
          },
          "effective": {
           "type": "WHOLE",
-          "value": 52
+          "value": 47
          },
          "rating": {
           "type": "WHOLE",
-          "value": 52
+          "value": 47
          },
          "type": "ENHANCED"
         },
@@ -5790,26 +5656,26 @@
         "slug": "strength",
         "value": {
          "type": "WHOLE",
-         "value": 52
+         "value": 47
         }
        },
        {
         "details": {
          "base": {
           "type": "WHOLE",
-          "value": 69
+          "value": 71
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 38
+          "value": 40
          },
          "effective": {
           "type": "WHOLE",
-          "value": 107
+          "value": 111
          },
          "rating": {
           "type": "WHOLE",
-          "value": 107
+          "value": 111
          },
          "type": "ENHANCED"
         },
@@ -5817,14 +5683,14 @@
         "slug": "agility",
         "value": {
          "type": "WHOLE",
-         "value": 107
+         "value": 111
         }
        },
        {
         "details": {
          "base": {
           "type": "WHOLE",
-          "value": 37
+          "value": 38
          },
          "bonus": {
           "type": "WHOLE",
@@ -5832,11 +5698,11 @@
          },
          "effective": {
           "type": "WHOLE",
-          "value": 38
+          "value": 39
          },
          "rating": {
           "type": "WHOLE",
-          "value": 38
+          "value": 39
          },
          "type": "ENHANCED"
         },
@@ -5844,26 +5710,26 @@
         "slug": "intellect",
         "value": {
          "type": "WHOLE",
-         "value": 38
+         "value": 39
         }
        },
        {
         "details": {
          "base": {
           "type": "WHOLE",
-          "value": 49
+          "value": 51
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 59
+          "value": 65
          },
          "effective": {
           "type": "WHOLE",
-          "value": 108
+          "value": 116
          },
          "rating": {
           "type": "WHOLE",
-          "value": 108
+          "value": 116
          },
          "type": "ENHANCED"
         },
@@ -5871,7 +5737,7 @@
         "slug": "stamina",
         "value": {
          "type": "WHOLE",
-         "value": 108
+         "value": 116
         }
        }
       ]
@@ -5903,7 +5769,7 @@
         "slug": "critical-strike",
         "value": {
          "type": "PERCENTAGE",
-         "value": 9.0749
+         "value": 8.940099
         }
        },
        {
@@ -5965,7 +5831,7 @@
         "slug": "bonus-armor",
         "value": {
          "type": "WHOLE",
-         "value": 100
+         "value": 84
         }
        },
        {
@@ -6040,11 +5906,11 @@
         "value": {
          "max": {
           "type": "WHOLE",
-          "value": 69.79678
+          "value": 71.98178
          },
          "min": {
           "type": "WHOLE",
-          "value": 55.996788
+          "value": 58.181786
          },
          "type": "RANGE"
         }
@@ -6054,7 +5920,7 @@
         "slug": "attack-power",
         "value": {
          "type": "WHOLE",
-         "value": 263
+         "value": 277
         }
        },
        {
@@ -6070,7 +5936,7 @@
         "slug": "attack-dps",
         "value": {
          "type": "DECIMAL",
-         "value": 33.103573
+         "value": 34.253574
         }
        }
       ]
@@ -6091,7 +5957,7 @@
         "slug": "mana-regen",
         "value": {
          "type": "DECIMAL",
-         "value": 63
+         "value": 66
         }
        }
       ]
@@ -6103,19 +5969,19 @@
         "details": {
          "base": {
           "type": "WHOLE",
-          "value": 100
+          "value": 84
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 770
+          "value": 794
          },
          "effective": {
           "type": "WHOLE",
-          "value": 870
+          "value": 878
          },
          "rating": {
           "type": "WHOLE",
-          "value": 870
+          "value": 878
          },
          "type": "ENHANCED"
         },
@@ -6123,7 +5989,7 @@
         "slug": "armor",
         "value": {
          "type": "WHOLE",
-         "value": 870
+         "value": 878
         }
        },
        {
@@ -6150,7 +6016,7 @@
         "slug": "dodge",
         "value": {
          "type": "PERCENTAGE",
-         "value": 9.0991
+         "value": 8.9491005
         }
        },
        {
@@ -6177,7 +6043,7 @@
         "slug": "parry",
         "value": {
          "type": "PERCENTAGE",
-         "value": 4.4
+         "value": 4.28
         }
        },
        {
@@ -6216,7 +6082,7 @@
       "slug": "health",
       "value": {
        "type": "WHOLE",
-       "value": 1757
+       "value": 1903
       }
      },
      {
@@ -6224,26 +6090,26 @@
       "slug": "mana",
       "value": {
        "type": "WHOLE",
-       "value": 1095
+       "value": 1155
       }
      },
      {
       "details": {
        "base": {
         "type": "WHOLE",
-        "value": 31
+        "value": 32
        },
        "bonus": {
         "type": "WHOLE",
-        "value": 21
+        "value": 15
        },
        "effective": {
         "type": "WHOLE",
-        "value": 52
+        "value": 47
        },
        "rating": {
         "type": "WHOLE",
-        "value": 52
+        "value": 47
        },
        "type": "ENHANCED"
       },
@@ -6251,14 +6117,14 @@
       "slug": "strength",
       "value": {
        "type": "WHOLE",
-       "value": 52
+       "value": 47
       }
      },
      {
       "details": {
        "base": {
         "type": "WHOLE",
-        "value": 37
+        "value": 38
        },
        "bonus": {
         "type": "WHOLE",
@@ -6266,11 +6132,11 @@
        },
        "effective": {
         "type": "WHOLE",
-        "value": 38
+        "value": 39
        },
        "rating": {
         "type": "WHOLE",
-        "value": 38
+        "value": 39
        },
        "type": "ENHANCED"
       },
@@ -6278,26 +6144,26 @@
       "slug": "intellect",
       "value": {
        "type": "WHOLE",
-       "value": 38
+       "value": 39
       }
      },
      {
       "details": {
        "base": {
         "type": "WHOLE",
-        "value": 69
+        "value": 71
        },
        "bonus": {
         "type": "WHOLE",
-        "value": 38
+        "value": 40
        },
        "effective": {
         "type": "WHOLE",
-        "value": 107
+        "value": 111
        },
        "rating": {
         "type": "WHOLE",
-        "value": 107
+        "value": 111
        },
        "type": "ENHANCED"
       },
@@ -6305,26 +6171,26 @@
       "slug": "agility",
       "value": {
        "type": "WHOLE",
-       "value": 107
+       "value": 111
       }
      },
      {
       "details": {
        "base": {
         "type": "WHOLE",
-        "value": 49
+        "value": 51
        },
        "bonus": {
         "type": "WHOLE",
-        "value": 59
+        "value": 65
        },
        "effective": {
         "type": "WHOLE",
-        "value": 108
+        "value": 116
        },
        "rating": {
         "type": "WHOLE",
-        "value": 108
+        "value": 116
        },
        "type": "ENHANCED"
       },
@@ -6332,7 +6198,7 @@
       "slug": "stamina",
       "value": {
        "type": "WHOLE",
-       "value": 108
+       "value": 116
       }
      },
      {
@@ -6359,26 +6225,26 @@
       "slug": "critical-strike",
       "value": {
        "type": "PERCENTAGE",
-       "value": 9.0749
+       "value": 8.940099
       }
      },
      {
       "details": {
        "base": {
         "type": "WHOLE",
-        "value": 41
+        "value": 42
        },
        "bonus": {
         "type": "WHOLE",
-        "value": 10
+        "value": 14
        },
        "effective": {
         "type": "WHOLE",
-        "value": 51
+        "value": 56
        },
        "rating": {
         "type": "WHOLE",
-        "value": 51
+        "value": 56
        },
        "type": "ENHANCED"
       },
@@ -6386,7 +6252,7 @@
       "slug": "spirit",
       "value": {
        "type": "WHOLE",
-       "value": 51
+       "value": 56
       }
      }
     ]
@@ -6430,7 +6296,7 @@
     "icon": {
      "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132187.jpg"
     },
-    "level": 28,
+    "level": 29,
     "name": "Crouton",
     "render": {
      "height": 600,

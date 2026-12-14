@@ -1,13 +1,13 @@
 {
  "key": "moray",
  "name": "Moray",
- "level": 31,
+ "level": 32,
  "race": "Night Elf",
  "cls": "Hunter",
  "spec": "Marksmanship",
  "source": "Armory",
- "armoryUpdated": "2026-12-13T23:13:26Z",
- "fetched": "2026-12-14T02:02Z",
+ "armoryUpdated": "2026-12-14T04:14:01Z",
+ "fetched": "2026-12-14T05:36Z",
  "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/moray-valkorion",
  "slots": [
   {
@@ -54,7 +54,7 @@
    "quality": "rare",
    "id": 10399,
    "stats": "+3 Agility, +4 Strength, +10 Stamina, Enchanted: Stamina +3 and Armor +24",
-   "set": "Defias Leather (2/5)",
+   "set": "Defias Leather (1/5)",
    "req": 17
   },
   {
@@ -80,22 +80,22 @@
   {
    "key": "hand",
    "slot": "Hands",
-   "item": "Blackened Defias Gloves",
-   "quality": "rare",
-   "id": 10401,
-   "stats": "+6 Strength, +2 Stamina, Enchanted: Stamina +2 and Armor +16",
-   "set": "Defias Leather (2/5)",
-   "req": 14
+   "item": "Runebound Gloves",
+   "quality": "unc",
+   "id": 279849,
+   "stats": "+7 Stamina, +12 Attack Power, +4 Spirit",
+   "set": "",
+   "req": null
   },
   {
    "key": "waist",
    "slot": "Waist",
-   "item": "Belt of Vindication",
+   "item": "Slitherwrap Girdle",
    "quality": "rare",
-   "id": 3562,
-   "stats": "+7 Agility, +3 Stamina",
+   "id": 273041,
+   "stats": "+9 Agility, +6 Stamina, Equip: When struck in combat, drain 2 mana from the attacker.",
    "set": "",
-   "req": null
+   "req": 28
   },
   {
    "key": "leg",
@@ -188,12 +188,12 @@
  "stats": [
   {
    "stat": "Health",
-   "value": 1757,
+   "value": 1903,
    "unit": ""
   },
   {
    "stat": "Mana",
-   "value": 1095,
+   "value": 1155,
    "unit": ""
   },
   {
@@ -203,12 +203,12 @@
   },
   {
    "stat": "Damage",
-   "value": "56\u201370",
+   "value": "58\u201372",
    "unit": ""
   },
   {
    "stat": "Attackpower",
-   "value": 263,
+   "value": 277,
    "unit": ""
   },
   {
@@ -220,7 +220,7 @@
  "specs": [
   {
    "name": "Marksmanship",
-   "points": 22,
+   "points": 23,
    "active": true,
    "talents": [
     {
@@ -260,8 +260,8 @@
     },
     {
      "name": "Rapid Recuperation",
-     "rank": 1,
-     "text": "Afflicting a target with Serpent Sting allows 25% of your Mana Regeneration to continue while casting for 15 sec, increased to 50% when Rapid Killing is consumed."
+     "rank": 2,
+     "text": "Afflicting a target with Serpent Sting allows 50% of your Mana Regeneration to continue while casting for 15 sec, increased to 100% when Rapid Killing is consumed."
     }
    ]
   }

@@ -1,13 +1,13 @@
 {
  "key": "haller",
  "name": "Haller",
- "level": 33,
+ "level": 34,
  "race": "Human",
  "cls": "Priest",
  "spec": "Discipline",
  "source": "Armory",
- "armoryUpdated": "2026-12-14T01:58:37Z",
- "fetched": "2026-12-14T02:02Z",
+ "armoryUpdated": "2026-12-14T04:31:21Z",
+ "fetched": "2026-12-14T05:36Z",
  "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/haller-valkorion",
  "slots": [
   {
@@ -50,12 +50,12 @@
   {
    "key": "chest",
    "slot": "Chest",
-   "item": "Violet Sorcerer's Robes",
+   "item": "Civinad Robes",
    "quality": "rare",
-   "id": 273044,
-   "stats": "+15 Intellect, +9 Spell Power, Equip: When damaged, has a chance to reduce threat level on all enemies by a small amount for 10 sec.",
-   "set": "Violet Sorcerer's Vestments (1/5)",
-   "req": 27
+   "id": 9623,
+   "stats": "+7 Stamina, +9 Spell Damage, +26 Spell Healing, +12 Spirit",
+   "set": "",
+   "req": null
   },
   {
    "key": "shirt",
@@ -181,12 +181,12 @@
  "stats": [
   {
    "stat": "Health",
-   "value": 1140,
+   "value": 1278,
    "unit": ""
   },
   {
    "stat": "Mana",
-   "value": 2533,
+   "value": 2347,
    "unit": ""
   },
   {

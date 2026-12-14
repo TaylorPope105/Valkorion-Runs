@@ -150,39 +150,39 @@
     "is_subclass_hidden": true
    },
    "chest": {
-    "id": 273044,
+    "id": 9623,
     "item": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273044?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/9623?namespace=static-forever-us"
      },
-     "id": 273044
+     "id": 9623
     },
     "slot": {
      "type": "CHEST",
      "name": "Chest"
     },
     "quantity": 1,
-    "context": 1,
+    "context": 11,
     "quality": {
      "type": "RARE",
      "name": "Rare"
     },
-    "name": "Violet Sorcerer's Robes",
+    "name": "Civinad Robes",
     "media": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273044?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/9623?namespace=static-forever-us"
      },
-     "id": 273044,
+     "id": 9623,
      "content": {
       "_links": {
        "self": {
-        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273044?namespace=static-forever-us"
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/9623?namespace=static-forever-us"
        }
       },
       "assets": [
        {
         "key": "icon",
-        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132658.jpg"
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132659.jpg"
        }
       ]
      }
@@ -210,17 +210,17 @@
      "name": "Binds when picked up"
     },
     "armor": {
-     "value": 49
+     "value": 54
     },
     "stats": [
      {
       "type": {
-       "type": "INTELLECT",
-       "name": "Intellect"
+       "type": "STAMINA",
+       "name": "Stamina"
       },
-      "value": 15,
+      "value": 7,
       "display": {
-       "display_string": "+15 Intellect",
+       "display_string": "+7 Stamina",
        "color": {
         "r": 255,
         "g": 255,
@@ -231,12 +231,46 @@
      },
      {
       "type": {
-       "type": "SPELL_POWER",
-       "name": "Spell Power"
+       "type": "SPELL_DAMAGE_DONE",
+       "name": "Spell Damage"
       },
       "value": 9,
       "display": {
-       "display_string": "+9 Spell Power",
+       "display_string": "+9 Spell Damage",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
+     },
+     {
+      "type": {
+       "type": "SPELL_HEALING_DONE",
+       "name": "Spell Healing"
+      },
+      "value": 26,
+      "display": {
+       "display_string": "+26 Spell Healing",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
+     },
+     {
+      "type": {
+       "type": "SPIRIT",
+       "name": "Spirit"
+      },
+      "value": 12,
+      "display": {
+       "display_string": "+12 Spirit",
        "color": {
         "r": 0,
         "g": 255,
@@ -247,108 +281,14 @@
       "is_equip_bonus": true
      }
     ],
-    "spells": [
-     {
-      "spell": {
-       "key": {
-        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/spell/1292765?namespace=static-forever-us"
-       },
-       "name": "Fade",
-       "id": 1292765
-      },
-      "description": "Equip: When damaged, has a chance to reduce threat level on all enemies by a small amount for 10 sec."
-     }
-    ],
     "sell_price": {
-     "value": 2597,
+     "value": 4202,
      "display_strings": {
       "header": "Sell Price:",
       "gold": "0",
-      "silver": "25",
-      "copper": "97"
+      "silver": "42",
+      "copper": "2"
      }
-    },
-    "requirements": {
-     "level": {
-      "value": 27,
-      "display_string": "Requires Level 27"
-     }
-    },
-    "set": {
-     "item_set": {
-      "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-set/2134?namespace=static-forever-us"
-      },
-      "name": "Violet Sorcerer's Vestments",
-      "id": 2134
-     },
-     "items": [
-      {
-       "item": {
-        "key": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273051?namespace=static-forever-us"
-        },
-        "name": "Violet Sorcerer's Mantle",
-        "id": 273051
-       }
-      },
-      {
-       "item": {
-        "key": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/286988?namespace=static-forever-us"
-        },
-        "name": "Violet Sorcerer's Leggings",
-        "id": 286988
-       }
-      },
-      {
-       "item": {
-        "key": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/286987?namespace=static-forever-us"
-        },
-        "name": "Violet Sorcerer's Sandals",
-        "id": 286987
-       }
-      },
-      {
-       "item": {
-        "key": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/286989?namespace=static-forever-us"
-        },
-        "name": "Violet Sorcerer's Wraps",
-        "id": 286989
-       }
-      },
-      {
-       "item": {
-        "key": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273044?namespace=static-forever-us"
-        },
-        "name": "Violet Sorcerer's Robes",
-        "id": 273044
-       },
-       "is_equipped": true
-      }
-     ],
-     "effects": [
-      {
-       "required_count": 2,
-       "display_string": "(2) Set: +5 Arcane Resistance."
-      },
-      {
-       "required_count": 3,
-       "display_string": "(3) Set: +10 Spirit."
-      },
-      {
-       "required_count": 4,
-       "display_string": "(4) Set: Chance on damaging spell to allow 15% of your Mana regeneration to continue while casting for 15 sec. This Mana Regeneration is doubled in Strongholds and Cities."
-      },
-      {
-       "required_count": 5,
-       "display_string": "(5) Set: Chance on damaging spell to summon an Arcane elemental to aid you in combat."
-      }
-     ],
-     "display_string": "Violet Sorcerer's Vestments (1/5)"
     },
     "durability": {
      "value": 80,
@@ -503,8 +443,8 @@
      }
     },
     "durability": {
-     "value": 36,
-     "display_string": "Durability 36 / 40"
+     "value": 33,
+     "display_string": "Durability 33 / 40"
     }
    },
    "hand": {
@@ -697,8 +637,8 @@
      "display_string": "Rotmender's Raiment (1/5)"
     },
     "durability": {
-     "value": 14,
-     "display_string": "Durability 14 / 20"
+     "value": 18,
+     "display_string": "Durability 18 / 20"
     }
    },
    "head": {
@@ -852,8 +792,8 @@
      }
     },
     "durability": {
-     "value": 29,
-     "display_string": "Durability 29 / 45"
+     "value": 43,
+     "display_string": "Durability 43 / 45"
     }
    },
    "leftFinger": {
@@ -1220,8 +1160,8 @@
      }
     },
     "durability": {
-     "value": 55,
-     "display_string": "Durability 55 / 65"
+     "value": 59,
+     "display_string": "Durability 59 / 65"
     }
    },
    "ranged": {
@@ -1354,8 +1294,8 @@
      }
     },
     "durability": {
-     "value": 65,
-     "display_string": "Durability 65 / 65"
+     "value": 56,
+     "display_string": "Durability 56 / 65"
     }
    },
    "rightFinger": {
@@ -1740,8 +1680,8 @@
      }
     },
     "durability": {
-     "value": 28,
-     "display_string": "Durability 28 / 45"
+     "value": 40,
+     "display_string": "Durability 40 / 45"
     }
    },
    "waist": {
@@ -1895,8 +1835,8 @@
      }
     },
     "durability": {
-     "value": 25,
-     "display_string": "Durability 25 / 25"
+     "value": 19,
+     "display_string": "Durability 19 / 25"
     }
    },
    "weapon": {
@@ -2175,8 +2115,8 @@
      }
     },
     "durability": {
-     "value": 24,
-     "display_string": "Durability 24 / 30"
+     "value": 26,
+     "display_string": "Durability 26 / 30"
     }
    }
   },
@@ -2188,10 +2128,10 @@
   },
   "isRemix": false,
   "lastUpdatedTimestamp": {
-   "epoch": 1797213517000,
-   "iso8601": "2026-12-14T01:58:37Z"
+   "epoch": 1797222681000,
+   "iso8601": "2026-12-14T04:31:21Z"
   },
-  "level": 33,
+  "level": 34,
   "media": {
    "main-sd-raw": {
     "url": "https://render.worldofwarcraft.com/forever-us/character/6921/243/5772787-main-sd-raw.png"
@@ -2429,7 +2369,7 @@
       "slug": "health",
       "value": {
        "type": "WHOLE",
-       "value": 1140
+       "value": 1278
       }
      },
      {
@@ -2437,7 +2377,7 @@
       "slug": "mana",
       "value": {
        "type": "WHOLE",
-       "value": 2533
+       "value": 2347
       }
      },
      {
@@ -2518,7 +2458,7 @@
        "slug": "health",
        "value": {
         "type": "WHOLE",
-        "value": 1140
+        "value": 1278
        }
       },
       {
@@ -2526,7 +2466,7 @@
        "slug": "mana",
        "value": {
         "type": "WHOLE",
-        "value": 2533
+        "value": 2347
        }
       },
       {
@@ -2626,19 +2566,19 @@
        "details": {
         "base": {
          "type": "WHOLE",
-         "value": 66
+         "value": 68
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 73
+         "value": 57
         },
         "effective": {
          "type": "WHOLE",
-         "value": 139
+         "value": 125
         },
         "rating": {
          "type": "WHOLE",
-         "value": 139
+         "value": 125
         },
         "type": "ENHANCED"
        },
@@ -2646,26 +2586,26 @@
        "slug": "intellect",
        "value": {
         "type": "WHOLE",
-        "value": 139
+        "value": 125
        }
       },
       {
        "details": {
         "base": {
          "type": "WHOLE",
-         "value": 33
+         "value": 34
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 31
+         "value": 38
         },
         "effective": {
          "type": "WHOLE",
-         "value": 64
+         "value": 72
         },
         "rating": {
          "type": "WHOLE",
-         "value": 64
+         "value": 72
         },
         "type": "ENHANCED"
        },
@@ -2673,7 +2613,7 @@
        "slug": "stamina",
        "value": {
         "type": "WHOLE",
-        "value": 64
+        "value": 72
        }
       }
      ]
@@ -2705,7 +2645,7 @@
        "slug": "critical-strike",
        "value": {
         "type": "PERCENTAGE",
-        "value": 3.077
+        "value": 2.8769999
        }
       },
       {
@@ -2893,7 +2833,7 @@
        "slug": "mana-regen",
        "value": {
         "type": "DECIMAL",
-        "value": 112
+        "value": 121
        }
       }
      ]
@@ -2909,15 +2849,15 @@
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 354
+         "value": 359
         },
         "effective": {
          "type": "WHOLE",
-         "value": 354
+         "value": 359
         },
         "rating": {
          "type": "WHOLE",
-         "value": 354
+         "value": 359
         },
         "type": "ENHANCED"
        },
@@ -2925,7 +2865,7 @@
        "slug": "armor",
        "value": {
         "type": "WHOLE",
-        "value": 354
+        "value": 359
        }
       },
       {
@@ -2952,7 +2892,7 @@
        "slug": "dodge",
        "value": {
         "type": "PERCENTAGE",
-        "value": 4.8369994
+        "value": 4.6769996
        }
       },
       {
@@ -3018,7 +2958,7 @@
      "slug": "health",
      "value": {
       "type": "WHOLE",
-      "value": 1140
+      "value": 1278
      }
     },
     {
@@ -3026,7 +2966,7 @@
      "slug": "mana",
      "value": {
       "type": "WHOLE",
-      "value": 2533
+      "value": 2347
      }
     },
     {
@@ -3060,19 +3000,19 @@
      "details": {
       "base": {
        "type": "WHOLE",
-       "value": 66
+       "value": 68
       },
       "bonus": {
        "type": "WHOLE",
-       "value": 73
+       "value": 57
       },
       "effective": {
        "type": "WHOLE",
-       "value": 139
+       "value": 125
       },
       "rating": {
        "type": "WHOLE",
-       "value": 139
+       "value": 125
       },
       "type": "ENHANCED"
      },
@@ -3080,7 +3020,7 @@
      "slug": "intellect",
      "value": {
       "type": "WHOLE",
-      "value": 139
+      "value": 125
      }
     },
     {
@@ -3114,19 +3054,19 @@
      "details": {
       "base": {
        "type": "WHOLE",
-       "value": 33
+       "value": 34
       },
       "bonus": {
        "type": "WHOLE",
-       "value": 31
+       "value": 38
       },
       "effective": {
        "type": "WHOLE",
-       "value": 64
+       "value": 72
       },
       "rating": {
        "type": "WHOLE",
-       "value": 64
+       "value": 72
       },
       "type": "ENHANCED"
      },
@@ -3134,7 +3074,7 @@
      "slug": "stamina",
      "value": {
       "type": "WHOLE",
-      "value": 64
+      "value": 72
      }
     },
     {
@@ -3161,26 +3101,26 @@
      "slug": "critical-strike",
      "value": {
       "type": "PERCENTAGE",
-      "value": 3.077
+      "value": 2.8769999
      }
     },
     {
      "details": {
       "base": {
        "type": "WHOLE",
-       "value": 69
+       "value": 70
       },
       "bonus": {
        "type": "WHOLE",
-       "value": 37
+       "value": 51
       },
       "effective": {
        "type": "WHOLE",
-       "value": 106
+       "value": 121
       },
       "rating": {
        "type": "WHOLE",
-       "value": 106
+       "value": 121
       },
       "type": "ENHANCED"
      },
@@ -3188,7 +3128,7 @@
      "slug": "spirit",
      "value": {
       "type": "WHOLE",
-      "value": 106
+      "value": 121
      }
     }
    ]
@@ -3372,39 +3312,39 @@
      "is_subclass_hidden": true
     },
     "chest": {
-     "id": 273044,
+     "id": 9623,
      "item": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273044?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/9623?namespace=static-forever-us"
       },
-      "id": 273044
+      "id": 9623
      },
      "slot": {
       "type": "CHEST",
       "name": "Chest"
      },
      "quantity": 1,
-     "context": 1,
+     "context": 11,
      "quality": {
       "type": "RARE",
       "name": "Rare"
      },
-     "name": "Violet Sorcerer's Robes",
+     "name": "Civinad Robes",
      "media": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273044?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/9623?namespace=static-forever-us"
       },
-      "id": 273044,
+      "id": 9623,
       "content": {
        "_links": {
         "self": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273044?namespace=static-forever-us"
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/9623?namespace=static-forever-us"
         }
        },
        "assets": [
         {
          "key": "icon",
-         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132658.jpg"
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132659.jpg"
         }
        ]
       }
@@ -3432,17 +3372,17 @@
       "name": "Binds when picked up"
      },
      "armor": {
-      "value": 49
+      "value": 54
      },
      "stats": [
       {
        "type": {
-        "type": "INTELLECT",
-        "name": "Intellect"
+        "type": "STAMINA",
+        "name": "Stamina"
        },
-       "value": 15,
+       "value": 7,
        "display": {
-        "display_string": "+15 Intellect",
+        "display_string": "+7 Stamina",
         "color": {
          "r": 255,
          "g": 255,
@@ -3453,12 +3393,46 @@
       },
       {
        "type": {
-        "type": "SPELL_POWER",
-        "name": "Spell Power"
+        "type": "SPELL_DAMAGE_DONE",
+        "name": "Spell Damage"
        },
        "value": 9,
        "display": {
-        "display_string": "+9 Spell Power",
+        "display_string": "+9 Spell Damage",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
+      },
+      {
+       "type": {
+        "type": "SPELL_HEALING_DONE",
+        "name": "Spell Healing"
+       },
+       "value": 26,
+       "display": {
+        "display_string": "+26 Spell Healing",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
+      },
+      {
+       "type": {
+        "type": "SPIRIT",
+        "name": "Spirit"
+       },
+       "value": 12,
+       "display": {
+        "display_string": "+12 Spirit",
         "color": {
          "r": 0,
          "g": 255,
@@ -3469,108 +3443,14 @@
        "is_equip_bonus": true
       }
      ],
-     "spells": [
-      {
-       "spell": {
-        "key": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/spell/1292765?namespace=static-forever-us"
-        },
-        "name": "Fade",
-        "id": 1292765
-       },
-       "description": "Equip: When damaged, has a chance to reduce threat level on all enemies by a small amount for 10 sec."
-      }
-     ],
      "sell_price": {
-      "value": 2597,
+      "value": 4202,
       "display_strings": {
        "header": "Sell Price:",
        "gold": "0",
-       "silver": "25",
-       "copper": "97"
+       "silver": "42",
+       "copper": "2"
       }
-     },
-     "requirements": {
-      "level": {
-       "value": 27,
-       "display_string": "Requires Level 27"
-      }
-     },
-     "set": {
-      "item_set": {
-       "key": {
-        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-set/2134?namespace=static-forever-us"
-       },
-       "name": "Violet Sorcerer's Vestments",
-       "id": 2134
-      },
-      "items": [
-       {
-        "item": {
-         "key": {
-          "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273051?namespace=static-forever-us"
-         },
-         "name": "Violet Sorcerer's Mantle",
-         "id": 273051
-        }
-       },
-       {
-        "item": {
-         "key": {
-          "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/286988?namespace=static-forever-us"
-         },
-         "name": "Violet Sorcerer's Leggings",
-         "id": 286988
-        }
-       },
-       {
-        "item": {
-         "key": {
-          "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/286987?namespace=static-forever-us"
-         },
-         "name": "Violet Sorcerer's Sandals",
-         "id": 286987
-        }
-       },
-       {
-        "item": {
-         "key": {
-          "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/286989?namespace=static-forever-us"
-         },
-         "name": "Violet Sorcerer's Wraps",
-         "id": 286989
-        }
-       },
-       {
-        "item": {
-         "key": {
-          "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273044?namespace=static-forever-us"
-         },
-         "name": "Violet Sorcerer's Robes",
-         "id": 273044
-        },
-        "is_equipped": true
-       }
-      ],
-      "effects": [
-       {
-        "required_count": 2,
-        "display_string": "(2) Set: +5 Arcane Resistance."
-       },
-       {
-        "required_count": 3,
-        "display_string": "(3) Set: +10 Spirit."
-       },
-       {
-        "required_count": 4,
-        "display_string": "(4) Set: Chance on damaging spell to allow 15% of your Mana regeneration to continue while casting for 15 sec. This Mana Regeneration is doubled in Strongholds and Cities."
-       },
-       {
-        "required_count": 5,
-        "display_string": "(5) Set: Chance on damaging spell to summon an Arcane elemental to aid you in combat."
-       }
-      ],
-      "display_string": "Violet Sorcerer's Vestments (1/5)"
      },
      "durability": {
       "value": 80,
@@ -3725,8 +3605,8 @@
       }
      },
      "durability": {
-      "value": 36,
-      "display_string": "Durability 36 / 40"
+      "value": 33,
+      "display_string": "Durability 33 / 40"
      }
     },
     "hand": {
@@ -3919,8 +3799,8 @@
       "display_string": "Rotmender's Raiment (1/5)"
      },
      "durability": {
-      "value": 14,
-      "display_string": "Durability 14 / 20"
+      "value": 18,
+      "display_string": "Durability 18 / 20"
      }
     },
     "head": {
@@ -4074,8 +3954,8 @@
       }
      },
      "durability": {
-      "value": 29,
-      "display_string": "Durability 29 / 45"
+      "value": 43,
+      "display_string": "Durability 43 / 45"
      }
     },
     "leftFinger": {
@@ -4442,8 +4322,8 @@
       }
      },
      "durability": {
-      "value": 55,
-      "display_string": "Durability 55 / 65"
+      "value": 59,
+      "display_string": "Durability 59 / 65"
      }
     },
     "ranged": {
@@ -4576,8 +4456,8 @@
       }
      },
      "durability": {
-      "value": 65,
-      "display_string": "Durability 65 / 65"
+      "value": 56,
+      "display_string": "Durability 56 / 65"
      }
     },
     "rightFinger": {
@@ -4962,8 +4842,8 @@
       }
      },
      "durability": {
-      "value": 28,
-      "display_string": "Durability 28 / 45"
+      "value": 40,
+      "display_string": "Durability 40 / 45"
      }
     },
     "waist": {
@@ -5117,8 +4997,8 @@
       }
      },
      "durability": {
-      "value": 25,
-      "display_string": "Durability 25 / 25"
+      "value": 19,
+      "display_string": "Durability 19 / 25"
      }
     },
     "weapon": {
@@ -5397,8 +5277,8 @@
       }
      },
      "durability": {
-      "value": 24,
-      "display_string": "Durability 24 / 30"
+      "value": 26,
+      "display_string": "Durability 26 / 30"
      }
     }
    },
@@ -5410,10 +5290,10 @@
    },
    "isRemix": false,
    "lastUpdatedTimestamp": {
-    "epoch": 1797213517000,
-    "iso8601": "2026-12-14T01:58:37Z"
+    "epoch": 1797222681000,
+    "iso8601": "2026-12-14T04:31:21Z"
    },
-   "level": 33,
+   "level": 34,
    "media": {
     "main-sd-raw": {
      "url": "https://render.worldofwarcraft.com/forever-us/character/6921/243/5772787-main-sd-raw.png"
@@ -5651,7 +5531,7 @@
        "slug": "health",
        "value": {
         "type": "WHOLE",
-        "value": 1140
+        "value": 1278
        }
       },
       {
@@ -5659,7 +5539,7 @@
        "slug": "mana",
        "value": {
         "type": "WHOLE",
-        "value": 2533
+        "value": 2347
        }
       },
       {
@@ -5740,7 +5620,7 @@
         "slug": "health",
         "value": {
          "type": "WHOLE",
-         "value": 1140
+         "value": 1278
         }
        },
        {
@@ -5748,7 +5628,7 @@
         "slug": "mana",
         "value": {
          "type": "WHOLE",
-         "value": 2533
+         "value": 2347
         }
        },
        {
@@ -5848,19 +5728,19 @@
         "details": {
          "base": {
           "type": "WHOLE",
-          "value": 66
+          "value": 68
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 73
+          "value": 57
          },
          "effective": {
           "type": "WHOLE",
-          "value": 139
+          "value": 125
          },
          "rating": {
           "type": "WHOLE",
-          "value": 139
+          "value": 125
          },
          "type": "ENHANCED"
         },
@@ -5868,26 +5748,26 @@
         "slug": "intellect",
         "value": {
          "type": "WHOLE",
-         "value": 139
+         "value": 125
         }
        },
        {
         "details": {
          "base": {
           "type": "WHOLE",
-          "value": 33
+          "value": 34
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 31
+          "value": 38
          },
          "effective": {
           "type": "WHOLE",
-          "value": 64
+          "value": 72
          },
          "rating": {
           "type": "WHOLE",
-          "value": 64
+          "value": 72
          },
          "type": "ENHANCED"
         },
@@ -5895,7 +5775,7 @@
         "slug": "stamina",
         "value": {
          "type": "WHOLE",
-         "value": 64
+         "value": 72
         }
        }
       ]
@@ -5927,7 +5807,7 @@
         "slug": "critical-strike",
         "value": {
          "type": "PERCENTAGE",
-         "value": 3.077
+         "value": 2.8769999
         }
        },
        {
@@ -6115,7 +5995,7 @@
         "slug": "mana-regen",
         "value": {
          "type": "DECIMAL",
-         "value": 112
+         "value": 121
         }
        }
       ]
@@ -6131,15 +6011,15 @@
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 354
+          "value": 359
          },
          "effective": {
           "type": "WHOLE",
-          "value": 354
+          "value": 359
          },
          "rating": {
           "type": "WHOLE",
-          "value": 354
+          "value": 359
          },
          "type": "ENHANCED"
         },
@@ -6147,7 +6027,7 @@
         "slug": "armor",
         "value": {
          "type": "WHOLE",
-         "value": 354
+         "value": 359
         }
        },
        {
@@ -6174,7 +6054,7 @@
         "slug": "dodge",
         "value": {
          "type": "PERCENTAGE",
-         "value": 4.8369994
+         "value": 4.6769996
         }
        },
        {
@@ -6240,7 +6120,7 @@
       "slug": "health",
       "value": {
        "type": "WHOLE",
-       "value": 1140
+       "value": 1278
       }
      },
      {
@@ -6248,7 +6128,7 @@
       "slug": "mana",
       "value": {
        "type": "WHOLE",
-       "value": 2533
+       "value": 2347
       }
      },
      {
@@ -6282,19 +6162,19 @@
       "details": {
        "base": {
         "type": "WHOLE",
-        "value": 66
+        "value": 68
        },
        "bonus": {
         "type": "WHOLE",
-        "value": 73
+        "value": 57
        },
        "effective": {
         "type": "WHOLE",
-        "value": 139
+        "value": 125
        },
        "rating": {
         "type": "WHOLE",
-        "value": 139
+        "value": 125
        },
        "type": "ENHANCED"
       },
@@ -6302,7 +6182,7 @@
       "slug": "intellect",
       "value": {
        "type": "WHOLE",
-       "value": 139
+       "value": 125
       }
      },
      {
@@ -6336,19 +6216,19 @@
       "details": {
        "base": {
         "type": "WHOLE",
-        "value": 33
+        "value": 34
        },
        "bonus": {
         "type": "WHOLE",
-        "value": 31
+        "value": 38
        },
        "effective": {
         "type": "WHOLE",
-        "value": 64
+        "value": 72
        },
        "rating": {
         "type": "WHOLE",
-        "value": 64
+        "value": 72
        },
        "type": "ENHANCED"
       },
@@ -6356,7 +6236,7 @@
       "slug": "stamina",
       "value": {
        "type": "WHOLE",
-       "value": 64
+       "value": 72
       }
      },
      {
@@ -6383,26 +6263,26 @@
       "slug": "critical-strike",
       "value": {
        "type": "PERCENTAGE",
-       "value": 3.077
+       "value": 2.8769999
       }
      },
      {
       "details": {
        "base": {
         "type": "WHOLE",
-        "value": 69
+        "value": 70
        },
        "bonus": {
         "type": "WHOLE",
-        "value": 37
+        "value": 51
        },
        "effective": {
         "type": "WHOLE",
-        "value": 106
+        "value": 121
        },
        "rating": {
         "type": "WHOLE",
-        "value": 106
+        "value": 121
        },
        "type": "ENHANCED"
       },
@@ -6410,7 +6290,7 @@
       "slug": "spirit",
       "value": {
        "type": "WHOLE",
-       "value": 106
+       "value": 121
       }
      }
     ]

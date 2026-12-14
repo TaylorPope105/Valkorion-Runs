@@ -1,13 +1,13 @@
 {
  "key": "aeneran",
  "name": "Aeneran",
- "level": 32,
+ "level": 33,
  "race": "Human",
  "cls": "Priest",
  "spec": "Shadow Magic",
  "source": "Armory",
- "armoryUpdated": "2026-12-13T20:59:40Z",
- "fetched": "2026-12-14T02:02Z",
+ "armoryUpdated": "2026-12-14T04:05:52Z",
+ "fetched": "2026-12-14T05:36Z",
  "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/aeneran-valkorion",
  "slots": [
   {
@@ -53,12 +53,12 @@
   {
    "key": "chest",
    "slot": "Chest",
-   "item": "Shimmering Armor of the Owl",
-   "quality": "unc",
-   "id": 6567,
-   "stats": "+6 Intellect, +6 Spirit, Enchanted: Intellect +4",
+   "item": "Robe of Power",
+   "quality": "rare",
+   "id": 7054,
+   "stats": "+12 Intellect, +14 Spell Power, +8 Spirit",
    "set": "",
-   "req": 20
+   "req": 33
   },
   {
    "key": "shirt",
@@ -73,12 +73,12 @@
   {
    "key": "wrist",
    "slot": "Wrist",
-   "item": "Graveweave Bindings",
+   "item": "Spidertank Oilrag",
    "quality": "rare",
-   "id": 273036,
-   "stats": "+6 Strength, +2 Mana Regeneration per 5 sec, +5 Spell Power, Enchanted: Intellect +3",
+   "id": 9448,
+   "stats": "+3 Mana Regeneration per 5 sec, +9 Spell Power",
    "set": "",
-   "req": 26
+   "req": 29
   },
   {
    "key": "hand",
@@ -93,12 +93,12 @@
   {
    "key": "waist",
    "slot": "Waist",
-   "item": "Novice Arcanist's Sash",
+   "item": "Blightleaf Rope",
    "quality": "rare",
-   "id": 253885,
-   "stats": "+3 Intellect, +3 Stamina, +4 Spell Power",
+   "id": 273039,
+   "stats": "+10 Intellect, +7 Spell Power, +5 Health Per 5 Sec.",
    "set": "",
-   "req": 10
+   "req": 29
   },
   {
    "key": "leg",
@@ -133,12 +133,12 @@
   {
    "key": "rightFinger",
    "slot": "Ring 2",
-   "item": "Volcanic Rock Ring",
+   "item": "Azora's Will",
    "quality": "unc",
-   "id": 12053,
-   "stats": "+3 Intellect, +1 Stamina",
+   "id": 4999,
+   "stats": "+5 Intellect",
    "set": "",
-   "req": 16
+   "req": 22
   },
   {
    "key": "leftTrinket",
@@ -184,12 +184,12 @@
  "stats": [
   {
    "stat": "Health",
-   "value": 1143,
+   "value": 1110,
    "unit": ""
   },
   {
    "stat": "Mana",
-   "value": 2299,
+   "value": 2488,
    "unit": ""
   },
   {
@@ -199,12 +199,12 @@
   },
   {
    "stat": "Damage",
-   "value": "59\u201386",
+   "value": "58\u201385",
    "unit": ""
   },
   {
    "stat": "Attackpower",
-   "value": 22,
+   "value": 17,
    "unit": ""
   },
   {
@@ -240,7 +240,7 @@
   },
   {
    "name": "Shadow Magic",
-   "points": 20,
+   "points": 21,
    "active": true,
    "talents": [
     {
@@ -266,7 +266,7 @@
     {
      "name": "Mind Flay",
      "rank": 1,
-     "text": "Assault the target's mind with Shadow energy, causing 119 Shadow damage over 3 sec  and slowing their movement speed by 50%."
+     "text": "Assault the target's mind with Shadow energy, causing 130 Shadow damage over 3 sec  and slowing their movement speed by 50%."
     },
     {
      "name": "Improved Mind Flay",
@@ -287,6 +287,11 @@
      "name": "Shadow Weaving",
      "rank": 3,
      "text": "Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 3% for 15 sec, stacking up to 5 times."
+    },
+    {
+     "name": "Devouring Contagion",
+     "rank": 1,
+     "text": "Reduces the mana cost of your Devouring Plague by 25%.\r\n\r\nTargets that die while Devouring Plague is active spreads it, jumping to 2 nearby enemies within 5 yds for the remaining duration.\r\n"
     }
    ]
   }
