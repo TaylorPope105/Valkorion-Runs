@@ -12,7 +12,6 @@
    "route": [
     "Gnomeregan: Civinad Robes (quest Rig Wars), Spidertank Oilrag (Electrocutioner 6000), Electrocutioner Lagnut (Electrocutioner 6000), Thermaplugg Medal of Honor (Crowd Pummeler 9-60).",
     "City of Dalaran: Runemender’s Seal (Arcane Anomaly), Wand of Mana Concentration (Arcanic Enigma).",
-    "Shadowfang Keep: Belt of Arugal (Archmage Arugal).",
     "Auction house: Earthen Silk Slippers (31), Sage’s Pants of Healing (~3g) or the cheap crafted Heavy Woolen Pants.",
     "Duskwood: Mantle of Honor (Bride of the Embalmer, elite quest).",
     "Keep: Sage’s Circlet of the Prophet, Green Silken Shoulders (until Mantle of Honor), Red Wool Cloak, Rotmender’s Gloves, Healer’s Staff.",
@@ -74,33 +73,6 @@
       }
      ]
     },
-    "chest": {
-     "item": "Civinad Robes",
-     "quality": "rare",
-     "stats": "+7 Stamina, +12 Spirit, +26 Healing, +9 Spell Damage",
-     "source": "Quest: Rig Wars (Gnomeregan quest)",
-     "why": "Rig Wars quest (Gnomeregan): +12 Spirit and +26 healing. About 5% better than Violet Sorcerer’s Robes or Rotmender’s Garb across a run.",
-     "alternatives": [
-      {
-       "item": "Beguiler Robes",
-       "stats": "+12 Intellect, +8 Spirit, +9 Spell Power",
-       "source": "Auction house (world drop)",
-       "why": "Backup."
-      },
-      {
-       "item": "Violet Sorcerer's Robes",
-       "stats": "+15 Intellect, +9 Spell Power, 5% chance when hit to lower your threat for 10 sec",
-       "source": "Arcanic Enigma, City of Dalaran",
-       "why": "Backup you already own."
-      },
-      {
-       "item": "Rotmender's Garb",
-       "stats": "+10 Intellect, +11 Healing, +4 Spell Damage",
-       "source": "Trash (bind on equip), Ruins of Lordaeron",
-       "why": "Backup you already own."
-      }
-     ]
-    },
     "wrist": {
      "item": "Spidertank Oilrag",
      "quality": "rare",
@@ -119,34 +91,6 @@
        "item": "Bridgebreaker Bindings",
        "stats": "+9 Healing, +3 Spell Damage, +7 Fire Resistance",
        "source": "Kam Deepfury, The Stockade",
-       "why": "Backup you already own."
-      }
-     ]
-    },
-    "waist": {
-     "item": "Belt of Arugal",
-     "quality": "rare",
-     "stats": "+3 Intellect, +5 Spirit, +9 Spell Power, +2 Agility",
-     "source": "Archmage Arugal, Shadowfang Keep",
-     "req": 23,
-     "why": "Archmage Arugal in Shadowfang Keep: +5 Spirit and +9 spell power. Daewyn’s Girdle can’t be had; Blightleaf Rope is about 1.5% behind.",
-     "alternatives": [
-      {
-       "item": "Blightleaf Rope",
-       "stats": "+10 Intellect, +7 Spell Power",
-       "source": "Fel Ancient, City of Dalaran",
-       "why": "Backup."
-      },
-      {
-       "item": "Crimson Silk Belt",
-       "stats": "+7 Intellect, +6 Spell Power",
-       "source": "Crafted (Tailoring)",
-       "why": "Backup."
-      },
-      {
-       "item": "Rotmender's Sash",
-       "stats": "+6 Stamina, +6 Intellect",
-       "source": "Trash (bind on equip), Ruins of Lordaeron",
        "why": "Backup you already own."
       }
      ]
@@ -251,7 +195,8 @@
    "level": "33-34",
    "summary": "Next Gear complete, then Razorfen Kraul and Scarlet Monastery Graveyard. Scored on chained pulls: bosses are covered by easing off damage.",
    "route": [
-    "Starts from a completed Next Gear plan, with Belt of Arugal in place of Daewyn’s Girdle.",
+    "Starts from a completed Next Gear plan.",
+    "Auction house: Earthen Silk Belt (crafted, bind on equip).",
     "Scarlet Monastery: Graveyard: Embalmed Shroud (Fallen Champion, rare spawn). Until it shows up, keep Sage’s Circlet of the Prophet.",
     "Razorfen Kraul (29–38): Roogug’s Severed Head.",
     "Duskwood: Mantle of Honor (Bride of the Embalmer, elite quest).",
@@ -330,33 +275,6 @@
       }
      ]
     },
-    "chest": {
-     "item": "Civinad Robes",
-     "quality": "rare",
-     "stats": "+7 Stamina, +12 Spirit, +26 Healing, +9 Spell Damage",
-     "source": "Quest: Rig Wars (Gnomeregan quest)",
-     "why": "Rig Wars quest (Gnomeregan): +12 Spirit and +26 healing. About 5% better than Violet Sorcerer’s Robes or Rotmender’s Garb across a run.",
-     "alternatives": [
-      {
-       "item": "Beguiler Robes",
-       "stats": "+12 Intellect, +8 Spirit, +9 Spell Power",
-       "source": "Auction house (world drop)",
-       "why": "Backup."
-      },
-      {
-       "item": "Violet Sorcerer's Robes",
-       "stats": "+15 Intellect, +9 Spell Power, 5% chance when hit to lower your threat for 10 sec",
-       "source": "Arcanic Enigma, City of Dalaran",
-       "why": "Backup you already own."
-      },
-      {
-       "item": "Rotmender's Garb",
-       "stats": "+10 Intellect, +11 Healing, +4 Spell Damage",
-       "source": "Trash (bind on equip), Ruins of Lordaeron",
-       "why": "Backup you already own."
-      }
-     ]
-    },
     "wrist": {
      "item": "Spidertank Oilrag",
      "quality": "rare",
@@ -380,30 +298,25 @@
      ]
     },
     "waist": {
-     "item": "Belt of Arugal",
-     "quality": "rare",
-     "stats": "+3 Intellect, +5 Spirit, +9 Spell Power, +2 Agility",
-     "source": "Archmage Arugal, Shadowfang Keep",
-     "req": 23,
-     "why": "Archmage Arugal in Shadowfang Keep: +5 Spirit and +9 spell power. Takes the place of Daewyn’s Girdle; Blightleaf Rope is about 1.5% behind.",
+     "item": "Earthen Silk Belt",
+     "quality": "unc",
+     "stats": "+8 Spirit, +8 Healing, +6 Spell Damage",
+     "source": "Crafted (Tailoring)",
+     "drop": "AH",
+     "req": 34,
+     "why": "Crafted, bind on equip (auction house): +8 Spirit, +8 healing. About 1.6% over your Sage’s Sash of the Hierophant. Stats come from one source: check the tooltip before buying.",
      "alternatives": [
+      {
+       "item": "Sage's Sash of the Hierophant",
+       "stats": "+6 Stamina, +3 Spirit, +6 Healing, +2 Spell Damage",
+       "source": "Auction house (world drop)",
+       "why": "Backup you already own."
+      },
       {
        "item": "Blightleaf Rope",
        "stats": "+10 Intellect, +7 Spell Power",
        "source": "Fel Ancient, City of Dalaran",
        "why": "Backup."
-      },
-      {
-       "item": "Crimson Silk Belt",
-       "stats": "+7 Intellect, +6 Spell Power",
-       "source": "Crafted (Tailoring)",
-       "why": "Backup."
-      },
-      {
-       "item": "Rotmender's Sash",
-       "stats": "+6 Stamina, +6 Intellect",
-       "source": "Trash (bind on equip), Ruins of Lordaeron",
-       "why": "Backup you already own."
       }
      ]
     },
@@ -604,7 +517,7 @@
    "summary": "Level 34 complete, then The Drowned City. Scored on chained pulls: bosses are covered by easing off damage.",
    "route": [
     "Starts from a completed Level 34 plan.",
-    "The Drowned City (35–40): Priestess Cloak from Var’Taka, the one upgrade on this tab (about 1%). Briny Sash from Captain Dreadrise ties Belt of Arugal, so it is optional.",
+    "The Drowned City (35–40): Priestess Cloak from Var’Taka, the one upgrade on this tab (about 1%). Briny Sash from Captain Dreadrise is a close backup to the Earthen Silk Belt.",
     "Scarlet Monastery Library and Armory: nothing beats the Level 34 gear on runs. Library Walkers, Bloodspine Staff and Gilded Handwraps are all Int-heavy: better on a single boss, about 1–4% worse over a run."
    ],
    "slots": {
@@ -695,33 +608,6 @@
       }
      ]
     },
-    "chest": {
-     "item": "Civinad Robes",
-     "quality": "rare",
-     "stats": "+7 Stamina, +12 Spirit, +26 Healing, +9 Spell Damage",
-     "source": "Quest: Rig Wars (Gnomeregan quest)",
-     "why": "Rig Wars quest (Gnomeregan): +12 Spirit and +26 healing. About 5% better than Violet Sorcerer’s Robes or Rotmender’s Garb across a run.",
-     "alternatives": [
-      {
-       "item": "Beguiler Robes",
-       "stats": "+12 Intellect, +8 Spirit, +9 Spell Power",
-       "source": "Auction house (world drop)",
-       "why": "Backup."
-      },
-      {
-       "item": "Violet Sorcerer's Robes",
-       "stats": "+15 Intellect, +9 Spell Power, 5% chance when hit to lower your threat for 10 sec",
-       "source": "Arcanic Enigma, City of Dalaran",
-       "why": "Backup you already own."
-      },
-      {
-       "item": "Rotmender's Garb",
-       "stats": "+10 Intellect, +11 Healing, +4 Spell Damage",
-       "source": "Trash (bind on equip), Ruins of Lordaeron",
-       "why": "Backup you already own."
-      }
-     ]
-    },
     "wrist": {
      "item": "Spidertank Oilrag",
      "quality": "rare",
@@ -745,12 +631,13 @@
      ]
     },
     "waist": {
-     "item": "Belt of Arugal",
-     "quality": "rare",
-     "stats": "+3 Intellect, +5 Spirit, +9 Spell Power, +2 Agility",
-     "source": "Archmage Arugal, Shadowfang Keep",
-     "req": 23,
-     "why": "Carried over. Briny Sash (Captain Dreadrise) ties it, so take whichever you have.",
+     "item": "Earthen Silk Belt",
+     "quality": "unc",
+     "stats": "+8 Spirit, +8 Healing, +6 Spell Damage",
+     "source": "Crafted (Tailoring)",
+     "drop": "AH",
+     "req": 34,
+     "why": "Carried over. Briny Sash (Captain Dreadrise) is about 0.7% behind.",
      "alternatives": [
       {
        "item": "Briny Sash",
@@ -759,10 +646,10 @@
        "why": "Backup."
       },
       {
-       "item": "Blightleaf Rope",
-       "stats": "+10 Intellect, +7 Spell Power",
-       "source": "Fel Ancient, City of Dalaran",
-       "why": "Backup."
+       "item": "Sage's Sash of the Hierophant",
+       "stats": "+6 Stamina, +3 Spirit, +6 Healing, +2 Spell Damage",
+       "source": "Auction house (world drop)",
+       "why": "Backup you already own."
       }
      ]
     },
@@ -1071,7 +958,7 @@
        "item": "Civinad Robes",
        "stats": "+7 Stamina, +12 Spirit, +26 Healing, +9 Spell Damage",
        "source": "Quest: Rig Wars (Gnomeregan quest)",
-       "why": "Backup."
+       "why": "Backup you already own."
       },
       {
        "item": "Robe of the Drowned",
@@ -1139,19 +1026,19 @@
      "source": "Crafted (Tailoring)",
      "drop": "AH",
      "req": 34,
-     "why": "Crafted, bind on equip: +8 Spirit, +8 healing (stats from one source: check the tooltip). Belt of Arugal is 0.6% behind.",
+     "why": "Carried over. Crafted, bind on equip: +8 Spirit, +8 healing (stats from one source: check the tooltip). Briny Sash is 0.6% behind.",
      "alternatives": [
-      {
-       "item": "Belt of Arugal",
-       "stats": "+3 Intellect, +5 Spirit, +9 Spell Power, +2 Agility",
-       "source": "Archmage Arugal, Shadowfang Keep",
-       "why": "Backup."
-      },
       {
        "item": "Briny Sash",
        "stats": "+9 Intellect, +26 Healing, +9 Spell Damage",
        "source": "Captain Dreadrise, The Drowned City",
        "why": "Backup."
+      },
+      {
+       "item": "Sage's Sash of the Hierophant",
+       "stats": "+6 Stamina, +3 Spirit, +6 Healing, +2 Spell Damage",
+       "source": "Auction house (world drop)",
+       "why": "Backup you already own."
       }
      ]
     },
@@ -1463,7 +1350,7 @@
        "item": "Civinad Robes",
        "stats": "+7 Stamina, +12 Spirit, +26 Healing, +9 Spell Damage",
        "source": "Quest: Rig Wars (Gnomeregan quest)",
-       "why": "Backup."
+       "why": "Backup you already own."
       },
       {
        "item": "Robe of the Drowned",
@@ -1539,9 +1426,9 @@
        "why": "Backup."
       },
       {
-       "item": "Belt of Arugal",
-       "stats": "+3 Intellect, +5 Spirit, +9 Spell Power, +2 Agility",
-       "source": "Archmage Arugal, Shadowfang Keep",
+       "item": "Briny Sash",
+       "stats": "+9 Intellect, +26 Healing, +9 Spell Damage",
+       "source": "Captain Dreadrise, The Drowned City",
        "why": "Backup."
       }
      ]

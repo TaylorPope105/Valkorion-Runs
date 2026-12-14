@@ -17,7 +17,9 @@
     "Razorfen Kraul: Monkey Ring (quest Willix the Importer); Quilboar Blaster (quest The Crone of the Kraul) as a guaranteed stopgap gun",
     "Scarlet Monastery Graveyard: Ironspine's Eye (Ironspine, rare spawn)",
     "Scarlet Monastery Library: Dog Training Gloves (Houndmaster Loksey), Spellsever Crossbow (Arcanist Doan, needs level 34)",
-    "Blackfathom Deeps (optional): Cultist's Armguards (quest Blackfathom Villainy)"
+    "Blackfathom Deeps: Cursed Murloc Eye (Gelihast); Cultist's Armguards (quest Blackfathom Villainy) if not done",
+    "Theramore Expeditionary Force vendor (Bryanna Embreeze): Enriched Seal at level 33, if she is Friendly",
+    "Shadowfang Keep (optional): Worgenbane Talisman (Commander Springvale) as a mana trinket until then"
    ],
    "slots": {
     "ranged": {
@@ -177,8 +179,43 @@
      "why": "About +0.7% over Black Wolf Bracers. Only if she hasn't done the quest. Required level not confirmed."
     },
     "t2": {
-     "item": "",
-     "why": "No damage trinket found at level 34 or lower."
+     "item": "Cursed Murloc Eye",
+     "quality": "rare",
+     "stats": "Equip: Spells and attacks deal 2 Shadow damage. Deals 4 times as much damage to Murlocs.",
+     "source": "Gelihast, Blackfathom Deeps",
+     "drop": "about 31%",
+     "req": 24,
+     "why": "About +1.5%: the only trinket at level 34 or lower that adds damage. She landed about 0.47 hits a second in Gnomeregan, which is about 1 extra DPS. Fills the empty slot.",
+     "alternatives": [
+      {
+       "item": "Worgenbane Talisman",
+       "stats": "Equip: Restores 2 mana per 5 sec.",
+       "source": "Commander Springvale, Shadowfang Keep",
+       "why": "If the Murloc Eye hasn't dropped: no Agility or Intellect trinket exists at this level, so mana is next."
+      }
+     ]
+    },
+    "t1": {
+     "item": "Enriched Seal",
+     "quality": "rare",
+     "stats": "+7 Stamina, Equip: Restores 3 Mana per 5 sec. Restores an additional 6 Mana per 5 sec in Forest and Grassland areas.",
+     "source": "Vendor Bryanna Embreeze, needs Theramore Expeditionary Force Friendly",
+     "req": 33,
+     "why": "No trinket at level 34 or lower adds Agility or Intellect, so this slot goes to mana. Up to 9 mana per 5 sec outdoors in forest and grassland, 3 elsewhere. Replaces Satchel of Potions, which gives no stats.",
+     "alternatives": [
+      {
+       "item": "Worgenbane Talisman",
+       "stats": "Equip: Restores 2 mana per 5 sec.",
+       "source": "Commander Springvale, Shadowfang Keep",
+       "why": "Usable now (needs level 21), about 32% drop. Smaller mana gain."
+      },
+      {
+       "item": "Satchel of Potions",
+       "stats": "Use: Reach into the bag and hope for the best. (10 Min Cooldown)",
+       "source": "Already equipped",
+       "why": "Keep it if she doesn't have either mana trinket yet."
+      }
+     ]
     }
    }
   }
