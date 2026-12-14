@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Valkorion · Group runs and gear</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1797227136">
+<link rel="stylesheet" href="assets/site.css?v=1797227348">
 <style>
-  .splash{background:linear-gradient(180deg,#182b33,#13222a);border:1px solid var(--edge);border-radius:14px;padding:18px 20px;margin:22px 0 26px}
-  .splash h2{font-family:Cinzel,Georgia,serif;font-size:22px;margin:0 0 2px}.splash h3{font-size:15px;margin:0 0 10px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+  .splash{border-top:1px solid var(--edge);padding:16px 0 0;margin:6px 0 16px}
+  .splash h2{font-family:Cinzel,Georgia,serif;font-size:20px;font-weight:600;margin:0 0 10px}.splash h3{font-size:15px;margin:0 0 10px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
   .sp-sub{color:var(--mute);font-size:13px;margin:0 0 14px}
   .card .links{justify-content:center;gap:12px}.card .links .btn{flex:1;max-width:160px;text-align:center;padding:11px 18px;font-size:16px;font-weight:600}
   .howto{margin:0 0 22px;color:var(--mute);line-height:1.6;max-width:860px}
@@ -19,19 +19,19 @@
   .q-unc{color:#4fdc5f}.q-rare{color:#4ea4ff}.q-epic{color:#c58cff}.q-com,.q-{color:var(--ink)}
   .tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--edge);color:var(--mute);margin-left:4px;vertical-align:1px}
   .tag.warn{border-color:#8a6a2a;color:#ffd27a}
-  .sp-best{background:var(--panel2);border:1px solid #6b5a22;border-radius:12px;padding:14px 16px}
-  .sp-best .pl{font-family:Cinzel,Georgia,serif;font-size:22px;color:var(--gold)}
+  .sp-best{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:12px 16px}
+  .sp-best .pl{font-size:16px;font-weight:600;color:var(--ink)}
   .sp-best .sum{color:var(--mute);font-size:14px;margin:2px 0 10px}
   .sp-best ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
-  .sp-best li{font-size:14px;line-height:1.4}.sp-best li .pg{color:#43d453;font-variant-numeric:tabular-nums}
+  .sp-best li{font-size:13.5px;line-height:1.4;color:var(--mute)}.sp-best li b{color:var(--ink);font-weight:500}.sp-best li .pg{color:#8fc79a;font-variant-numeric:tabular-nums}.sp-best li .q-unc,.sp-best li .q-rare,.sp-best li .q-epic{color:var(--ink)}
   .sp-more{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .sp-more div{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:8px 12px;font-size:13px}
+  .sp-more div{background:var(--panel2);border:1px solid var(--edge);border-radius:10px;padding:8px 12px;font-size:13px}
   .sp-more b{font-size:14px}.sp-more span{color:var(--mute)}
   .sp-buy{color:var(--mute);font-size:13px;margin-top:12px;line-height:1.5}
 </style>
 </head>
 <body data-root="." data-kind="home">
-<script src="assets/nav.js?v=1797227136"></script>
+<script src="assets/nav.js?v=1797227348"></script>
 <main class="site-main home">
   <h1>Valkorion</h1>
   <p class="howto">Open Gear to see what each of us is wearing and our upgrade plans, or Dungeons for a pull-by-pull breakdown of every run we've logged. This page is for the team: each card shows that player's next upgrade, the section further down shows the best place for the group to go together, and Trends tracks how we're doing from run to run.</p>
@@ -55,12 +55,12 @@
       <div class="nx" data-who="moray"></div>
     </section>
   </div>
-  <p style="margin:14px 0 0"><a class="btn" href="trends.html">Trends across runs</a></p>
 
   <section class="splash" id="splash" aria-label="Best place for the group" hidden>
     <h2>Best place for the group</h2>
     <div id="sp-place"></div>
   </section>
+  <p style="margin:0 0 26px"><a class="btn" href="trends.html">Trends across runs</a></p>
 
   <h2 style="font-family:Cinzel,Georgia,serif">Runs</h2>
   <table class="runs">
