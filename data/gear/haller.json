@@ -6,8 +6,8 @@
  "cls": "Priest",
  "spec": "Discipline",
  "source": "Armory",
- "armoryUpdated": "2026-12-14T04:31:21Z",
- "fetched": "2026-12-14T05:36Z",
+ "armoryUpdated": "2026-12-14T06:19:54Z",
+ "fetched": "2026-12-14T08:57Z",
  "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/haller-valkorion",
  "slots": [
   {
@@ -23,9 +23,12 @@
   {
    "key": "neck",
    "slot": "Neck",
-   "item": "",
-   "quality": "",
-   "stats": ""
+   "item": "Forest Pendant of the Prophet",
+   "quality": "unc",
+   "id": 12040,
+   "stats": "+6 Intellect, +2 Spell Damage, +6 Spell Healing, +3 Spirit",
+   "set": "",
+   "req": 33
   },
   {
    "key": "shoulder",
@@ -100,22 +103,22 @@
   {
    "key": "leg",
    "slot": "Legs",
-   "item": "Magistrate's Pantaloons",
-   "quality": "rare",
-   "id": 270036,
-   "stats": "+13 Intellect, +7 Spell Power",
+   "item": "Earthen Leggings",
+   "quality": "unc",
+   "id": 253999,
+   "stats": "+5 Spell Damage, +15 Spell Healing, +11 Spirit",
    "set": "",
-   "req": null
+   "req": 30
   },
   {
    "key": "foot",
    "slot": "Feet",
-   "item": "Glinteye Slippers",
-   "quality": "rare",
-   "id": 273024,
-   "stats": "+9 Stamina, +7 Spell Power, +6 Spirit, Enchanted: Agility +4",
+   "item": "Earthen Silk Slippers",
+   "quality": "unc",
+   "id": 254013,
+   "stats": "+6 Spell Damage, +17 Spell Healing, +7 Spirit",
    "set": "",
-   "req": 26
+   "req": 31
   },
   {
    "key": "leftFinger",
@@ -181,12 +184,12 @@
  "stats": [
   {
    "stat": "Health",
-   "value": 1278,
+   "value": 1143,
    "unit": ""
   },
   {
    "stat": "Mana",
-   "value": 2347,
+   "value": 2227,
    "unit": ""
   },
   {

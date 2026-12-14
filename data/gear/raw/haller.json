@@ -296,56 +296,38 @@
     }
    },
    "foot": {
-    "id": 273024,
+    "id": 254013,
     "item": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273024?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/254013?namespace=static-forever-us"
      },
-     "id": 273024
+     "id": 254013
     },
-    "enchantments": [
-     {
-      "display_string": "Enchanted: Agility +4",
-      "source_item": {
-       "key": {
-        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273500?namespace=static-forever-us"
-       },
-       "name": "Enchant Boots - Lesser Agility",
-       "id": 273500
-      },
-      "enchantment_id": 8204,
-      "enchantment_slot": {
-       "id": 0,
-       "type": "PERMANENT"
-      }
-     }
-    ],
     "slot": {
      "type": "FEET",
      "name": "Feet"
     },
     "quantity": 1,
-    "context": 1,
     "quality": {
-     "type": "RARE",
-     "name": "Rare"
+     "type": "UNCOMMON",
+     "name": "Uncommon"
     },
-    "name": "Glinteye Slippers",
+    "name": "Earthen Silk Slippers",
     "media": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273024?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/254013?namespace=static-forever-us"
      },
-     "id": 273024,
+     "id": 254013,
      "content": {
       "_links": {
        "self": {
-        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273024?namespace=static-forever-us"
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/254013?namespace=static-forever-us"
        }
       },
       "assets": [
        {
         "key": "icon",
-        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132539.jpg"
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/307700.jpg"
        }
       ]
      }
@@ -369,8 +351,8 @@
      "name": "Feet"
     },
     "binding": {
-     "type": "ON_ACQUIRE",
-     "name": "Binds when picked up"
+     "type": "ON_EQUIP",
+     "name": "Binds when equipped"
     },
     "armor": {
      "value": 33
@@ -378,28 +360,29 @@
     "stats": [
      {
       "type": {
-       "type": "STAMINA",
-       "name": "Stamina"
+       "type": "SPELL_DAMAGE_DONE",
+       "name": "Spell Damage"
       },
-      "value": 9,
+      "value": 6,
       "display": {
-       "display_string": "+9 Stamina",
+       "display_string": "+6 Spell Damage",
        "color": {
-        "r": 255,
+        "r": 0,
         "g": 255,
-        "b": 255,
+        "b": 0,
         "a": 1
        }
-      }
+      },
+      "is_equip_bonus": true
      },
      {
       "type": {
-       "type": "SPELL_POWER",
-       "name": "Spell Power"
+       "type": "SPELL_HEALING_DONE",
+       "name": "Spell Healing"
       },
-      "value": 7,
+      "value": 17,
       "display": {
-       "display_string": "+7 Spell Power",
+       "display_string": "+17 Spell Healing",
        "color": {
         "r": 0,
         "g": 255,
@@ -414,9 +397,9 @@
        "type": "SPIRIT",
        "name": "Spirit"
       },
-      "value": 6,
+      "value": 7,
       "display": {
-       "display_string": "+6 Spirit",
+       "display_string": "+7 Spirit",
        "color": {
         "r": 0,
         "g": 255,
@@ -428,23 +411,23 @@
      }
     ],
     "sell_price": {
-     "value": 1723,
+     "value": 2351,
      "display_strings": {
       "header": "Sell Price:",
       "gold": "0",
-      "silver": "17",
-      "copper": "23"
+      "silver": "23",
+      "copper": "51"
      }
     },
     "requirements": {
      "level": {
-      "value": 26,
-      "display_string": "Requires Level 26"
+      "value": 31,
+      "display_string": "Requires Level 31"
      }
     },
     "durability": {
-     "value": 33,
-     "display_string": "Durability 33 / 40"
+     "value": 35,
+     "display_string": "Durability 35 / 35"
     }
    },
    "hand": {
@@ -637,8 +620,8 @@
      "display_string": "Rotmender's Raiment (1/5)"
     },
     "durability": {
-     "value": 18,
-     "display_string": "Durability 18 / 20"
+     "value": 20,
+     "display_string": "Durability 20 / 20"
     }
    },
    "head": {
@@ -792,8 +775,8 @@
      }
     },
     "durability": {
-     "value": 43,
-     "display_string": "Durability 43 / 45"
+     "value": 45,
+     "display_string": "Durability 45 / 45"
     }
    },
    "leftFinger": {
@@ -1053,39 +1036,38 @@
     "is_subclass_hidden": true
    },
    "leg": {
-    "id": 270036,
+    "id": 253999,
     "item": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/270036?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/253999?namespace=static-forever-us"
      },
-     "id": 270036
+     "id": 253999
     },
     "slot": {
      "type": "LEGS",
      "name": "Legs"
     },
     "quantity": 1,
-    "context": 11,
     "quality": {
-     "type": "RARE",
-     "name": "Rare"
+     "type": "UNCOMMON",
+     "name": "Uncommon"
     },
-    "name": "Magistrate's Pantaloons",
+    "name": "Earthen Leggings",
     "media": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/270036?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/253999?namespace=static-forever-us"
      },
-     "id": 270036,
+     "id": 253999,
      "content": {
       "_links": {
        "self": {
-        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/270036?namespace=static-forever-us"
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/253999?namespace=static-forever-us"
        }
       },
       "assets": [
        {
         "key": "icon",
-        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/134594.jpg"
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/134589.jpg"
        }
       ]
      }
@@ -1109,8 +1091,8 @@
      "name": "Legs"
     },
     "binding": {
-     "type": "ON_ACQUIRE",
-     "name": "Binds when picked up"
+     "type": "ON_EQUIP",
+     "name": "Binds when equipped"
     },
     "armor": {
      "value": 41
@@ -1118,28 +1100,46 @@
     "stats": [
      {
       "type": {
-       "type": "INTELLECT",
-       "name": "Intellect"
+       "type": "SPELL_DAMAGE_DONE",
+       "name": "Spell Damage"
       },
-      "value": 13,
+      "value": 5,
       "display": {
-       "display_string": "+13 Intellect",
+       "display_string": "+5 Spell Damage",
        "color": {
-        "r": 255,
+        "r": 0,
         "g": 255,
-        "b": 255,
+        "b": 0,
         "a": 1
        }
-      }
+      },
+      "is_equip_bonus": true
      },
      {
       "type": {
-       "type": "SPELL_POWER",
-       "name": "Spell Power"
+       "type": "SPELL_HEALING_DONE",
+       "name": "Spell Healing"
       },
-      "value": 7,
+      "value": 15,
       "display": {
-       "display_string": "+7 Spell Power",
+       "display_string": "+15 Spell Healing",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
+     },
+     {
+      "type": {
+       "type": "SPIRIT",
+       "name": "Spirit"
+      },
+      "value": 11,
+      "display": {
+       "display_string": "+11 Spirit",
        "color": {
         "r": 0,
         "g": 255,
@@ -1151,18 +1151,173 @@
      }
     ],
     "sell_price": {
-     "value": 1920,
+     "value": 2990,
      "display_strings": {
       "header": "Sell Price:",
       "gold": "0",
-      "silver": "19",
-      "copper": "20"
+      "silver": "29",
+      "copper": "90"
+     }
+    },
+    "requirements": {
+     "level": {
+      "value": 30,
+      "display_string": "Requires Level 30"
      }
     },
     "durability": {
-     "value": 59,
-     "display_string": "Durability 59 / 65"
+     "value": 55,
+     "display_string": "Durability 55 / 55"
     }
+   },
+   "neck": {
+    "id": 12040,
+    "item": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/12040?namespace=static-forever-us"
+     },
+     "id": 12040
+    },
+    "slot": {
+     "type": "NECK",
+     "name": "Neck"
+    },
+    "quantity": 1,
+    "context": 0,
+    "bonus_list": [
+     12749
+    ],
+    "quality": {
+     "type": "UNCOMMON",
+     "name": "Uncommon"
+    },
+    "name": "Forest Pendant of the Prophet",
+    "media": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/12040?namespace=static-forever-us"
+     },
+     "id": 12040,
+     "content": {
+      "_links": {
+       "self": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/12040?namespace=static-forever-us"
+       }
+      },
+      "assets": [
+       {
+        "key": "icon",
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/133288.jpg"
+       }
+      ]
+     }
+    },
+    "item_class": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+     },
+     "name": "Armor",
+     "id": 4
+    },
+    "item_subclass": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/0?namespace=static-forever-us"
+     },
+     "name": "Miscellaneous",
+     "id": 0
+    },
+    "inventory_type": {
+     "type": "NECK",
+     "name": "Neck"
+    },
+    "binding": {
+     "type": "ON_EQUIP",
+     "name": "Binds when equipped"
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "INTELLECT",
+       "name": "Intellect"
+      },
+      "value": 6,
+      "display": {
+       "display_string": "+6 Intellect",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     },
+     {
+      "type": {
+       "type": "SPELL_DAMAGE_DONE",
+       "name": "Spell Damage"
+      },
+      "value": 2,
+      "display": {
+       "display_string": "+2 Spell Damage",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
+     },
+     {
+      "type": {
+       "type": "SPELL_HEALING_DONE",
+       "name": "Spell Healing"
+      },
+      "value": 6,
+      "display": {
+       "display_string": "+6 Spell Healing",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
+     },
+     {
+      "type": {
+       "type": "SPIRIT",
+       "name": "Spirit"
+      },
+      "value": 3,
+      "display": {
+       "display_string": "+3 Spirit",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
+     }
+    ],
+    "sell_price": {
+     "value": 4164,
+     "display_strings": {
+      "header": "Sell Price:",
+      "gold": "0",
+      "silver": "41",
+      "copper": "64"
+     }
+    },
+    "requirements": {
+     "level": {
+      "value": 33,
+      "display_string": "Requires Level 33"
+     }
+    },
+    "is_subclass_hidden": true
    },
    "ranged": {
     "id": 273043,
@@ -1294,8 +1449,8 @@
      }
     },
     "durability": {
-     "value": 56,
-     "display_string": "Durability 56 / 65"
+     "value": 65,
+     "display_string": "Durability 65 / 65"
     }
    },
    "rightFinger": {
@@ -1680,8 +1835,8 @@
      }
     },
     "durability": {
-     "value": 40,
-     "display_string": "Durability 40 / 45"
+     "value": 45,
+     "display_string": "Durability 45 / 45"
     }
    },
    "waist": {
@@ -1835,8 +1990,8 @@
      }
     },
     "durability": {
-     "value": 19,
-     "display_string": "Durability 19 / 25"
+     "value": 25,
+     "display_string": "Durability 25 / 25"
     }
    },
    "weapon": {
@@ -2115,8 +2270,8 @@
      }
     },
     "durability": {
-     "value": 26,
-     "display_string": "Durability 26 / 30"
+     "value": 30,
+     "display_string": "Durability 30 / 30"
     }
    }
   },
@@ -2128,8 +2283,8 @@
   },
   "isRemix": false,
   "lastUpdatedTimestamp": {
-   "epoch": 1797222681000,
-   "iso8601": "2026-12-14T04:31:21Z"
+   "epoch": 1797229194000,
+   "iso8601": "2026-12-14T06:19:54Z"
   },
   "level": 34,
   "media": {
@@ -2227,7 +2382,7 @@
        "id": 2942,
        "maxSkillPoints": 150,
        "name": "First Aid",
-       "skillPoints": 129
+       "skillPoints": 141
       }
      ]
     }
@@ -2369,7 +2524,7 @@
       "slug": "health",
       "value": {
        "type": "WHOLE",
-       "value": 1278
+       "value": 1143
       }
      },
      {
@@ -2377,7 +2532,7 @@
       "slug": "mana",
       "value": {
        "type": "WHOLE",
-       "value": 2347
+       "value": 2227
       }
      },
      {
@@ -2458,7 +2613,7 @@
        "slug": "health",
        "value": {
         "type": "WHOLE",
-        "value": 1278
+        "value": 1143
        }
       },
       {
@@ -2466,7 +2621,7 @@
        "slug": "mana",
        "value": {
         "type": "WHOLE",
-        "value": 2347
+        "value": 2227
        }
       },
       {
@@ -2543,15 +2698,15 @@
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 4
+         "value": 0
         },
         "effective": {
          "type": "WHOLE",
-         "value": 33
+         "value": 29
         },
         "rating": {
          "type": "WHOLE",
-         "value": 33
+         "value": 29
         },
         "type": "ENHANCED"
        },
@@ -2559,7 +2714,7 @@
        "slug": "agility",
        "value": {
         "type": "WHOLE",
-        "value": 33
+        "value": 29
        }
       },
       {
@@ -2570,15 +2725,15 @@
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 57
+         "value": 49
         },
         "effective": {
          "type": "WHOLE",
-         "value": 125
+         "value": 117
         },
         "rating": {
          "type": "WHOLE",
-         "value": 125
+         "value": 117
         },
         "type": "ENHANCED"
        },
@@ -2586,7 +2741,7 @@
        "slug": "intellect",
        "value": {
         "type": "WHOLE",
-        "value": 125
+        "value": 117
        }
       },
       {
@@ -2597,15 +2752,15 @@
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 38
+         "value": 29
         },
         "effective": {
          "type": "WHOLE",
-         "value": 72
+         "value": 63
         },
         "rating": {
          "type": "WHOLE",
-         "value": 72
+         "value": 63
         },
         "type": "ENHANCED"
        },
@@ -2613,7 +2768,7 @@
        "slug": "stamina",
        "value": {
         "type": "WHOLE",
-        "value": 72
+        "value": 63
        }
       }
      ]
@@ -2645,7 +2800,7 @@
        "slug": "critical-strike",
        "value": {
         "type": "PERCENTAGE",
-        "value": 2.8769999
+        "value": 2.6009998
        }
       },
       {
@@ -2825,7 +2980,7 @@
        "slug": "spell-power",
        "value": {
         "type": "WHOLE",
-        "value": 73
+        "value": 72
        }
       },
       {
@@ -2833,7 +2988,7 @@
        "slug": "mana-regen",
        "value": {
         "type": "DECIMAL",
-        "value": 121
+        "value": 131
        }
       }
      ]
@@ -2849,15 +3004,15 @@
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 359
+         "value": 351
         },
         "effective": {
          "type": "WHOLE",
-         "value": 359
+         "value": 351
         },
         "rating": {
          "type": "WHOLE",
-         "value": 359
+         "value": 351
         },
         "type": "ENHANCED"
        },
@@ -2865,7 +3020,7 @@
        "slug": "armor",
        "value": {
         "type": "WHOLE",
-        "value": 359
+        "value": 351
        }
       },
       {
@@ -2892,7 +3047,7 @@
        "slug": "dodge",
        "value": {
         "type": "PERCENTAGE",
-        "value": 4.6769996
+        "value": 4.441
        }
       },
       {
@@ -2958,7 +3113,7 @@
      "slug": "health",
      "value": {
       "type": "WHOLE",
-      "value": 1278
+      "value": 1143
      }
     },
     {
@@ -2966,7 +3121,7 @@
      "slug": "mana",
      "value": {
       "type": "WHOLE",
-      "value": 2347
+      "value": 2227
      }
     },
     {
@@ -3004,15 +3159,15 @@
       },
       "bonus": {
        "type": "WHOLE",
-       "value": 57
+       "value": 49
       },
       "effective": {
        "type": "WHOLE",
-       "value": 125
+       "value": 117
       },
       "rating": {
        "type": "WHOLE",
-       "value": 125
+       "value": 117
       },
       "type": "ENHANCED"
      },
@@ -3020,7 +3175,7 @@
      "slug": "intellect",
      "value": {
       "type": "WHOLE",
-      "value": 125
+      "value": 117
      }
     },
     {
@@ -3031,15 +3186,15 @@
       },
       "bonus": {
        "type": "WHOLE",
-       "value": 4
+       "value": 0
       },
       "effective": {
        "type": "WHOLE",
-       "value": 33
+       "value": 29
       },
       "rating": {
        "type": "WHOLE",
-       "value": 33
+       "value": 29
       },
       "type": "ENHANCED"
      },
@@ -3047,7 +3202,7 @@
      "slug": "agility",
      "value": {
       "type": "WHOLE",
-      "value": 33
+      "value": 29
      }
     },
     {
@@ -3058,15 +3213,15 @@
       },
       "bonus": {
        "type": "WHOLE",
-       "value": 38
+       "value": 29
       },
       "effective": {
        "type": "WHOLE",
-       "value": 72
+       "value": 63
       },
       "rating": {
        "type": "WHOLE",
-       "value": 72
+       "value": 63
       },
       "type": "ENHANCED"
      },
@@ -3074,7 +3229,7 @@
      "slug": "stamina",
      "value": {
       "type": "WHOLE",
-      "value": 72
+      "value": 63
      }
     },
     {
@@ -3101,7 +3256,7 @@
      "slug": "critical-strike",
      "value": {
       "type": "PERCENTAGE",
-      "value": 2.8769999
+      "value": 2.6009998
      }
     },
     {
@@ -3112,15 +3267,15 @@
       },
       "bonus": {
        "type": "WHOLE",
-       "value": 51
+       "value": 67
       },
       "effective": {
        "type": "WHOLE",
-       "value": 121
+       "value": 137
       },
       "rating": {
        "type": "WHOLE",
-       "value": 121
+       "value": 137
       },
       "type": "ENHANCED"
      },
@@ -3128,7 +3283,7 @@
      "slug": "spirit",
      "value": {
       "type": "WHOLE",
-      "value": 121
+      "value": 137
      }
     }
    ]
@@ -3458,56 +3613,38 @@
      }
     },
     "foot": {
-     "id": 273024,
+     "id": 254013,
      "item": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273024?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/254013?namespace=static-forever-us"
       },
-      "id": 273024
+      "id": 254013
      },
-     "enchantments": [
-      {
-       "display_string": "Enchanted: Agility +4",
-       "source_item": {
-        "key": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273500?namespace=static-forever-us"
-        },
-        "name": "Enchant Boots - Lesser Agility",
-        "id": 273500
-       },
-       "enchantment_id": 8204,
-       "enchantment_slot": {
-        "id": 0,
-        "type": "PERMANENT"
-       }
-      }
-     ],
      "slot": {
       "type": "FEET",
       "name": "Feet"
      },
      "quantity": 1,
-     "context": 1,
      "quality": {
-      "type": "RARE",
-      "name": "Rare"
+      "type": "UNCOMMON",
+      "name": "Uncommon"
      },
-     "name": "Glinteye Slippers",
+     "name": "Earthen Silk Slippers",
      "media": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273024?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/254013?namespace=static-forever-us"
       },
-      "id": 273024,
+      "id": 254013,
       "content": {
        "_links": {
         "self": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273024?namespace=static-forever-us"
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/254013?namespace=static-forever-us"
         }
        },
        "assets": [
         {
          "key": "icon",
-         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132539.jpg"
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/307700.jpg"
         }
        ]
       }
@@ -3531,8 +3668,8 @@
       "name": "Feet"
      },
      "binding": {
-      "type": "ON_ACQUIRE",
-      "name": "Binds when picked up"
+      "type": "ON_EQUIP",
+      "name": "Binds when equipped"
      },
      "armor": {
       "value": 33
@@ -3540,28 +3677,29 @@
      "stats": [
       {
        "type": {
-        "type": "STAMINA",
-        "name": "Stamina"
+        "type": "SPELL_DAMAGE_DONE",
+        "name": "Spell Damage"
        },
-       "value": 9,
+       "value": 6,
        "display": {
-        "display_string": "+9 Stamina",
+        "display_string": "+6 Spell Damage",
         "color": {
-         "r": 255,
+         "r": 0,
          "g": 255,
-         "b": 255,
+         "b": 0,
          "a": 1
         }
-       }
+       },
+       "is_equip_bonus": true
       },
       {
        "type": {
-        "type": "SPELL_POWER",
-        "name": "Spell Power"
+        "type": "SPELL_HEALING_DONE",
+        "name": "Spell Healing"
        },
-       "value": 7,
+       "value": 17,
        "display": {
-        "display_string": "+7 Spell Power",
+        "display_string": "+17 Spell Healing",
         "color": {
          "r": 0,
          "g": 255,
@@ -3576,9 +3714,9 @@
         "type": "SPIRIT",
         "name": "Spirit"
        },
-       "value": 6,
+       "value": 7,
        "display": {
-        "display_string": "+6 Spirit",
+        "display_string": "+7 Spirit",
         "color": {
          "r": 0,
          "g": 255,
@@ -3590,23 +3728,23 @@
       }
      ],
      "sell_price": {
-      "value": 1723,
+      "value": 2351,
       "display_strings": {
        "header": "Sell Price:",
        "gold": "0",
-       "silver": "17",
-       "copper": "23"
+       "silver": "23",
+       "copper": "51"
       }
      },
      "requirements": {
       "level": {
-       "value": 26,
-       "display_string": "Requires Level 26"
+       "value": 31,
+       "display_string": "Requires Level 31"
       }
      },
      "durability": {
-      "value": 33,
-      "display_string": "Durability 33 / 40"
+      "value": 35,
+      "display_string": "Durability 35 / 35"
      }
     },
     "hand": {
@@ -3799,8 +3937,8 @@
       "display_string": "Rotmender's Raiment (1/5)"
      },
      "durability": {
-      "value": 18,
-      "display_string": "Durability 18 / 20"
+      "value": 20,
+      "display_string": "Durability 20 / 20"
      }
     },
     "head": {
@@ -3954,8 +4092,8 @@
       }
      },
      "durability": {
-      "value": 43,
-      "display_string": "Durability 43 / 45"
+      "value": 45,
+      "display_string": "Durability 45 / 45"
      }
     },
     "leftFinger": {
@@ -4215,39 +4353,38 @@
      "is_subclass_hidden": true
     },
     "leg": {
-     "id": 270036,
+     "id": 253999,
      "item": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/270036?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/253999?namespace=static-forever-us"
       },
-      "id": 270036
+      "id": 253999
      },
      "slot": {
       "type": "LEGS",
       "name": "Legs"
      },
      "quantity": 1,
-     "context": 11,
      "quality": {
-      "type": "RARE",
-      "name": "Rare"
+      "type": "UNCOMMON",
+      "name": "Uncommon"
      },
-     "name": "Magistrate's Pantaloons",
+     "name": "Earthen Leggings",
      "media": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/270036?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/253999?namespace=static-forever-us"
       },
-      "id": 270036,
+      "id": 253999,
       "content": {
        "_links": {
         "self": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/270036?namespace=static-forever-us"
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/253999?namespace=static-forever-us"
         }
        },
        "assets": [
         {
          "key": "icon",
-         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/134594.jpg"
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/134589.jpg"
         }
        ]
       }
@@ -4271,8 +4408,8 @@
       "name": "Legs"
      },
      "binding": {
-      "type": "ON_ACQUIRE",
-      "name": "Binds when picked up"
+      "type": "ON_EQUIP",
+      "name": "Binds when equipped"
      },
      "armor": {
       "value": 41
@@ -4280,28 +4417,46 @@
      "stats": [
       {
        "type": {
-        "type": "INTELLECT",
-        "name": "Intellect"
+        "type": "SPELL_DAMAGE_DONE",
+        "name": "Spell Damage"
        },
-       "value": 13,
+       "value": 5,
        "display": {
-        "display_string": "+13 Intellect",
+        "display_string": "+5 Spell Damage",
         "color": {
-         "r": 255,
+         "r": 0,
          "g": 255,
-         "b": 255,
+         "b": 0,
          "a": 1
         }
-       }
+       },
+       "is_equip_bonus": true
       },
       {
        "type": {
-        "type": "SPELL_POWER",
-        "name": "Spell Power"
+        "type": "SPELL_HEALING_DONE",
+        "name": "Spell Healing"
        },
-       "value": 7,
+       "value": 15,
        "display": {
-        "display_string": "+7 Spell Power",
+        "display_string": "+15 Spell Healing",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
+      },
+      {
+       "type": {
+        "type": "SPIRIT",
+        "name": "Spirit"
+       },
+       "value": 11,
+       "display": {
+        "display_string": "+11 Spirit",
         "color": {
          "r": 0,
          "g": 255,
@@ -4313,18 +4468,173 @@
       }
      ],
      "sell_price": {
-      "value": 1920,
+      "value": 2990,
       "display_strings": {
        "header": "Sell Price:",
        "gold": "0",
-       "silver": "19",
-       "copper": "20"
+       "silver": "29",
+       "copper": "90"
+      }
+     },
+     "requirements": {
+      "level": {
+       "value": 30,
+       "display_string": "Requires Level 30"
       }
      },
      "durability": {
-      "value": 59,
-      "display_string": "Durability 59 / 65"
+      "value": 55,
+      "display_string": "Durability 55 / 55"
      }
+    },
+    "neck": {
+     "id": 12040,
+     "item": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/12040?namespace=static-forever-us"
+      },
+      "id": 12040
+     },
+     "slot": {
+      "type": "NECK",
+      "name": "Neck"
+     },
+     "quantity": 1,
+     "context": 0,
+     "bonus_list": [
+      12749
+     ],
+     "quality": {
+      "type": "UNCOMMON",
+      "name": "Uncommon"
+     },
+     "name": "Forest Pendant of the Prophet",
+     "media": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/12040?namespace=static-forever-us"
+      },
+      "id": 12040,
+      "content": {
+       "_links": {
+        "self": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/12040?namespace=static-forever-us"
+        }
+       },
+       "assets": [
+        {
+         "key": "icon",
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/133288.jpg"
+        }
+       ]
+      }
+     },
+     "item_class": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+      },
+      "name": "Armor",
+      "id": 4
+     },
+     "item_subclass": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/0?namespace=static-forever-us"
+      },
+      "name": "Miscellaneous",
+      "id": 0
+     },
+     "inventory_type": {
+      "type": "NECK",
+      "name": "Neck"
+     },
+     "binding": {
+      "type": "ON_EQUIP",
+      "name": "Binds when equipped"
+     },
+     "stats": [
+      {
+       "type": {
+        "type": "INTELLECT",
+        "name": "Intellect"
+       },
+       "value": 6,
+       "display": {
+        "display_string": "+6 Intellect",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      },
+      {
+       "type": {
+        "type": "SPELL_DAMAGE_DONE",
+        "name": "Spell Damage"
+       },
+       "value": 2,
+       "display": {
+        "display_string": "+2 Spell Damage",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
+      },
+      {
+       "type": {
+        "type": "SPELL_HEALING_DONE",
+        "name": "Spell Healing"
+       },
+       "value": 6,
+       "display": {
+        "display_string": "+6 Spell Healing",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
+      },
+      {
+       "type": {
+        "type": "SPIRIT",
+        "name": "Spirit"
+       },
+       "value": 3,
+       "display": {
+        "display_string": "+3 Spirit",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
+      }
+     ],
+     "sell_price": {
+      "value": 4164,
+      "display_strings": {
+       "header": "Sell Price:",
+       "gold": "0",
+       "silver": "41",
+       "copper": "64"
+      }
+     },
+     "requirements": {
+      "level": {
+       "value": 33,
+       "display_string": "Requires Level 33"
+      }
+     },
+     "is_subclass_hidden": true
     },
     "ranged": {
      "id": 273043,
@@ -4456,8 +4766,8 @@
       }
      },
      "durability": {
-      "value": 56,
-      "display_string": "Durability 56 / 65"
+      "value": 65,
+      "display_string": "Durability 65 / 65"
      }
     },
     "rightFinger": {
@@ -4842,8 +5152,8 @@
       }
      },
      "durability": {
-      "value": 40,
-      "display_string": "Durability 40 / 45"
+      "value": 45,
+      "display_string": "Durability 45 / 45"
      }
     },
     "waist": {
@@ -4997,8 +5307,8 @@
       }
      },
      "durability": {
-      "value": 19,
-      "display_string": "Durability 19 / 25"
+      "value": 25,
+      "display_string": "Durability 25 / 25"
      }
     },
     "weapon": {
@@ -5277,8 +5587,8 @@
       }
      },
      "durability": {
-      "value": 26,
-      "display_string": "Durability 26 / 30"
+      "value": 30,
+      "display_string": "Durability 30 / 30"
      }
     }
    },
@@ -5290,8 +5600,8 @@
    },
    "isRemix": false,
    "lastUpdatedTimestamp": {
-    "epoch": 1797222681000,
-    "iso8601": "2026-12-14T04:31:21Z"
+    "epoch": 1797229194000,
+    "iso8601": "2026-12-14T06:19:54Z"
    },
    "level": 34,
    "media": {
@@ -5389,7 +5699,7 @@
         "id": 2942,
         "maxSkillPoints": 150,
         "name": "First Aid",
-        "skillPoints": 129
+        "skillPoints": 141
        }
       ]
      }
@@ -5531,7 +5841,7 @@
        "slug": "health",
        "value": {
         "type": "WHOLE",
-        "value": 1278
+        "value": 1143
        }
       },
       {
@@ -5539,7 +5849,7 @@
        "slug": "mana",
        "value": {
         "type": "WHOLE",
-        "value": 2347
+        "value": 2227
        }
       },
       {
@@ -5620,7 +5930,7 @@
         "slug": "health",
         "value": {
          "type": "WHOLE",
-         "value": 1278
+         "value": 1143
         }
        },
        {
@@ -5628,7 +5938,7 @@
         "slug": "mana",
         "value": {
          "type": "WHOLE",
-         "value": 2347
+         "value": 2227
         }
        },
        {
@@ -5705,15 +6015,15 @@
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 4
+          "value": 0
          },
          "effective": {
           "type": "WHOLE",
-          "value": 33
+          "value": 29
          },
          "rating": {
           "type": "WHOLE",
-          "value": 33
+          "value": 29
          },
          "type": "ENHANCED"
         },
@@ -5721,7 +6031,7 @@
         "slug": "agility",
         "value": {
          "type": "WHOLE",
-         "value": 33
+         "value": 29
         }
        },
        {
@@ -5732,15 +6042,15 @@
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 57
+          "value": 49
          },
          "effective": {
           "type": "WHOLE",
-          "value": 125
+          "value": 117
          },
          "rating": {
           "type": "WHOLE",
-          "value": 125
+          "value": 117
          },
          "type": "ENHANCED"
         },
@@ -5748,7 +6058,7 @@
         "slug": "intellect",
         "value": {
          "type": "WHOLE",
-         "value": 125
+         "value": 117
         }
        },
        {
@@ -5759,15 +6069,15 @@
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 38
+          "value": 29
          },
          "effective": {
           "type": "WHOLE",
-          "value": 72
+          "value": 63
          },
          "rating": {
           "type": "WHOLE",
-          "value": 72
+          "value": 63
          },
          "type": "ENHANCED"
         },
@@ -5775,7 +6085,7 @@
         "slug": "stamina",
         "value": {
          "type": "WHOLE",
-         "value": 72
+         "value": 63
         }
        }
       ]
@@ -5807,7 +6117,7 @@
         "slug": "critical-strike",
         "value": {
          "type": "PERCENTAGE",
-         "value": 2.8769999
+         "value": 2.6009998
         }
        },
        {
@@ -5987,7 +6297,7 @@
         "slug": "spell-power",
         "value": {
          "type": "WHOLE",
-         "value": 73
+         "value": 72
         }
        },
        {
@@ -5995,7 +6305,7 @@
         "slug": "mana-regen",
         "value": {
          "type": "DECIMAL",
-         "value": 121
+         "value": 131
         }
        }
       ]
@@ -6011,15 +6321,15 @@
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 359
+          "value": 351
          },
          "effective": {
           "type": "WHOLE",
-          "value": 359
+          "value": 351
          },
          "rating": {
           "type": "WHOLE",
-          "value": 359
+          "value": 351
          },
          "type": "ENHANCED"
         },
@@ -6027,7 +6337,7 @@
         "slug": "armor",
         "value": {
          "type": "WHOLE",
-         "value": 359
+         "value": 351
         }
        },
        {
@@ -6054,7 +6364,7 @@
         "slug": "dodge",
         "value": {
          "type": "PERCENTAGE",
-         "value": 4.6769996
+         "value": 4.441
         }
        },
        {
@@ -6120,7 +6430,7 @@
       "slug": "health",
       "value": {
        "type": "WHOLE",
-       "value": 1278
+       "value": 1143
       }
      },
      {
@@ -6128,7 +6438,7 @@
       "slug": "mana",
       "value": {
        "type": "WHOLE",
-       "value": 2347
+       "value": 2227
       }
      },
      {
@@ -6166,15 +6476,15 @@
        },
        "bonus": {
         "type": "WHOLE",
-        "value": 57
+        "value": 49
        },
        "effective": {
         "type": "WHOLE",
-        "value": 125
+        "value": 117
        },
        "rating": {
         "type": "WHOLE",
-        "value": 125
+        "value": 117
        },
        "type": "ENHANCED"
       },
@@ -6182,7 +6492,7 @@
       "slug": "intellect",
       "value": {
        "type": "WHOLE",
-       "value": 125
+       "value": 117
       }
      },
      {
@@ -6193,15 +6503,15 @@
        },
        "bonus": {
         "type": "WHOLE",
-        "value": 4
+        "value": 0
        },
        "effective": {
         "type": "WHOLE",
-        "value": 33
+        "value": 29
        },
        "rating": {
         "type": "WHOLE",
-        "value": 33
+        "value": 29
        },
        "type": "ENHANCED"
       },
@@ -6209,7 +6519,7 @@
       "slug": "agility",
       "value": {
        "type": "WHOLE",
-       "value": 33
+       "value": 29
       }
      },
      {
@@ -6220,15 +6530,15 @@
        },
        "bonus": {
         "type": "WHOLE",
-        "value": 38
+        "value": 29
        },
        "effective": {
         "type": "WHOLE",
-        "value": 72
+        "value": 63
        },
        "rating": {
         "type": "WHOLE",
-        "value": 72
+        "value": 63
        },
        "type": "ENHANCED"
       },
@@ -6236,7 +6546,7 @@
       "slug": "stamina",
       "value": {
        "type": "WHOLE",
-       "value": 72
+       "value": 63
       }
      },
      {
@@ -6263,7 +6573,7 @@
       "slug": "critical-strike",
       "value": {
        "type": "PERCENTAGE",
-       "value": 2.8769999
+       "value": 2.6009998
       }
      },
      {
@@ -6274,15 +6584,15 @@
        },
        "bonus": {
         "type": "WHOLE",
-        "value": 51
+        "value": 67
        },
        "effective": {
         "type": "WHOLE",
-        "value": 121
+        "value": 137
        },
        "rating": {
         "type": "WHOLE",
-        "value": 121
+        "value": 137
        },
        "type": "ENHANCED"
       },
@@ -6290,7 +6600,7 @@
       "slug": "spirit",
       "value": {
        "type": "WHOLE",
-       "value": 121
+       "value": 137
       }
      }
     ]
