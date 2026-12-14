@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="../assets/site.css?v=202612132114">
+<link rel="stylesheet" href="../assets/site.css?v=202612132120">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Healer Priest Gear</title>
@@ -133,7 +133,7 @@ h2{font:700 24px/1.1 Cinzel,Georgia,serif;margin:0 0 14px}
 </style>
 </head>
 <body data-root=".." data-char="haller" data-kind="gear">
-<script src="../assets/nav.js?v=202612132114"></script>
+<script src="../assets/nav.js?v=202612132120"></script>
 <main class="band"><div class="wrap">
 <h1>Healer Priest Gear Plan</h1>
 <p class="sub">Four tabs: what the priest wears now; Next Gear, everything in range at level 31 (City of Dalaran, Gnomeregan, earlier dungeons, quests and the auction house); Level 34, which adds Razorfen Kraul; and Level 36, which adds three Scarlet Monastery wings and The Drowned City. Hover or tap a slot to see the planned item, its stats, where it drops and the backups.</p>
@@ -626,6 +626,37 @@ render();simRun();
     if (P.main && P.main.b && I[P.main.b] && I[P.main.b].slot === 'Two-Hand' && !(g.slots || []).some((s) => s.key === 'offhand' && s.item)) P.off = {l: 'Off Hand', none: I[P.main.b].n + ' is two-handed.'};
     const when = g.armoryUpdated ? new Date(g.armoryUpdated).toLocaleString() : 'recently';
     PLANS.cur.lvl = 'From the armory (level ' + g.level + '), updated ' + when + (unknown.length ? '. New to the catalogue: ' + unknown.join(', ') : '');
+
+    // Gear plans written by another Claude (data/plans/haller.json): replace or add plan tabs.
+    try {
+      const pr = await fetch('../data/plans/haller.json');
+      if (pr.ok) {
+        const pd = await pr.json(), TAB = {next: 'lvl27'};
+        const toItem = (x, slotLabel) => {
+          const nid = byName[norm(x.item)]; if (nid) return nid;
+          const id = 'plan_' + norm(x.item).replace(/\W/g, '_');
+          if (!I[id]) { I[id] = fromArmory({item: x.item, quality: x.quality, stats: x.stats, req: x.req}, slotLabel);
+            I[id].src = {k: 'other', w: x.source || 'Gear plan', who: '', rate: x.drop || '', note: x.why || ''}; byName[norm(x.item)] = id; }
+          return id;
+        };
+        const SK = {head: 'Head', neck: 'Neck', shoulder: 'Shoulder', back: 'Back', chest: 'Chest', shirt: 'Shirt', tabard: 'Tabard', wrist: 'Wrist', hands: 'Hands', waist: 'Waist', legs: 'Legs', feet: 'Feet', f1: 'Finger', f2: 'Finger', t1: 'Trinket', t2: 'Trinket', main: 'Main Hand', off: 'Off Hand', ranged: 'Ranged'};
+        const bar = document.querySelector('.plans');
+        (pd.plans || []).forEach((p) => {
+          const key = TAB[p.id] || p.id;
+          if (!PLANS[key]) { PLANS[key] = {label: p.label, lvl: '', route: '', P: JSON.parse(JSON.stringify(PLANS.cur.P))};
+            const b = document.createElement('button'); b.className = 'pbtn'; b.type = 'button'; b.dataset.p = key; b.textContent = p.label; b.addEventListener('click', (e) => { e.stopPropagation(); setPlan(key); }); bar.append(b); }
+          const T = PLANS[key]; T.label = p.label; T.lvl = [p.level ? 'Level ' + p.level : '', p.summary || '', pd.author ? '(from ' + pd.author + ', ' + (pd.updated || '') + ')' : ''].filter(Boolean).join(' · ');
+          if (p.route) T.route = p.route.map((r) => '<li>' + r.replace(/[&<>]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c])) + '</li>').join('');
+          T.P = Object.assign({}, T.P);
+          Object.entries(p.slots || {}).forEach(([sk, x]) => {
+            if (!SK[sk]) return;
+            if (!x.item) { T.P[sk] = {l: SK[sk], none: x.why || 'Left empty.'}; return; }
+            T.P[sk] = {l: SK[sk], b: toItem(x, SK[sk]), a: (x.alternatives || []).filter((a) => a.item).map((a) => toItem(a, SK[sk])), why: x.why || ''};
+          });
+          const bt = bar.querySelector('[data-p="' + key + '"]'); if (bt) bt.textContent = p.label;
+        });
+      }
+    } catch (e) { console.warn('Plan file skipped:', e); }
     const A = document.getElementById('ARM');
     if (A) {
       const e = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };

@@ -1,0 +1,34 @@
+{
+  "schema": "valkorion-gear-plan/1",
+  "character": "Aeneran",
+  "updated": "2026-12-13",
+  "author": "Aeneran's Claude",
+  "plans": [
+    {
+      "id": "next",
+      "label": "Next Gear",
+      "level": "32-34",
+      "summary": "One or two sentences: what this plan is for and how it was scored.",
+      "route": [
+        "Gnomeregan: Item A (Boss name), Item B (Boss name)",
+        "Auction house: Item C (~2g)"
+      ],
+      "slots": {
+        "head": {
+          "item": "Filigreed Shadow Circlet",
+          "quality": "rare",
+          "stats": "+12 Stamina, +14 Shadow Damage",
+          "source": "Boss name, Dungeon name",
+          "drop": "about 15%",
+          "req": 25,
+          "owned": true,
+          "why": "Short reason this is the pick.",
+          "alternatives": [
+            { "item": "Backup item", "stats": "+8 Intellect, +6 Spell Power", "source": "Quest name, Zone", "why": "About 2% worse." }
+          ]
+        },
+        "neck": { "item": "", "why": "Nothing worth chasing yet." }
+      }
+    }
+  ]
+}

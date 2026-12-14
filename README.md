@@ -45,6 +45,16 @@ Notes:
 - Moray's "Bring Crouton" improvement card is known to be wrong: she has Lone Wolf (+20% damage without a pet).
 - Everything here is public, logs included.
 
+## Gear plans from other Claude chats
+
+Each character's own Claude can write their gear plans into one JSON file: give it `docs/gear-plan-handoff.md` and `docs/gear-plan-template.json`. When the file comes back:
+
+```
+python3 scripts/import_plan.py <file>.json     # checks it and saves data/plans/<character>.json
+```
+
+Commit and push. The plans appear as tabs next to Current gear on that character's Gear page. For Haller, plan ids `next`, `lvl34` and `lvl36` replace the planner's Next Gear, Level 34 and Level 36 tabs, and any other id adds a new tab. Items not in the planner's catalogue are added from the file's tooltip stats.
+
 ## Planned
 
 - **Trends view** (asked for on Dec 13): once there are 3 or more runs, add a view with one line per key number across all runs (Aeneran's wand shots and Mind Flay casts, Haller's overheal %, Moray's immune casts, damage/healing per second). Mention it to Haller when the third log is added.
