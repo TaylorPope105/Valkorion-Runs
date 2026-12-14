@@ -6,12 +6,12 @@
 <title>Moray · Runs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=1797221605">
+<link rel="stylesheet" href="../assets/site.css?v=1797222133">
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="../assets/dash-shim.js?v=1797221605"></script>
+<script src="../assets/dash-shim.js?v=1797222133"></script>
 </head>
 <body data-root=".." data-char="moray" data-kind="runs">
-<script src="../assets/nav.js?v=1797221605"></script>
+<script src="../assets/nav.js?v=1797222133"></script>
 <main class="site-main">
 <style>
 .ad{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
@@ -107,7 +107,7 @@
   <div class="ad-panel" id="view-pull" role="tabpanel" aria-labelledby="tab-pull">
   <section class="ad-card" id="damage-by-pull" data-embeddable>
     <h2>Damage per Pull</h2>
-    <p class="ad-hint">One column per pull, in order; bold numbers are bosses. Click a column to see that pull second by second below.</p>
+    <p class="ad-hint">One column per pull, in order; ★ marks a boss. Click a column to see that pull second by second below.</p>
     <div class="ad-legend" data-draw="legend" data-source="details"></div>
     <div class="ad-chart" data-draw="chart" data-source="pulls details"></div>
   </section>
@@ -313,14 +313,14 @@ dash.draw('achart', (el) => {
   const a = dash.data('aggro_pulls');
   if (a.status !== 'ok') { el.textContent = a.status === 'error' ? 'Couldn’t load the pulls.' : ''; return; }
   const rows = a.data, sel = window.ad.acur();
-  const W = Math.max(280, el.clientWidth), H = 300, mT = 22, mB = 28, mL = 44, mR = 8;
+  const W = Math.max(280, el.clientWidth), H = 300, mT = 22, mB = 40, mL = 44, mR = 8;
   const x = d3.scaleBand().domain(rows.map((r) => r.n)).range([mL, W - mR]).padding(0.18);
   const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.taken) || 1]).nice().range([H - mB, mT]);
   const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Damage Moray took in each pull, melee and spell');
   svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(4)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', y).attr('y2', y);
   svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('~s')));
-  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).tickSize(0).tickPadding(6))
-    .selectAll('text').style('font-weight', (n) => (rows.find((q) => q.n === n).label ? 'var(--cds-font-weight-bold)' : null));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).tickSize(0).tickPadding(6)).call(window.bossStars, rows)
+    .selectAll('text:not(.boss-star)');
   const op = (r) => (!sel || r.n === sel.n ? 1 : 0.45);
   svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.n)).attr('width', x.bandwidth())
     .attr('y', (r) => y(r.spell_dmg)).attr('height', (r) => y(0) - y(r.spell_dmg)).style('fill', 'var(--cds-chart-muted)').style('opacity', op);
@@ -429,14 +429,14 @@ dash.draw('hchart', (el) => {
   const sel = window.ad.acur();
   const rows = p.data.map((r) => { const o = {n: r.n, boss: r.boss}; HSP.forEach((g) => { o[g] = 0; }); c.data.filter((x) => x.pull === r.n).forEach((x) => { o[hgrp(x.spell)] += Number(x.mana); }); o.total = d3.sum(HSP, (g) => o[g]); return o; });
   const stack = d3.stack().keys(HSP)(rows);
-  const W = Math.max(280, el.clientWidth), H = 240, mT = 14, mB = 28, mL = 44, mR = 8;
+  const W = Math.max(280, el.clientWidth), H = 240, mT = 14, mB = 40, mL = 44, mR = 8;
   const x = d3.scaleBand().domain(rows.map((r) => r.n)).range([mL, W - mR]).padding(0.18);
   const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.total) || 1]).nice().range([H - mB, mT]);
   const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Haller’s mana spent on Moray in each pull, by spell');
   svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(4)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', y).attr('y2', y);
   svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('~s')));
-  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).tickSize(0).tickPadding(6))
-    .selectAll('text').style('font-weight', (n) => (rows.find((q) => q.n === n).boss ? 'var(--cds-font-weight-bold)' : null));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).tickSize(0).tickPadding(6)).call(window.bossStars, rows)
+    .selectAll('text:not(.boss-star)');
   svg.append('g').selectAll('g').data(stack).join('g').style('fill', (s_, i) => col(i)).selectAll('rect').data((s_) => s_.map((v) => ({v, r: v.data}))).join('rect')
     .attr('x', (o) => x(o.r.n)).attr('width', x.bandwidth()).attr('y', (o) => y(o.v[1])).attr('height', (o) => Math.max(0, y(o.v[0]) - y(o.v[1]))).style('opacity', (o) => (!sel || o.r.n === sel.n ? 1 : 0.45));
   const tip = document.createElement('div'); tip.className = 'ad-tip'; tip.hidden = true;
@@ -472,15 +472,15 @@ dash.draw('chart', (el) => {
   d.data.forEach((r) => { if (r.who === 'Moray' && r.kind === 'damage' && by.has(r.pull)) by.get(r.pull)[grp(r.spell)] += Number(r.amount); });
   const rows = pulls.map((r) => ({n: r.n, label: r.boss ? r.label : '', dmg: Number(r.a_dmg), dps: Number(r.a_dps), dur: Number(r.dur_s), note: r.note, ...by.get(r.n)}));
   const stack = d3.stack().keys(SPELLS)(rows);
-  const W = Math.max(280, el.clientWidth), H = 320, mT = 18, mB = 28, mL = 44, mR = 8;
+  const W = Math.max(280, el.clientWidth), H = 320, mT = 18, mB = 40, mL = 44, mR = 8;
   const x = d3.scaleBand().domain(rows.map((r) => r.n)).range([mL, W - mR]).padding(0.18);
   const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.dmg) || 1]).nice().range([H - mB, mT]);
   const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
     .attr('aria-label', 'Moray’s damage in each pull, split by spell');
   svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(5)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', y).attr('y2', y);
   svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('~s')));
-  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).tickSize(0).tickPadding(6))
-    .selectAll('text').style('font-weight', (n) => (rows.find((q) => q.n === n).label ? 'var(--cds-font-weight-bold)' : null))
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).tickSize(0).tickPadding(6)).call(window.bossStars, rows)
+    .selectAll('text:not(.boss-star)')
     .style('fill', (n) => (sel && n === sel.n ? 'var(--color-fg)' : null));
   const tip = document.createElement('div'); tip.className = 'ad-tip'; tip.hidden = true;
   const show = (e, r) => {
@@ -551,7 +551,7 @@ dash.draw('global', (el) => {
     .style('fill', (r) => (sel && r.n === sel.n ? 'var(--cds-chart-reference)' : 'var(--cds-chart-muted)')).style('opacity', (r) => (sel && r.n === sel.n ? 0.25 : 0.15));
   svg.append('g').selectAll('text').data(pulls.filter((r) => x(Number(r.start_s) + Number(r.dur_s)) - x(r.start_s) > 12)).join('text')
     .attr('x', (r) => x(Number(r.start_s) + Number(r.dur_s) / 2)).attr('y', mT - 5).attr('text-anchor', 'middle')
-    .style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').style('font-weight', (r) => (r.boss ? 'var(--cds-font-weight-bold)' : null)).text((r) => r.n);
+    .style('font-size', 'var(--cds-font-size-caption)').style('fill', (r) => (r.boss ? 'var(--gold)' : 'var(--cds-text-secondary)')).text((r) => (r.boss ? r.n + '★' : r.n));
   const lab = (yy, t) => svg.append('text').attr('x', mL + 4).attr('y', yy).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').text(t);
   svg.append('g').attr('class', 'grid').selectAll('line').data(yd.ticks(4)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', yd).attr('y2', yd);
   svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yd).ticks(4).tickFormat(d3.format('~s')));
@@ -649,6 +649,6 @@ Promise.all([fetch(BASE+'mana.json').then((r)=>r.json()).catch(()=>null),Promise
 if(mj){window.MAXMANA=Math.max(...mj.rows.map((q)=>q.moray))}
 dashBoot(Object.fromEntries(Object.entries(IDS).map(([id,f])=>[id,'../data/runs/'+encodeURIComponent(RUN)+'/moray/'+f+'.json'])));});})();
 </script>
-<script src="../assets/compare.js?v=1797221605"></script>
+<script src="../assets/compare.js?v=1797222133"></script>
 </body>
 </html>

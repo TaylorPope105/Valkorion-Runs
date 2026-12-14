@@ -50,3 +50,10 @@
     let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(runAll, 150); });
   };
 })();
+
+// Gold star under the pull number for boss pulls, on the per-pull column charts.
+window.bossStars = function (g, rows) {
+  const isBoss = (n) => { const q = rows.find((r) => r.n === n); return !!(q && (q.boss === true || q.boss === 'true' || (q.boss == null && q.label && q.label !== 'Trash'))); };
+  g.selectAll('.tick').filter(isBoss).append('text').attr('class', 'boss-star').attr('y', 24).attr('dy', '0.71em').attr('text-anchor', 'middle')
+    .style('fill', 'var(--gold)').style('font-size', '13px').text('★').append('title').text('Boss');
+};
