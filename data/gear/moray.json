@@ -1,903 +1,270 @@
 {
  "key": "moray",
  "name": "Moray",
- "fetched": "2026-12-14T02:00Z",
- "source": "Armory",
  "level": 31,
  "race": "Night Elf",
  "cls": "Hunter",
- "spec": "",
- "ilvl": null,
+ "spec": "Marksmanship",
+ "source": "Armory",
+ "armoryUpdated": "2026-12-13T23:13:26Z",
+ "fetched": "2026-12-14T02:02Z",
+ "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/moray-valkorion",
  "slots": [
   {
-   "slot": "",
-   "item": "",
-   "quality": "",
-   "stats": "",
-   "id": 10399
+   "key": "head",
+   "slot": "Head",
+   "item": "Brawler's Leather Hood",
+   "quality": "rare",
+   "id": 252504,
+   "stats": "+8 Agility, +10 Stamina",
+   "set": "",
+   "req": 20
   },
   {
-   "slot": "",
+   "key": "neck",
+   "slot": "Neck",
    "item": "",
    "quality": "",
-   "stats": "",
-   "id": 10403
+   "stats": ""
   },
   {
-   "slot": "",
-   "item": "",
-   "quality": "",
-   "stats": "",
-   "id": 10402
+   "key": "shoulder",
+   "slot": "Shoulders",
+   "item": "Executioner Mantle",
+   "quality": "rare",
+   "id": 273804,
+   "stats": "+10 Attack Power, +9 Spirit",
+   "set": "",
+   "req": 21
   },
   {
-   "slot": "",
-   "item": "",
-   "quality": "",
-   "stats": "",
-   "id": 10401
+   "key": "back",
+   "slot": "Back",
+   "item": "Wolfmaster Cape",
+   "quality": "rare",
+   "id": 6314,
+   "stats": "+3 Stamina, +10 Attack Power, +9 Attack Power Vs Beasts",
+   "set": "",
+   "req": 22
   },
   {
-   "slot": "",
+   "key": "chest",
+   "slot": "Chest",
+   "item": "Blackened Defias Armor",
+   "quality": "rare",
+   "id": 10399,
+   "stats": "+3 Agility, +4 Strength, +10 Stamina, Enchanted: Stamina +3 and Armor +24",
+   "set": "Defias Leather (2/5)",
+   "req": 17
+  },
+  {
+   "key": "shirt",
+   "slot": "Shirt",
+   "item": "Rugged Trapper's Shirt",
+   "quality": "com",
+   "id": 148,
+   "stats": "",
+   "set": "",
+   "req": null
+  },
+  {
+   "key": "wrist",
+   "slot": "Wrist",
+   "item": "Black Wolf Bracers",
+   "quality": "rare",
+   "id": 3230,
+   "stats": "+7 Stamina, +4 Attack Power, +20 Bonus Armor",
+   "set": "",
+   "req": 22
+  },
+  {
+   "key": "hand",
+   "slot": "Hands",
+   "item": "Blackened Defias Gloves",
+   "quality": "rare",
+   "id": 10401,
+   "stats": "+6 Strength, +2 Stamina, Enchanted: Stamina +2 and Armor +16",
+   "set": "Defias Leather (2/5)",
+   "req": 14
+  },
+  {
+   "key": "waist",
+   "slot": "Waist",
+   "item": "Belt of Vindication",
+   "quality": "rare",
+   "id": 3562,
+   "stats": "+7 Agility, +3 Stamina",
+   "set": "",
+   "req": null
+  },
+  {
+   "key": "leg",
+   "slot": "Legs",
+   "item": "Worgpelt Leggings",
+   "quality": "rare",
+   "id": 273647,
+   "stats": "+10 Agility, +5 Strength, +7 Fire Resistance, Enchanted: Stamina +2 and Armor +16",
+   "set": "",
+   "req": 21
+  },
+  {
+   "key": "foot",
+   "slot": "Feet",
+   "item": "Brawler's Leather Boots",
+   "quality": "rare",
+   "id": 252439,
+   "stats": "+5 Agility, +5 Strength, +4 Stamina, Enchanted: Stamina +3 and Armor +24",
+   "set": "",
+   "req": 17
+  },
+  {
+   "key": "leftFinger",
+   "slot": "Ring 1",
+   "item": "The 1 Ring",
+   "quality": "unc",
+   "id": 8350,
+   "stats": "+1 Intellect, +1 Agility, +1 Strength, +1 Stamina, +1 Spirit",
+   "set": "",
+   "req": 10
+  },
+  {
+   "key": "rightFinger",
+   "slot": "Ring 2",
+   "item": "Defias Renegade Ring",
+   "quality": "rare",
+   "id": 1076,
+   "stats": "+4 Agility, +6 Stamina",
+   "set": "",
+   "req": 21
+  },
+  {
+   "key": "leftTrinket",
+   "slot": "Trinket 1",
+   "item": "Satchel of Potions",
+   "quality": "unc",
+   "id": 280766,
+   "stats": "Use: Reach into the bag and hope for the best. (10 Min Cooldown)",
+   "set": "",
+   "req": null
+  },
+  {
+   "key": "rightTrinket",
+   "slot": "Trinket 2",
    "item": "",
    "quality": "",
-   "stats": "",
-   "id": 10400
+   "stats": ""
+  },
+  {
+   "key": "weapon",
+   "slot": "Main Hand",
+   "item": "Big Bronze Knife",
+   "quality": "unc",
+   "id": 3848,
+   "stats": "13 - 25 Damage Speed 1.90 (10.0 damage per second), +3 Stamina",
+   "set": "",
+   "req": 15
+  },
+  {
+   "key": "offhand",
+   "slot": "Off Hand",
+   "item": "Meteor Shard",
+   "quality": "rare",
+   "id": 6220,
+   "stats": "22 - 42 Damage Speed 1.80 (17.8 damage per second), +3 Fire Resistance, Chance on hit: Blasts a target for 48 Fire damage.",
+   "set": "",
+   "req": 23
+  },
+  {
+   "key": "ranged",
+   "slot": "Ranged",
+   "item": "Concealed Hand Crossbow",
+   "quality": "rare",
+   "id": 273829,
+   "stats": "24 - 37 Damage Speed 2.00 (15.3 damage per second), +12 Ranged Attack Power",
+   "set": "",
+   "req": 26
   }
  ],
- "stats": {
-  "basic": {
-   "primary": [
+ "stats": [
+  {
+   "stat": "Health",
+   "value": 1757,
+   "unit": ""
+  },
+  {
+   "stat": "Mana",
+   "value": 1095,
+   "unit": ""
+  },
+  {
+   "stat": "Movementspeed",
+   "value": 0,
+   "unit": ""
+  },
+  {
+   "stat": "Damage",
+   "value": "56\u201370",
+   "unit": ""
+  },
+  {
+   "stat": "Attackpower",
+   "value": 263,
+   "unit": ""
+  },
+  {
+   "stat": "Attackspeed",
+   "value": 1.8,
+   "unit": ""
+  }
+ ],
+ "specs": [
+  {
+   "name": "Marksmanship",
+   "points": 22,
+   "active": true,
+   "talents": [
     {
-     "enum": "HEALTH",
-     "slug": "health",
-     "value": {
-      "type": "WHOLE",
-      "value": 1757
-     }
+     "name": "Hawk Eye",
+     "rank": 1,
+     "text": "Increases the range of your ranged weapons by 2 yards."
     },
     {
-     "enum": "MANA",
-     "slug": "mana",
-     "value": {
-      "type": "WHOLE",
-      "value": 1095
-     }
+     "name": "Lethal Attacks",
+     "rank": 5,
+     "text": "Increases your critical strike chance with all attacks by 5%."
     },
     {
-     "enum": "ITEMLEVEL",
-     "slug": "item-level",
-     "value": {
-      "type": "WHOLE"
-     }
+     "name": "Careful Aim",
+     "rank": 5,
+     "text": "Increases your Attack Power by 100% of your Intellect."
     },
     {
-     "details": {
-      "base": {
-       "type": "PERCENTAGE",
-       "value": 0
-      },
-      "bonus": {
-       "type": "PERCENTAGE",
-       "value": 0
-      },
-      "effective": {
-       "type": "PERCENTAGE",
-       "value": 0
-      },
-      "rating": {
-       "type": "DECIMAL",
-       "value": 0
-      },
-      "type": "RATED"
-     },
-     "enum": "MOVEMENTSPEED",
-     "slug": "movement-speed",
-     "value": {
-      "type": "DECIMAL",
-      "value": 0
-     }
-    }
-   ],
-   "secondary": [
-    {
-     "enum": "DAMAGE",
-     "slug": "damage",
-     "value": {
-      "max": {
-       "type": "WHOLE",
-       "value": 69.79678
-      },
-      "min": {
-       "type": "WHOLE",
-       "value": 55.996788
-      },
-      "type": "RANGE"
-     }
+     "name": "Rapid Killing",
+     "rank": 2,
+     "text": "Reduces the cooldown on your Rapid Fire ability by 2 min. In addition, when you kill a non-trivial enemy or it dies while afflicted by your Serpent Sting, you gain Rapid Killing, increasing the damage of your next Shot ability within 20 sec by 20%."
     },
     {
-     "enum": "ATTACKPOWER",
-     "slug": "attack-power",
-     "value": {
-      "type": "WHOLE",
-      "value": 263
-     }
+     "name": "Improved Arcane Shot",
+     "rank": 2,
+     "text": "Reduces the cooldown of your Arcane Shot by 0.6 sec. Does not affect the cooldown of abilities which share a cooldown with Arcane Shot."
     },
     {
-     "enum": "ATTACKSPEED",
-     "slug": "attack-speed",
-     "value": {
-      "type": "DECIMAL",
-      "value": 1.8
-     }
+     "name": "Lone Wolf",
+     "rank": 1,
+     "text": "You deal 15% increased damage with all attacks while you do not have an active pet."
+    },
+    {
+     "name": "Mortal Shots",
+     "rank": 5,
+     "text": "Increases the critical strike damage bonus on all ranged abilities by 30%."
+    },
+    {
+     "name": "Rapid Recuperation",
+     "rank": 1,
+     "text": "Afflicting a target with Serpent Sting allows 25% of your Mana Regeneration to continue while casting for 15 sec, increased to 50% when Rapid Killing is consumed."
     }
    ]
-  },
-  "groups": [
-   {
-    "name": "General",
-    "stats": [
-     {
-      "enum": "HEALTH",
-      "slug": "health",
-      "value": {
-       "type": "WHOLE",
-       "value": 1757
-      }
-     },
-     {
-      "enum": "MANA",
-      "slug": "mana",
-      "value": {
-       "type": "WHOLE",
-       "value": 1095
-      }
-     },
-     {
-      "enum": "ITEMLEVEL",
-      "slug": "item-level",
-      "value": {
-       "type": "WHOLE"
-      }
-     },
-     {
-      "details": {
-       "base": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "bonus": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "effective": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "rating": {
-        "type": "DECIMAL",
-        "value": 0
-       },
-       "type": "RATED"
-      },
-      "enum": "MOVEMENTSPEED",
-      "slug": "movement-speed",
-      "value": {
-       "type": "DECIMAL",
-       "value": 0
-      }
-     }
-    ]
-   },
-   {
-    "name": "Attributes",
-    "stats": [
-     {
-      "details": {
-       "base": {
-        "type": "WHOLE",
-        "value": 31
-       },
-       "bonus": {
-        "type": "WHOLE",
-        "value": 21
-       },
-       "effective": {
-        "type": "WHOLE",
-        "value": 52
-       },
-       "rating": {
-        "type": "WHOLE",
-        "value": 52
-       },
-       "type": "ENHANCED"
-      },
-      "enum": "STRENGTH",
-      "slug": "strength",
-      "value": {
-       "type": "WHOLE",
-       "value": 52
-      }
-     },
-     {
-      "details": {
-       "base": {
-        "type": "WHOLE",
-        "value": 69
-       },
-       "bonus": {
-        "type": "WHOLE",
-        "value": 38
-       },
-       "effective": {
-        "type": "WHOLE",
-        "value": 107
-       },
-       "rating": {
-        "type": "WHOLE",
-        "value": 107
-       },
-       "type": "ENHANCED"
-      },
-      "enum": "AGILITY",
-      "slug": "agility",
-      "value": {
-       "type": "WHOLE",
-       "value": 107
-      }
-     },
-     {
-      "details": {
-       "base": {
-        "type": "WHOLE",
-        "value": 37
-       },
-       "bonus": {
-        "type": "WHOLE",
-        "value": 1
-       },
-       "effective": {
-        "type": "WHOLE",
-        "value": 38
-       },
-       "rating": {
-        "type": "WHOLE",
-        "value": 38
-       },
-       "type": "ENHANCED"
-      },
-      "enum": "INTELLECT",
-      "slug": "intellect",
-      "value": {
-       "type": "WHOLE",
-       "value": 38
-      }
-     },
-     {
-      "details": {
-       "base": {
-        "type": "WHOLE",
-        "value": 49
-       },
-       "bonus": {
-        "type": "WHOLE",
-        "value": 59
-       },
-       "effective": {
-        "type": "WHOLE",
-        "value": 108
-       },
-       "rating": {
-        "type": "WHOLE",
-        "value": 108
-       },
-       "type": "ENHANCED"
-      },
-      "enum": "STAMINA",
-      "slug": "stamina",
-      "value": {
-       "type": "WHOLE",
-       "value": 108
-      }
-     }
-    ]
-   },
-   {
-    "name": "Enhancements",
-    "stats": [
-     {
-      "details": {
-       "base": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "bonus": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "effective": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "rating": {
-        "type": "DECIMAL",
-        "value": 0
-       },
-       "type": "RATED"
-      },
-      "enum": "CRITICALSTRIKE",
-      "slug": "critical-strike",
-      "value": {
-       "type": "PERCENTAGE",
-       "value": 9.0749
-      }
-     },
-     {
-      "details": {
-       "base": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "bonus": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "effective": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "rating": {
-        "type": "DECIMAL",
-        "value": 0
-       },
-       "type": "RATED"
-      },
-      "enum": "HASTE",
-      "slug": "haste",
-      "value": {
-       "type": "PERCENTAGE",
-       "value": 0
-      }
-     },
-     {
-      "details": {
-       "base": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "bonus": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "effective": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "rating": {
-        "type": "DECIMAL",
-        "value": 0
-       },
-       "type": "RATED"
-      },
-      "enum": "MASTERY",
-      "slug": "mastery",
-      "value": {
-       "type": "PERCENTAGE",
-       "value": 0
-      }
-     },
-     {
-      "enum": "BONUSARMOR",
-      "slug": "bonus-armor",
-      "value": {
-       "type": "WHOLE",
-       "value": 100
-      }
-     },
-     {
-      "details": {
-       "base": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "bonus": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "effective": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "rating": {
-        "type": "DECIMAL",
-        "value": 0
-       },
-       "type": "RATED"
-      },
-      "enum": "LEECH",
-      "slug": "leech",
-      "value": {
-       "type": "DECIMAL"
-      }
-     },
-     {
-      "enum": "VERSATILITY",
-      "slug": "versatility",
-      "value": {
-       "type": "WHOLE",
-       "value": 0
-      }
-     },
-     {
-      "details": {
-       "base": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "bonus": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "effective": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "rating": {
-        "type": "DECIMAL",
-        "value": 0
-       },
-       "type": "RATED"
-      },
-      "enum": "AVOIDANCE",
-      "slug": "avoidance",
-      "value": {
-       "type": "DECIMAL",
-       "value": 0
-      }
-     }
-    ]
-   },
-   {
-    "name": "Attack",
-    "stats": [
-     {
-      "enum": "DAMAGE",
-      "slug": "damage",
-      "value": {
-       "max": {
-        "type": "WHOLE",
-        "value": 69.79678
-       },
-       "min": {
-        "type": "WHOLE",
-        "value": 55.996788
-       },
-       "type": "RANGE"
-      }
-     },
-     {
-      "enum": "ATTACKPOWER",
-      "slug": "attack-power",
-      "value": {
-       "type": "WHOLE",
-       "value": 263
-      }
-     },
-     {
-      "enum": "ATTACKSPEED",
-      "slug": "attack-speed",
-      "value": {
-       "type": "DECIMAL",
-       "value": 1.8
-      }
-     },
-     {
-      "enum": "ATTACKDPS",
-      "slug": "attack-dps",
-      "value": {
-       "type": "DECIMAL",
-       "value": 33.103573
-      }
-     }
-    ]
-   },
-   {
-    "name": "Spell",
-    "stats": [
-     {
-      "enum": "SPELLPOWER",
-      "slug": "spell-power",
-      "value": {
-       "type": "WHOLE",
-       "value": 0
-      }
-     },
-     {
-      "enum": "MANAREGEN",
-      "slug": "mana-regen",
-      "value": {
-       "type": "DECIMAL",
-       "value": 63
-      }
-     }
-    ]
-   },
-   {
-    "name": "Defense",
-    "stats": [
-     {
-      "details": {
-       "base": {
-        "type": "WHOLE",
-        "value": 100
-       },
-       "bonus": {
-        "type": "WHOLE",
-        "value": 770
-       },
-       "effective": {
-        "type": "WHOLE",
-        "value": 870
-       },
-       "rating": {
-        "type": "WHOLE",
-        "value": 870
-       },
-       "type": "ENHANCED"
-      },
-      "enum": "ARMOR",
-      "slug": "armor",
-      "value": {
-       "type": "WHOLE",
-       "value": 870
-      }
-     },
-     {
-      "details": {
-       "base": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "bonus": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "effective": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "rating": {
-        "type": "DECIMAL",
-        "value": 0
-       },
-       "type": "RATED"
-      },
-      "enum": "DODGE",
-      "slug": "dodge",
-      "value": {
-       "type": "PERCENTAGE",
-       "value": 9.0991
-      }
-     },
-     {
-      "details": {
-       "base": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "bonus": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "effective": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "rating": {
-        "type": "DECIMAL",
-        "value": 0
-       },
-       "type": "RATED"
-      },
-      "enum": "PARRY",
-      "slug": "parry",
-      "value": {
-       "type": "PERCENTAGE",
-       "value": 4.4
-      }
-     },
-     {
-      "details": {
-       "base": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "bonus": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "effective": {
-        "type": "PERCENTAGE",
-        "value": 0
-       },
-       "rating": {
-        "type": "DECIMAL",
-        "value": 0
-       },
-       "type": "RATED"
-      },
-      "enum": "BLOCK",
-      "slug": "block",
-      "value": {
-       "type": "PERCENTAGE",
-       "value": 0
-      }
-     }
-    ]
-   }
-  ],
-  "overview": [
-   {
-    "enum": "HEALTH",
-    "slug": "health",
-    "value": {
-     "type": "WHOLE",
-     "value": 1757
-    }
-   },
-   {
-    "enum": "MANA",
-    "slug": "mana",
-    "value": {
-     "type": "WHOLE",
-     "value": 1095
-    }
-   },
-   {
-    "details": {
-     "base": {
-      "type": "WHOLE",
-      "value": 31
-     },
-     "bonus": {
-      "type": "WHOLE",
-      "value": 21
-     },
-     "effective": {
-      "type": "WHOLE",
-      "value": 52
-     },
-     "rating": {
-      "type": "WHOLE",
-      "value": 52
-     },
-     "type": "ENHANCED"
-    },
-    "enum": "STRENGTH",
-    "slug": "strength",
-    "value": {
-     "type": "WHOLE",
-     "value": 52
-    }
-   },
-   {
-    "details": {
-     "base": {
-      "type": "WHOLE",
-      "value": 37
-     },
-     "bonus": {
-      "type": "WHOLE",
-      "value": 1
-     },
-     "effective": {
-      "type": "WHOLE",
-      "value": 38
-     },
-     "rating": {
-      "type": "WHOLE",
-      "value": 38
-     },
-     "type": "ENHANCED"
-    },
-    "enum": "INTELLECT",
-    "slug": "intellect",
-    "value": {
-     "type": "WHOLE",
-     "value": 38
-    }
-   },
-   {
-    "details": {
-     "base": {
-      "type": "WHOLE",
-      "value": 69
-     },
-     "bonus": {
-      "type": "WHOLE",
-      "value": 38
-     },
-     "effective": {
-      "type": "WHOLE",
-      "value": 107
-     },
-     "rating": {
-      "type": "WHOLE",
-      "value": 107
-     },
-     "type": "ENHANCED"
-    },
-    "enum": "AGILITY",
-    "slug": "agility",
-    "value": {
-     "type": "WHOLE",
-     "value": 107
-    }
-   },
-   {
-    "details": {
-     "base": {
-      "type": "WHOLE",
-      "value": 49
-     },
-     "bonus": {
-      "type": "WHOLE",
-      "value": 59
-     },
-     "effective": {
-      "type": "WHOLE",
-      "value": 108
-     },
-     "rating": {
-      "type": "WHOLE",
-      "value": 108
-     },
-     "type": "ENHANCED"
-    },
-    "enum": "STAMINA",
-    "slug": "stamina",
-    "value": {
-     "type": "WHOLE",
-     "value": 108
-    }
-   },
-   {
-    "details": {
-     "base": {
-      "type": "PERCENTAGE",
-      "value": 0
-     },
-     "bonus": {
-      "type": "PERCENTAGE",
-      "value": 0
-     },
-     "effective": {
-      "type": "PERCENTAGE",
-      "value": 0
-     },
-     "rating": {
-      "type": "DECIMAL",
-      "value": 0
-     },
-     "type": "RATED"
-    },
-    "enum": "CRITICALSTRIKE",
-    "slug": "critical-strike",
-    "value": {
-     "type": "PERCENTAGE",
-     "value": 9.0749
-    }
-   },
-   {
-    "details": {
-     "base": {
-      "type": "WHOLE",
-      "value": 41
-     },
-     "bonus": {
-      "type": "WHOLE",
-      "value": 10
-     },
-     "effective": {
-      "type": "WHOLE",
-      "value": 51
-     },
-     "rating": {
-      "type": "WHOLE",
-      "value": 51
-     },
-     "type": "ENHANCED"
-    },
-    "enum": "SPIRIT",
-    "slug": "spirit",
-    "value": {
-     "type": "WHOLE",
-     "value": 51
-    }
-   }
-  ]
- },
- "talents": [
-  {
-   "cast": "Passive",
-   "description": "Increases the range of your ranged weapons by 2 yards.",
-   "icon": {
-    "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132327.jpg"
-   },
-   "id": 134478,
-   "name": "Hawk Eye",
-   "rank": 1
-  },
-  {
-   "cast": "Passive",
-   "description": "Increases your critical strike chance with all attacks by 5%.",
-   "icon": {
-    "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132312.jpg"
-   },
-   "id": 134476,
-   "name": "Lethal Attacks",
-   "rank": 5
-  },
-  {
-   "cast": "Passive",
-   "description": "Increases your Attack Power by 100% of your Intellect.",
-   "icon": {
-    "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132217.jpg"
-   },
-   "id": 134473,
-   "name": "Careful Aim",
-   "rank": 5
-  },
-  {
-   "cast": "Passive",
-   "description": "Reduces the cooldown on your Rapid Fire ability by 2 min. In addition, when you kill a non-trivial enemy or it dies while afflicted by your Serpent Sting, you gain Rapid Killing, increasing the damage of your next Shot ability within 20 sec by 20%.",
-   "icon": {
-    "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132205.jpg"
-   },
-   "id": 134470,
-   "name": "Rapid Killing",
-   "rank": 2
-  },
-  {
-   "cast": "Passive",
-   "description": "Reduces the cooldown of your Arcane Shot by 0.6 sec. Does not affect the cooldown of abilities which share a cooldown with Arcane Shot.",
-   "icon": {
-    "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132218.jpg"
-   },
-   "id": 134471,
-   "name": "Improved Arcane Shot",
-   "rank": 2
-  },
-  {
-   "cast": "Passive",
-   "description": "You deal 15% increased damage with all attacks while you do not have an active pet.",
-   "icon": {
-    "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132266.jpg"
-   },
-   "id": 134472,
-   "name": "Lone Wolf",
-   "rank": 1
-  },
-  {
-   "cast": "Passive",
-   "description": "Increases the critical strike damage bonus on all ranged abilities by 30%.",
-   "icon": {
-    "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132271.jpg"
-   },
-   "id": 134467,
-   "name": "Mortal Shots",
-   "rank": 5
-  },
-  {
-   "cast": "Passive",
-   "description": "Afflicting a target with Serpent Sting allows 25% of your Mana Regeneration to continue while casting for 15 sec, increased to 50% when Rapid Killing is consumed.",
-   "icon": {
-    "url": "https://render.worldofwarcraft.com/forever-us/icons/56/236201.jpg"
-   },
-   "id": 134464,
-   "name": "Rapid Recuperation",
-   "rank": 1
   }
  ],
- "role": "Hunter (Marksmanship, Lone Wolf)"
+ "role": "Hunter \u00b7 Marksmanship, Lone Wolf"
 }

@@ -8,7 +8,7 @@
   const CH = [['haller', 'Haller'], ['aeneran', 'Aeneran'], ['moray', 'Moray']];
   CH.forEach(([k, n]) => {
     const g = document.createElement('span'); g.className = 'grp'; g.append(n + ': ');
-    g.append(a(root + '/' + k + '/gear.html', 'Gear', ch === k && kind === 'gear'), ' · ', a(root + '/' + k + '/runs.html' + (params.get('run') ? '?run=' + encodeURIComponent(params.get('run')) : ''), 'Runs', ch === k && kind === 'runs'));
+    g.append(a(root + '/' + k + '/gear.html', k === 'haller' ? 'Planner' : 'Gear', ch === k && kind === 'gear'), ' · ', ...(k === 'haller' ? [a(root + '/haller/armory.html', 'Armory', ch === k && kind === 'armory'), ' · '] : []), a(root + '/' + k + '/runs.html' + (params.get('run') ? '?run=' + encodeURIComponent(params.get('run')) : ''), 'Runs', ch === k && kind === 'runs'));
     nav.append(g);
   });
   if (kind === 'runs') {

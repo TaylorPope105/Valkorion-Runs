@@ -37,46 +37,51 @@ def browser(slugs):
         b.close()
     return got
 
-def text(v):
-    if isinstance(v, dict): return v.get('display_string') or v.get('name') or v.get('value') or v.get('type') or ''
-    return '' if v is None else str(v)
+ORDER = ['head', 'neck', 'shoulder', 'back', 'chest', 'shirt', 'tabard', 'wrist', 'hand', 'waist', 'leg', 'foot',
+         'leftFinger', 'rightFinger', 'leftTrinket', 'rightTrinket', 'weapon', 'offhand', 'ranged']
+NICE = {'neck': 'Neck', 'leftFinger': 'Ring 1', 'rightFinger': 'Ring 2', 'leftTrinket': 'Trinket 1', 'rightTrinket': 'Trinket 2'}
+QUAL = {'POOR': 'poor', 'COMMON': 'com', 'UNCOMMON': 'unc', 'RARE': 'rare', 'EPIC': 'epic', 'LEGENDARY': 'leg'}
 
-def find(o, key):
-    # first value for key anywhere in nested data
-    if isinstance(o, dict):
-        if key in o: return o[key]
-        for v in o.values():
-            r = find(v, key)
-            if r is not None: return r
-    elif isinstance(o, list):
-        for v in o:
-            r = find(v, key)
-            if r is not None: return r
-    return None
+def item_lines(it):
+    lines = []
+    w = it.get('weapon') or {}
+    if w:
+        lines.append(' '.join(x for x in [(w.get('damage') or {}).get('display_string'), (w.get('attack_speed') or {}).get('display_string'), (w.get('dps') or {}).get('display_string')] if x))
+    if (it.get('armor') or {}).get('display', {}).get('display_string'): lines.append(it['armor']['display']['display_string'])
+    lines += [(s.get('display') or {}).get('display_string', '') for s in it.get('stats') or []]
+    lines += [e.get('display_string', '') for e in it.get('enchantments') or []]
+    lines += [sp.get('description', '') for sp in it.get('spells') or []]
+    return [x for x in lines if x]
 
 def normalise(k, raw):
-    ch = find(raw, 'character') or raw
-    out = dict(key=k, name=text(ch.get('name')) if isinstance(ch, dict) else k, fetched=datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),
-               source='Armory', level=find(ch, 'level'), race=text(find(ch, 'race')), cls=text(find(ch, 'class')),
-               spec=text(find(ch, 'spec') or find(ch, 'activeSpec')), ilvl=find(ch, 'averageItemLevel') or find(ch, 'equippedItemLevel'))
-    items = find(raw, 'equipment') or find(raw, 'items') or []
-    if isinstance(items, dict): items = items.get('items') or list(items.values())
+    c = raw['character']
+    gear = c.get('gear') or {}
     slots = []
-    for it in items if isinstance(items, list) else []:
-        if not isinstance(it, dict): continue
-        stats = it.get('stats') or []
-        lines = [text(s) for s in stats] if isinstance(stats, list) else []
-        for extra in ('weapon', 'armor', 'spells', 'enchantments', 'set'):
-            v = it.get(extra)
-            if isinstance(v, dict): lines.append(text(v.get('display_string') or v.get('damage') or v.get('name') or ''))
-            elif isinstance(v, list): lines += [text(x) for x in v]
-        slots.append(dict(slot=text(it.get('slot') or it.get('inventoryType') or it.get('slotName')), item=text(it.get('name')),
-                          quality=text(it.get('quality')).lower()[:4], stats=', '.join(x for x in lines if x), id=(it.get('item') or {}).get('id') if isinstance(it.get('item'), dict) else it.get('id')))
-    out['slots'] = slots
-    st = find(raw, 'statistics') or find(raw, 'stats')
-    out['stats'] = st if isinstance(st, (dict, list)) else None
-    out['talents'] = find(raw, 'talents') or find(raw, 'specializations')
-    return out
+    for key in ORDER + [x for x in gear if x not in ORDER]:
+        it = gear.get(key)
+        if not it:
+            if key in NICE: slots.append(dict(key=key, slot=NICE[key], item='', quality='', stats=''))
+            continue
+        slots.append(dict(key=key, slot=(it.get('slot') or {}).get('name', key), item=it.get('name', ''), quality=QUAL.get((it.get('quality') or {}).get('type'), 'com'),
+                          id=(it.get('item') or {}).get('id') or it.get('id'), stats=', '.join(item_lines(it)),
+                          set=(it.get('set') or {}).get('display_string') or ((it.get('set') or {}).get('item_set') or {}).get('name', ''),
+                          req=((it.get('requirements') or {}).get('level') or {}).get('value')))
+    stats = []
+    for grp in (c.get('stats') or {}).values():
+        if not isinstance(grp, dict): continue
+        for lst in grp.values():
+            for s in lst if isinstance(lst, list) else []:
+                v = s.get('value') or {}
+                if v.get('type') == 'RANGE': val = f"{round(v['min']['value'])}–{round(v['max']['value'])}"
+                elif 'value' in v: val = round(v['value'], 2) if isinstance(v['value'], float) else v['value']
+                else: continue
+                stats.append(dict(stat=s.get('enum', '').title().replace('_', ' '), value=val, unit='%' if v.get('type') == 'PERCENTAGE' else ''))
+    specs = [dict(name=s.get('name'), points=s.get('spentPoints'), active=s.get('active', False),
+                  talents=[dict(name=t.get('name'), rank=t.get('rank'), text=t.get('description', '')) for t in s.get('talents') or []]) for s in c.get('specs') or []]
+    return dict(key=k, name=c.get('name'), level=c.get('level'), race=(c.get('race') or {}).get('name'), cls=(c.get('class') or {}).get('name'),
+                spec=max(specs, key=lambda s: s['points'] or 0)['name'] if specs else '', source='Armory',
+                armoryUpdated=(c.get('lastUpdatedTimestamp') or {}).get('iso8601'), fetched=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
+                url=URL.format(CHARS[k]), slots=slots, stats=stats, specs=specs)
 
 def main():
     os.makedirs(os.path.join(OUT, 'raw'), exist_ok=True)
@@ -97,8 +102,8 @@ def main():
         old = os.path.join(OUT, k + '.json')
         if os.path.exists(old):
             prev = json.load(open(old))
-            for f in ('role', 'note_manual'):
-                if f in prev: g[f] = prev[f]
+            if 'role' in prev: g['role'] = prev['role']
+            if {x: y for x, y in prev.items() if x != 'fetched'} == {x: y for x, y in g.items() if x != 'fetched'}: g['fetched'] = prev.get('fetched', g['fetched'])
         json.dump(g, open(old, 'w'), indent=1); ok += 1
         print(k, 'items:', len(g['slots']), 'level:', g['level'])
     if not ok: sys.exit('No armory data read for any character.')
