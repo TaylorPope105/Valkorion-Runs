@@ -15,8 +15,9 @@
   if (kind === 'runs') {
     const lab = document.createElement('label'); lab.textContent = 'Run '; lab.style.marginLeft = 'auto';
     const sel = document.createElement('select'); sel.setAttribute('aria-label', 'Choose a run'); lab.append(sel); nav.append(lab);
-    fetch(root + '/data/runs.json').then((r) => r.json()).then((runs) => {
-      const cur = params.get('run') || runs[0].id;
+    fetch(root + '/data/runs.json').then((r) => r.json()).then((all) => {
+      const runs = all.filter((r) => !r.chars || r.chars.includes(ch));  // runs this character was in
+      const cur = runs.some((r) => r.id === params.get('run')) ? params.get('run') : runs[0].id;
       runs.forEach((r) => { const o = new Option((r.label || r.date) + ' · ' + r.dungeon, r.id); if (r.id === cur) o.selected = true; sel.append(o); });
       sel.onchange = () => { location.search = '?run=' + encodeURIComponent(sel.value); };
       // big run buttons at the top of the page

@@ -27,7 +27,8 @@
   .cmp-i .d{font-size:13px;font-variant-numeric:tabular-nums}.cmp-i .good{color:#43d453}.cmp-i .bad{color:#ff6b5e}.cmp-i .flat{color:var(--mute)}`;
   document.head.append(css);
   const fmt = (v, dp) => Number(v).toLocaleString('en-US', {maximumFractionDigits: dp, minimumFractionDigits: dp});
-  fetch('../data/runs.json').then((r) => r.json()).then(async (runs) => {
+  fetch('../data/runs.json').then((r) => r.json()).then(async (all) => {
+    const runs = all.filter((r) => !r.chars || r.chars.includes(ch));
     const i = Math.max(0, runs.findIndex((r) => r.id === (RUN || runs[0].id)));
     const cur = runs[i], prev = runs[i + 1];
     // header: title and "where" line for this run

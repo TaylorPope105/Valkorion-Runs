@@ -1,0 +1,18 @@
+{
+ "moray": {
+  "damage": 141833,
+  "dps": 64.7,
+  "combat_s": 2191,
+  "pulls": 44,
+  "melee_hits": 41,
+  "taken": 2906,
+  "healer_mana": 985,
+  "mana_low": 14,
+  "immune_casts": 6,
+  "immune_mana": 456,
+  "autoshot_gain_left": 27720,
+  "low_start_pulls": 1,
+  "multishot_casts": 41,
+  "disengage_casts": 9
+ }
+}

@@ -6,12 +6,12 @@
 <title>Moray · Runs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=1797283889">
+<link rel="stylesheet" href="../assets/site.css?v=1797292830">
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="../assets/dash-shim.js?v=1797283889"></script>
+<script src="../assets/dash-shim.js?v=1797292830"></script>
 </head>
 <body data-root=".." data-char="moray" data-kind="runs">
-<script src="../assets/nav.js?v=1797283889"></script>
+<script src="../assets/nav.js?v=1797292830"></script>
 <main class="site-main">
 <style>
 .ad{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
@@ -156,14 +156,14 @@
     </section>
     <section class="ad-card" id="aggro-detail" data-embeddable>
       <h2>Pull <span data-draw="av" data-field="n">—</span><span data-draw="av" data-field="label"></span>: hits she took</h2>
-      <p class="ad-facts"><span><b data-draw="av" data-field="taken">—</b> damage taken</span><span><b data-draw="av" data-field="melee_hits">—</b> melee hits</span><span>first hit by <b data-draw="av" data-field="top_mob">—</b></span><span>likely aggro: <b data-draw="av" data-field="likely">—</b></span><span>Haller spent <b data-draw="hv" data-field="mana">—</b> mana on her</span></p>
-      <p class="ad-hint">Dots are hits on her (red is melee, grey is spells), higher is bigger. The line is her health. The dashed line is when she cast her first spell of the pull; the pull starts when the tank first hits. Green marks under the health line are Haller’s heals and shields on her.</p>
+      <p class="ad-facts"><span><b data-draw="av" data-field="taken">—</b> damage taken</span><span><b data-draw="av" data-field="melee_hits">—</b> melee hits</span><span>first hit by <b data-draw="av" data-field="top_mob">—</b></span><span>likely aggro: <b data-draw="av" data-field="likely">—</b></span><span>The healer spent <b data-draw="hv" data-field="mana">—</b> mana on her</span></p>
+      <p class="ad-hint">Dots are hits on her (red is melee, grey is spells), higher is bigger. The line is her health. The dashed line is when she cast her first spell of the pull; the pull starts when the tank first hits. Green marks under the health line are the healer’s heals and shields on her.</p>
       <div class="ad-detail" data-draw="adetail" data-source="aggro_hits aggro_health aggro_opens healer_casts"></div>
     </section>
     <section class="ad-card" id="healer-cost" data-embeddable>
       <h2>Cost to the Healer</h2>
-      <p class="ad-lede">During pulls Haller spent <b data-draw="hs" data-source="healer_sum" data-field="mana" data-row="0" class="dash-skeleton">—</b> mana on <b data-draw="hs" data-source="healer_sum" data-field="casts" data-row="0" class="dash-skeleton">—</b> casts keeping Moray up: <b data-draw="hs" data-source="healer_sum" data-field="healed" data-row="0" class="dash-skeleton">—</b> healing landed, <b data-draw="hs" data-source="healer_sum" data-field="overheal" data-row="0" class="dash-skeleton">—</b> was overheal (<b data-draw="hs" data-source="healer_sum" data-field="over_pct" data-row="0" class="dash-skeleton">—</b>%), and shields on her absorbed <b data-draw="hs" data-source="healer_sum" data-field="absorbed" data-row="0" class="dash-skeleton">—</b>.</p>
-      <p class="ad-hint">One column per pull: Haller’s mana spent on Moray, by spell. Click a column to open that pull above.</p>
+      <p class="ad-lede">During pulls the healer spent <b data-draw="hs" data-source="healer_sum" data-field="mana" data-row="0" class="dash-skeleton">—</b> mana on <b data-draw="hs" data-source="healer_sum" data-field="casts" data-row="0" class="dash-skeleton">—</b> casts keeping Moray up: <b data-draw="hs" data-source="healer_sum" data-field="healed" data-row="0" class="dash-skeleton">—</b> healing landed, <b data-draw="hs" data-source="healer_sum" data-field="overheal" data-row="0" class="dash-skeleton">—</b> was overheal (<b data-draw="hs" data-source="healer_sum" data-field="over_pct" data-row="0" class="dash-skeleton">—</b>%), and shields on her absorbed <b data-draw="hs" data-source="healer_sum" data-field="absorbed" data-row="0" class="dash-skeleton">—</b>.</p>
+      <p class="ad-hint">One column per pull: the healer’s mana spent on Moray, by spell. Click a column to open that pull above.</p>
       <div class="ad-legend" data-draw="hlegend" data-source="healer_cost"></div>
       <div class="ad-chart" data-draw="hchart" data-source="pulls healer_cost"></div>
     </section>
@@ -385,7 +385,7 @@ dash.draw('adetail', (el) => {
   const HC = dash.data('healer_casts');
   if (HC.status === 'ok') { const hc = HC.data.filter((q) => q.pull === r.n);
     svg.append('g').selectAll('path').data(hc).join('path').attr('d', d3.symbol(d3.symbolTriangle, 50)).attr('transform', (q) => `translate(${x(q.t)},${hpTop + hpH - 8})`)
-      .style('fill', 'var(--color-success, #3a9a5b)').on('mousemove', (e, q) => show(e, [['Haller: ' + q.spell, q.t + ' s'], ['Mana', fmt(q.cost)]])).on('mouseleave', () => { tip.hidden = true; }); }
+      .style('fill', 'var(--color-success, #3a9a5b)').on('mousemove', (e, q) => show(e, [['Healer: ' + q.spell, q.t + ' s'], ['Mana', fmt(q.cost)]])).on('mouseleave', () => { tip.hidden = true; }); }
   if (!hits.length) svg.append('text').attr('x', (mL + W) / 2).attr('y', mT + hitH / 2).attr('text-anchor', 'middle').style('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('Nothing hit her in this pull');
   svg.append('g').selectAll('circle').data(hits).join('circle').attr('cx', (q) => x(q.t)).attr('cy', (q) => yh(Number(q.amount))).attr('r', 5)
     .style('fill', (q) => (q.melee ? 'var(--rt-red)' : 'var(--cds-chart-muted)')).style('stroke', 'var(--color-panel)').style('stroke-width', 1.5)
@@ -398,14 +398,14 @@ const hgrp = (sp) => (HSP.includes(sp) ? sp : 'Other');
 dash.calc('healer_pulls', {
   inputs: ['pulls', 'healer_cost'],
   title: 'Healer mana on Moray per pull',
-  description: 'For each pull: Haller’s mana and casts spent on Moray, healing landed and overheal.',
+  description: 'For each pull: the healer’s mana and casts spent on Moray, healing landed and overheal.',
   fn: (pulls, cost) => pulls.map((p) => { const c = cost.filter((x) => x.pull === p.n);
     return {n: p.n, mana: d3.sum(c, (x) => Number(x.mana)), casts: d3.sum(c, (x) => Number(x.casts)), healed: d3.sum(c, (x) => Number(x.healed)), overheal: d3.sum(c, (x) => Number(x.overheal)), absorbed: d3.sum(c, (x) => Number(x.absorbed))}; })
 });
 dash.calc('healer_sum', {
   inputs: ['healer_cost'],
   title: 'Healer cost of Moray, whole run',
-  description: 'Haller’s mana, casts, healing, overheal and shield absorbs on Moray during pulls.',
+  description: 'The healer’s mana, casts, healing, overheal and shield absorbs on Moray during pulls.',
   fn: (cost) => { const sum = (f) => d3.sum(cost, (x) => Number(x[f])); const h = sum('healed'), o = sum('overheal');
     return [{mana: sum('mana'), casts: sum('casts'), healed: h, overheal: o, over_pct: h + o ? Math.round(100 * o / (h + o)) : 0, absorbed: sum('absorbed')}]; }
 });
@@ -432,7 +432,7 @@ dash.draw('hchart', (el) => {
   const W = Math.max(280, el.clientWidth), H = 240, mT = 14, mB = 40, mL = 44, mR = 8;
   const x = d3.scaleBand().domain(rows.map((r) => r.n)).range([mL, W - mR]).padding(0.18);
   const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.total) || 1]).nice().range([H - mB, mT]);
-  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Haller’s mana spent on Moray in each pull, by spell');
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'The healer’s mana spent on Moray in each pull, by spell');
   svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(4)).join('line').attr('x1', mL).attr('x2', W - mR).attr('y1', y).attr('y2', y);
   svg.append('g').attr('class', 'axis').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('~s')));
   svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mB})`).call(d3.axisBottom(x).tickSize(0).tickPadding(6)).call(window.bossStars, rows)
@@ -642,13 +642,13 @@ dash.draw('detail', (el) => {
 
 </main>
 <script>
-(async function(){const RUN=new URLSearchParams(location.search).get('run')||(await fetch('../data/runs.json').then((r)=>r.json()).then((rs)=>rs[0].id));
+(async function(){const RUN=await fetch('../data/runs.json').then((r)=>r.json()).then((rs)=>{rs=rs.filter((r)=>!r.chars||r.chars.includes('moray'));const q=new URLSearchParams(location.search).get('run');return rs.some((r)=>r.id===q)?q:rs[0].id;});
 const IDS={"pulls": "pulls", "details": "details", "aen_hits": "aen_hits", "aen_casts": "aen_casts", "aen_mana": "aen_mana", "ex_meta": "ex_meta", "ex_series": "ex_series", "ex_casts": "ex_casts", "aggro_hits": "aggro_hits", "aggro_health": "aggro_health", "aggro_opens": "aggro_opens", "healer_casts": "healer_casts", "healer_cost": "healer_cost", "run_mana": "mana"};
 const BASE='../data/runs/'+encodeURIComponent(RUN)+'/moray/';
 Promise.all([fetch(BASE+'mana.json').then((r)=>r.json()).catch(()=>null),Promise.resolve(null)]).then(([mj,pj])=>{
 if(mj){window.MAXMANA=Math.max(...mj.rows.map((q)=>q.moray))}
 dashBoot(Object.fromEntries(Object.entries(IDS).map(([id,f])=>[id,'../data/runs/'+encodeURIComponent(RUN)+'/moray/'+f+'.json'])));});})();
 </script>
-<script src="../assets/compare.js?v=1797283889"></script>
+<script src="../assets/compare.js?v=1797292830"></script>
 </body>
 </html>
