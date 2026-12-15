@@ -63,6 +63,10 @@ Commit and push. The plans appear as tabs next to Current gear on that character
 
 Give the run a `"chars"` list in `data/runs.json` (for example `["moray"]`) and build only those characters' data. Pickers, the compare card, Trends and the home table then skip it for the others. For a hunter run with a different healer, pass the healer as `Haller` in `VALK_PARTY` (e.g. `{"Haller":"Kitten-Foreman-Normal-US","Tank":...}`); Moray's page says "the healer", not Haller.
 
+## Moray's Improvements
+
+After the hunter builders, run `python3 scripts/hunter/build_moray_more.py logs/<log>.txt data/runs/<id>/moray`. It adds Multi-Shot on packs, Step back and shoot, and Skip stings on mobs about to die, each estimated from that run's own log (her ranged and melee rates, her Multi-Shot and Arcane hits), and takes the melee seconds out of the Auto Shot estimate so they aren't counted twice. Her page sorts the cards by each run's gain and marks ones under 1% of her damage as small for that run.
+
 ## Party view
 
 `python3 scripts/build_party.py logs/<log>.txt data/runs/<id>` writes `party_view.json` for a run: everyone's damage and share, party damage per second, mobs killed, enemy health, fighting time and boss times. Every Dungeons page shows it as "The party this run", and the compare card adds a line on how the party and dungeon size changed. Run it for every new run.

@@ -7,6 +7,7 @@
   const colors = ['#4fa2ff', '#ffb347', '#43d453', '#e86a92', '#b48cff', '#4dd0c8', '#ffd24a', '#ff7a5c', '#9fb4bd'];
   function run(name) {
     const fn = DRAWS[name]; if (!fn) return;
+    if (name.startsWith('__ondata')) { try { fn(); } catch (e) { console.error('onData', e); } return; }
     document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => {
       try { fn(el); } catch (e) { console.error('draw ' + name, e); }
     });

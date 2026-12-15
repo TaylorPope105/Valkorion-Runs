@@ -6,12 +6,12 @@
 <title>Moray · Runs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=1797314417">
+<link rel="stylesheet" href="../assets/site.css?v=1797315374">
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="../assets/dash-shim.js?v=1797314417"></script>
+<script src="../assets/dash-shim.js?v=1797315374"></script>
 </head>
 <body data-root=".." data-char="moray" data-kind="runs">
-<script src="../assets/nav.js?v=1797314417"></script>
+<script src="../assets/nav.js?v=1797315374"></script>
 <main class="site-main">
 <style>
 .ad{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
@@ -66,6 +66,7 @@
 .ad-take{cursor:pointer;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md);transition:border-color .15s,background .15s;position:relative}
 .ad-take:hover{border-color:var(--color-fg-muted)}
 .ad-take:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.ad-take .rank{display:block;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em}.ad-take.minor{opacity:.6}.ad-take.minor:hover{opacity:1}
 .ad-take .more{display:block;margin-top:var(--cds-gap-xs);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 .ad-take[aria-expanded="true"]{border-color:var(--color-fg);background:var(--cds-surface-popover)}
 .ad-take[aria-expanded="true"] .more{color:var(--color-fg)}
@@ -132,6 +133,9 @@
       <div class="ad-takes">
         <article class="ad-take" id="take-immune" data-imp="immune" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Stop casting into immunities</h3><p><b data-draw="cv" data-imp="immune" data-source="ex_meta" data-field="imm_casts" class="dash-skeleton">—</b> of her shots and stings hit mobs that were immune (Arcane Shot, stings and Hunter’s Mark on mobs that shrug them off): <b data-draw="cv" data-imp="immune" data-source="ex_meta" data-field="imm_mana" class="dash-skeleton">—</b> mana from her small mana bar, worth about <b data-draw="cv" data-imp="immune" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage as Multi-Shots.</p><span class="more">Show an example ▾</span></article>
         <article class="ad-take" id="take-autoshot" data-imp="autoshot" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Keep Auto Shot going</h3><p>Auto Shot is most of her damage at about <b data-draw="cv" data-imp="autoshot" data-source="ex_meta" data-field="as_dmg" class="dash-skeleton">—</b> a shot, yet it stalled for 3.5+ seconds many times in <b data-draw="cv" data-imp="autoshot" data-source="ex_meta" data-field="pulls_affected" class="dash-skeleton">—</b> pulls; keeping it firing is worth about <b data-draw="cv" data-imp="autoshot" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage.</p><span class="more">Show an example ▾</span></article>
+        <article class="ad-take" id="take-aoe" data-imp="aoe" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Multi-Shot on packs</h3><p><b data-draw="cv" data-imp="aoe" data-source="ex_meta" data-field="aoe_swaps" class="dash-skeleton">—</b> of her <b data-draw="cv" data-imp="aoe" data-source="ex_meta" data-field="aimed_total" class="dash-skeleton">—</b> Aimed Shots went into packs of 3+, where Multi-Shot (same 6 s cooldown) hits about <b data-draw="cv" data-imp="aoe" data-source="ex_meta" data-field="ms_hit" class="dash-skeleton">—</b> on each of up to 3; and it sat ready on a pack <b data-draw="cv" data-imp="aoe" data-source="ex_meta" data-field="aoe_idle" class="dash-skeleton">—</b> more times. About <b data-draw="cv" data-imp="aoe" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage.</p><span class="more">Show an example ▾</span></article>
+        <article class="ad-take" id="take-backup" data-imp="backup" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Step back and shoot</h3><p><b data-draw="cv" data-imp="backup" data-source="ex_meta" data-field="pos_secs" class="dash-skeleton">—</b> seconds in melee with mobs that were busy with someone else. Here she did <b data-draw="cv" data-imp="backup" data-source="ex_meta" data-field="rate_range" class="dash-skeleton">—</b> a second at range and <b data-draw="cv" data-imp="backup" data-source="ex_meta" data-field="rate_melee" class="dash-skeleton">—</b> in melee: stepping out is worth about <b data-draw="cv" data-imp="backup" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage, plus hits she wouldn’t take.</p><span class="more">Show an example ▾</span></article>
+        <article class="ad-take" id="take-sting" data-imp="sting" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Skip stings on mobs about to die</h3><p><b data-draw="cv" data-imp="sting" data-source="ex_meta" data-field="ss_swaps" class="dash-skeleton">—</b> of her <b data-draw="cv" data-imp="sting" data-source="ex_meta" data-field="ss_total" class="dash-skeleton">—</b> Serpent Stings went on mobs that died within 6 s, while Arcane Shot (about <b data-draw="cv" data-imp="sting" data-source="ex_meta" data-field="arc_avg" class="dash-skeleton">—</b>) was ready. About <b data-draw="cv" data-imp="sting" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage.</p><span class="more">Show an example ▾</span></article>
         <article class="ad-take" id="take-drink" data-imp="drink" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Start pulls with mana</h3><p>Her mana ran near empty on several pulls and she sometimes went into the next one low; starting those at full and spending it on Multi-Shot adds about <b data-draw="cv" data-imp="drink" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage.</p><span class="more">Show an example ▾</span></article>
       </div>
       <div class="ad-ex" id="example" hidden>
@@ -211,11 +215,32 @@ const gcol = (g) => col(Math.max(0, SPELLS.indexOf(g)));
 const col = (i) => dash.colors[i % dash.colors.length];
 
 
+// Order the cards by this run's estimated gain, biggest first, and say when one barely mattered in this run.
+dash.onData(() => {
+  const m = dash.data('ex_meta'); if (m.status !== 'ok') return;
+  const box = document.querySelector('.ad-takes'); if (!box) return;
+  const gain = (k) => { const r = m.data.find((q) => q.imp === k); return r ? +r.run_gain || 0 : -1; };
+  const pct = (k) => { const r = m.data.find((q) => q.imp === k); return r && r.run_gain_pct != null ? +r.run_gain_pct : null; };
+  const cards = [...box.querySelectorAll('.ad-take')].sort((a, b) => gain(b.dataset.imp) - gain(a.dataset.imp));
+  cards.forEach((c, i) => {
+    box.append(c);
+    let tag = c.querySelector('.rank'); if (!tag) { tag = document.createElement('span'); tag.className = 'rank'; c.prepend(tag); }
+    const p = pct(c.dataset.imp);
+    tag.textContent = (i === 0 ? 'Biggest for this run · ' : `#${i + 1} for this run · `) + (p == null ? '' : p < 1 ? `small here (${p}% of her damage)` : `about +${p}% of her damage`);
+    c.classList.toggle('minor', p != null && p < 1);
+  });
+});
 const STORY = {
   immune: ['In pull {pull} she put {changes} shots and stings into a mob that was immune to them, so that mana bought nothing. Leaving those out and spending only the mana it saves on Multi-Shot when it’s off cooldown takes the pull from {act_dmg} to {new_dmg} damage (+{gain_pct}%).',
     'Over the run {imm_casts} casts hit immune mobs for {imm_mana} mana. On her mana bar that is a lot: Multi-Shot does about {ms_dmg} a cast for 108 mana. When a mob shows “Immune”, stop putting Arcane Shot, stings and Hunter’s Mark on that kind of mob for the rest of the run.'],
   autoshot: ['In pull {pull} her Auto Shot stalled {changes} shots’ worth of time, in gaps that weren’t from Aimed Shot. Filling those gaps (up to 10 seconds each) takes the pull from {act_dmg} to {new_dmg} damage (+{gain_pct}%) at no mana cost.',
-    'Across the run that’s about {run_gain} damage in {pulls_affected} pulls. Each shot does about {as_dmg}. Some gaps are real (moving, line of sight, waiting for the tank), so treat this as the ceiling: the habit is to keep Auto Shot toggled on and stay at range.'],
+    'Across the run that’s about {run_gain} damage in {pulls_affected} pulls (not counting {melee_overlap} more from time she stood in melee, which is under Step back). Each shot does about {as_dmg}. Some gaps are real (moving, line of sight, waiting for the tank), so treat this as the ceiling: the habit is to keep Auto Shot toggled on and stay at range.'],
+  aoe: ['In pull {pull} there were packs of 3+ mobs settled on the tank. Using Multi-Shot instead of Aimed Shot there (they share a 6 s cooldown in Forever), and using it when it sat ready on a pack, changes {changes} shots and takes the pull from {act_dmg} to {new_dmg} damage (+{gain_pct}%).',
+    'Across the run: {aoe_swaps} Aimed Shots on packs and {aoe_idle} ready-but-unused moments, about {run_gain} damage in {pulls_affected} pulls ({run_gain_pct}% of her damage). Multi-Shot hit about {ms_hit} per target here. Aimed Shot is still the pick on a single target or a boss. Opening with it before the tank has the pack is what pulls mobs onto her, so wait a few seconds.'],
+  backup: ['In pull {pull} she stood in melee with mobs that were hitting someone else. Stepping out to 8+ yards and shooting (1.5 s to move) instead takes the pull from {act_dmg} to {new_dmg} damage (+{gain_pct}%).',
+    'Across the run that’s {pos_eps} stretches and {pos_secs} seconds, about {run_gain} damage ({run_gain_pct}% of her damage), worked out from her own rates this run: {rate_range} a second at range against {rate_melee} in melee. It doesn’t count the hits she takes in melee or the healing they cost. If the mob is on her, Disengage (or Shadowmeld) first, then step out.'],
+  sting: ['In pull {pull} she put Serpent Sting on mobs that died within 6 seconds, so the sting barely ticked (about {ss_avg_dead} damage each). Arcane Shot was ready each time; using it instead takes the pull from {act_dmg} to {new_dmg} damage (+{gain_pct}%).',
+    'Across the run: {ss_swaps} of {ss_total} stings, about {run_gain} damage ({run_gain_pct}% of her damage). This is the damage side only. A sting that hits also turns on Rapid Recuperation (mana while casting), so keeping one sting up on a mob that will live is still worth it.'],
   drink: ['Pull {pull} started with only {start_mana} mana, so she had little to spend. Starting at full and putting that mana into Multi-Shots when off cooldown adds {changes} casts and takes the pull from {act_dmg} to {new_dmg} damage (+{gain_pct}%).',
     'Across the run that’s about {run_gain} damage. A quick drink between pulls when she is under about 40% is the habit; her max mana is small, so it empties fast.']
 };
@@ -646,7 +671,7 @@ Promise.all([fetch(BASE+'mana.json').then((r)=>r.json()).catch(()=>null),Promise
 if(mj){window.MAXMANA=Math.max(...mj.rows.map((q)=>q.moray))}
 dashBoot(Object.fromEntries(Object.entries(IDS).map(([id,f])=>[id,'../data/runs/'+encodeURIComponent(RUN)+'/moray/'+f+'.json'])));});})();
 </script>
-<script src="../assets/compare.js?v=1797314417"></script>
-<script src="../assets/party.js?v=1797314417"></script>
+<script src="../assets/compare.js?v=1797315374"></script>
+<script src="../assets/party.js?v=1797315374"></script>
 </body>
 </html>
