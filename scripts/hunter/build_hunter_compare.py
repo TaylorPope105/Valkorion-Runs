@@ -129,7 +129,28 @@ gm, go = gear('moray'), gear(oname.lower())
 if gm and go and gm.get('level') and go.get('level'):
     F.append(dict(k='level', size=0, text=f"Level and talents (armory today, may differ a little from the day of the run): Moray {gm['level']} {gm.get('spec') or ''}, {oname} {go['level']} {go.get('spec') or ''}. Same ranged weapon ({next((x['item'] for x in go['slots'] if x.get('slot') == 'Ranged'), '?')})" + (" as Moray." if next((x['item'] for x in go['slots'] if x.get('slot') == 'Ranged'), 1) == next((x['item'] for x in gm['slots'] if x.get('slot') == 'Ranged'), 2) else ".")))
 F.sort(key=lambda f: -abs(f['size']))
-out = dict(other=oname, me='Moray', tank=names.get(TANK, ''), combat_s=combat, moray=A, other_stats=B, findings=F, gear=dict(moray=gsum(gear('moray')), other=gsum(gear(oname.lower()))))
+# How close could she get? From this run's own Improvements estimates (ex_meta) and her gear plan's own estimate.
+outlook = None
+try:
+    em = {r['imp']: r for r in json.load(open(os.path.join(D, 'ex_meta.json')))['rows']}
+    habits = [(k, em[k]['title'], em[k]['run_gain']) for k in ('aoe', 'autoshot', 'backup', 'sting', 'drink', 'immune') if k in em and em[k]['run_gain'] > 0]
+    mark_mana = A['mana_by_spell'].get("Hunter's Mark", 0)
+    arc = next((x['avg'] for x in A['abilities'] if x['spell'] == 'Arcane Shot'), 0)
+    mark_gain = round(mark_mana / 94 * arc) if mark_mana and arc else 0
+    if mark_gain: habits.append(('mark', "Hunter's Mark mana on Arcane Shots instead", mark_gain))
+    ceiling = sum(g for _, _, g in habits)
+    plan = json.load(open(os.path.join(ROOT, 'data', 'plans', 'moray.json')))['plans'][0] if os.path.exists(os.path.join(ROOT, 'data', 'plans', 'moray.json')) else None
+    import re as _re
+    gp = None
+    if plan:
+        m = _re.search(r'about \+?(\d+(?:\.\d+)?)% damage', plan.get('summary', ''))
+        gp = float(m.group(1)) if m else (sum((x.get('gain_pct') or 0) for x in plan['slots'].values() if isinstance(x, dict)) or None)
+    real = A['damage'] + round(ceiling / 2)
+    outlook = dict(actual=A['damage'], other_total=B['damage'] + B['pet'], other_alone=B['damage'], habits=[dict(k=k, title=t, gain=g) for k, t, g in sorted(habits, key=lambda x: -x[2])],
+                   realistic=real, ceiling=A['damage'] + ceiling, gear_pct=gp, with_gear=round(real * (1 + gp / 100)) if gp else None, gear_label=(plan or {}).get('label', 'Next Gear'))
+except Exception as e:
+    print('outlook skipped:', e)
+out = dict(outlook=outlook, other=oname, me='Moray', tank=names.get(TANK, ''), combat_s=combat, moray=A, other_stats=B, findings=F, gear=dict(moray=gsum(gear('moray')), other=gsum(gear(oname.lower()))))
 json.dump(out, open(out_path, 'w'), indent=1)
 print('compared with', oname, '| Moray', A['damage'], oname, B['damage'], '+pet', B['pet'])
 for f in F: print('  ', f['k'], f['size'], '|', f['text'][:150])

@@ -1,4 +1,41 @@
 {
+ "outlook": {
+  "actual": 85751,
+  "other_total": 134414,
+  "other_alone": 86744,
+  "habits": [
+   {
+    "k": "aoe",
+    "title": "Multi-Shot on packs",
+    "gain": 15664
+   },
+   {
+    "k": "autoshot",
+    "title": "Keep Auto Shot going",
+    "gain": 14981
+   },
+   {
+    "k": "mark",
+    "title": "Hunter's Mark mana on Arcane Shots instead",
+    "gain": 4261
+   },
+   {
+    "k": "backup",
+    "title": "Step back and shoot",
+    "gain": 2501
+   },
+   {
+    "k": "sting",
+    "title": "Skip stings on mobs about to die",
+    "gain": 1526
+   }
+  ],
+  "realistic": 105217,
+  "ceiling": 124684,
+  "gear_pct": 25.0,
+  "with_gear": 131521,
+  "gear_label": "Next Gear"
+ },
  "other": "Ghost",
  "me": "Moray",
  "tank": "",

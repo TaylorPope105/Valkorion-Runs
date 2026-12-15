@@ -6,12 +6,12 @@
 <title>Moray · Runs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=1797316278">
+<link rel="stylesheet" href="../assets/site.css?v=1797316546">
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="../assets/dash-shim.js?v=1797316278"></script>
+<script src="../assets/dash-shim.js?v=1797316546"></script>
 </head>
 <body data-root=".." data-char="moray" data-kind="runs">
-<script src="../assets/nav.js?v=1797316278"></script>
+<script src="../assets/nav.js?v=1797316546"></script>
 <main class="site-main">
 <style>
 .ad{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
@@ -76,7 +76,13 @@
 .hc ol{margin:0 0 14px;padding-left:20px;line-height:1.55}.hc ol li{margin-bottom:4px}
 .hc table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;margin-bottom:14px}
 .hc th,.hc td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--color-border-line)}.hc th:first-child,.hc td:first-child{text-align:left}
-.hc th{color:var(--color-fg-muted);font-weight:500}.hc .win{color:var(--gold,#ffd24a);font-weight:600}.hc tr.tot td{border-top:2px solid var(--color-border-line);font-weight:600}.hc .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-md)}
+.hc th{color:var(--color-fg-muted);font-weight:500}.hc-out{border:1px solid var(--color-border-line);border-radius:10px;padding:12px 14px;margin:0 0 14px}.hc-out h4{margin:0 0 10px}
+.hc-bar{display:grid;grid-template-columns:minmax(180px,330px) 1fr 60px;gap:10px;align-items:center;font-size:13.5px;margin:5px 0}
+.hc-bar .tr{height:14px;background:rgba(255,255,255,.05);border-radius:4px}.hc-bar .fill{height:100%;border-radius:4px;background:#5c7a88}
+.hc-bar.now .fill{background:var(--gold,#ffd24a)}.hc-bar.habit .fill{background:#c9a43a}.hc-bar.habit2 .fill{background:#c9a43a;opacity:.55}.hc-bar.gear .fill{background:#43d453}
+.hc-bar.other .fill{background:#8a949b}.hc-bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.hc-bar .l{color:var(--color-fg-muted)}
+.hc-why{color:var(--color-fg-muted);font-size:13.5px;line-height:1.55;margin:10px 0 0}.hc-why b{color:var(--color-fg);font-weight:500}
+.hc .win{color:var(--gold,#ffd24a);font-weight:600}.hc tr.tot td{border-top:2px solid var(--color-border-line);font-weight:600}.hc .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-md)}
 .hc h4{margin:4px 0 6px;font-size:14px}
 .ad-take .rank{display:block;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em}.ad-take.minor{opacity:.6}.ad-take.minor:hover{opacity:1}
 .ad-take .more{display:block;margin-top:var(--cds-gap-xs);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
@@ -692,7 +698,10 @@ dash.draw('detail', (el) => {
   const card = E('article', 'ad-take hc-card'); card.id = 'take-compare'; card.dataset.imp = 'compare';
   card.setAttribute('role', 'button'); card.tabIndex = 0; card.setAttribute('aria-expanded', 'false'); card.setAttribute('aria-controls', 'hcompare');
   const rank = E('span', 'rank', 'Another hunter in this run'); const h = E('h3'); h.append(E('span', 'star', '★'), `Compared to the other hunter: ${O}`);
-  const p = E('p'); p.append(`${O} did `, E('b', null, f(B.damage)), ' himself, Moray ', E('b', null, f(A.damage)), ', and his pets added ', E('b', null, f(B.pet)), '. Same dungeon, same pulls: what each of you used, and when.');
+  const p = E('p'), OL = d.outlook;
+  p.append('Without pets the two of you were level (', E('b', null, f(A.damage)), ' to ', E('b', null, f(B.damage)), `); ${O}’s pets added `, E('b', null, f(B.pet)), '.');
+  if (OL) { p.append(' Better habits get her to about ', E('b', null, f(Math.round(OL.realistic / 1000)) + 'k'));
+    if (OL.with_gear) p.append(', and with her ' + OL.gear_label + ' gear about ', E('b', null, f(Math.round(OL.with_gear / 1000)) + 'k'), '.'); else p.append('.'); }
   card.append(rank, h, p, E('span', 'more', 'Show the comparison ▾')); box.prepend(card);
   const tr = (cells, th) => { const r = E('tr'); cells.forEach((c) => { const x = E(th ? 'th' : 'td'); if (c instanceof Node) x.append(c); else x.textContent = c; r.append(x); }); return r; };
   // gold marks the better of two numbers; dir 1 = higher is better, -1 = lower is better, 0 = neither
@@ -702,6 +711,25 @@ dash.draw('detail', (el) => {
   // panel
   panel.append(E('h3', null, `Moray and ${O}, same run`));
   panel.append(E('p', 'lead', `Both were in the same group for every pull, so the mobs and the time were the same. Everything below is from this run’s log; gear and talents are from the armory.`));
+  if (d.outlook) {
+    const OL = d.outlook, k = (v) => f(Math.round(v / 1000)) + 'k';
+    const ob = E('div', 'hc-out'); ob.append(E('h4', null, 'How close could she get?'));
+    const top = Math.max(OL.other_total, OL.ceiling, OL.with_gear || 0);
+    const bars = [['What she did', OL.actual, 'now'], ['Better habits, realistic (half of the estimates below)', OL.realistic, 'habit'],
+      ['Better habits, if every one landed', OL.ceiling, 'habit2'], ...(OL.with_gear ? [[`Realistic habits + her ${OL.gear_label} plan (about +${OL.gear_pct}%)`, OL.with_gear, 'gear']] : []),
+      [`${O} with his pets`, OL.other_total, 'other']];
+    bars.forEach(([l, v, c]) => { const r = E('div', 'hc-bar ' + c); const tr2 = E('div', 'tr'); const fill = E('div', 'fill'); fill.style.width = (100 * v / top) + '%'; tr2.append(fill);
+      r.append(E('span', 'l', l), tr2, E('span', 'v', k(v))); ob.append(r); });
+    const ul = E('p', 'hc-why');
+    ul.append('Where the habit gain comes from, biggest first: ');
+    OL.habits.forEach((h, i) => { ul.append(i ? '; ' : '', E('b', null, h.title), ' +' + k(h.gain)); }); ul.append('. These are this run’s own Improvements estimates, so the ceiling assumes every gap and every pack was playable.');
+    ob.append(ul);
+    const sum = E('p', 'hc-why');
+    sum.append(`So: she did ${k(OL.actual)}. Mostly by using Multi-Shot on packs and keeping Auto Shot firing, a realistic run is about ${k(OL.realistic)}, already well past ${O}’s own ${k(OL.other_alone)}. `
+      + (OL.with_gear ? `With her ${OL.gear_label} plan on top, about ${k(OL.with_gear)}, ${OL.with_gear >= OL.other_total ? 'level with or past' : 'close to'} ${O} and his pets (${k(OL.other_total)}). ` : '')
+      + `His pets are a big head start at this level; her Lone Wolf grows with her own gear, so the gap shrinks as she gears up.`);
+    ob.append(sum); panel.append(ob);
+  }
   const facts = E('div', 'hc-facts');
   const fact = (l, a, b, fm, dir) => { const x = E('div'); const w = win(a, b, dir); const v = E('b');
     v.append(cell(fm(a), w === 1), E('span', 'vs', '  vs '), cell(fm(b), w === 2)); x.append(E('small', null, l + ` (Moray vs ${O})`), v); facts.append(x); };
@@ -756,7 +784,7 @@ Promise.all([fetch(BASE+'mana.json').then((r)=>r.json()).catch(()=>null),Promise
 if(mj){window.MAXMANA=Math.max(...mj.rows.map((q)=>q.moray))}
 dashBoot(Object.fromEntries(Object.entries(IDS).map(([id,f])=>[id,'../data/runs/'+encodeURIComponent(RUN)+'/moray/'+f+'.json'])));});})();
 </script>
-<script src="../assets/compare.js?v=1797316278"></script>
-<script src="../assets/party.js?v=1797316278"></script>
+<script src="../assets/compare.js?v=1797316546"></script>
+<script src="../assets/party.js?v=1797316546"></script>
 </body>
 </html>
