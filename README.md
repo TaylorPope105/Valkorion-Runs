@@ -59,6 +59,10 @@ Commit and push. The plans appear as tabs next to Current gear on that character
 
 `trends.html` charts the key numbers from every run's `summary.json`, oldest to newest, coloured by dungeon. New runs appear on it automatically once they're in `data/runs.json`.
 
+## Runs without all three of us
+
+Give the run a `"chars"` list in `data/runs.json` (for example `["moray"]`) and build only those characters' data. Pickers, the compare card, Trends and the home table then skip it for the others. For a hunter run with a different healer, pass the healer as `Haller` in `VALK_PARTY` (e.g. `{"Haller":"Kitten-Foreman-Normal-US","Tank":...}`); Moray's page says "the healer", not Haller.
+
 ## Front-page splash
 
 `data/splash.json` drives "What to go get next" on the home page: each player's biggest Next Gear upgrade, and the best place for the group (places ranked by how many players they help, then by total gain). Built by `python3 scripts/build_splash.py` after importing a plan, and by the armory job every 6 hours. Gains come from each plan's `gain_pct`; if missing, Haller's are scored with his planner's own run simulation (in a headless browser) and others are read from "About +X%" in the plan's `why`.
