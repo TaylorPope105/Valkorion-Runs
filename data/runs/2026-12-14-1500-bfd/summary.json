@@ -27,6 +27,20 @@
   "loose_pct": 26.9,
   "heal_in": 34299,
   "lowest_hp_pct": 18,
-  "slow_pickups": 7
+  "slow_pickups": 7,
+  "on_me_pct": 73.1,
+  "loose_aoe": 4019,
+  "loose_turned": 7332,
+  "loose_mob_first": 3879,
+  "loose_player_first": 585,
+  "armor_pct": 50.7,
+  "dodge": 77,
+  "parry": 78,
+  "miss": 146,
+  "block_hits": 0,
+  "blocked": 3349,
+  "swings": 1389,
+  "spell_taken_pct": 22.3,
+  "crits_on_me": 61
  }
 }

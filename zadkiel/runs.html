@@ -6,12 +6,12 @@
 <title>Zadkiel · Dungeons</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=1797297740">
+<link rel="stylesheet" href="../assets/site.css?v=1797313662">
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="../assets/dash-shim.js?v=1797297740"></script>
+<script src="../assets/dash-shim.js?v=1797313662"></script>
 </head>
 <body data-root=".." data-char="zadkiel" data-kind="runs">
-<script src="../assets/nav.js?v=1797297740"></script>
+<script src="../assets/nav.js?v=1797313662"></script>
 <main class="site-main">
 <style>
 .ad{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
@@ -93,6 +93,8 @@
 .zk-tbl td.n,.zk-tbl th.n{text-align:right}
 .zk-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-md)}
 .zk-dsum{color:var(--color-fg-muted);font-size:14px;line-height:1.5;margin:0 0 8px}.zk-dsum b{color:var(--color-fg);font-weight:500}
+.zk-facts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.zk-facts div{background:var(--panel2,#1b2c34);border:1px solid var(--color-border-line,#2a3a42);border-radius:10px;padding:7px 12px}.zk-facts small{display:block;color:var(--color-fg-muted);font-size:12px}.zk-facts b{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.zk-tbl th span{white-space:nowrap}.zk-one{display:grid;gap:var(--cds-gap-md)}
 </style>
 <div class="ad">
   <header class="ad-head" id="overview">
@@ -100,47 +102,51 @@
     <dl class="ad-who">
       <div><dt>Who</dt><dd>Zadkiel Valkorion, paladin tank (Haller’s alt)</dd></div>
       <div><dt>Where</dt><dd>—</dd></div>
-      <div><dt>Why</dt><dd>See how much he took and avoided, what got loose onto the group, and how his health and mana held up, pull by pull</dd></div>
+      <div><dt>Why</dt><dd>A tank’s job is how little damage reaches everyone else: what got loose, why, and what he took instead</dd></div>
     </dl>
     <p class="ad-lede" id="lede">—</p>
   </header>
 
   <div class="ad-tabs" role="tablist" aria-label="Views">
-    <button class="ad-tab" role="tab" id="tab-pull" aria-controls="view-pull" aria-selected="true" data-view="view-pull"><b>Damage Taken per Pull</b><small>What hit him each pull, and a pull second by second</small><span class="chev" aria-hidden="true">▾</span></button>
-    <button class="ad-tab" role="tab" id="tab-loose" aria-controls="view-loose" aria-selected="false" data-view="view-loose"><b>Loose Mobs</b><small>Mob hits that landed on someone else</small><span class="chev" aria-hidden="true">▾</span></button>
-    <button class="ad-tab" role="tab" id="tab-done" aria-controls="view-done" aria-selected="false" data-view="view-done"><b>Damage Done</b><small>His damage per pull, by spell</small><span class="chev" aria-hidden="true">▾</span></button>
+    <button class="ad-tab" role="tab" id="tab-pull" aria-controls="view-pull" aria-selected="true" data-view="view-pull"><b>Loose Mobs per Pull</b><small>Mob damage on the group, by cause, and a pull second by second</small><span class="chev" aria-hidden="true">▾</span></button>
+    <button class="ad-tab" role="tab" id="tab-who" aria-controls="view-who" aria-selected="false" data-view="view-who"><b>Who Got Hit</b><small>By player, by mob, and the casters behind area damage</small><span class="chev" aria-hidden="true">▾</span></button>
+    <button class="ad-tab" role="tab" id="tab-mit" aria-controls="view-mit" aria-selected="false" data-view="view-mit"><b>Mitigation</b><small>Armor, avoidance and blocks on what he took</small><span class="chev" aria-hidden="true">▾</span></button>
+    <button class="ad-tab" role="tab" id="tab-done" aria-controls="view-done" aria-selected="false" data-view="view-done"><b>Threat</b><small>His damage per pull, by spell</small><span class="chev" aria-hidden="true">▾</span></button>
   </div>
 
   <section class="ad-panel" id="view-pull" role="tabpanel" aria-labelledby="tab-pull">
     <div class="ad-card" id="pulls-card">
-      <h2>Damage taken per pull</h2>
-      <p class="ad-hint">One column per pull: red is melee, purple is spells. ★ marks a boss. Click a column to see that pull second by second.</p>
-      <div class="ad-legend"><span><i class="zk-sw" style="background:#e0605a"></i>Melee taken</span><span><i class="zk-sw" style="background:#a07ce8"></i>Spells taken</span></div>
+      <h2>Mob damage per pull</h2>
+      <p class="ad-hint">One column per pull. The coloured part landed on someone else, split by how that mob came to be hitting them; the dark slate part on top is what Zadkiel took. ★ marks a boss. Click a column to see that pull.</p>
+      <div class="ad-legend" id="cause-legend"></div>
       <div class="ad-chart" id="ch-pulls"></div>
     </div>
     <div class="ad-card" id="detail-card">
       <h2 id="d-title">Pull</h2>
       <p class="zk-dsum" id="d-sum"></p>
-      <div class="ad-legend"><span><i class="zk-sw" style="background:#43d453"></i>His health</span><span><i class="zk-sw" style="background:#6aa7ff"></i>His mana</span><span><i class="zk-sw" style="background:#e0605a"></i>Hits on him (taller is bigger)</span><span><i class="zk-sw" style="background:#8a949b"></i>Dodged, parried or missed</span><span><i class="zk-sw" style="background:#ffb347"></i>Hits on someone else</span><span><i class="zk-sw" style="background:#c9d6db"></i>His casts</span></div>
+      <div class="ad-legend" id="cause-legend2"></div>
       <div class="ad-chart" id="ch-detail"></div>
     </div>
   </section>
 
-  <section class="ad-panel" id="view-loose" role="tabpanel" aria-labelledby="tab-loose" hidden>
-    <div class="ad-card">
-      <h2>Damage that landed on someone else</h2>
-      <p class="ad-hint">One column per pull: mob damage on anyone but Zadkiel. Some is unavoidable (area spells, adds that run in); long early stretches usually mean a slow pickup. Click a column to open the pull on the first tab.</p>
-      <div class="ad-chart" id="ch-loose"></div>
-    </div>
-    <div class="zk-two">
+  <section class="ad-panel" id="view-who" role="tabpanel" aria-labelledby="tab-who" hidden>
+    <div class="zk-one">
       <div class="ad-card"><h2>Who got hit</h2><table class="zk-tbl" id="t-who"></table></div>
-      <div class="ad-card"><h2>Which mobs got loose most</h2><table class="zk-tbl" id="t-mob"></table></div>
+      <div class="ad-card"><h2>Which mobs got loose</h2><table class="zk-tbl" id="t-mob"></table></div>
     </div>
+    <div class="ad-card"><h2>Area damage on the group, by caster and spell</h2>
+      <p class="ad-hint">Light blue damage: one spell landing on two or more of the group at once. A tank can’t taunt this away; stopping the caster (Hammer of Justice) or moving the fight out of it is what helps.</p>
+      <table class="zk-tbl" id="t-aoe"></table></div>
+  </section>
+
+  <section class="ad-panel" id="view-mit" role="tabpanel" aria-labelledby="tab-mit" hidden>
+    <div class="ad-card"><h2>How much of what hit him was reduced</h2><div class="zk-facts" id="mit-facts"></div><p class="zk-dsum" id="mit-note"></p></div>
+    <div class="ad-card"><h2>What he used</h2><table class="zk-tbl" id="t-tools"></table><p class="ad-hint" style="margin-top:10px">Counts from this run’s log. At his level a paladin tank has few active defensive buttons, so most of the gain is in armor and gear (and a shield for blocks), and in stopping casters before they cast.</p></div>
   </section>
 
   <section class="ad-panel" id="view-done" role="tabpanel" aria-labelledby="tab-done" hidden>
     <div class="ad-card">
-      <h2>His damage per pull</h2>
+      <h2>His damage per pull (threat)</h2>
       <p class="ad-hint">One column per pull, split by spell. Damage builds threat, so more here usually means mobs stick to him better.</p>
       <div class="ad-legend" id="done-legend"></div>
       <div class="ad-chart" id="ch-done"></div>
@@ -149,111 +155,136 @@
 </div>
 <div class="ad-tip" id="tip" hidden></div>
 </main>
-<script src="../assets/compare.js?v=1797297740"></script>
-<script src="../assets/party.js?v=1797297740"></script>
+<script src="../assets/compare.js?v=1797313662"></script>
+<script src="../assets/party.js?v=1797313662"></script>
 <script>
 (async function () {
   const fmt = (n) => Number(n).toLocaleString('en-US');
+  const CAUSE = [['turned', 'Turned off Zadkiel', '#e0605a'], ['mob_first', 'Never picked up: mob started it', '#e8c547'], ['player_first', 'Never picked up: a player started it', '#8a949b'], ['aoe', 'Area damage', '#7cc4f0']];
+  const ME = '#3c5563';
   const runs = (await fetch('../data/runs.json').then((r) => r.json())).filter((r) => r.chars && r.chars.includes('zadkiel'));
   const q = new URLSearchParams(location.search).get('run');
   const RUN = runs.some((r) => r.id === q) ? q : runs[0].id;
   const B = '../data/runs/' + encodeURIComponent(RUN) + '/zadkiel/';
   const get = (f) => fetch(B + f).then((r) => r.json()).then((j) => j.rows);
   const [P, H, C, S, L, D] = await Promise.all(['pulls.json', 'hits.json', 'casts.json', 'state.json', 'loose.json', 'done.json'].map(get));
+  const META = await fetch(B + 'pulls.json').then((r) => r.json()).then((j) => j.meta || {});
   const tip = document.getElementById('tip');
   const show = (e, rows) => { tip.replaceChildren(...rows.map(([a, b]) => { const d = document.createElement('div'); const x = document.createElement('span'); x.textContent = a; const y = document.createElement('b'); y.textContent = b; d.append(x, y); return d; }));
-    tip.hidden = false; tip.style.left = Math.min(e.clientX + 14, innerWidth - 260) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; };
+    tip.hidden = false; tip.style.left = Math.min(e.clientX + 14, innerWidth - 280) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; };
   const hide = () => { tip.hidden = true; };
+  const E = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const legend = (el, withMe) => { el.replaceChildren(...CAUSE.map(([, l, c]) => { const s = E('span'); const i = E('i', 'zk-sw'); i.style.background = c; s.append(i, l); return s; }));
+    if (withMe) { const s = E('span'); const i = E('i', 'zk-sw'); i.style.background = ME; s.append(i, 'On Zadkiel'); el.append(s); } };
+  legend(document.getElementById('cause-legend'), true); legend(document.getElementById('cause-legend2'), true);
   // lede
-  const sum = (k) => P.reduce((a, p) => a + (p[k] || 0), 0), secs = sum('dur_s');
-  const sw = sum('swings'), av = sum('dodge') + sum('parry') + sum('miss');
-  const lede = document.getElementById('lede');
-  lede.textContent = `He took ${fmt(sum('taken'))} damage over ${P.length} pulls (${(sum('taken') / secs).toFixed(1)} a second in combat) and dodged, parried or was missed by ${(100 * av / Math.max(sw, 1)).toFixed(0)}% of swings. `
-    + `Another ${fmt(sum('loose_dmg'))} damage (${(100 * sum('loose_dmg') / Math.max(sum('loose_dmg') + sum('taken'), 1)).toFixed(0)}% of what the mobs did) landed on someone else. His health got as low as ${Math.min(...P.map((p) => p.hp_low_pct))}%, and he did ${fmt(sum('done'))} damage himself.`;
+  const sum = (k) => P.reduce((a, p) => a + (p[k] || 0), 0);
+  const mob = sum('taken') + sum('loose_dmg'), pc = (x) => (100 * x / Math.max(mob, 1)).toFixed(0) + '%';
+  const lede = document.getElementById('lede'); lede.replaceChildren();
+  const b = (t, c) => { const x = E('b', null, t); if (c) { x.style.color = c; } return x; };
+  lede.append(`Mobs did ${fmt(mob)} damage over ${P.length} pulls. Zadkiel took `, b(pc(sum('taken'))), ' of it; ', b(pc(sum('loose_dmg'))), ' landed on someone else: ',
+    b(pc(sum('loose_turned')), '#ff7a72'), ' from mobs that turned off him, ', b(pc(sum('loose_mob_first')), '#e8c547'), ' from mobs that went for someone first, ',
+    b(pc(sum('loose_player_first')), '#aab4bb'), ' from mobs a player started on, and ', b(pc(sum('loose_aoe')), '#7cc4f0'), ' from area spells.');
   // tabs
   document.querySelectorAll('.ad-tab').forEach((t) => t.addEventListener('click', () => {
     document.querySelectorAll('.ad-tab').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
     document.querySelectorAll('.ad-panel').forEach((p) => { p.hidden = p.id !== t.dataset.view; });
     draw();
   }));
-  let sel = (P.find((p) => p.boss) || P[0]).n;
-  function cols(el, rows, series, colors, onclick, H0 = 300) {
+  let sel = P.slice().sort((a, b) => b.loose_dmg - a.loose_dmg)[0].n;
+  function cols(el, rows, series, colors, onclick, label, H0 = 300) {
     const W = Math.max(el.clientWidth, 320), mL = 54, mR = 10, mT = 12, mB = 40;
     const x = d3.scaleBand().domain(rows.map((p) => p.n)).range([mL, W - mR]).padding(0.18);
     const y = d3.scaleLinear().domain([0, d3.max(rows, (p) => d3.sum(series, (s) => p[s])) || 1]).nice().range([H0 - mB, mT]);
-    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H0}`).attr('width', '100%').attr('role', 'img');
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H0}`).attr('width', '100%').attr('role', 'img').attr('aria-label', label);
     svg.append('g').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - mL - mR)).tickFormat(d3.format('~s'))).call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', 'var(--cds-chart-grid, #2a3a42)'));
-    const st = d3.stack().keys(series)(rows);
-    st.forEach((layer, k) => svg.append('g').selectAll('rect').data(layer).join('rect')
+    d3.stack().keys(series)(rows).forEach((layer, k) => svg.append('g').selectAll('rect').data(layer).join('rect')
       .attr('x', (d) => x(d.data.n)).attr('width', x.bandwidth()).attr('y', (d) => y(d[1])).attr('height', (d) => Math.max(0, y(d[0]) - y(d[1])))
-      .attr('fill', colors[k]).attr('opacity', (d) => (d.data.n === sel ? 1 : 0.78)).attr('stroke', (d) => (d.data.n === sel ? 'var(--color-fg, #fff)' : null))
+      .attr('fill', colors[k]).attr('opacity', (d) => (d.data.n === sel ? 1 : 0.85)).attr('stroke', (d) => (d.data.n === sel ? 'var(--color-fg, #fff)' : null))
       .style('cursor', 'pointer').on('click', (e, d) => onclick(d.data.n))
-      .on('mousemove', (e, d) => show(e, [['Pull ' + d.data.n, d.data.label], ...series.map((s) => [s, fmt(d.data[s])])])).on('mouseleave', hide));
+      .on('mousemove', (e, d) => show(e, [['Pull ' + d.data.n, d.data.label], ...series.filter((s) => d.data[s]).map((s) => [s, fmt(d.data[s])])])).on('mouseleave', hide));
     svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H0 - mB})`).call(d3.axisBottom(x).tickSize(0).tickPadding(6).tickValues(rows.length > 30 ? rows.filter((p, i) => i % 2 === 0 || p.boss).map((p) => p.n) : null)).call(window.bossStars, rows);
     el.replaceChildren(svg.node());
   }
   function drawPulls() {
-    const rows = P.map((p) => ({n: p.n, label: p.label, boss: p.boss, 'Melee taken': p.taken_melee, 'Spells taken': p.taken_spell}));
-    cols(document.getElementById('ch-pulls'), rows, ['Melee taken', 'Spells taken'], ['#e0605a', '#a07ce8'], (n) => { sel = n; draw(); });
+    const rows = P.map((p) => { const r = {n: p.n, label: p.label, boss: p.boss}; CAUSE.forEach(([k, l]) => { r[l] = p['loose_' + k]; }); r['On Zadkiel'] = p.taken; return r; });
+    cols(document.getElementById('ch-pulls'), rows, CAUSE.map((c) => c[1]).concat('On Zadkiel'), CAUSE.map((c) => c[2]).concat(ME), (n) => { sel = n; draw(); }, 'Mob damage per pull: on others by cause, and on Zadkiel');
     drawDetail();
   }
   function drawDetail() {
-    const p = P.find((q) => q.n === sel);
+    const p = P.find((x) => x.n === sel), ls = L.filter((x) => x.pull === p.n), hs = H.filter((x) => x.pull === p.n);
     document.getElementById('d-title').textContent = `Pull ${p.n} · ${p.label} · ${p.dur_s} s`;
     const s = document.getElementById('d-sum'); s.replaceChildren();
-    const add = (t, b) => { s.append(t); if (b != null) { const x = document.createElement('b'); x.textContent = b; s.append(x); } };
-    add('Against ', p.enemies || '—'); add('. He took ', fmt(p.taken)); add(` (${fmt(p.taken_melee)} melee, ${fmt(p.taken_spell)} spells), avoided `, String(p.dodge + p.parry + p.miss));
-    add(` of ${p.swings} swings (${p.dodge} dodged, ${p.parry} parried, ${p.miss} missed), and got `, fmt(p.heal_in)); add(' healing. Lowest health ', p.hp_low_pct + '%');
-    add(', mana from ', fmt(p.mana_start ?? 0)); add(' down to ', fmt(p.mana_low ?? 0)); add('. On others: ', fmt(p.loose_dmg)); add(` damage in ${p.loose_hits} hits.`);
-    const el = document.getElementById('ch-detail'), W = Math.max(el.clientWidth, 320), Ht = 360, mL = 54, mR = 12;
+    const tot = p.taken + p.loose_dmg;
+    s.append('Against ', E('b', null, p.enemies || '—'), `. Mobs did ${fmt(tot)} damage: Zadkiel took `, E('b', null, fmt(p.taken)), ', others ', E('b', null, fmt(p.loose_dmg)));
+    const LOW = {turned: 'turned off Zadkiel', mob_first: 'mob started it', player_first: 'a player started it', aoe: 'area damage'};
+    const parts = CAUSE.filter(([k]) => p['loose_' + k]).map(([k]) => `${LOW[k]} ${fmt(p['loose_' + k])}`);
+    if (parts.length) s.append(` (${parts.join(', ')})`);
+    const worst = d3.rollups(ls, (v) => d3.sum(v, (x) => x.amount), (x) => x.mob).sort((a, b) => b[1] - a[1])[0];
+    if (worst) s.append('. Most of it from ', E('b', null, worst[0]), ` (${fmt(worst[1])})`);
+    s.append(`. His health got to ${p.hp_low_pct}%.`);
+    const who = ['Zadkiel'].concat(d3.rollups(ls, (v) => d3.sum(v, (x) => x.amount), (x) => x.who).sort((a, b) => b[1] - a[1]).map((d) => d[0]));
+    const el = document.getElementById('ch-detail'), W = Math.max(el.clientWidth, 320), rowH = 34, top = 70, Ht = top + who.length * rowH + 34, mL = 90, mR = 12;
     const x = d3.scaleLinear().domain([0, Math.max(p.dur_s, 1)]).range([mL, W - mR]);
-    const yL = d3.scaleLinear().domain([0, 100]).range([200, 12]);
-    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${Ht}`).attr('width', '100%').attr('role', 'img').attr('aria-label', `Pull ${p.n}: his health and mana, hits on him and on others, second by second`);
-    svg.append('g').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yL).ticks(5).tickFormat((v) => v + '%').tickSize(-(W - mL - mR))).call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', 'var(--cds-chart-grid, #2a3a42)'));
-    const st = S.filter((q) => q.pull === p.n);
-    const line = (f) => d3.line().x((q) => x(q.t)).y((q) => yL(f(q))).curve(d3.curveStepAfter);
-    svg.append('path').datum(st).attr('fill', 'none').attr('stroke', '#43d453').attr('stroke-width', 2).attr('d', line((q) => 100 * q.hp / q.maxhp));
-    svg.append('path').datum(st.filter((q) => q.maxmana > 0)).attr('fill', 'none').attr('stroke', '#6aa7ff').attr('stroke-width', 2).attr('d', line((q) => 100 * q.mana / q.maxmana));
-    // bands
-    const band = (y0, label) => svg.append('text').attr('x', mL - 6).attr('y', y0).attr('text-anchor', 'end').attr('dy', '0.35em').style('fill', 'var(--color-fg-muted, #9aa)').style('font-size', '11px').text(label);
-    const hs = H.filter((q) => q.pull === p.n), mx = d3.max(hs, (q) => q.amount) || 1;
-    const hy = d3.scaleLinear().domain([0, mx]).range([0, 46]);
-    band(250, 'on him');
-    svg.append('line').attr('x1', mL).attr('x2', W - mR).attr('y1', 276).attr('y2', 276).attr('stroke', 'var(--cds-chart-grid, #2a3a42)');
-    svg.append('g').selectAll('rect').data(hs).join('rect').attr('x', (q) => x(q.t) - 1.5).attr('width', 3)
-      .attr('y', (q) => (q.amount ? 276 - Math.max(2, hy(q.amount)) : 268)).attr('height', (q) => (q.amount ? Math.max(2, hy(q.amount)) : 8))
-      .attr('fill', (q) => (q.amount ? (q.kind === 'spell' ? '#a07ce8' : '#e0605a') : '#8a949b'))
-      .on('mousemove', (e, q) => show(e, [[q.t + ' s', q.mob], [q.spell, q.amount ? fmt(q.amount) + (q.result === 'crit' ? ' (crit)' : '') : q.result]])).on('mouseleave', hide);
-    const ls = L.filter((q) => q.pull === p.n);
-    band(304, 'on others');
-    svg.append('g').selectAll('circle').data(ls).join('circle').attr('cx', (q) => x(q.t)).attr('cy', 304).attr('r', (q) => 2 + Math.min(6, q.amount / 60)).attr('fill', '#ffb347').attr('opacity', 0.85)
-      .on('mousemove', (e, q) => show(e, [[q.t + ' s', q.mob + ' → ' + q.who], ['Damage', fmt(q.amount)]])).on('mouseleave', hide);
-    const cs = C.filter((q) => q.pull === p.n);
-    band(328, 'his casts');
-    svg.append('g').selectAll('rect').data(cs).join('rect').attr('x', (q) => x(q.t) - 1).attr('width', 2).attr('y', 321).attr('height', 14).attr('fill', '#c9d6db')
-      .on('mousemove', (e, q) => show(e, [[q.t + ' s', q.spell]])).on('mouseleave', hide);
-    svg.append('g').attr('transform', `translate(0,${Ht - 18})`).call(d3.axisBottom(x).ticks(8).tickFormat((v) => v + ' s').tickSize(0)).call((g) => g.select('.domain').remove());
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${Ht}`).attr('width', '100%').attr('role', 'img').attr('aria-label', `Pull ${p.n}: who the mobs hit, second by second, coloured by cause`);
+    // his health and mana, small, on top
+    const st = S.filter((q2) => q2.pull === p.n), yS = d3.scaleLinear().domain([0, 100]).range([top - 14, 6]);
+    svg.append('text').attr('x', mL - 8).attr('y', (top - 8) / 2).attr('text-anchor', 'end').attr('dy', '0.35em').style('fill', 'var(--color-fg-muted, #9aa)').style('font-size', '11px').text('health · mana');
+    const line = (f) => d3.line().x((d) => x(d.t)).y((d) => yS(f(d))).curve(d3.curveStepAfter);
+    svg.append('path').datum(st).attr('fill', 'none').attr('stroke', '#43d453').attr('stroke-width', 1.6).attr('d', line((d) => 100 * d.hp / d.maxhp));
+    svg.append('path').datum(st.filter((d) => d.maxmana > 0)).attr('fill', 'none').attr('stroke', '#6aa7ff').attr('stroke-width', 1.6).attr('opacity', 0.8).attr('d', line((d) => 100 * d.mana / d.maxmana));
+    const col = Object.fromEntries(CAUSE.map(([k, , c]) => [k, c]));
+    const rs = d3.scaleSqrt().domain([0, d3.max(ls.concat(hs), (d) => d.amount) || 1]).range([2, 9]);
+    who.forEach((w, i) => {
+      const yy = top + i * rowH + rowH / 2;
+      svg.append('line').attr('x1', mL).attr('x2', W - mR).attr('y1', yy).attr('y2', yy).attr('stroke', 'var(--cds-chart-grid, #2a3a42)');
+      svg.append('text').attr('x', mL - 8).attr('y', yy).attr('text-anchor', 'end').attr('dy', '0.35em').style('fill', i ? 'var(--color-fg, #e8eef0)' : 'var(--color-fg-muted, #9aa)').style('font-size', '12px').text(w);
+      const pts = i ? ls.filter((d) => d.who === w) : hs.filter((d) => d.amount > 0);
+      svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (d) => x(d.t)).attr('cy', yy).attr('r', (d) => rs(d.amount))
+        .attr('fill', (d) => (i ? col[d.cause] : ME)).attr('stroke', i ? 'rgba(0,0,0,.35)' : null).attr('opacity', i ? 0.95 : 0.8)
+        .on('mousemove', (e, d) => show(e, [[d.t + ' s', d.mob], [d.spell, fmt(d.amount)], ...(i ? [['Cause', CAUSE.find((c) => c[0] === d.cause)[1]]] : [])])).on('mouseleave', hide);
+    });
+    svg.append('g').attr('transform', `translate(0,${Ht - 20})`).call(d3.axisBottom(x).ticks(8).tickFormat((v) => v + ' s').tickSize(0)).call((g) => g.select('.domain').remove());
     el.replaceChildren(svg.node());
   }
-  function drawLoose() {
-    const rows = P.map((p) => ({n: p.n, label: p.label, boss: p.boss, 'On others': p.loose_dmg}));
-    cols(document.getElementById('ch-loose'), rows, ['On others'], ['#ffb347'], (n) => { sel = n; document.getElementById('tab-pull').click(); });
-    const tbl = (id, key, head) => { const t = document.getElementById(id), agg = d3.rollups(L, (v) => [d3.sum(v, (q) => q.amount), v.length], (q) => q[key]).sort((a, b) => b[1][0] - a[1][0]).slice(0, 10);
-      const tr = (cells, th) => { const r = document.createElement('tr'); cells.forEach((c, i) => { const d = document.createElement(th ? 'th' : 'td'); d.textContent = c; if (i) d.className = 'n'; r.append(d); }); return r; };
-      t.replaceChildren(tr([head, 'Damage', 'Hits'], true), ...agg.map(([k, [a, n]]) => tr([k, fmt(a), n]))); };
-    tbl('t-who', 'who', 'Player'); tbl('t-mob', 'mob', 'Mob');
+  const table = (id, head, rows) => { const t = document.getElementById(id);
+    const tr = (cells, th) => { const r = E('tr'); cells.forEach((c, i) => { const d = E(th ? 'th' : 'td'); if (c instanceof Node) d.append(c); else d.textContent = c; if (i) d.className = 'n'; r.append(d); }); return r; };
+    t.replaceChildren(tr(head, true), ...rows.map((r) => tr(r))); };
+  const causeCells = (v) => CAUSE.map(([k]) => { const n = d3.sum(v.filter((x) => x.cause === k), (x) => x.amount); return n ? fmt(n) : '—'; });
+  const SHORT = {turned: 'Turned off him', mob_first: 'Mob started', player_first: 'Player started', aoe: 'Area'};
+  const causeHead = () => CAUSE.map(([k, , c]) => { const s = E('span'); const i = E('i', 'zk-sw'); i.style.background = c; s.append(i, SHORT[k]); return s; });
+  function drawWho() {
+    const by = (key) => d3.groups(L, (x) => x[key]).map(([k, v]) => [k, d3.sum(v, (x) => x.amount), v]).sort((a, b) => b[1] - a[1]);
+    table('t-who', ['Player', 'Total', ...causeHead()], by('who').map(([k, n, v]) => [k, fmt(n), ...causeCells(v)]));
+    table('t-mob', ['Mob', 'Total', ...causeHead()], by('mob').slice(0, 12).map(([k, n, v]) => [k, fmt(n), ...causeCells(v)]));
+    const aoe = d3.groups(L.filter((x) => x.cause === 'aoe'), (x) => x.mob + ' · ' + x.spell).map(([k, v]) => [k, d3.sum(v, (x) => x.amount), v.length, new Set(v.map((x) => x.pull)).size]).sort((a, b) => b[1] - a[1]);
+    table('t-aoe', ['Caster · spell', 'Damage on others', 'Hits', 'Pulls'], aoe.slice(0, 10).map(([k, n, h, pn]) => [k, fmt(n), h, pn]));
+  }
+  function drawMit() {
+    const sw = sum('swings'), mo = sum('melee_orig'), ma = sum('melee_after');
+    const f = document.getElementById('mit-facts'); f.replaceChildren();
+    [['Melee reduced before it landed', mo ? (100 * (1 - ma / mo)).toFixed(0) + '%' : '—'], ['Swings dodged', (100 * sum('dodge') / Math.max(sw, 1)).toFixed(1) + '%'], ['Parried', (100 * sum('parry') / Math.max(sw, 1)).toFixed(1) + '%'],
+     ['Missed him', (100 * sum('miss') / Math.max(sw, 1)).toFixed(1) + '%'], ['Damage blocked', fmt(sum('blocked'))], ['Spells, of what he took', (100 * sum('taken_spell') / Math.max(sum('taken'), 1)).toFixed(0) + '%'], ['Crits on him', fmt(sum('crits_on_me'))]]
+      .forEach(([l, v]) => { const d = E('div'); d.append(E('small', null, l), E('b', null, v)); f.append(d); });
+    document.getElementById('mit-note').textContent = `Melee hits on him would have done ${fmt(mo)} before armor and other reductions; ${fmt(ma)} got through. Spells skip armor, so the ${(100 * sum('taken_spell') / Math.max(sum('taken'), 1)).toFixed(0)}% that was spells is where stuns and interrupts pay off.`;
+    const cnt = new Map(Object.entries(META.cast_counts || {}));  // whole log, between pulls too
+    const tools = [['Hammer of Justice', 'Stuns a mob: the main way to stop a caster mid-cast'], ['Templar’s Bulwark', 'Defensive cooldown'], ['Righteous Fury', 'More threat from holy damage, so mobs stay on him'],
+      ['Consecration', 'Area threat on everything near him'], ['Judgement', 'Threat and damage on one target'], ['Holy Strike', 'Threat and damage on one target'], ['Lay on Hands', 'Emergency full heal'], ['Retribution Aura', 'Aura (cast during this log)'], ['Devotion Aura', 'Aura: more armor (cast during this log)']];
+    table('t-tools', ['Spell', 'Casts', 'What it does'], tools.filter(([n]) => cnt.get(n) || ['Hammer of Justice', 'Righteous Fury'].includes(n)).map(([n, w]) => [n, fmt(cnt.get(n) || 0), w]));
+    document.querySelectorAll('#t-tools td:last-child,#t-tools th:last-child').forEach((d) => { d.className = ''; });
   }
   function drawDone() {
-    const top = d3.rollups(D, (v) => d3.sum(v, (q) => q.amount), (q) => q.spell).sort((a, b) => b[1] - a[1]).map((d) => d[0]);
+    const top = d3.rollups(D, (v) => d3.sum(v, (q2) => q2.amount), (q2) => q2.spell).sort((a, b) => b[1] - a[1]).map((d) => d[0]);
     const keys = top.slice(0, 6).concat(top.length > 6 ? ['Other'] : []);
-    const rows = P.map((p) => { const r = {n: p.n, label: p.label, boss: p.boss}; keys.forEach((k) => { r[k] = 0; }); D.filter((q) => q.pull === p.n).forEach((q) => { const k = keys.includes(q.spell) ? q.spell : 'Other'; r[k] += q.amount; }); return r; });
-    const col = (dash && dash.colors) ? dash.colors : ['#6aa7ff', '#ffb347', '#43d453', '#c58cff', '#ff6b5e', '#4fd1c5', '#c9d6db'];
-    const lg = document.getElementById('done-legend'); lg.replaceChildren(...keys.map((k, i) => { const s = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'zk-sw'; sw.style.background = col[i % col.length]; s.append(sw, k); return s; }));
-    cols(document.getElementById('ch-done'), rows, keys, keys.map((k, i) => col[i % col.length]), (n) => { sel = n; document.getElementById('tab-pull').click(); });
+    const rows = P.map((p) => { const r = {n: p.n, label: p.label, boss: p.boss}; keys.forEach((k) => { r[k] = 0; }); D.filter((q2) => q2.pull === p.n).forEach((q2) => { r[keys.includes(q2.spell) ? q2.spell : 'Other'] += q2.amount; }); return r; });
+    const col = ['#6aa7ff', '#ffb347', '#43d453', '#c58cff', '#ff6b5e', '#4fd1c5', '#c9d6db'];
+    const lg = document.getElementById('done-legend'); lg.replaceChildren(...keys.map((k, i) => { const s = E('span'); const sw = E('i', 'zk-sw'); sw.style.background = col[i % col.length]; s.append(sw, k); return s; }));
+    cols(document.getElementById('ch-done'), rows, keys, keys.map((k, i) => col[i % col.length]), (n) => { sel = n; document.getElementById('tab-pull').click(); }, 'His damage per pull by spell');
   }
   function draw() {
     if (!document.getElementById('view-pull').hidden) drawPulls();
-    if (!document.getElementById('view-loose').hidden) drawLoose();
+    if (!document.getElementById('view-who').hidden) drawWho();
+    if (!document.getElementById('view-mit').hidden) drawMit();
     if (!document.getElementById('view-done').hidden) drawDone();
   }
   draw(); addEventListener('resize', () => { clearTimeout(window.__rz); window.__rz = setTimeout(draw, 150); });

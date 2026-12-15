@@ -46,13 +46,15 @@ def seg(t):
     return i if i >= 0 and t <= segs[i][1]+0.5 else None
 P = [dict(n=i+1, start_s=round(a-T0), dur_s=round(b-a), label='Trash', boss=False, enemies=collections.Counter(),
           taken=0, taken_melee=0, taken_spell=0, absorbed=0, swings=0, avoided=0, dodge=0, parry=0, miss=0, block=0, crits_on_me=0,
-          done=0, heal_in=0, overheal_in=0, mana_start=None, mana_low=None, hp_low_pct=100, loose_hits=0, loose_dmg=0, first_hit_s=None, first_cast_s=None)
+          done=0, heal_in=0, overheal_in=0, mana_start=None, mana_low=None, hp_low_pct=100, loose_hits=0, loose_dmg=0, first_hit_s=None, first_cast_s=None, melee_orig=0, melee_after=0, blocked=0)
      for i, (a, b) in enumerate(segs)]
 for t, r in ev:
     if r[0] == 'ENCOUNTER_START':
         i = seg(t+2)
         if i is not None: P[i]['label'] = r[2]; P[i]['boss'] = True
 hits, casts, state, loose, done = [], [], [], [], collections.Counter()
+first_actor, on_me_at, i_hit_at = {}, {}, {}   # per mob guid (per pull): 'zadkiel' / 'player' / 'mob'; first time it attacked him; first time he hit it
+AOE_EV = ('SPELL_DAMAGE', 'SPELL_PERIODIC_DAMAGE', 'SPELL_MISSED', 'SPELL_PERIODIC_MISSED')
 seenmob = set()
 for t, r in ev:
     i = seg(t)
@@ -61,6 +63,15 @@ for t, r in ev:
         state.append(dict(pull=(i+1 if i is not None else 0), t=round(t-(segs[i][0] if i is not None else T0), 1), hp=a['hp'], maxhp=a['maxhp'], mana=a['pw'], maxmana=a['maxpw'], abs_t=round(t-T0, 1)))
     if i is None: continue
     p = P[i]; rel = round(t-segs[i][0], 1)
+    if len(r) > 6:
+        ev_kind = r[0]
+        hostile_act = ev_kind in DMG or ev_kind in MISS or ev_kind in ('SPELL_CAST_SUCCESS', 'SPELL_AURA_APPLIED')
+        if hostile_act and creature(r[5]) and (player(r[1]) or r[1].startswith('Pet-')) and r[1] != r[5]:
+            first_actor.setdefault((i, r[5]), 'zadkiel' if r[1] == GUID else 'player')
+            if r[1] == GUID and (ev_kind in DMG or ev_kind in MISS): i_hit_at.setdefault((i, r[5]), t)
+        if (ev_kind in DMG or ev_kind in MISS) and creature(r[1]) and player(r[5]):
+            first_actor.setdefault((i, r[1]), 'mob')
+            if r[5] == GUID: on_me_at.setdefault((i, r[1]), t)
     if len(r) > 5 and creature(r[1]) and player(r[5]):
         mob = r[2]
         if (r[1]) not in seenmob: seenmob.add(r[1]); p['enemies'][mob] += 1
@@ -71,7 +82,12 @@ for t, r in ev:
                 try: p['absorbed'] += int(r[suf(r)+25])
                 except (ValueError, IndexError): pass
                 p['taken'] += amt; p['taken_' + kind] += amt; p['swings'] += kind == 'melee'; p['crits_on_me'] += crit
-                hits.append(dict(pull=i+1, t=rel, amount=amt, mob=mob, kind=kind, result='crit' if crit else 'hit', spell=r[10] if kind == 'spell' else 'Melee'))
+                def num(x):
+                    try: return int(x)
+                    except (ValueError, TypeError): return 0
+                orig = num(r[suf(r)+20]); blk = num(r[suf(r)+24]); absd = num(r[suf(r)+25])
+                if kind == 'melee' and orig > 0: p['melee_orig'] += orig; p['melee_after'] += amt + absd + blk; p['blocked'] += blk
+                hits.append(dict(pull=i+1, t=rel, amount=amt, mob=mob, kind=kind, result='crit' if crit else 'hit', spell=r[10] if kind == 'spell' else 'Melee', guid=r[1], _abs=t))
                 if p['first_hit_s'] is None: p['first_hit_s'] = rel
             elif r[0] in MISS:
                 mt = r[9] if r[0] == 'SWING_MISSED' else r[12]
@@ -85,7 +101,7 @@ for t, r in ev:
         elif r[0] in DMG:
             amt, over = amount(r); who = r[6].split('-')[0]
             p['loose_hits'] += 1; p['loose_dmg'] += amt
-            loose.append(dict(pull=i+1, t=rel, who=who, mob=mob, amount=amt, kind='melee' if r[0] == 'SWING_DAMAGE' else 'spell'))
+            loose.append(dict(pull=i+1, t=rel, who=who, mob=mob, amount=amt, guid=r[1], spell=('Melee' if r[0] == 'SWING_DAMAGE' else r[10]), _abs=t))
     if r[1] == GUID:
         if r[0] in DMG and creature(r[5]):
             amt, over = amount(r); p['done'] += amt; done[(i+1, 'Melee' if r[0] == 'SWING_DAMAGE' else r[10])] += amt
@@ -95,6 +111,28 @@ for t, r in ev:
     if r[5:6] == [GUID] and r[0] in ('SPELL_HEAL', 'SPELL_PERIODIC_HEAL'):
         try: s = suf(r); p['heal_in'] += int(r[s+19]) - int(r[s+21]); p['overheal_in'] += int(r[s+21])
         except (ValueError, IndexError): pass
+# area damage: one spell from one mob landing on 2+ of the group (him included) within 1 s
+spell_hits = collections.defaultdict(list)
+for t, r in ev:
+    if r[0] in AOE_EV and len(r) > 10 and creature(r[1]) and player(r[5]): spell_hits[(r[1], r[10])].append((t, r[5]))
+def is_aoe(g, spell, t):
+    if spell == 'Melee': return False
+    near = {d for (tt, d) in spell_hits.get((g, spell), []) if abs(tt - t) <= 1.0}
+    return len(near) >= 2
+CAT = ['aoe', 'turned', 'mob_first', 'player_first']
+for L in loose:
+    i = L['pull'] - 1; key = (i, L['guid'])
+    if is_aoe(L['guid'], L['spell'], L['_abs']): c = 'aoe'
+    elif (key in on_me_at and on_me_at[key] < L['_abs']) or first_actor.get(key) == 'zadkiel' or (key in i_hit_at and i_hit_at[key] < L['_abs']): c = 'turned'
+    elif first_actor.get(key) == 'player': c = 'player_first'
+    else: c = 'mob_first'
+    L['cause'] = c
+for p in P:
+    for c in CAT: p['loose_' + c] = sum(L['amount'] for L in loose if L['pull'] == p['n'] and L['cause'] == c)
+    p['mob_dmg'] = p['taken'] + p['loose_dmg']
+    p['armor_pct'] = round(100 * (1 - p['melee_after'] / p['melee_orig']), 1) if p['melee_orig'] else None
+for L in loose: L.pop('_abs', None); L.pop('guid', None)
+for H in hits: H.pop('_abs', None); H.pop('guid', None)
 # mana and lowest health per pull from his state
 for p in P:
     st_p = [s for s in state if s['pull'] == p['n']]
@@ -113,7 +151,8 @@ for s in state:
     k = (s['pull'], round(s['t'] * 2))
     if k != lastk: thin.append({k2: s[k2] for k2 in ('pull', 't', 'hp', 'maxhp', 'mana', 'maxmana')}); lastk = k
 w = lambda name, rows, meta=None: json.dump(dict(meta=meta or {}, rows=rows), open(os.path.join(OUT, name), 'w'))
-w('pulls.json', P, dict(who=NAME, log=os.path.basename(LOG)))
+all_casts = collections.Counter(r[10] for t, r in ev if r[0] == 'SPELL_CAST_SUCCESS' and r[1] == GUID)
+w('pulls.json', P, dict(who=NAME, log=os.path.basename(LOG), cast_counts=dict(all_casts)))
 w('hits.json', hits); w('casts.json', casts); w('state.json', thin); w('loose.json', loose)
 w('done.json', [dict(pull=k[0], spell=k[1], amount=v) for k, v in sorted(done.items())])
 # summary block
@@ -123,7 +162,13 @@ summ = dict(pulls=len(P), combat_s=secs, taken=sum(p['taken'] for p in P), dtps=
             avoid_pct=round(100 * sum(p['dodge'] + p['parry'] + p['miss'] for p in P) / max(sw, 1), 1),
             loose_dmg=sum(p['loose_dmg'] for p in P), loose_pct=round(100 * sum(p['loose_dmg'] for p in P) / max(sum(p['loose_dmg'] + p['taken'] for p in P), 1), 1),
             heal_in=sum(p['heal_in'] for p in P), lowest_hp_pct=min(p['hp_low_pct'] for p in P),
-            slow_pickups=sum(1 for p in P if p['first_hit_s'] is not None and p['first_hit_s'] > 3 and p['loose_hits'] > 0))
+            slow_pickups=sum(1 for p in P if p['first_hit_s'] is not None and p['first_hit_s'] > 3 and p['loose_hits'] > 0),
+            on_me_pct=round(100 * sum(p['taken'] for p in P) / max(sum(p['mob_dmg'] for p in P), 1), 1),
+            **{'loose_' + c: sum(p['loose_' + c] for p in P) for c in ['aoe', 'turned', 'mob_first', 'player_first']},
+            armor_pct=round(100 * (1 - sum(p['melee_after'] for p in P) / max(sum(p['melee_orig'] for p in P), 1)), 1),
+            dodge=sum(p['dodge'] for p in P), parry=sum(p['parry'] for p in P), miss=sum(p['miss'] for p in P), block_hits=sum(1 for h in hits if False),
+            blocked=sum(p['blocked'] for p in P), swings=sw, spell_taken_pct=round(100 * sum(p['taken_spell'] for p in P) / max(sum(p['taken'] for p in P), 1), 1),
+            crits_on_me=sum(p['crits_on_me'] for p in P))
 sp = os.path.join(os.path.dirname(os.path.normpath(OUT)), 'summary.json')
 S = json.load(open(sp)) if os.path.exists(sp) else {}
 S[NAME.lower()] = summ; json.dump(S, open(sp, 'w'), indent=1)
