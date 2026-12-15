@@ -54,7 +54,18 @@ for t, r in ev:
         if i is not None: P[i]['label'] = r[2]; P[i]['boss'] = True
 hits, casts, state, loose, done = [], [], [], [], collections.Counter()
 pos = collections.defaultdict(list)  # unit guid -> [(t, x, y, facing)] from the advanced block
-first_actor, on_me_at, i_hit_at = {}, {}, {}   # per mob guid (per pull): 'zadkiel' / 'player' / 'mob'; first time it attacked him; first time he hit it
+# first contact with each mob, over the whole log (an opening DoT lands before any damage, so before the pull 'starts'):
+# who acted first ('zadkiel' / 'player' / 'mob'), when it first attacked him, and when he first touched it.
+first_actor, on_me_at, i_hit_at = {}, {}, {}
+for t, r in ev:
+    if len(r) < 7: continue
+    k = r[0]
+    if (k in DMG or k in MISS or k in ('SPELL_CAST_SUCCESS', 'SPELL_AURA_APPLIED')) and creature(r[5]) and (player(r[1]) or r[1].startswith('Pet-')):
+        first_actor.setdefault(r[5], 'zadkiel' if r[1] == GUID else 'player')
+        if r[1] == GUID: i_hit_at.setdefault(r[5], t)
+    elif (k in DMG or k in MISS) and creature(r[1]) and player(r[5]):
+        first_actor.setdefault(r[1], 'mob')
+        if r[5] == GUID: on_me_at.setdefault(r[1], t)
 AOE_EV = ('SPELL_DAMAGE', 'SPELL_PERIODIC_DAMAGE', 'SPELL_MISSED', 'SPELL_PERIODIC_MISSED')
 seenmob = set()
 for t, r in ev:
@@ -67,15 +78,6 @@ for t, r in ev:
         state.append(dict(pull=(i+1 if i is not None else 0), t=round(t-(segs[i][0] if i is not None else T0), 1), hp=a['hp'], maxhp=a['maxhp'], mana=a['pw'], maxmana=a['maxpw'], abs_t=round(t-T0, 1)))
     if i is None: continue
     p = P[i]; rel = round(t-segs[i][0], 1)
-    if len(r) > 6:
-        ev_kind = r[0]
-        hostile_act = ev_kind in DMG or ev_kind in MISS or ev_kind in ('SPELL_CAST_SUCCESS', 'SPELL_AURA_APPLIED')
-        if hostile_act and creature(r[5]) and (player(r[1]) or r[1].startswith('Pet-')) and r[1] != r[5]:
-            first_actor.setdefault((i, r[5]), 'zadkiel' if r[1] == GUID else 'player')
-            if r[1] == GUID and (ev_kind in DMG or ev_kind in MISS): i_hit_at.setdefault((i, r[5]), t)
-        if (ev_kind in DMG or ev_kind in MISS) and creature(r[1]) and player(r[5]):
-            first_actor.setdefault((i, r[1]), 'mob')
-            if r[5] == GUID: on_me_at.setdefault((i, r[1]), t)
     if len(r) > 5 and creature(r[1]) and player(r[5]):
         mob = r[2]
         if (r[1]) not in seenmob: seenmob.add(r[1]); p['enemies'][mob] += 1
@@ -125,9 +127,9 @@ def is_aoe(g, spell, t):
     return len(near) >= 2
 CAT = ['aoe', 'turned', 'mob_first', 'player_first']
 for L in loose:
-    i = L['pull'] - 1; key = (i, L['guid'])
+    key = L['guid']
     if is_aoe(L['guid'], L['spell'], L['_abs']): c = 'aoe'
-    elif (key in on_me_at and on_me_at[key] < L['_abs']) or first_actor.get(key) == 'zadkiel' or (key in i_hit_at and i_hit_at[key] < L['_abs']): c = 'turned'
+    elif (key in on_me_at and on_me_at[key] < L['_abs']) or first_actor.get(key) == 'zadkiel': c = 'turned'  # it was on him, or he opened on it
     elif first_actor.get(key) == 'player': c = 'player_first'
     else: c = 'mob_first'
     L['cause'] = c

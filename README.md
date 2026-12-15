@@ -69,7 +69,7 @@ Give the run a `"chars"` list in `data/runs.json` (for example `["moray"]`) and 
 
 ## Alts (tank pages)
 
-Zadkiel (Haller's alt) has a Dungeons page only: `zadkiel/runs.html`. It leads with loose mobs: every mob hit on someone else is sorted by cause: turned off Zadkiel (the mob had attacked him, or he'd hit it first), never picked up and the mob started it, never picked up and a player started it, or area damage (one spell from one mob landing on 2+ of the group within 1 s, which counts first). Build a run with `python3 scripts/tank/build_tank.py logs/<log>.txt data/runs/<id>/zadkiel` (adds a `zadkiel` block to that run's summary.json), then add `"zadkiel"` to the run's `chars` and `zadkiel_taken` in data/runs.json.
+Zadkiel (Haller's alt) has a Dungeons page only: `zadkiel/runs.html`. It leads with loose mobs: every mob hit on someone else is sorted by cause: area damage first (one spell from one mob landing on 2+ of the group within 1 s), then turned off Zadkiel (the mob had already attacked him, or he opened on it), then never picked up and a player started it (another player touched it first, an opening DoT included), else never picked up and the mob started it. First contact with each mob is tracked over the whole log, because an opening DoT lands before the pull's first damage. Build a run with `python3 scripts/tank/build_tank.py logs/<log>.txt data/runs/<id>/zadkiel` (adds a `zadkiel` block to that run's summary.json), then add `"zadkiel"` to the run's `chars` and `zadkiel_taken` in data/runs.json.
 
 ## Front-page splash
 
