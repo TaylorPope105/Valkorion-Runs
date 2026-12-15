@@ -1,0 +1,125 @@
+{
+ "start_to_finish_min": 54,
+ "combat_min": 37.0,
+ "pulls": 42,
+ "mobs_killed": 177,
+ "enemy_health": 461637,
+ "party_damage": 457731,
+ "party_dps": 205.9,
+ "party_healing": 60592,
+ "deaths": {},
+ "bosses": [
+  {
+   "name": "Ghamoo-ra",
+   "secs": 34,
+   "kill": true
+  },
+  {
+   "name": "Geilhast",
+   "secs": 21,
+   "kill": true
+  },
+  {
+   "name": "Old Serra'kis",
+   "secs": 44,
+   "kill": true
+  },
+  {
+   "name": "Twilight Lord Kelris",
+   "secs": 53,
+   "kill": true
+  },
+  {
+   "name": "Aku'mai",
+   "secs": 34,
+   "kill": true
+  }
+ ],
+ "players": [
+  {
+   "name": "Moray",
+   "damage": 141833,
+   "dps": 63.8,
+   "share": 31.0,
+   "healing": 414,
+   "hps": 0.2,
+   "pet": false
+  },
+  {
+   "name": "Zadkiel",
+   "damage": 123818,
+   "dps": 55.7,
+   "share": 27.1,
+   "healing": 4190,
+   "hps": 1.9,
+   "pet": false
+  },
+  {
+   "name": "Gallywop",
+   "damage": 104018,
+   "dps": 46.8,
+   "share": 22.7,
+   "healing": 985,
+   "hps": 0.4,
+   "pet": false
+  },
+  {
+   "name": "Moj",
+   "damage": 75903,
+   "dps": 34.2,
+   "share": 16.6,
+   "healing": 2044,
+   "hps": 0.9,
+   "pet": false
+  },
+  {
+   "name": "Kitten",
+   "damage": 255,
+   "dps": 0.1,
+   "share": 0.1,
+   "healing": 52959,
+   "hps": 23.8,
+   "pet": false
+  },
+  {
+   "name": "Gallywop's pet",
+   "damage": 10959,
+   "dps": 4.9,
+   "share": 2.4,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": true
+  },
+  {
+   "name": "Moray's pet",
+   "damage": 945,
+   "dps": 0.4,
+   "share": 0.2,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": true
+  }
+ ],
+ "most_killed": [
+  {
+   "name": "Blackfathom Myrmidon",
+   "count": 19
+  },
+  {
+   "name": "Blackfathom Sea Witch",
+   "count": 16
+  },
+  {
+   "name": "Fallenroot Shadowstalker",
+   "count": 16
+  },
+  {
+   "name": "Murkshallow Softshell",
+   "count": 10
+  },
+  {
+   "name": "Twilight Loreseeker",
+   "count": 9
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "start_to_finish_min": 54,
+ "combat_min": 31.1,
+ "pulls": 49,
+ "mobs_killed": 227,
+ "enemy_health": 557159,
+ "party_damage": 551886,
+ "party_dps": 295.6,
+ "party_healing": 50556,
+ "deaths": {},
+ "bosses": [
+  {
+   "name": "Grubbis",
+   "secs": 20,
+   "kill": true
+  },
+  {
+   "name": "Viscous Fallout",
+   "secs": 12,
+   "kill": true
+  },
+  {
+   "name": "Electrocutioner 6000",
+   "secs": 21,
+   "kill": true
+  },
+  {
+   "name": "Mekgineer Thermaplugg",
+   "secs": 43,
+   "kill": true
+  }
+ ],
+ "players": [
+  {
+   "name": "Chadwick",
+   "damage": 166281,
+   "dps": 89.1,
+   "share": 30.1,
+   "healing": 1087,
+   "hps": 0.6,
+   "pet": false
+  },
+  {
+   "name": "Aeneran",
+   "damage": 138779,
+   "dps": 74.3,
+   "share": 25.1,
+   "healing": 3254,
+   "hps": 1.7,
+   "pet": false
+  },
+  {
+   "name": "Moray",
+   "damage": 115915,
+   "dps": 62.1,
+   "share": 21.0,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": false
+  },
+  {
+   "name": "Haller",
+   "damage": 52458,
+   "dps": 28.1,
+   "share": 9.5,
+   "healing": 44547,
+   "hps": 23.9,
+   "pet": false
+  },
+  {
+   "name": "Licson",
+   "damage": 76443,
+   "dps": 40.9,
+   "share": 13.9,
+   "healing": 1668,
+   "hps": 0.9,
+   "pet": false
+  },
+  {
+   "name": "Moray's pet",
+   "damage": 2010,
+   "dps": 1.1,
+   "share": 0.4,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": true
+  }
+ ],
+ "most_killed": [
+  {
+   "name": "Caverndeep Ambusher",
+   "count": 42
+  },
+  {
+   "name": "Leprous Assistant",
+   "count": 36
+  },
+  {
+   "name": "Irradiated Pillager",
+   "count": 32
+  },
+  {
+   "name": "Caverndeep Burrower",
+   "count": 23
+  },
+  {
+   "name": "Mechanized Sentry",
+   "count": 13
+  }
+ ]
+}

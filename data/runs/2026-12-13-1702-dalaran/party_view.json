@@ -1,0 +1,133 @@
+{
+ "start_to_finish_min": 34,
+ "combat_min": 22.4,
+ "pulls": 22,
+ "mobs_killed": 176,
+ "enemy_health": 490662,
+ "party_damage": 474748,
+ "party_dps": 352.9,
+ "party_healing": 64221,
+ "deaths": {
+  "Psyiick": 1
+ },
+ "bosses": [
+  {
+   "name": "Atrexis the Grave Knight",
+   "secs": 49,
+   "kill": true
+  },
+  {
+   "name": "Lyn the Ignored",
+   "secs": 31,
+   "kill": true
+  },
+  {
+   "name": "Mana Elemental",
+   "secs": 44,
+   "kill": true
+  },
+  {
+   "name": "Unstable Sentinel",
+   "secs": 48,
+   "kill": true
+  },
+  {
+   "name": "Shade of the Archmage",
+   "secs": 44,
+   "kill": true
+  },
+  {
+   "name": "Mana Devourer",
+   "secs": 30,
+   "kill": true
+  },
+  {
+   "name": "Arcane Anomaly",
+   "secs": 25,
+   "kill": true
+  },
+  {
+   "name": "Fel Ancient",
+   "secs": 35,
+   "kill": true
+  }
+ ],
+ "players": [
+  {
+   "name": "Battle",
+   "damage": 174832,
+   "dps": 130.0,
+   "share": 36.8,
+   "healing": 1032,
+   "hps": 0.8,
+   "pet": false
+  },
+  {
+   "name": "Psyiick",
+   "damage": 101636,
+   "dps": 75.6,
+   "share": 21.4,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": false
+  },
+  {
+   "name": "Aeneran",
+   "damage": 97538,
+   "dps": 72.5,
+   "share": 20.5,
+   "healing": 1036,
+   "hps": 0.8,
+   "pet": false
+  },
+  {
+   "name": "Haller",
+   "damage": 27787,
+   "dps": 20.7,
+   "share": 5.9,
+   "healing": 62153,
+   "hps": 46.2,
+   "pet": false
+  },
+  {
+   "name": "Moray",
+   "damage": 55387,
+   "dps": 41.2,
+   "share": 11.7,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": false
+  },
+  {
+   "name": "Moray's pet",
+   "damage": 17568,
+   "dps": 13.1,
+   "share": 3.7,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": true
+  }
+ ],
+ "most_killed": [
+  {
+   "name": "Skeleton",
+   "count": 47
+  },
+  {
+   "name": "Mana Fiend",
+   "count": 21
+  },
+  {
+   "name": "Arcane Manaling",
+   "count": 18
+  },
+  {
+   "name": "Suffused Treant",
+   "count": 12
+  },
+  {
+   "name": "Fragmented Sentry",
+   "count": 11
+  }
+ ]
+}

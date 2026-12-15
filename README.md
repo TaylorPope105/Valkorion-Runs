@@ -63,6 +63,10 @@ Commit and push. The plans appear as tabs next to Current gear on that character
 
 Give the run a `"chars"` list in `data/runs.json` (for example `["moray"]`) and build only those characters' data. Pickers, the compare card, Trends and the home table then skip it for the others. For a hunter run with a different healer, pass the healer as `Haller` in `VALK_PARTY` (e.g. `{"Haller":"Kitten-Foreman-Normal-US","Tank":...}`); Moray's page says "the healer", not Haller.
 
+## Party view
+
+`python3 scripts/build_party.py logs/<log>.txt data/runs/<id>` writes `party_view.json` for a run: everyone's damage and share, party damage per second, mobs killed, enemy health, fighting time and boss times. Every Dungeons page shows it as "The party this run", and the compare card adds a line on how the party and dungeon size changed. Run it for every new run.
+
 ## Alts (tank pages)
 
 Zadkiel (Haller's alt) has a Dungeons page only: `zadkiel/runs.html`. Build a run with `python3 scripts/tank/build_tank.py logs/<log>.txt data/runs/<id>/zadkiel` (adds a `zadkiel` block to that run's summary.json), then add `"zadkiel"` to the run's `chars` and `zadkiel_taken` in data/runs.json.

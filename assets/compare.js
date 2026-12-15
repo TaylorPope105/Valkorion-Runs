@@ -52,6 +52,18 @@
     if (!A || !B) { sub.textContent = 'No data for ' + who + ' in one of the two runs.'; return; }
     const dd = cur.dungeon !== prev.dungeon;
     sub.textContent = `${cur.label}${dd ? ' (' + cur.dungeon + ')' : ''} against ${prev.label}${dd ? ' (' + prev.dungeon + ')' : ''}. Green is better, red is worse. ${dd ? 'Different dungeons, so take the totals with a pinch of salt. ' : ''}Runs differ in length and group (this one ${Math.round(A.combat_s / 60)} min in combat, last one ${Math.round(B.combat_s / 60)} min), so per-second numbers are the fairest comparison.`;
+    // party and dungeon context, so a swing in one person's numbers can be read against the group's
+    const pv = async (id) => fetch('../data/runs/' + encodeURIComponent(id) + '/party_view.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const [pa, pb] = await Promise.all([pv(cur.id), pv(prev.id)]);
+    if (pa && pb) {
+      const pct = (x, y) => (y ? (x >= y ? '+' : '−') + Math.abs(Math.round(100 * (x - y) / y)) + '%' : '');
+      const others = (g) => (g || []).map((x) => x.split(' ')[0]).filter((n) => n !== who && !n.endsWith('’s')).sort().join(',');
+      const ctx = document.createElement('p'); ctx.className = 'sub'; ctx.style.marginTop = '-6px';
+      ctx.textContent = `Party: ${Math.round(pa.party_dps)} damage per second against ${Math.round(pb.party_dps)} (${pct(pa.party_dps, pb.party_dps)}). `
+        + `Enemy health ${Math.round(pa.enemy_health / 1000)}k against ${Math.round(pb.enemy_health / 1000)}k (${pct(pa.enemy_health, pb.enemy_health)}), ${pa.mobs_killed} kills against ${pb.mobs_killed}, `
+        + `${pa.combat_min} min fighting against ${pb.combat_min}.` + (others(cur.group) !== others(prev.group) ? ' Different group, so see “The party this run” below before reading much into a drop.' : '');
+      sub.after(ctx);
+    }
     const grid = document.createElement('div'); grid.className = 'cmp-grid';
     M.forEach(([k, label, better, dp, unit]) => {
       if (!(k in A) || !(k in B)) return;

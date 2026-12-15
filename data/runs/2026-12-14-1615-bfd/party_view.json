@@ -1,0 +1,111 @@
+{
+ "start_to_finish_min": 50,
+ "combat_min": 29.8,
+ "pulls": 44,
+ "mobs_killed": 153,
+ "enemy_health": 386206,
+ "party_damage": 388659,
+ "party_dps": 217.4,
+ "party_healing": 35140,
+ "deaths": {},
+ "bosses": [
+  {
+   "name": "Ghamoo-ra",
+   "secs": 28,
+   "kill": true
+  },
+  {
+   "name": "Geilhast",
+   "secs": 17,
+   "kill": true
+  },
+  {
+   "name": "Twilight Lord Kelris",
+   "secs": 23,
+   "kill": true
+  },
+  {
+   "name": "Aku'mai",
+   "secs": 34,
+   "kill": true
+  }
+ ],
+ "players": [
+  {
+   "name": "Uncle",
+   "damage": 104464,
+   "dps": 58.4,
+   "share": 26.9,
+   "healing": 385,
+   "hps": 0.2,
+   "pet": false
+  },
+  {
+   "name": "Ghost",
+   "damage": 85202,
+   "dps": 47.7,
+   "share": 21.9,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": false
+  },
+  {
+   "name": "Moray",
+   "damage": 84057,
+   "dps": 47.0,
+   "share": 21.6,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": false
+  },
+  {
+   "name": "Zadkiel",
+   "damage": 67566,
+   "dps": 37.8,
+   "share": 17.4,
+   "healing": 776,
+   "hps": 0.4,
+   "pet": false
+  },
+  {
+   "name": "Ghost's pet",
+   "damage": 47166,
+   "dps": 26.4,
+   "share": 12.1,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": true
+  },
+  {
+   "name": "Kitten",
+   "damage": 204,
+   "dps": 0.1,
+   "share": 0.1,
+   "healing": 33979,
+   "hps": 19.0,
+   "pet": false
+  }
+ ],
+ "most_killed": [
+  {
+   "name": "Blackfathom Myrmidon",
+   "count": 17
+  },
+  {
+   "name": "Blackfathom Sea Witch",
+   "count": 17
+  },
+  {
+   "name": "Murkshallow Softshell",
+   "count": 10
+  },
+  {
+   "name": "Fallenroot Shadowstalker",
+   "count": 9
+  },
+  {
+   "name": "Twilight Reaver",
+   "count": 9
+  }
+ ]
+}
