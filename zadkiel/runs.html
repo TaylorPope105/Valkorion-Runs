@@ -6,12 +6,12 @@
 <title>Zadkiel · Dungeons</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=1797315374">
+<link rel="stylesheet" href="../assets/site.css?v=1797315598">
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="../assets/dash-shim.js?v=1797315374"></script>
+<script src="../assets/dash-shim.js?v=1797315598"></script>
 </head>
 <body data-root=".." data-char="zadkiel" data-kind="runs">
-<script src="../assets/nav.js?v=1797315374"></script>
+<script src="../assets/nav.js?v=1797315598"></script>
 <main class="site-main">
 <style>
 .ad{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
@@ -162,8 +162,8 @@
 </div>
 <div class="ad-tip" id="tip" hidden></div>
 </main>
-<script src="../assets/compare.js?v=1797315374"></script>
-<script src="../assets/party.js?v=1797315374"></script>
+<script src="../assets/compare.js?v=1797315598"></script>
+<script src="../assets/party.js?v=1797315598"></script>
 <script>
 (async function () {
   const fmt = (n) => Number(n).toLocaleString('en-US');
@@ -233,15 +233,38 @@
     if (worst) s.append('. Most of it from ', E('b', null, worst[0]), ` (${fmt(worst[1])})`);
     s.append(`. His health got to ${p.hp_low_pct}%.`);
     const who = ['Zadkiel'].concat(d3.rollups(ls, (v) => d3.sum(v, (x) => x.amount), (x) => x.who).sort((a, b) => b[1] - a[1]).map((d) => d[0]));
-    const el = document.getElementById('ch-detail'), W = Math.max(el.clientWidth, 320), rowH = 34, top = 70, Ht = top + who.length * rowH + 34, mL = 90, mR = 12;
+    const el = document.getElementById('ch-detail'), W = Math.max(el.clientWidth, 320), rowH = 34, top = 190, Ht = top + who.length * rowH + 34, mL = 90, mR = 12;
     const x = d3.scaleLinear().domain([0, Math.max(p.dur_s, 1)]).range([mL, W - mR]);
     const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${Ht}`).attr('width', '100%').attr('role', 'img').attr('aria-label', `Pull ${p.n}: who the mobs hit, second by second, coloured by cause`);
-    // his health and mana, small, on top
-    const st = S.filter((q2) => q2.pull === p.n), yS = d3.scaleLinear().domain([0, 100]).range([top - 14, 6]);
-    svg.append('text').attr('x', mL - 8).attr('y', (top - 8) / 2).attr('text-anchor', 'end').attr('dy', '0.35em').style('fill', 'var(--color-fg-muted, #9aa)').style('font-size', '11px').text('health · mana');
+    // his health and mana: their own panel with a 0–100% axis, gridlines, end labels and a hover readout
+    const st = S.filter((q2) => q2.pull === p.n), yS = d3.scaleLinear().domain([0, 100]).range([150, 14]);
+    const gy = svg.append('g');
+    [0, 25, 50, 75, 100].forEach((v) => {
+      gy.append('line').attr('x1', mL).attr('x2', W - mR).attr('y1', yS(v)).attr('y2', yS(v)).attr('stroke', 'var(--cds-chart-grid, #2a3a42)').attr('stroke-dasharray', v % 50 ? '2,3' : null);
+      gy.append('text').attr('x', mL - 8).attr('y', yS(v)).attr('text-anchor', 'end').attr('dy', '0.35em').style('fill', 'var(--color-fg-muted, #9aa)').style('font-size', '11px').text(v + '%');
+    });
+    svg.append('text').attr('x', 6).attr('y', 8).attr('dy', '0.7em').style('fill', 'var(--color-fg-muted, #9aa)').style('font-size', '11px').text('Zadkiel');
     const line = (f) => d3.line().x((d) => x(d.t)).y((d) => yS(f(d))).curve(d3.curveStepAfter);
-    svg.append('path').datum(st).attr('fill', 'none').attr('stroke', '#43d453').attr('stroke-width', 1.6).attr('d', line((d) => 100 * d.hp / d.maxhp));
-    svg.append('path').datum(st.filter((d) => d.maxmana > 0)).attr('fill', 'none').attr('stroke', '#6aa7ff').attr('stroke-width', 1.6).attr('opacity', 0.8).attr('d', line((d) => 100 * d.mana / d.maxmana));
+    const hpF = (d) => 100 * d.hp / d.maxhp, mnF = (d) => 100 * d.mana / Math.max(d.maxmana, 1), mst = st.filter((d) => d.maxmana > 0);
+    svg.append('path').datum(mst).attr('fill', 'none').attr('stroke', '#6aa7ff').attr('stroke-width', 2).attr('d', line(mnF));
+    svg.append('path').datum(st).attr('fill', 'none').attr('stroke', '#43d453').attr('stroke-width', 2.2).attr('d', line(hpF));
+    const endLab = (arr, f, txt, c) => { if (!arr.length) return; const d = arr[arr.length - 1];
+      svg.append('text').attr('x', Math.min(x(d.t) + 4, W - mR - 2)).attr('y', yS(f(d))).attr('dy', '-0.4em').attr('text-anchor', 'end').style('fill', c).style('font-size', '11px').style('font-weight', 600).text(txt); };
+    endLab(st, hpF, 'Health', '#43d453'); endLab(mst, mnF, 'Mana', '#6aa7ff');
+    // lowest health marker
+    if (st.length) { const lo = st.reduce((a, b) => (hpF(b) < hpF(a) ? b : a));
+      svg.append('circle').attr('cx', x(lo.t)).attr('cy', yS(hpF(lo))).attr('r', 4).attr('fill', '#43d453').attr('stroke', '#0f1a1f');
+      svg.append('text').attr('x', x(lo.t)).attr('y', yS(hpF(lo))).attr('dy', '1.4em').attr('text-anchor', 'middle').style('fill', '#43d453').style('font-size', '11px').text(`low ${Math.round(hpF(lo))}%`); }
+    // hover readout
+    const guide = svg.append('line').attr('y1', 14).attr('y2', 150).attr('stroke', 'var(--color-fg-muted, #9aa)').attr('stroke-dasharray', '3,3').style('display', 'none');
+    const at = (arr, t) => { let k = d3.bisectRight(arr.map((d) => d.t), t) - 1; return arr[Math.max(0, k)]; };
+    svg.append('rect').attr('x', mL).attr('y', 14).attr('width', W - mL - mR).attr('height', 136).attr('fill', 'transparent')
+      .on('mousemove', (e) => { const [mx] = d3.pointer(e); const t = x.invert(mx); guide.attr('x1', mx).attr('x2', mx).style('display', null);
+        const h = at(st, t), m = at(mst, t); if (!h) return;
+        show(e, [[t.toFixed(1) + ' s', ''], ['Health', `${fmt(h.hp)} / ${fmt(h.maxhp)} (${Math.round(hpF(h))}%)`], ...(m ? [['Mana', `${fmt(m.mana)} / ${fmt(m.maxmana)} (${Math.round(mnF(m))}%)`]] : [])]); })
+      .on('mouseleave', () => { guide.style('display', 'none'); hide(); });
+    svg.append('line').attr('x1', 0).attr('x2', W).attr('y1', top - 14).attr('y2', top - 14).attr('stroke', 'var(--color-border-line, #2a3a42)');
+    svg.append('text').attr('x', 6).attr('y', top - 6).style('fill', 'var(--color-fg-muted, #9aa)').style('font-size', '11px').text('Who the mobs hit');
     const col = Object.fromEntries(CAUSE.map(([k, , c]) => [k, c]));
     const rs = d3.scaleSqrt().domain([0, d3.max(ls.concat(hs), (d) => d.amount) || 1]).range([2, 9]);
     who.forEach((w, i) => {
