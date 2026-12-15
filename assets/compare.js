@@ -23,7 +23,7 @@
   if (!M) return;
   const css = document.createElement('style');
   css.textContent = `.cmp{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:16px 18px;margin:18px 0 4px}
-  .cmp h2{font-size:17px;margin:0 0 2px}.cmp .sub{color:var(--mute);font-size:13px;margin:0 0 12px}
+  .cmp h2{font-size:17px;margin:0;display:inline}.cmp summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}.cmp summary::-webkit-details-marker{display:none}.cmp summary::after{content:'Show ▾';margin-left:auto;color:var(--mute);font-size:13px}.cmp[open] summary::after{content:'Hide ▴'}.cmp[open] summary{margin-bottom:8px}.cmp .peek{color:var(--mute);font-size:13.5px;font-variant-numeric:tabular-nums}.cmp .peek .good{color:#43d453}.cmp .peek .bad{color:#ff6b5e}.cmp .sub{color:var(--mute);font-size:13px;margin:0 0 12px}
   .cmp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
   .cmp-i{background:var(--panel2);border:1px solid var(--edge);border-radius:10px;padding:9px 12px}
   .cmp-i .l{color:var(--mute);font-size:12.5px}.cmp-i .v{font-size:18px;font-variant-numeric:tabular-nums}
@@ -41,10 +41,11 @@
     const where = document.querySelectorAll('.ad-who dd')[1];
     if (where) where.textContent = `${cur.dungeon}, ${cur.label}: ${cur.pulls} pulls with ${cur.group.filter((g) => !g.startsWith(who)).join(', ')}`;
     const head = document.querySelector('.ad-head'); if (!head) return;
-    const box = document.createElement('section'); box.className = 'cmp'; box.id = 'compare';
+    const box = document.createElement('details'); box.className = 'cmp'; box.id = 'compare';  // collapsed by default
     const h = document.createElement('h2'); h.textContent = 'Compared with the last run';
     const sub = document.createElement('p'); sub.className = 'sub';
-    box.append(h, sub); head.after(box);
+    const sm = document.createElement('summary'); const peek = document.createElement('span'); peek.className = 'peek'; sm.append(h, peek);
+    box.append(sm, sub); head.after(box);
     if (!prev) { sub.textContent = 'This is the first logged run. Comparisons start with the next one.'; return; }
     const get = (id) => fetch('../data/runs/' + encodeURIComponent(id) + '/summary.json').then((r) => r.json());
     const [a, b] = await Promise.all([get(cur.id), get(prev.id)]);
@@ -75,6 +76,7 @@
       dd.classList.add(cls);
       dd.textContent = (Math.abs(d) < 1e-9 ? 'same as' : (d > 0 ? '▲ ' : '▼ ') + fmt(Math.abs(d), dp) + (unit || '') + (B[k] ? ` (${d > 0 ? '+' : '−'}${Math.round(Math.abs(d) / Math.abs(B[k]) * 100)}%)` : '') + ' vs') + ' ' + fmt(B[k], dp) + (unit || '') + ' last run';
       it.append(l, v, dd); grid.append(it);
+      if (!peek.textContent) { peek.textContent = `${label}: ${v.textContent}`; const pd = document.createElement('span'); pd.className = cls; pd.textContent = ' ' + dd.textContent.split(' vs ')[0]; peek.append(pd); }
     });
     box.append(grid);
   }).catch((e) => console.error(e));
