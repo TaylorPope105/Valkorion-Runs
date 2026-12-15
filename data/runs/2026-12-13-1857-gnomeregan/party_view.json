@@ -108,6 +108,57 @@
    "count": 13
   }
  ],
+ "main_healer": "Haller",
+ "other_healing": {
+  "emergency": 1689,
+  "builtin": 4320,
+  "emergency_pct": 3.3,
+  "builtin_pct": 8.5,
+  "sources": [
+   {
+    "name": "Aeneran",
+    "spell": "Devouring Plague",
+    "amount": 2747,
+    "casts": 114,
+    "kind": "builtin"
+   },
+   {
+    "name": "Licson",
+    "spell": "Victory Rush",
+    "amount": 1066,
+    "casts": 14,
+    "kind": "builtin"
+   },
+   {
+    "name": "Licson",
+    "spell": "Healing Potion",
+    "amount": 602,
+    "casts": 1,
+    "kind": "emergency"
+   },
+   {
+    "name": "Chadwick",
+    "spell": "Holy Light",
+    "amount": 566,
+    "casts": 1,
+    "kind": "emergency"
+   },
+   {
+    "name": "Chadwick",
+    "spell": "Flash of Light",
+    "amount": 521,
+    "casts": 4,
+    "kind": "emergency"
+   },
+   {
+    "name": "Aeneran",
+    "spell": "Vampiric Embrace",
+    "amount": 507,
+    "casts": 55,
+    "kind": "builtin"
+   }
+  ]
+ },
  "tank": "Licson",
  "tank_opened": 71,
  "starters": [

@@ -14,7 +14,9 @@
   "wand_dmg": 35049,
   "swp_dmg": 15781,
   "swp_casts": 76,
-  "dps": 28.7
+  "dps": 28.7,
+  "others_emergency_heal": 1689,
+  "others_emergency_pct": 3.3
  },
  "aeneran": {
   "damage": 138692,

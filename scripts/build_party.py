@@ -59,6 +59,23 @@ for t, r in ev:
         except (ValueError, IndexError): continue
         heal[short(r[2])] += h - o; over[short(r[2])] += o
 tot = sum(dmg.values())
+# healing from anyone other than the main healer, split into emergency (someone had to step in) and built-in (class
+# abilities that heal as a side effect). A run where the healer's numbers look good but others drank potions is a miss.
+BUILTIN = {'Vampiric Embrace', 'Devouring Plague', 'Victory Rush', 'Regrowth', 'Rejuvenation', 'Lifebloom', 'Bloodthirst', 'Drain Life',
+           'Siphon Life', 'Death Coil', 'Judgement of Light', 'Seal of Light', 'Spirit Tap', 'Mend Pet', 'Healing Stream'}
+EMERG_HINT = ('Potion', 'Healthstone', 'First Aid', 'Bandage', 'Lay on Hands', 'Holy Light', 'Flash of Light', 'Heal', 'Flash Heal', 'Lesser Heal',
+              'Renew', 'Healing Touch', 'Healing Wave', 'Lesser Healing Wave', 'Divine', 'Elixir', 'Rune')
+by_src = collections.Counter(); cnt = collections.Counter()
+for t, r in ev:
+    if r[0] in HEAL and len(r) > 33 and r[1].startswith('Player') and r[5].startswith('Player'):
+        try: h = int(r[31]) - (int(r[33]) if r[33].isdigit() else 0)
+        except (ValueError, IndexError): continue
+        by_src[(short(r[2]), r[10])] += h; cnt[(short(r[2]), r[10])] += 1
+main_healer = max(heal, key=heal.get) if heal else None
+others = [dict(name=w, spell=sp, amount=v, casts=cnt[(w, sp)], kind=('builtin' if sp in BUILTIN else 'emergency' if any(x in sp for x in EMERG_HINT) else 'builtin'))
+          for (w, sp), v in by_src.most_common() if w != main_healer and v > 0]
+heal_total = sum(heal.values())
+emergency = sum(o['amount'] for o in others if o['kind'] == 'emergency'); builtin = sum(o['amount'] for o in others if o['kind'] == 'builtin')
 # who started on mobs other than the tank (the player who took the most melee swings)
 import bisect
 swung = collections.Counter(r[5] for t, r in ev if r[0] in ('SWING_DAMAGE', 'SWING_MISSED') and len(r) > 6 and r[1].startswith('Creature') and r[5].startswith('Player'))
@@ -87,7 +104,13 @@ out = dict(start_to_finish_min=round((ev[-1][0] - ev[0][0]) / 60), combat_min=ro
            mobs_killed=sum(killed.values()), enemy_health=sum(maxhp.values()), party_damage=tot, party_dps=round(tot / combat, 1),
            party_healing=sum(heal.values()), deaths=dict(deaths), bosses=bosses, players=rows,
            most_killed=[dict(name=n, count=c) for n, c in killed.most_common(5)],
+           main_healer=main_healer, other_healing=dict(emergency=emergency, builtin=builtin, emergency_pct=round(100 * emergency / max(heal_total, 1), 1), builtin_pct=round(100 * builtin / max(heal_total, 1), 1), sources=others[:12]),
            tank=short(pname.get(TANK, TANK or '')), tank_opened=sum(1 for g, (t, w, sp) in first.items() if w == TANK), starters=starters)
 json.dump(out, open(os.path.join(RUN, 'party_view.json'), 'w'), indent=1)
+sp = os.path.join(RUN, 'summary.json')
+if main_healer and os.path.exists(sp):
+    S = json.load(open(sp)); key = main_healer.lower()
+    if key in S:
+        S[key].update(others_emergency_heal=emergency, others_emergency_pct=round(100 * emergency / max(heal_total, 1), 1)); json.dump(S, open(sp, 'w'), indent=1)
 print(os.path.basename(RUN), out['combat_min'], 'min fighting,', out['party_dps'], 'party dps,', out['mobs_killed'], 'kills,', f"{out['enemy_health']:,} enemy hp;",
       ', '.join(f"{p['name']} {p['dps']}" for p in rows if p['damage']))

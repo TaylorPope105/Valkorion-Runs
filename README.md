@@ -73,7 +73,7 @@ For a run with another hunter in the group, `python3 scripts/hunter/build_hunter
 
 ## Party view
 
-`python3 scripts/build_party.py logs/<log>.txt data/runs/<id>` writes `party_view.json` for a run: everyone's damage and share, party damage per second, mobs killed, enemy health, fighting time and boss times. Every Dungeons page shows it as "The party this run", and the compare card adds a line on how the party and dungeon size changed. Run it for every new run.
+`python3 scripts/build_party.py logs/<log>.txt data/runs/<id>` writes `party_view.json` for a run: everyone's damage and share, party damage per second, mobs killed, enemy health, fighting time and boss times. Every Dungeons page shows it as "The party this run", and the compare card adds a line on how the party and dungeon size changed. Run it for every new run. It also splits healing by anyone other than the main healer into emergency (potions, healthstones, First Aid, Lay on Hands, other players casting heals) and built-in (Vampiric Embrace, Devouring Plague, Victory Rush, HoTs), and writes the emergency amount into the main healer's summary. A good-looking healing run with a lot of emergency healing by others is a hidden miss.
 
 ## Alts (tank pages)
 

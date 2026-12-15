@@ -130,6 +130,36 @@
    "count": 11
   }
  ],
+ "main_healer": "Haller",
+ "other_healing": {
+  "emergency": 1032,
+  "builtin": 968,
+  "emergency_pct": 1.6,
+  "builtin_pct": 1.5,
+  "sources": [
+   {
+    "name": "Battle",
+    "spell": "Holy Light",
+    "amount": 1032,
+    "casts": 2,
+    "kind": "emergency"
+   },
+   {
+    "name": "Aeneran",
+    "spell": "Devouring Plague",
+    "amount": 588,
+    "casts": 32,
+    "kind": "builtin"
+   },
+   {
+    "name": "Aeneran",
+    "spell": "Vampiric Embrace",
+    "amount": 380,
+    "casts": 41,
+    "kind": "builtin"
+   }
+  ]
+ },
  "tank": "Psyiick",
  "tank_opened": 62,
  "starters": [

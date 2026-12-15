@@ -5,7 +5,7 @@
   const RUN = new URLSearchParams(location.search).get('run');
   const M = {
     haller: [
-      ['hps', 'Healing per second', 'up', 1], ['healing', 'Total healing', 'up', 0], ['dps', 'His damage per second', 'up', 1], ['over_pct', 'Overheal', 'down', 1, '%'],
+      ['hps', 'Healing per second', 'up', 1], ['healing', 'Total healing', 'up', 0], ['others_emergency_heal', 'Emergency healing others had to do', 'down', 0], ['dps', 'His damage per second', 'up', 1], ['over_pct', 'Overheal', 'down', 1, '%'],
       ['mana_low', 'Lowest mana', 'up', 0], ['renew_waste', 'Mana on wasted Renews', 'down', 0], ['shield_waste', 'Mana on shields that soaked nothing', 'down', 0],
       ['plague_mana', 'Mana on Devouring Plague', 'down', 0], ['dispels', 'Dispels cast', null, 0]],
     aeneran: [

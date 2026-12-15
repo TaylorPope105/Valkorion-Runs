@@ -118,6 +118,36 @@
    "count": 8
   }
  ],
+ "main_healer": "Haller",
+ "other_healing": {
+  "emergency": 0,
+  "builtin": 1867,
+  "emergency_pct": 0.0,
+  "builtin_pct": 3.4,
+  "sources": [
+   {
+    "name": "Aeneran",
+    "spell": "Vampiric Embrace",
+    "amount": 1446,
+    "casts": 209,
+    "kind": "builtin"
+   },
+   {
+    "name": "Aeneran",
+    "spell": "Devouring Plague",
+    "amount": 333,
+    "casts": 10,
+    "kind": "builtin"
+   },
+   {
+    "name": "Abyssal",
+    "spell": "Regrowth",
+    "amount": 88,
+    "casts": 8,
+    "kind": "builtin"
+   }
+  ]
+ },
  "tank": "Abyssal",
  "tank_opened": 54,
  "starters": [

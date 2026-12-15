@@ -122,6 +122,78 @@
    "count": 9
   }
  ],
+ "main_healer": "Kitten",
+ "other_healing": {
+  "emergency": 6630,
+  "builtin": 879,
+  "emergency_pct": 10.9,
+  "builtin_pct": 1.5,
+  "sources": [
+   {
+    "name": "Zadkiel",
+    "spell": "Holy Light",
+    "amount": 2778,
+    "casts": 8,
+    "kind": "emergency"
+   },
+   {
+    "name": "Zadkiel",
+    "spell": "Lay on Hands",
+    "amount": 1412,
+    "casts": 1,
+    "kind": "emergency"
+   },
+   {
+    "name": "Moj",
+    "spell": "Heal",
+    "amount": 1273,
+    "casts": 2,
+    "kind": "emergency"
+   },
+   {
+    "name": "Moj",
+    "spell": "Vampiric Embrace",
+    "amount": 616,
+    "casts": 334,
+    "kind": "builtin"
+   },
+   {
+    "name": "Moray",
+    "spell": "Healing Potion",
+    "amount": 414,
+    "casts": 1,
+    "kind": "emergency"
+   },
+   {
+    "name": "Gallywop",
+    "spell": "First Aid",
+    "amount": 378,
+    "casts": 7,
+    "kind": "emergency"
+   },
+   {
+    "name": "Gallywop",
+    "spell": "Lesser Healthstone",
+    "amount": 375,
+    "casts": 1,
+    "kind": "emergency"
+   },
+   {
+    "name": "Gallywop",
+    "spell": "Drain Life",
+    "amount": 232,
+    "casts": 18,
+    "kind": "builtin"
+   },
+   {
+    "name": "Moj",
+    "spell": "Devouring Plague",
+    "amount": 31,
+    "casts": 19,
+    "kind": "builtin"
+   }
+  ]
+ },
  "tank": "Zadkiel",
  "tank_opened": 70,
  "starters": [

@@ -108,6 +108,29 @@
    "count": 9
   }
  ],
+ "main_healer": "Kitten",
+ "other_healing": {
+  "emergency": 1161,
+  "builtin": 0,
+  "emergency_pct": 3.3,
+  "builtin_pct": 0.0,
+  "sources": [
+   {
+    "name": "Zadkiel",
+    "spell": "Lay on Hands",
+    "amount": 776,
+    "casts": 1,
+    "kind": "emergency"
+   },
+   {
+    "name": "Uncle",
+    "spell": "Holy Light",
+    "amount": 385,
+    "casts": 1,
+    "kind": "emergency"
+   }
+  ]
+ },
  "tank": "Zadkiel",
  "tank_opened": 92,
  "starters": [

@@ -46,6 +46,18 @@
     if (healers.length) { more.append('Healing: '); healers.forEach((p, i) => { more.append((i ? ', ' : ''), E('b', null, p.name), ` ${f(p.healing)} (${f(Math.round(p.hps))}/s)`); }); more.append('. '); }
     if (d.bosses.length) { more.append(E('br'), 'Bosses: '); d.bosses.forEach((b, i) => { more.append((i ? ', ' : ''), E('b', null, b.name), ' ' + (b.secs != null ? b.secs + ' s' : '?') + (b.kill === false ? ' (wipe)' : '')); }); more.append('.'); }
     box.append(more);
+    const oh = d.other_healing;
+    if (oh && d.main_healer) {
+      const x = E('div', 'pty-more');
+      const em = (oh.sources || []).filter((o) => o.kind === 'emergency'), bi = (oh.sources || []).filter((o) => o.kind === 'builtin');
+      const flag = oh.emergency_pct >= 3;
+      const head = E('b', null, 'Healing from anyone but ' + d.main_healer + ': '); if (flag) head.style.color = '#ffb347';
+      x.append(head);
+      if (!em.length) x.append('no emergency healing (no potions, healthstones, bandages or other players having to heal). ');
+      else { x.append(`emergency ${f(oh.emergency)} (${oh.emergency_pct}% of the healing): `); em.forEach((o, i) => x.append(i ? ', ' : '', E('b', null, o.name), ` ${o.spell} ${f(o.amount)}`)); x.append('. '); }
+      if (bi.length) { x.append(`Built-in self-healing ${f(oh.builtin)}: `); bi.slice(0, 4).forEach((o, i) => x.append(i ? ', ' : '', `${o.name} ${o.spell} ${f(o.amount)}`)); x.append('.'); }
+      box.append(x);
+    }
     if ((d.starters || []).length) {
       const st = E('div', 'pty-more');
       st.append(E('b', null, 'Who started on mobs, other than the tank'), ` (${d.tank} opened on ${d.tank_opened}): `);
