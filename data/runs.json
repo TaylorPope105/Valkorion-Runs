@@ -1,5 +1,25 @@
 [
  {
+  "id": "2026-12-14-1615-bfd",
+  "date": "2026-12-14",
+  "label": "Dec 14, late afternoon (4:15 pm)",
+  "dungeon": "Blackfathom Deeps",
+  "log": "logs/WoWCombatLog-121426_161513.txt",
+  "group": [
+   "Zadkiel (Haller\u2019s alt, paladin tank)",
+   "Kitten (healer)",
+   "Uncle (paladin)",
+   "Ghost (hunter)",
+   "Moray (hunter)"
+  ],
+  "chars": [
+   "moray"
+  ],
+  "pulls": 44,
+  "minutes": 48,
+  "moray_damage": 84028
+ },
+ {
   "id": "2026-12-14-1500-bfd",
   "date": "2026-12-14",
   "label": "Dec 14, afternoon (3:00 pm)",
