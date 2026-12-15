@@ -1,3 +1,14 @@
+// Data files (data/*.json) change after every run or armory refresh, so always re-check them with the server
+// (a quick 'has this changed?' that usually costs nothing) instead of using a browser-cached copy.
+(function () {
+  if (window.__dataNoCache) return; window.__dataNoCache = true;
+  const f = window.fetch.bind(window);
+  window.fetch = (input, init) => {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    if (/(^|\/)data\/.*\.json(\?|$)/.test(url)) init = Object.assign({cache: 'no-cache'}, init || {});
+    return f(input, init);
+  };
+})();
 // Builds the top navigation bar and the run picker. Reads data-root, data-char and data-kind from <body>.
 (function () {
   const b = document.body, root = b.dataset.root || '.', ch = b.dataset.char || '', kind = b.dataset.kind || '';
