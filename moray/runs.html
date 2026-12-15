@@ -6,12 +6,12 @@
 <title>Moray · Runs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=1797292830">
+<link rel="stylesheet" href="../assets/site.css?v=1797294196">
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="../assets/dash-shim.js?v=1797292830"></script>
+<script src="../assets/dash-shim.js?v=1797294196"></script>
 </head>
 <body data-root=".." data-char="moray" data-kind="runs">
-<script src="../assets/nav.js?v=1797292830"></script>
+<script src="../assets/nav.js?v=1797294196"></script>
 <main class="site-main">
 <style>
 .ad{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
@@ -92,7 +92,7 @@
   <header class="ad-head" id="overview">
     <h1 class="ad-title">Moray’s damage in City of Dalaran</h1>
     <dl class="ad-who">
-      <div><dt>Who</dt><dd>Moray Valkorion, hunter (pet: Crouton)</dd></div>
+      <div><dt>Who</dt><dd>Moray Valkorion, hunter</dd></div>
       <div><dt>Where</dt><dd>City of Dalaran, Dec 13: 24 pulls with Haller (healer), Abyssal (tank), Moray (shadow priest) and William (ret paladin)</dd></div>
       <div><dt>Why</dt><dd>See where her damage comes from, pull by pull and over time, where her mana goes, and what’s left on the table</dd></div>
     </dl>
@@ -132,7 +132,6 @@
       <div class="ad-takes">
         <article class="ad-take" id="take-immune" data-imp="immune" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Stop casting into immunities</h3><p><b data-draw="cv" data-imp="immune" data-source="ex_meta" data-field="imm_casts" class="dash-skeleton">—</b> of her shots and stings hit mobs that were immune (Arcane Shot, stings and Hunter’s Mark on mobs that shrug them off): <b data-draw="cv" data-imp="immune" data-source="ex_meta" data-field="imm_mana" class="dash-skeleton">—</b> mana from her small mana bar, worth about <b data-draw="cv" data-imp="immune" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage as Multi-Shots.</p><span class="more">Show an example ▾</span></article>
         <article class="ad-take" id="take-autoshot" data-imp="autoshot" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Keep Auto Shot going</h3><p>Auto Shot is most of her damage at about <b data-draw="cv" data-imp="autoshot" data-source="ex_meta" data-field="as_dmg" class="dash-skeleton">—</b> a shot, yet it stalled for 3.5+ seconds many times in <b data-draw="cv" data-imp="autoshot" data-source="ex_meta" data-field="pulls_affected" class="dash-skeleton">—</b> pulls; keeping it firing is worth about <b data-draw="cv" data-imp="autoshot" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage.</p><span class="more">Show an example ▾</span></article>
-        <article class="ad-take" id="take-pet" data-imp="pet" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Bring Crouton</h3><p>When her pet was out it did about <b data-draw="cv" data-imp="pet" data-source="ex_meta" data-field="pet_dps" class="dash-skeleton">—</b> damage per second; out for the whole run that’s about <b data-draw="cv" data-imp="pet" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> more damage.</p><span class="more">Show an example ▾</span></article>
         <article class="ad-take" id="take-drink" data-imp="drink" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Start pulls with mana</h3><p>Her mana ran near empty on several pulls and she sometimes went into the next one low; starting those at full and spending it on Multi-Shot adds about <b data-draw="cv" data-imp="drink" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage.</p><span class="more">Show an example ▾</span></article>
       </div>
       <div class="ad-ex" id="example" hidden>
@@ -217,8 +216,6 @@ const STORY = {
     'Over the run {imm_casts} casts hit immune mobs for {imm_mana} mana. On her mana bar that is a lot: Multi-Shot does about {ms_dmg} a cast for 108 mana. When a mob shows “Immune”, stop putting Arcane Shot, stings and Hunter’s Mark on that kind of mob for the rest of the run.'],
   autoshot: ['In pull {pull} her Auto Shot stalled {changes} shots’ worth of time, in gaps that weren’t from Aimed Shot. Filling those gaps (up to 10 seconds each) takes the pull from {act_dmg} to {new_dmg} damage (+{gain_pct}%) at no mana cost.',
     'Across the run that’s about {run_gain} damage in {pulls_affected} pulls. Each shot does about {as_dmg}. Some gaps are real (moving, line of sight, waiting for the tank), so treat this as the ceiling: the habit is to keep Auto Shot toggled on and stay at range.'],
-  pet: ['Crouton was only out in the last pull, where it did about {pet_dps} damage per second. Out in pull {pull} it would have added about {gain} damage (+{gain_pct}%) with no mana from her.',
-    'Across the run that’s about {run_gain} damage, the biggest single gain here, though it rests on one pull’s worth of pet data. A pet also pulls some hits off the group, so it can take healing too.'],
   drink: ['Pull {pull} started with only {start_mana} mana, so she had little to spend. Starting at full and putting that mana into Multi-Shots when off cooldown adds {changes} casts and takes the pull from {act_dmg} to {new_dmg} damage (+{gain_pct}%).',
     'Across the run that’s about {run_gain} damage. A quick drink between pulls when she is under about 40% is the habit; her max mana is small, so it empties fast.']
 };
@@ -649,6 +646,6 @@ Promise.all([fetch(BASE+'mana.json').then((r)=>r.json()).catch(()=>null),Promise
 if(mj){window.MAXMANA=Math.max(...mj.rows.map((q)=>q.moray))}
 dashBoot(Object.fromEntries(Object.entries(IDS).map(([id,f])=>[id,'../data/runs/'+encodeURIComponent(RUN)+'/moray/'+f+'.json'])));});})();
 </script>
-<script src="../assets/compare.js?v=1797292830"></script>
+<script src="../assets/compare.js?v=1797294196"></script>
 </body>
 </html>
