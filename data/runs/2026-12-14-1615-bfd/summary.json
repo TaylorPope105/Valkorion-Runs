@@ -41,6 +41,8 @@
   "blocked": 2048,
   "swings": 967,
   "spell_taken_pct": 30.5,
-  "crits_on_me": 55
+  "crits_on_me": 55,
+  "back_pct": 12.2,
+  "back_lost": 694
  }
 }

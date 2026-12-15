@@ -6,12 +6,12 @@
 <title>Zadkiel · Dungeons</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=1797313662">
+<link rel="stylesheet" href="../assets/site.css?v=1797314018">
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="../assets/dash-shim.js?v=1797313662"></script>
+<script src="../assets/dash-shim.js?v=1797314018"></script>
 </head>
 <body data-root=".." data-char="zadkiel" data-kind="runs">
-<script src="../assets/nav.js?v=1797313662"></script>
+<script src="../assets/nav.js?v=1797314018"></script>
 <main class="site-main">
 <style>
 .ad{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
@@ -94,7 +94,7 @@
 .zk-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-md)}
 .zk-dsum{color:var(--color-fg-muted);font-size:14px;line-height:1.5;margin:0 0 8px}.zk-dsum b{color:var(--color-fg);font-weight:500}
 .zk-facts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.zk-facts div{background:var(--panel2,#1b2c34);border:1px solid var(--color-border-line,#2a3a42);border-radius:10px;padding:7px 12px}.zk-facts small{display:block;color:var(--color-fg-muted);font-size:12px}.zk-facts b{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
-.zk-tbl th span{white-space:nowrap}.zk-one{display:grid;gap:var(--cds-gap-md)}
+.zk-tbl th span{white-space:nowrap}.zk-one{display:grid;gap:var(--cds-gap-md)}.zk-tbl tr.tot td{font-weight:600;border-top:2px solid var(--color-border-line);border-bottom:none}
 </style>
 <div class="ad">
   <header class="ad-head" id="overview">
@@ -141,6 +141,13 @@
 
   <section class="ad-panel" id="view-mit" role="tabpanel" aria-labelledby="tab-mit" hidden>
     <div class="ad-card"><h2>How much of what hit him was reduced</h2><div class="zk-facts" id="mit-facts"></div><p class="zk-dsum" id="mit-note"></p></div>
+    <div class="ad-card" id="facing-card"><h2>Mobs in front of him, or behind</h2>
+      <p class="ad-hint">He can only dodge, parry and block swings from mobs in front of him. Every swing from behind lands. Worked out from the positions and facing in the log; the estimate uses his own front-side rates from this run.</p>
+      <div class="zk-facts" id="face-facts"></div>
+      <table class="zk-tbl" id="t-face"></table>
+      <p class="ad-hint" style="margin-top:14px">Swings from behind, per pull. Click a column to open the pull.</p>
+      <div class="ad-chart" id="ch-back"></div>
+    </div>
     <div class="ad-card"><h2>What he used</h2><table class="zk-tbl" id="t-tools"></table><p class="ad-hint" style="margin-top:10px">Counts from this run’s log. At his level a paladin tank has few active defensive buttons, so most of the gain is in armor and gear (and a shield for blocks), and in stopping casters before they cast.</p></div>
   </section>
 
@@ -155,8 +162,8 @@
 </div>
 <div class="ad-tip" id="tip" hidden></div>
 </main>
-<script src="../assets/compare.js?v=1797313662"></script>
-<script src="../assets/party.js?v=1797313662"></script>
+<script src="../assets/compare.js?v=1797314018"></script>
+<script src="../assets/party.js?v=1797314018"></script>
 <script>
 (async function () {
   const fmt = (n) => Number(n).toLocaleString('en-US');
@@ -169,14 +176,16 @@
   const get = (f) => fetch(B + f).then((r) => r.json()).then((j) => j.rows);
   const [P, H, C, S, L, D] = await Promise.all(['pulls.json', 'hits.json', 'casts.json', 'state.json', 'loose.json', 'done.json'].map(get));
   const META = await fetch(B + 'pulls.json').then((r) => r.json()).then((j) => j.meta || {});
+  const FACE = META.facing || null;
   const tip = document.getElementById('tip');
   const show = (e, rows) => { tip.replaceChildren(...rows.map(([a, b]) => { const d = document.createElement('div'); const x = document.createElement('span'); x.textContent = a; const y = document.createElement('b'); y.textContent = b; d.append(x, y); return d; }));
     tip.hidden = false; tip.style.left = Math.min(e.clientX + 14, innerWidth - 280) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; };
   const hide = () => { tip.hidden = true; };
   const E = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const legend = (el, withMe) => { el.replaceChildren(...CAUSE.map(([, l, c]) => { const s = E('span'); const i = E('i', 'zk-sw'); i.style.background = c; s.append(i, l); return s; }));
-    if (withMe) { const s = E('span'); const i = E('i', 'zk-sw'); i.style.background = ME; s.append(i, 'On Zadkiel'); el.append(s); } };
-  legend(document.getElementById('cause-legend'), true); legend(document.getElementById('cause-legend2'), true);
+    if (withMe) { const s = E('span'); const i = E('i', 'zk-sw'); i.style.background = ME; s.append(i, 'On Zadkiel'); el.append(s); }
+    if (withMe === 'ring') { const s = E('span'); const i = E('i', 'zk-sw'); i.style.background = ME; i.style.outline = '2px solid #c58cff'; i.style.borderRadius = '50%'; s.append(i, 'Hit on him from behind'); el.append(s); } };
+  legend(document.getElementById('cause-legend'), true); legend(document.getElementById('cause-legend2'), 'ring');
   // lede
   const sum = (k) => P.reduce((a, p) => a + (p[k] || 0), 0);
   const mob = sum('taken') + sum('loose_dmg'), pc = (x) => (100 * x / Math.max(mob, 1)).toFixed(0) + '%';
@@ -241,22 +250,25 @@
       svg.append('text').attr('x', mL - 8).attr('y', yy).attr('text-anchor', 'end').attr('dy', '0.35em').style('fill', i ? 'var(--color-fg, #e8eef0)' : 'var(--color-fg-muted, #9aa)').style('font-size', '12px').text(w);
       const pts = i ? ls.filter((d) => d.who === w) : hs.filter((d) => d.amount > 0);
       svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (d) => x(d.t)).attr('cy', yy).attr('r', (d) => rs(d.amount))
-        .attr('fill', (d) => (i ? col[d.cause] : ME)).attr('stroke', i ? 'rgba(0,0,0,.35)' : null).attr('opacity', i ? 0.95 : 0.8)
-        .on('mousemove', (e, d) => show(e, [[d.t + ' s', d.mob], [d.spell, fmt(d.amount)], ...(i ? [['Cause', CAUSE.find((c) => c[0] === d.cause)[1]]] : [])])).on('mouseleave', hide);
+        .attr('fill', (d) => (i ? col[d.cause] : ME)).attr('stroke', (d) => (i ? 'rgba(0,0,0,.35)' : d.side === 'back' ? '#c58cff' : null)).attr('stroke-width', (d) => (!i && d.side === 'back' ? 2 : 1)).attr('opacity', i ? 0.95 : 0.9)
+        .on('mousemove', (e, d) => show(e, [[d.t + ' s', d.mob], [d.spell, fmt(d.amount)], ...(i ? [['Cause', CAUSE.find((c) => c[0] === d.cause)[1]]] : d.side ? [['From', d.side === 'back' ? 'behind him' : 'in front']] : [])])).on('mouseleave', hide);
     });
     svg.append('g').attr('transform', `translate(0,${Ht - 20})`).call(d3.axisBottom(x).ticks(8).tickFormat((v) => v + ' s').tickSize(0)).call((g) => g.select('.domain').remove());
     el.replaceChildren(svg.node());
   }
-  const table = (id, head, rows) => { const t = document.getElementById(id);
+  const table = (id, head, rows, foot) => { const t = document.getElementById(id);
     const tr = (cells, th) => { const r = E('tr'); cells.forEach((c, i) => { const d = E(th ? 'th' : 'td'); if (c instanceof Node) d.append(c); else d.textContent = c; if (i) d.className = 'n'; r.append(d); }); return r; };
-    t.replaceChildren(tr(head, true), ...rows.map((r) => tr(r))); };
+    t.replaceChildren(tr(head, true), ...rows.map((r) => tr(r)));
+    if (foot) { const r = tr(foot); r.className = 'tot'; t.append(r); } };
   const causeCells = (v) => CAUSE.map(([k]) => { const n = d3.sum(v.filter((x) => x.cause === k), (x) => x.amount); return n ? fmt(n) : '—'; });
   const SHORT = {turned: 'Turned off him', mob_first: 'Mob started', player_first: 'Player started', aoe: 'Area'};
   const causeHead = () => CAUSE.map(([k, , c]) => { const s = E('span'); const i = E('i', 'zk-sw'); i.style.background = c; s.append(i, SHORT[k]); return s; });
   function drawWho() {
     const by = (key) => d3.groups(L, (x) => x[key]).map(([k, v]) => [k, d3.sum(v, (x) => x.amount), v]).sort((a, b) => b[1] - a[1]);
-    table('t-who', ['Player', 'Total', ...causeHead()], by('who').map(([k, n, v]) => [k, fmt(n), ...causeCells(v)]));
-    table('t-mob', ['Mob', 'Total', ...causeHead()], by('mob').slice(0, 12).map(([k, n, v]) => [k, fmt(n), ...causeCells(v)]));
+    const foot = (label) => [label, fmt(d3.sum(L, (x) => x.amount)), ...causeCells(L)];
+    table('t-who', ['Player', 'Total', ...causeHead()], by('who').map(([k, n, v]) => [k, fmt(n), ...causeCells(v)]), foot('Total'));
+    const mobs = by('mob');
+    table('t-mob', ['Mob', 'Total', ...causeHead()], mobs.slice(0, 12).map(([k, n, v]) => [k, fmt(n), ...causeCells(v)]), foot(mobs.length > 12 ? `All ${mobs.length} mobs` : 'Total'));
     const aoe = d3.groups(L.filter((x) => x.cause === 'aoe'), (x) => x.mob + ' · ' + x.spell).map(([k, v]) => [k, d3.sum(v, (x) => x.amount), v.length, new Set(v.map((x) => x.pull)).size]).sort((a, b) => b[1] - a[1]);
     table('t-aoe', ['Caster · spell', 'Damage on others', 'Hits', 'Pulls'], aoe.slice(0, 10).map(([k, n, h, pn]) => [k, fmt(n), h, pn]));
   }
@@ -270,6 +282,17 @@
     const cnt = new Map(Object.entries(META.cast_counts || {}));  // whole log, between pulls too
     const tools = [['Hammer of Justice', 'Stuns a mob: the main way to stop a caster mid-cast'], ['Templar’s Bulwark', 'Defensive cooldown'], ['Righteous Fury', 'More threat from holy damage, so mobs stay on him'],
       ['Consecration', 'Area threat on everything near him'], ['Judgement', 'Threat and damage on one target'], ['Holy Strike', 'Threat and damage on one target'], ['Lay on Hands', 'Emergency full heal'], ['Retribution Aura', 'Aura (cast during this log)'], ['Devotion Aura', 'Aura: more armor (cast during this log)']];
+    if (FACE) {
+      const ff = document.getElementById('face-facts'); ff.replaceChildren();
+      const tot = FACE.front.n + FACE.back.n;
+      [['Swings from behind', (100 * FACE.back.n / Math.max(tot, 1)).toFixed(0) + '%'], ['Swings from behind (count)', fmt(FACE.back.n)], ['Damage he could have avoided or blocked', '≈ ' + fmt(sum('back_lost'))]]
+        .forEach(([l, v]) => { const d = E('div'); d.append(E('small', null, l), E('b', null, v)); ff.append(d); });
+      const pc2 = (n, d) => (d ? (100 * n / d).toFixed(1) + '%' : '—');
+      table('t-face', ['', 'Swings', 'Parried', 'Dodged', 'Blocked'], [['In front', fmt(FACE.front.n), pc2(FACE.front.parry, FACE.front.n), pc2(FACE.front.dodge, FACE.front.n), pc2(FACE.front.block, FACE.front.n)],
+        ['Behind', fmt(FACE.back.n), pc2(FACE.back.parry, FACE.back.n), pc2(FACE.back.dodge, FACE.back.n), pc2(FACE.back.block, FACE.back.n)]]);
+      const rows = P.map((p) => ({n: p.n, label: p.label, boss: p.boss, 'Swings from behind': p.back_swings || 0}));
+      cols(document.getElementById('ch-back'), rows, ['Swings from behind'], ['#c58cff'], (n) => { sel = n; document.getElementById('tab-pull').click(); }, 'Swings from behind per pull', 200);
+    }
     table('t-tools', ['Spell', 'Casts', 'What it does'], tools.filter(([n]) => cnt.get(n) || ['Hammer of Justice', 'Righteous Fury'].includes(n)).map(([n, w]) => [n, fmt(cnt.get(n) || 0), w]));
     document.querySelectorAll('#t-tools td:last-child,#t-tools th:last-child').forEach((d) => { d.className = ''; });
   }

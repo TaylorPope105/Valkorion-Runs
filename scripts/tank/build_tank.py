@@ -53,12 +53,16 @@ for t, r in ev:
         i = seg(t+2)
         if i is not None: P[i]['label'] = r[2]; P[i]['boss'] = True
 hits, casts, state, loose, done = [], [], [], [], collections.Counter()
+pos = collections.defaultdict(list)  # unit guid -> [(t, x, y, facing)] from the advanced block
 first_actor, on_me_at, i_hit_at = {}, {}, {}   # per mob guid (per pull): 'zadkiel' / 'player' / 'mob'; first time it attacked him; first time he hit it
 AOE_EV = ('SPELL_DAMAGE', 'SPELL_PERIODIC_DAMAGE', 'SPELL_MISSED', 'SPELL_PERIODIC_MISSED')
 seenmob = set()
 for t, r in ev:
     i = seg(t)
     a = adv(r) if (r[0].startswith(('SWING_', 'SPELL_', 'RANGE_')) and len(r) > 20) else None
+    if a:
+        try: pos[a['guid']].append((t, float(r[suf(r)+14]), float(r[suf(r)+15]), float(r[suf(r)+17])))
+        except (ValueError, IndexError): pass
     if a and a['guid'] == GUID and a['maxhp'] > 0:  # his own state comes with his own events
         state.append(dict(pull=(i+1 if i is not None else 0), t=round(t-(segs[i][0] if i is not None else T0), 1), hp=a['hp'], maxhp=a['maxhp'], mana=a['pw'], maxmana=a['maxpw'], abs_t=round(t-T0, 1)))
     if i is None: continue
@@ -87,7 +91,7 @@ for t, r in ev:
                     except (ValueError, TypeError): return 0
                 orig = num(r[suf(r)+20]); blk = num(r[suf(r)+24]); absd = num(r[suf(r)+25])
                 if kind == 'melee' and orig > 0: p['melee_orig'] += orig; p['melee_after'] += amt + absd + blk; p['blocked'] += blk
-                hits.append(dict(pull=i+1, t=rel, amount=amt, mob=mob, kind=kind, result='crit' if crit else 'hit', spell=r[10] if kind == 'spell' else 'Melee', guid=r[1], _abs=t))
+                hits.append(dict(pull=i+1, t=rel, amount=amt, mob=mob, kind=kind, result='crit' if crit else 'hit', spell=r[10] if kind == 'spell' else 'Melee', guid=r[1], _abs=t, blocked=blk))
                 if p['first_hit_s'] is None: p['first_hit_s'] = rel
             elif r[0] in MISS:
                 mt = r[9] if r[0] == 'SWING_MISSED' else r[12]
@@ -97,7 +101,7 @@ for t, r in ev:
                     continue
                 p['avoided'] += 1; p['swings'] += r[0] == 'SWING_MISSED'
                 if mt.lower() in ('dodge', 'parry', 'miss', 'block'): p[mt.lower()] += 1
-                hits.append(dict(pull=i+1, t=rel, amount=0, mob=mob, kind='melee' if r[0] == 'SWING_MISSED' else 'spell', result=mt.lower(), spell=r[10] if r[0] != 'SWING_MISSED' else 'Melee'))
+                hits.append(dict(pull=i+1, t=rel, amount=0, mob=mob, kind='melee' if r[0] == 'SWING_MISSED' else 'spell', result=mt.lower(), spell=r[10] if r[0] != 'SWING_MISSED' else 'Melee', guid=r[1], _abs=t, blocked=0))
         elif r[0] in DMG:
             amt, over = amount(r); who = r[6].split('-')[0]
             p['loose_hits'] += 1; p['loose_dmg'] += amt
@@ -131,6 +135,36 @@ for p in P:
     for c in CAT: p['loose_' + c] = sum(L['amount'] for L in loose if L['pull'] == p['n'] and L['cause'] == c)
     p['mob_dmg'] = p['taken'] + p['loose_dmg']
     p['armor_pct'] = round(100 * (1 - p['melee_after'] / p['melee_orig']), 1) if p['melee_orig'] else None
+# facing: was each swing at him from in front (he can dodge, parry, block) or from behind (he can't)?
+import math
+for g in pos: pos[g].sort()
+def near(g, t, w=1.5):
+    Lp = pos.get(g)
+    if not Lp: return None
+    k = bisect.bisect_left(Lp, (t,)); best = None
+    for j in (k-1, k):
+        if 0 <= j < len(Lp) and abs(Lp[j][0]-t) <= w and (best is None or abs(Lp[j][0]-t) < abs(best[0]-t)): best = Lp[j]
+    return best
+for h in hits:
+    h['side'] = None
+    if h['kind'] != 'melee' or 'guid' not in h: continue
+    zp, mp = near(GUID, h['_abs']), near(h['guid'], h['_abs'])
+    if not zp or not mp or (mp[1] == zp[1] and mp[2] == zp[2]): continue
+    ang = (math.atan2(mp[2]-zp[2], mp[1]-zp[1]) - zp[3] + math.pi) % (2*math.pi) - math.pi
+    h['side'] = 'front' if abs(ang) <= math.pi/2 else 'back'
+fr = [h for h in hits if h.get('side') == 'front']
+rate_avoid = sum(1 for h in fr if h['result'] in ('dodge', 'parry')) / max(len(fr), 1)
+rate_block = sum(1 for h in fr if h.get('blocked')) / max(len(fr), 1)
+landed = [h['amount'] for h in hits if h['kind'] == 'melee' and h['amount'] > 0]; avg_hit = sum(landed) / max(len(landed), 1)
+blk = [h['blocked'] for h in hits if h.get('blocked')]; avg_blk = sum(blk) / max(len(blk), 1)
+for p in P:
+    hs = [h for h in hits if h['pull'] == p['n'] and h['kind'] == 'melee']
+    p['front_swings'] = sum(1 for h in hs if h['side'] == 'front'); p['back_swings'] = sum(1 for h in hs if h['side'] == 'back')
+    p['back_lost'] = round(p['back_swings'] * (rate_avoid * avg_hit + rate_block * avg_blk))
+FACING = dict(front_avoid_pct=round(100*rate_avoid, 1), front_block_pct=round(100*rate_block, 1), avg_hit=round(avg_hit), avg_block=round(avg_blk),
+              back=dict(n=sum(1 for h in hits if h.get('side') == 'back'), parry=sum(1 for h in hits if h.get('side') == 'back' and h['result'] == 'parry'),
+                        dodge=sum(1 for h in hits if h.get('side') == 'back' and h['result'] == 'dodge'), block=sum(1 for h in hits if h.get('side') == 'back' and h.get('blocked'))),
+              front=dict(n=len(fr), parry=sum(1 for h in fr if h['result'] == 'parry'), dodge=sum(1 for h in fr if h['result'] == 'dodge'), block=sum(1 for h in fr if h.get('blocked'))))
 for L in loose: L.pop('_abs', None); L.pop('guid', None)
 for H in hits: H.pop('_abs', None); H.pop('guid', None)
 # mana and lowest health per pull from his state
@@ -152,7 +186,7 @@ for s in state:
     if k != lastk: thin.append({k2: s[k2] for k2 in ('pull', 't', 'hp', 'maxhp', 'mana', 'maxmana')}); lastk = k
 w = lambda name, rows, meta=None: json.dump(dict(meta=meta or {}, rows=rows), open(os.path.join(OUT, name), 'w'))
 all_casts = collections.Counter(r[10] for t, r in ev if r[0] == 'SPELL_CAST_SUCCESS' and r[1] == GUID)
-w('pulls.json', P, dict(who=NAME, log=os.path.basename(LOG), cast_counts=dict(all_casts)))
+w('pulls.json', P, dict(who=NAME, log=os.path.basename(LOG), cast_counts=dict(all_casts), facing=FACING))
 w('hits.json', hits); w('casts.json', casts); w('state.json', thin); w('loose.json', loose)
 w('done.json', [dict(pull=k[0], spell=k[1], amount=v) for k, v in sorted(done.items())])
 # summary block
@@ -168,7 +202,8 @@ summ = dict(pulls=len(P), combat_s=secs, taken=sum(p['taken'] for p in P), dtps=
             armor_pct=round(100 * (1 - sum(p['melee_after'] for p in P) / max(sum(p['melee_orig'] for p in P), 1)), 1),
             dodge=sum(p['dodge'] for p in P), parry=sum(p['parry'] for p in P), miss=sum(p['miss'] for p in P), block_hits=sum(1 for h in hits if False),
             blocked=sum(p['blocked'] for p in P), swings=sw, spell_taken_pct=round(100 * sum(p['taken_spell'] for p in P) / max(sum(p['taken'] for p in P), 1), 1),
-            crits_on_me=sum(p['crits_on_me'] for p in P))
+            crits_on_me=sum(p['crits_on_me'] for p in P),
+            back_pct=round(100 * sum(p['back_swings'] for p in P) / max(sum(p['back_swings'] + p['front_swings'] for p in P), 1), 1), back_lost=sum(p['back_lost'] for p in P))
 sp = os.path.join(os.path.dirname(os.path.normpath(OUT)), 'summary.json')
 S = json.load(open(sp)) if os.path.exists(sp) else {}
 S[NAME.lower()] = summ; json.dump(S, open(sp, 'w'), indent=1)

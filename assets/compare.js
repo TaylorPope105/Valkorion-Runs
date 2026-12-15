@@ -14,7 +14,7 @@
       ['taken', 'Damage he took', 'down', 0], ['healer_mana', 'Healer mana spent on him', 'down', 0], ['flay_gain_left', 'Damage still left in wand time', 'down', 0]],
     zadkiel: [
       ['loose_pct', 'Mob damage on others', 'down', 1, '%'], ['loose_turned', 'Turned off him', 'down', 0], ['loose_mob_first', 'Mobs that went for someone first', 'down', 0],
-      ['loose_aoe', 'Area damage on others', 'down', 0], ['avoid_pct', 'Swings avoided', 'up', 1, '%'], ['lowest_hp_pct', 'Lowest health', 'up', 0, '%'], ['dps', 'His damage per second', 'up', 1]],
+      ['loose_aoe', 'Area damage on others', 'down', 0], ['avoid_pct', 'Swings avoided', 'up', 1, '%'], ['back_pct', 'Swings from behind', 'down', 1, '%'], ['lowest_hp_pct', 'Lowest health', 'up', 0, '%'], ['dps', 'His damage per second', 'up', 1]],
     moray: [
       ['dps', 'Damage per second', 'up', 1], ['damage', 'Total damage', 'up', 0], ['immune_casts', 'Casts into immune mobs', 'down', 0], ['immune_mana', 'Mana on immune mobs', 'down', 0],
       ['autoshot_gain_left', 'Damage lost to Auto Shot gaps', 'down', 0], ['low_start_pulls', 'Pulls started under 40% mana', 'down', 0], ['multishot_casts', 'Multi-Shot casts', 'up', 0],
