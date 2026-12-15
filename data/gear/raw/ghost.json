@@ -1,0 +1,5867 @@
+{
+ "character": {
+  "avatar": {
+   "url": "https://render.worldofwarcraft.com/forever-us/character/6794/246/14419702-avatar.jpg"
+  },
+  "class": {
+   "id": 3,
+   "name": "Hunter",
+   "enum": "HUNTER",
+   "slug": "hunter"
+  },
+  "faction": {
+   "id": 0,
+   "name": "Alliance",
+   "enum": "ALLIANCE",
+   "slug": "alliance"
+  },
+  "gear": {
+   "back": {
+    "id": 6614,
+    "item": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/6614?namespace=static-forever-us"
+     },
+     "id": 6614
+    },
+    "slot": {
+     "type": "BACK",
+     "name": "Back"
+    },
+    "quantity": 1,
+    "context": 1,
+    "bonus_list": [
+     12745
+    ],
+    "quality": {
+     "type": "UNCOMMON",
+     "name": "Uncommon"
+    },
+    "name": "Sage's Cloak of the Sorcerer",
+    "media": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/6614?namespace=static-forever-us"
+     },
+     "id": 6614,
+     "content": {
+      "_links": {
+       "self": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/6614?namespace=static-forever-us"
+       }
+      },
+      "assets": [
+       {
+        "key": "icon",
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/133768.jpg"
+       }
+      ]
+     }
+    },
+    "item_class": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+     },
+     "name": "Armor",
+     "id": 4
+    },
+    "item_subclass": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/1?namespace=static-forever-us"
+     },
+     "name": "Cloth",
+     "id": 1
+    },
+    "inventory_type": {
+     "type": "CLOAK",
+     "name": "Back"
+    },
+    "binding": {
+     "type": "ON_EQUIP",
+     "name": "Binds when equipped"
+    },
+    "armor": {
+     "value": 21
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "INTELLECT",
+       "name": "Intellect"
+      },
+      "value": 4,
+      "display": {
+       "display_string": "+4 Intellect",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     },
+     {
+      "type": {
+       "type": "STAMINA",
+       "name": "Stamina"
+      },
+      "value": 2,
+      "display": {
+       "display_string": "+2 Stamina",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     },
+     {
+      "type": {
+       "type": "SPELL_POWER",
+       "name": "Spell Power"
+      },
+      "value": 2,
+      "display": {
+       "display_string": "+2 Spell Power",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
+     }
+    ],
+    "sell_price": {
+     "value": 1120,
+     "display_strings": {
+      "header": "Sell Price:",
+      "gold": "0",
+      "silver": "11",
+      "copper": "20"
+     }
+    },
+    "requirements": {
+     "level": {
+      "value": 23,
+      "display_string": "Requires Level 23"
+     }
+    },
+    "is_subclass_hidden": true
+   },
+   "chest": {
+    "id": 273026,
+    "item": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273026?namespace=static-forever-us"
+     },
+     "id": 273026
+    },
+    "slot": {
+     "type": "CHEST",
+     "name": "Chest"
+    },
+    "quantity": 1,
+    "context": 1,
+    "quality": {
+     "type": "RARE",
+     "name": "Rare"
+    },
+    "name": "Garb of Florid Feathers",
+    "media": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273026?namespace=static-forever-us"
+     },
+     "id": 273026,
+     "content": {
+      "_links": {
+       "self": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273026?namespace=static-forever-us"
+       }
+      },
+      "assets": [
+       {
+        "key": "icon",
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/133684.jpg"
+       }
+      ]
+     }
+    },
+    "item_class": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+     },
+     "name": "Armor",
+     "id": 4
+    },
+    "item_subclass": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/2?namespace=static-forever-us"
+     },
+     "name": "Leather",
+     "id": 2
+    },
+    "inventory_type": {
+     "type": "CHEST",
+     "name": "Chest"
+    },
+    "binding": {
+     "type": "ON_ACQUIRE",
+     "name": "Binds when picked up"
+    },
+    "armor": {
+     "value": 105
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "INTELLECT",
+       "name": "Intellect"
+      },
+      "value": 15,
+      "display": {
+       "display_string": "+15 Intellect",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     },
+     {
+      "type": {
+       "type": "AGILITY",
+       "name": "Agility"
+      },
+      "value": 9,
+      "display": {
+       "display_string": "+9 Agility",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     }
+    ],
+    "sell_price": {
+     "value": 2894,
+     "display_strings": {
+      "header": "Sell Price:",
+      "gold": "0",
+      "silver": "28",
+      "copper": "94"
+     }
+    },
+    "requirements": {
+     "level": {
+      "value": 26,
+      "display_string": "Requires Level 26"
+     }
+    },
+    "durability": {
+     "value": 94,
+     "display_string": "Durability 94 / 100"
+    }
+   },
+   "foot": {
+    "id": 277226,
+    "item": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/277226?namespace=static-forever-us"
+     },
+     "id": 277226
+    },
+    "slot": {
+     "type": "FEET",
+     "name": "Feet"
+    },
+    "quantity": 1,
+    "context": 11,
+    "quality": {
+     "type": "UNCOMMON",
+     "name": "Uncommon"
+    },
+    "name": "Disjointed Shoes",
+    "media": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/277226?namespace=static-forever-us"
+     },
+     "id": 277226,
+     "content": {
+      "_links": {
+       "self": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/277226?namespace=static-forever-us"
+       }
+      },
+      "assets": [
+       {
+        "key": "icon",
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132540.jpg"
+       }
+      ]
+     }
+    },
+    "item_class": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+     },
+     "name": "Armor",
+     "id": 4
+    },
+    "item_subclass": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/2?namespace=static-forever-us"
+     },
+     "name": "Leather",
+     "id": 2
+    },
+    "inventory_type": {
+     "type": "FEET",
+     "name": "Feet"
+    },
+    "binding": {
+     "type": "ON_ACQUIRE",
+     "name": "Binds when picked up"
+    },
+    "armor": {
+     "value": 62
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "ATTACK_POWER",
+       "name": "Attack Power"
+      },
+      "value": 12,
+      "display": {
+       "display_string": "+12 Attack Power",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
+     },
+     {
+      "type": {
+       "type": "SPELL_POWER",
+       "name": "Spell Power"
+      },
+      "value": 5,
+      "display": {
+       "display_string": "+5 Spell Power",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
+     }
+    ],
+    "sell_price": {
+     "value": 1431,
+     "display_strings": {
+      "header": "Sell Price:",
+      "gold": "0",
+      "silver": "14",
+      "copper": "31"
+     }
+    },
+    "durability": {
+     "value": 37,
+     "display_string": "Durability 37 / 40"
+    }
+   },
+   "hand": {
+    "id": 888,
+    "item": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/888?namespace=static-forever-us"
+     },
+     "id": 888
+    },
+    "slot": {
+     "type": "HANDS",
+     "name": "Hands"
+    },
+    "quantity": 1,
+    "context": 1,
+    "quality": {
+     "type": "RARE",
+     "name": "Rare"
+    },
+    "name": "Naga Battle Gloves",
+    "media": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/888?namespace=static-forever-us"
+     },
+     "id": 888,
+     "content": {
+      "_links": {
+       "self": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/888?namespace=static-forever-us"
+       }
+      },
+      "assets": [
+       {
+        "key": "icon",
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132947.jpg"
+       }
+      ]
+     }
+    },
+    "item_class": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+     },
+     "name": "Armor",
+     "id": 4
+    },
+    "item_subclass": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/2?namespace=static-forever-us"
+     },
+     "name": "Leather",
+     "id": 2
+    },
+    "inventory_type": {
+     "type": "HAND",
+     "name": "Hands"
+    },
+    "binding": {
+     "type": "ON_ACQUIRE",
+     "name": "Binds when picked up"
+    },
+    "armor": {
+     "value": 61
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "STRENGTH",
+       "name": "Strength"
+      },
+      "value": 4,
+      "display": {
+       "display_string": "+4 Strength",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     },
+     {
+      "type": {
+       "type": "STAMINA",
+       "name": "Stamina"
+      },
+      "value": 4,
+      "display": {
+       "display_string": "+4 Stamina",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     },
+     {
+      "type": {
+       "type": "SPELL_DAMAGE_DONE",
+       "name": "Spell Damage"
+      },
+      "value": 5,
+      "display": {
+       "display_string": "+5 Spell Damage",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
+     },
+     {
+      "type": {
+       "type": "SPELL_HEALING_DONE",
+       "name": "Spell Healing"
+      },
+      "value": 15,
+      "display": {
+       "display_string": "+15 Spell Healing",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
+     }
+    ],
+    "sell_price": {
+     "value": 1020,
+     "display_strings": {
+      "header": "Sell Price:",
+      "gold": "0",
+      "silver": "10",
+      "copper": "20"
+     }
+    },
+    "requirements": {
+     "level": {
+      "value": 22,
+      "display_string": "Requires Level 22"
+     }
+    },
+    "durability": {
+     "value": 35,
+     "display_string": "Durability 35 / 35"
+    }
+   },
+   "head": {
+    "id": 4048,
+    "item": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/4048?namespace=static-forever-us"
+     },
+     "id": 4048
+    },
+    "slot": {
+     "type": "HEAD",
+     "name": "Head"
+    },
+    "quantity": 1,
+    "quality": {
+     "type": "UNCOMMON",
+     "name": "Uncommon"
+    },
+    "name": "Emblazoned Hat",
+    "media": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/4048?namespace=static-forever-us"
+     },
+     "id": 4048,
+     "content": {
+      "_links": {
+       "self": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/4048?namespace=static-forever-us"
+       }
+      },
+      "assets": [
+       {
+        "key": "icon",
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/133117.jpg"
+       }
+      ]
+     }
+    },
+    "item_class": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+     },
+     "name": "Armor",
+     "id": 4
+    },
+    "item_subclass": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/2?namespace=static-forever-us"
+     },
+     "name": "Leather",
+     "id": 2
+    },
+    "inventory_type": {
+     "type": "HEAD",
+     "name": "Head"
+    },
+    "binding": {
+     "type": "ON_EQUIP",
+     "name": "Binds when equipped"
+    },
+    "armor": {
+     "value": 77
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "INTELLECT",
+       "name": "Intellect"
+      },
+      "value": 6,
+      "display": {
+       "display_string": "+6 Intellect",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     },
+     {
+      "type": {
+       "type": "STAMINA",
+       "name": "Stamina"
+      },
+      "value": 7,
+      "display": {
+       "display_string": "+7 Stamina",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     },
+     {
+      "type": {
+       "type": "SPIRIT",
+       "name": "Spirit"
+      },
+      "value": 6,
+      "display": {
+       "display_string": "+6 Spirit",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
+     }
+    ],
+    "sell_price": {
+     "value": 1767,
+     "display_strings": {
+      "header": "Sell Price:",
+      "gold": "0",
+      "silver": "17",
+      "copper": "67"
+     }
+    },
+    "requirements": {
+     "level": {
+      "value": 26,
+      "display_string": "Requires Level 26"
+     }
+    },
+    "durability": {
+     "value": 47,
+     "display_string": "Durability 47 / 50"
+    }
+   },
+   "leftFinger": {
+    "id": 12006,
+    "item": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/12006?namespace=static-forever-us"
+     },
+     "id": 12006
+    },
+    "slot": {
+     "type": "FINGER_1",
+     "name": "Ring 1"
+    },
+    "quantity": 1,
+    "context": 0,
+    "bonus_list": [
+     12724
+    ],
+    "quality": {
+     "type": "UNCOMMON",
+     "name": "Uncommon"
+    },
+    "name": "Meadow Ring of the Falcon",
+    "media": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/12006?namespace=static-forever-us"
+     },
+     "id": 12006,
+     "content": {
+      "_links": {
+       "self": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/12006?namespace=static-forever-us"
+       }
+      },
+      "assets": [
+       {
+        "key": "icon",
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/133354.jpg"
+       }
+      ]
+     }
+    },
+    "item_class": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+     },
+     "name": "Armor",
+     "id": 4
+    },
+    "item_subclass": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/0?namespace=static-forever-us"
+     },
+     "name": "Miscellaneous",
+     "id": 0
+    },
+    "inventory_type": {
+     "type": "FINGER",
+     "name": "Finger"
+    },
+    "binding": {
+     "type": "ON_EQUIP",
+     "name": "Binds when equipped"
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "INTELLECT",
+       "name": "Intellect"
+      },
+      "value": 3,
+      "display": {
+       "display_string": "+3 Intellect",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     },
+     {
+      "type": {
+       "type": "AGILITY",
+       "name": "Agility"
+      },
+      "value": 3,
+      "display": {
+       "display_string": "+3 Agility",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     }
+    ],
+    "sell_price": {
+     "value": 1064,
+     "display_strings": {
+      "header": "Sell Price:",
+      "gold": "0",
+      "silver": "10",
+      "copper": "64"
+     }
+    },
+    "requirements": {
+     "level": {
+      "value": 17,
+      "display_string": "Requires Level 17"
+     }
+    },
+    "is_subclass_hidden": true
+   },
+   "leftTrinket": {
+    "id": 280766,
+    "item": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/280766?namespace=static-forever-us"
+     },
+     "id": 280766
+    },
+    "slot": {
+     "type": "TRINKET_1",
+     "name": "Trinket 1"
+    },
+    "quantity": 1,
+    "context": 11,
+    "quality": {
+     "type": "UNCOMMON",
+     "name": "Uncommon"
+    },
+    "name": "Satchel of Potions",
+    "media": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/280766?namespace=static-forever-us"
+     },
+     "id": 280766,
+     "content": {
+      "_links": {
+       "self": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/280766?namespace=static-forever-us"
+       }
+      },
+      "assets": [
+       {
+        "key": "icon",
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/133633.jpg"
+       }
+      ]
+     }
+    },
+    "item_class": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+     },
+     "name": "Armor",
+     "id": 4
+    },
+    "item_subclass": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/0?namespace=static-forever-us"
+     },
+     "name": "Miscellaneous",
+     "id": 0
+    },
+    "inventory_type": {
+     "type": "TRINKET",
+     "name": "Trinket"
+    },
+    "binding": {
+     "type": "ON_ACQUIRE",
+     "name": "Binds when picked up"
+    },
+    "spells": [
+     {
+      "spell": {
+       "key": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/spell/1309685?namespace=static-forever-us"
+       },
+       "name": "Satchel of Potions",
+       "id": 1309685
+      },
+      "description": "Use: Reach into the bag and hope for the best. (10 Min Cooldown)"
+     }
+    ],
+    "sell_price": {
+     "value": 2489,
+     "display_strings": {
+      "header": "Sell Price:",
+      "gold": "0",
+      "silver": "24",
+      "copper": "89"
+     }
+    },
+    "description": "Not every potion is meant for consumption.",
+    "is_subclass_hidden": true
+   },
+   "leg": {
+    "id": 5961,
+    "item": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/5961?namespace=static-forever-us"
+     },
+     "id": 5961
+    },
+    "slot": {
+     "type": "LEGS",
+     "name": "Legs"
+    },
+    "quantity": 1,
+    "quality": {
+     "type": "UNCOMMON",
+     "name": "Uncommon"
+    },
+    "name": "Dark Leather Pants",
+    "media": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/5961?namespace=static-forever-us"
+     },
+     "id": 5961,
+     "content": {
+      "_links": {
+       "self": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/5961?namespace=static-forever-us"
+       }
+      },
+      "assets": [
+       {
+        "key": "icon",
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/134589.jpg"
+       }
+      ]
+     }
+    },
+    "item_class": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+     },
+     "name": "Armor",
+     "id": 4
+    },
+    "item_subclass": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/2?namespace=static-forever-us"
+     },
+     "name": "Leather",
+     "id": 2
+    },
+    "inventory_type": {
+     "type": "LEGS",
+     "name": "Legs"
+    },
+    "binding": {
+     "type": "ON_EQUIP",
+     "name": "Binds when equipped"
+    },
+    "armor": {
+     "value": 72
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "AGILITY",
+       "name": "Agility"
+      },
+      "value": 8,
+      "display": {
+       "display_string": "+8 Agility",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     }
+    ],
+    "sell_price": {
+     "value": 1089,
+     "display_strings": {
+      "header": "Sell Price:",
+      "gold": "0",
+      "silver": "10",
+      "copper": "89"
+     }
+    },
+    "requirements": {
+     "level": {
+      "value": 18,
+      "display_string": "Requires Level 18"
+     }
+    },
+    "durability": {
+     "value": 54,
+     "display_string": "Durability 54 / 55"
+    }
+   },
+   "offhand": {
+    "id": 6904,
+    "item": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/6904?namespace=static-forever-us"
+     },
+     "id": 6904
+    },
+    "slot": {
+     "type": "OFF_HAND",
+     "name": "Off Hand"
+    },
+    "quantity": 1,
+    "context": 1,
+    "quality": {
+     "type": "RARE",
+     "name": "Rare"
+    },
+    "name": "Bite of Serra'kis",
+    "media": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/6904?namespace=static-forever-us"
+     },
+     "id": 6904,
+     "content": {
+      "_links": {
+       "self": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/6904?namespace=static-forever-us"
+       }
+      },
+      "assets": [
+       {
+        "key": "icon",
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/134298.jpg"
+       }
+      ]
+     }
+    },
+    "item_class": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2?namespace=static-forever-us"
+     },
+     "name": "Weapon",
+     "id": 2
+    },
+    "item_subclass": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2/item-subclass/15?namespace=static-forever-us"
+     },
+     "name": "Dagger",
+     "id": 15
+    },
+    "inventory_type": {
+     "type": "WEAPON",
+     "name": "One-Hand"
+    },
+    "binding": {
+     "type": "ON_ACQUIRE",
+     "name": "Binds when picked up"
+    },
+    "weapon": {
+     "damage": {
+      "min_value": 16,
+      "max_value": 30,
+      "display_string": "16 - 30 Damage",
+      "damage_class": {
+       "type": "PHYSICAL",
+       "name": "Physical"
+      }
+     },
+     "attack_speed": {
+      "value": 1300,
+      "display_string": "Speed 1.30"
+     },
+     "dps": {
+      "value": 17.692307,
+      "display_string": "(17.7 damage per second)"
+     }
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "NATURE_RESISTANCE",
+       "name": "Nature Resistance"
+      },
+      "value": 2,
+      "display": {
+       "display_string": "+2 Nature Resistance",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      }
+     }
+    ],
+    "spells": [
+     {
+      "spell": {
+       "key": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/spell/8313?namespace=static-forever-us"
+       },
+       "name": "Poison",
+       "id": 8313
+      },
+      "description": "Chance on hit: Poisons target for 14 Nature damage every 3 sec for 9 sec."
+     }
+    ],
+    "sell_price": {
+     "value": 4455,
+     "display_strings": {
+      "header": "Sell Price:",
+      "gold": "0",
+      "silver": "44",
+      "copper": "55"
+     }
+    },
+    "requirements": {
+     "level": {
+      "value": 23,
+      "display_string": "Requires Level 23"
+     }
+    },
+    "durability": {
+     "value": 60,
+     "display_string": "Durability 60 / 60"
+    }
+   },
+   "ranged": {
+    "id": 273829,
+    "item": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273829?namespace=static-forever-us"
+     },
+     "id": 273829
+    },
+    "slot": {
+     "type": "RANGED",
+     "name": "Ranged"
+    },
+    "quantity": 1,
+    "context": 1,
+    "quality": {
+     "type": "RARE",
+     "name": "Rare"
+    },
+    "name": "Concealed Hand Crossbow",
+    "media": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273829?namespace=static-forever-us"
+     },
+     "id": 273829,
+     "content": {
+      "_links": {
+       "self": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273829?namespace=static-forever-us"
+       }
+      },
+      "assets": [
+       {
+        "key": "icon",
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/135531.jpg"
+       }
+      ]
+     }
+    },
+    "item_class": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2?namespace=static-forever-us"
+     },
+     "name": "Weapon",
+     "id": 2
+    },
+    "item_subclass": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2/item-subclass/18?namespace=static-forever-us"
+     },
+     "name": "Crossbow",
+     "id": 18
+    },
+    "inventory_type": {
+     "type": "RANGEDRIGHT",
+     "name": "Ranged"
+    },
+    "binding": {
+     "type": "ON_ACQUIRE",
+     "name": "Binds when picked up"
+    },
+    "weapon": {
+     "damage": {
+      "min_value": 24,
+      "max_value": 37,
+      "display_string": "24 - 37 Damage",
+      "damage_class": {
+       "type": "PHYSICAL",
+       "name": "Physical"
+      }
+     },
+     "attack_speed": {
+      "value": 2000,
+      "display_string": "Speed 2.00"
+     },
+     "dps": {
+      "value": 15.25,
+      "display_string": "(15.3 damage per second)"
+     }
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "RANGED_ATTACK_POWER",
+       "name": "Ranged Attack Power"
+      },
+      "value": 12,
+      "display": {
+       "display_string": "+12 Ranged Attack Power",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
+     }
+    ],
+    "sell_price": {
+     "value": 4656,
+     "display_strings": {
+      "header": "Sell Price:",
+      "gold": "0",
+      "silver": "46",
+      "copper": "56"
+     }
+    },
+    "requirements": {
+     "level": {
+      "value": 26,
+      "display_string": "Requires Level 26"
+     }
+    },
+    "durability": {
+     "value": 71,
+     "display_string": "Durability 71 / 75"
+    }
+   },
+   "rightFinger": {
+    "id": 1319,
+    "item": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/1319?namespace=static-forever-us"
+     },
+     "id": 1319
+    },
+    "slot": {
+     "type": "FINGER_2",
+     "name": "Ring 2"
+    },
+    "quantity": 1,
+    "context": 11,
+    "quality": {
+     "type": "UNCOMMON",
+     "name": "Uncommon"
+    },
+    "name": "Ring of Iron Will",
+    "media": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/1319?namespace=static-forever-us"
+     },
+     "id": 1319,
+     "content": {
+      "_links": {
+       "self": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/1319?namespace=static-forever-us"
+       }
+      },
+      "assets": [
+       {
+        "key": "icon",
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132520.jpg"
+       }
+      ]
+     }
+    },
+    "item_class": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+     },
+     "name": "Armor",
+     "id": 4
+    },
+    "item_subclass": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/0?namespace=static-forever-us"
+     },
+     "name": "Miscellaneous",
+     "id": 0
+    },
+    "inventory_type": {
+     "type": "FINGER",
+     "name": "Finger"
+    },
+    "binding": {
+     "type": "ON_ACQUIRE",
+     "name": "Binds when picked up"
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "STAMINA",
+       "name": "Stamina"
+      },
+      "value": 4,
+      "display": {
+       "display_string": "+4 Stamina",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     },
+     {
+      "type": {
+       "type": "SPIRIT",
+       "name": "Spirit"
+      },
+      "value": 2,
+      "display": {
+       "display_string": "+2 Spirit",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
+     }
+    ],
+    "sell_price": {
+     "value": 462,
+     "display_strings": {
+      "header": "Sell Price:",
+      "gold": "0",
+      "silver": "4",
+      "copper": "62"
+     }
+    },
+    "is_subclass_hidden": true
+   },
+   "shirt": {
+    "id": 148,
+    "item": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/148?namespace=static-forever-us"
+     },
+     "id": 148
+    },
+    "slot": {
+     "type": "SHIRT",
+     "name": "Shirt"
+    },
+    "quantity": 1,
+    "context": 75,
+    "quality": {
+     "type": "COMMON",
+     "name": "Common"
+    },
+    "name": "Rugged Trapper's Shirt",
+    "media": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/148?namespace=static-forever-us"
+     },
+     "id": 148,
+     "content": {
+      "_links": {
+       "self": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/148?namespace=static-forever-us"
+       }
+      },
+      "assets": [
+       {
+        "key": "icon",
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/135005.jpg"
+       }
+      ]
+     }
+    },
+    "item_class": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+     },
+     "name": "Armor",
+     "id": 4
+    },
+    "item_subclass": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/0?namespace=static-forever-us"
+     },
+     "name": "Miscellaneous",
+     "id": 0
+    },
+    "inventory_type": {
+     "type": "BODY",
+     "name": "Shirt"
+    },
+    "sell_price": {
+     "value": 1,
+     "display_strings": {
+      "header": "Sell Price:",
+      "gold": "0",
+      "silver": "0",
+      "copper": "1"
+     }
+    },
+    "is_subclass_hidden": true
+   },
+   "shoulder": {
+    "id": 4252,
+    "item": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/4252?namespace=static-forever-us"
+     },
+     "id": 4252
+    },
+    "slot": {
+     "type": "SHOULDER",
+     "name": "Shoulders"
+    },
+    "quantity": 1,
+    "quality": {
+     "type": "UNCOMMON",
+     "name": "Uncommon"
+    },
+    "name": "Dark Leather Shoulders",
+    "media": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/4252?namespace=static-forever-us"
+     },
+     "id": 4252,
+     "content": {
+      "_links": {
+       "self": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/4252?namespace=static-forever-us"
+       }
+      },
+      "assets": [
+       {
+        "key": "icon",
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/135043.jpg"
+       }
+      ]
+     }
+    },
+    "item_class": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+     },
+     "name": "Armor",
+     "id": 4
+    },
+    "item_subclass": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/2?namespace=static-forever-us"
+     },
+     "name": "Leather",
+     "id": 2
+    },
+    "inventory_type": {
+     "type": "SHOULDER",
+     "name": "Shoulder"
+    },
+    "binding": {
+     "type": "ON_EQUIP",
+     "name": "Binds when equipped"
+    },
+    "armor": {
+     "value": 68
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "AGILITY",
+       "name": "Agility"
+      },
+      "value": 7,
+      "display": {
+       "display_string": "+7 Agility",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     }
+    ],
+    "sell_price": {
+     "value": 1457,
+     "display_strings": {
+      "header": "Sell Price:",
+      "gold": "0",
+      "silver": "14",
+      "copper": "57"
+     }
+    },
+    "requirements": {
+     "level": {
+      "value": 23,
+      "display_string": "Requires Level 23"
+     }
+    },
+    "durability": {
+     "value": 48,
+     "display_string": "Durability 48 / 50"
+    }
+   },
+   "waist": {
+    "id": 6382,
+    "item": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/6382?namespace=static-forever-us"
+     },
+     "id": 6382
+    },
+    "slot": {
+     "type": "WAIST",
+     "name": "Waist"
+    },
+    "quantity": 1,
+    "context": 1,
+    "quality": {
+     "type": "UNCOMMON",
+     "name": "Uncommon"
+    },
+    "name": "Forest Leather Belt",
+    "media": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/6382?namespace=static-forever-us"
+     },
+     "id": 6382,
+     "content": {
+      "_links": {
+       "self": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/6382?namespace=static-forever-us"
+       }
+      },
+      "assets": [
+       {
+        "key": "icon",
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132492.jpg"
+       }
+      ]
+     }
+    },
+    "item_class": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+     },
+     "name": "Armor",
+     "id": 4
+    },
+    "item_subclass": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/2?namespace=static-forever-us"
+     },
+     "name": "Leather",
+     "id": 2
+    },
+    "inventory_type": {
+     "type": "WAIST",
+     "name": "Waist"
+    },
+    "binding": {
+     "type": "ON_EQUIP",
+     "name": "Binds when equipped"
+    },
+    "armor": {
+     "value": 46
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "STRENGTH",
+       "name": "Strength"
+      },
+      "value": 4,
+      "display": {
+       "display_string": "+4 Strength",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     },
+     {
+      "type": {
+       "type": "STAMINA",
+       "name": "Stamina"
+      },
+      "value": 4,
+      "display": {
+       "display_string": "+4 Stamina",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     }
+    ],
+    "sell_price": {
+     "value": 523,
+     "display_strings": {
+      "header": "Sell Price:",
+      "gold": "0",
+      "silver": "5",
+      "copper": "23"
+     }
+    },
+    "requirements": {
+     "level": {
+      "value": 18,
+      "display_string": "Requires Level 18"
+     }
+    },
+    "durability": {
+     "value": 21,
+     "display_string": "Durability 21 / 25"
+    }
+   },
+   "weapon": {
+    "id": 273809,
+    "item": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273809?namespace=static-forever-us"
+     },
+     "id": 273809
+    },
+    "slot": {
+     "type": "MAIN_HAND",
+     "name": "Main Hand"
+    },
+    "quantity": 1,
+    "context": 1,
+    "quality": {
+     "type": "RARE",
+     "name": "Rare"
+    },
+    "name": "Hamhock's Cleaver",
+    "media": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273809?namespace=static-forever-us"
+     },
+     "id": 273809,
+     "content": {
+      "_links": {
+       "self": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273809?namespace=static-forever-us"
+       }
+      },
+      "assets": [
+       {
+        "key": "icon",
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132392.jpg"
+       }
+      ]
+     }
+    },
+    "item_class": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2?namespace=static-forever-us"
+     },
+     "name": "Weapon",
+     "id": 2
+    },
+    "item_subclass": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2/item-subclass/0?namespace=static-forever-us"
+     },
+     "name": "Axe",
+     "id": 0
+    },
+    "inventory_type": {
+     "type": "WEAPONMAINHAND",
+     "name": "Main Hand"
+    },
+    "binding": {
+     "type": "ON_ACQUIRE",
+     "name": "Binds when picked up"
+    },
+    "weapon": {
+     "damage": {
+      "min_value": 29,
+      "max_value": 54,
+      "display_string": "29 - 54 Damage",
+      "damage_class": {
+       "type": "PHYSICAL",
+       "name": "Physical"
+      }
+     },
+     "attack_speed": {
+      "value": 2200,
+      "display_string": "Speed 2.20"
+     },
+     "dps": {
+      "value": 18.863636,
+      "display_string": "(18.9 damage per second)"
+     }
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "STRENGTH",
+       "name": "Strength"
+      },
+      "value": 4,
+      "display": {
+       "display_string": "+4 Strength",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     },
+     {
+      "type": {
+       "type": "ATTACK_POWER",
+       "name": "Attack Power"
+      },
+      "value": 8,
+      "display": {
+       "display_string": "+8 Attack Power",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
+     },
+     {
+      "type": {
+       "type": "BONUS_STAT_ATTACK_POWER_VS_HUMANOID,",
+       "name": "Attack Power Vs Humanoids"
+      },
+      "value": 9,
+      "display": {
+       "display_string": "+9 Attack Power Vs Humanoids",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
+     }
+    ],
+    "sell_price": {
+     "value": 5644,
+     "display_strings": {
+      "header": "Sell Price:",
+      "gold": "0",
+      "silver": "56",
+      "copper": "44"
+     }
+    },
+    "requirements": {
+     "level": {
+      "value": 25,
+      "display_string": "Requires Level 25"
+     }
+    },
+    "durability": {
+     "value": 88,
+     "display_string": "Durability 88 / 90"
+    }
+   },
+   "wrist": {
+    "id": 3202,
+    "item": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/3202?namespace=static-forever-us"
+     },
+     "id": 3202
+    },
+    "slot": {
+     "type": "WRIST",
+     "name": "Wrist"
+    },
+    "quantity": 1,
+    "quality": {
+     "type": "UNCOMMON",
+     "name": "Uncommon"
+    },
+    "name": "Forest Leather Bracers",
+    "media": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/3202?namespace=static-forever-us"
+     },
+     "id": 3202,
+     "content": {
+      "_links": {
+       "self": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/3202?namespace=static-forever-us"
+       }
+      },
+      "assets": [
+       {
+        "key": "icon",
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132605.jpg"
+       }
+      ]
+     }
+    },
+    "item_class": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+     },
+     "name": "Armor",
+     "id": 4
+    },
+    "item_subclass": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/2?namespace=static-forever-us"
+     },
+     "name": "Leather",
+     "id": 2
+    },
+    "inventory_type": {
+     "type": "WRIST",
+     "name": "Wrist"
+    },
+    "binding": {
+     "type": "ON_EQUIP",
+     "name": "Binds when equipped"
+    },
+    "armor": {
+     "value": 37
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "AGILITY",
+       "name": "Agility"
+      },
+      "value": 5,
+      "display": {
+       "display_string": "+5 Agility",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     }
+    ],
+    "sell_price": {
+     "value": 584,
+     "display_strings": {
+      "header": "Sell Price:",
+      "gold": "0",
+      "silver": "5",
+      "copper": "84"
+     }
+    },
+    "requirements": {
+     "level": {
+      "value": 19,
+      "display_string": "Requires Level 19"
+     }
+    },
+    "durability": {
+     "value": 24,
+     "display_string": "Durability 24 / 25"
+    }
+   }
+  },
+  "gender": {
+   "id": 0,
+   "name": "Male",
+   "enum": "MALE",
+   "slug": "male"
+  },
+  "isRemix": false,
+  "lastUpdatedTimestamp": {
+   "epoch": 1797306183000,
+   "iso8601": "2026-12-15T03:43:03Z"
+  },
+  "level": 29,
+  "media": {
+   "main-sd-raw": {
+    "url": "https://render.worldofwarcraft.com/forever-us/character/6794/246/14419702-main-sd-raw.png"
+   },
+   "avatar-sd": {
+    "url": "https://render.worldofwarcraft.com/forever-us/character/6794/246/14419702-avatar-sd.jpg"
+   },
+   "main-raw": {
+    "url": "https://render.worldofwarcraft.com/forever-us/character/6794/246/14419702-main-raw.png"
+   },
+   "avatar": {
+    "url": "https://render.worldofwarcraft.com/forever-us/character/6794/246/14419702-avatar.jpg"
+   }
+  },
+  "name": "Ghost",
+  "pets": [
+   {
+    "active": true,
+    "family": {
+     "id": 2,
+     "name": "Cat",
+     "enum": "CAT",
+     "slug": "cat"
+    },
+    "icon": {
+     "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132185.jpg"
+    },
+    "level": 29,
+    "name": "Cat",
+    "render": {
+     "height": 600,
+     "url": "https://render.worldofwarcraft.com/forever-us/npcs/zoom/creature-display-1059.jpg",
+     "width": 800
+    },
+    "slot": 0,
+    "summoned": true,
+    "collected": true
+   }
+  ],
+  "professions": {
+   "primaries": [
+    {
+     "description": "Higher leatherworking skill allows you to learn higher level leatherworking patterns.  Leatherworking patterns can be found on trainers around the world as well as from quests and monsters.",
+     "icon": {
+      "url": "https://render.worldofwarcraft.com/forever-us/icons/56/136247.jpg"
+     },
+     "id": 165,
+     "name": "Leatherworking",
+     "tiers": [
+      {
+       "id": 2945,
+       "maxSkillPoints": 75,
+       "name": "Leatherworking",
+       "skillPoints": 1
+      }
+     ]
+    },
+    {
+     "description": "Higher skinning skill allows you to skin hides from higher level monsters around the world.    Once your skill is above 100, you can divide your skill by 5 to determine the highest level of monster you can skin.",
+     "icon": {
+      "url": "https://render.worldofwarcraft.com/forever-us/icons/56/134366.jpg"
+     },
+     "id": 393,
+     "name": "Skinning",
+     "tiers": [
+      {
+       "id": 2947,
+       "maxSkillPoints": 150,
+       "name": "Skinning",
+       "skillPoints": 150
+      }
+     ]
+    }
+   ],
+   "secondaries": [
+    {
+     "description": "Higher cooking skill allows you to learn higher level cooking recipes.  Recipes can be found on trainers around the world as well as from quests and as drops from monsters.",
+     "icon": {
+      "url": "https://render.worldofwarcraft.com/forever-us/icons/56/133971.jpg"
+     },
+     "id": 185,
+     "name": "Cooking",
+     "tiers": [
+      {
+       "id": 2939,
+       "maxSkillPoints": 75,
+       "name": "Cooking",
+       "skillPoints": 1
+      }
+     ]
+    }
+   ]
+  },
+  "pvp": {
+   "honorableKills": {
+    "tier": 0,
+    "value": 0
+   },
+   "rank": {
+    "value": 0
+   },
+   "region": "us"
+  },
+  "race": {
+   "id": 4,
+   "name": "Night Elf",
+   "enum": "NIGHTELF",
+   "slug": "night-elf"
+  },
+  "region": "us",
+  "ruleset": {
+   "name": "Normal",
+   "rulesetId": 2,
+   "slug": "normal"
+  },
+  "slug": "ghost-fayce",
+  "specs": [
+   {
+    "active": true,
+    "icon": {
+     "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132164.jpg"
+    },
+    "id": "beast-mastery",
+    "name": "Beast Mastery",
+    "spentPoints": 20,
+    "talents": [
+     {
+      "cast": "Passive",
+      "description": "While Aspect of the Hawk is active, Auto Shot has a 10% chance of increasing ranged attack speed by 30% for 12 sec. While Aspect of the Beast is active, all melee auto attacks have a 10% chance of increasing melee attack speed by 30% for 12 sec.",
+      "icon": {
+       "url": "https://render.worldofwarcraft.com/forever-us/icons/56/136076.jpg"
+      },
+      "id": 134422,
+      "name": "Deadly Aspects",
+      "rank": 5
+     },
+     {
+      "cast": "Passive",
+      "description": "Increases the Health and Armor of your pets by 3%.",
+      "icon": {
+       "url": "https://render.worldofwarcraft.com/forever-us/icons/56/136080.jpg"
+      },
+      "id": 134438,
+      "name": "Endurance Training",
+      "rank": 1
+     },
+     {
+      "cast": "Passive",
+      "description": "Increases all damage you and your pet deal by 2% while your pet is active.",
+      "icon": {
+       "url": "https://render.worldofwarcraft.com/forever-us/icons/56/135539.jpg"
+      },
+      "id": 134437,
+      "name": "Focused Fire",
+      "rank": 2
+     },
+     {
+      "cast": "Passive",
+      "description": "Increases the Dodge bonus of your Aspect of the Monkey by 6%. Additionally, your pet gains 50% of the effect of your Aspect of the Monkey ability.",
+      "icon": {
+       "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132159.jpg"
+      },
+      "id": 134436,
+      "name": "Improved Aspect of the Monkey",
+      "rank": 3
+     },
+     {
+      "cast": "Passive",
+      "description": "Increases the speed bonus of your Aspect of the Cheetah and Aspect of the Pack by 6%.",
+      "icon": {
+       "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132242.jpg"
+      },
+      "id": 134435,
+      "name": "Pathfinding",
+      "rank": 2
+     },
+     {
+      "cast": "Passive",
+      "description": "Increases the damage done by your pets and hawks by 12%.",
+      "icon": {
+       "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132091.jpg"
+      },
+      "id": 134431,
+      "name": "Unleashed Fury",
+      "rank": 4
+     },
+     {
+      "cast": "Passive",
+      "description": "Increases the critical strike chance of your pets and hawks by 4%.",
+      "icon": {
+       "url": "https://render.worldofwarcraft.com/forever-us/icons/56/134297.jpg"
+      },
+      "id": 134429,
+      "name": "Ferocity",
+      "rank": 2
+     },
+     {
+      "cast": "Instant",
+      "cooldown": "6 sec cooldown",
+      "cost": "82 Mana",
+      "description": "Command a hawk to dive-bomb your targeted enemy, dealing 49 Physical damage and continuing its assault for 18 sec. Only 2 hawks can be active at once. Summon Hawk shares its cooldown with Arcane Shot.",
+      "icon": {
+       "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132158.jpg"
+      },
+      "id": 134428,
+      "name": "Summon Hawk",
+      "range": "35 yd range",
+      "rank": 1
+     }
+    ]
+   }
+  ],
+  "stats": {
+   "basic": {
+    "primary": [
+     {
+      "enum": "HEALTH",
+      "slug": "health",
+      "value": {
+       "type": "WHOLE",
+       "value": 1118
+      }
+     },
+     {
+      "enum": "MANA",
+      "slug": "mana",
+      "value": {
+       "type": "WHOLE",
+       "value": 1425
+      }
+     },
+     {
+      "enum": "ITEMLEVEL",
+      "slug": "item-level",
+      "value": {
+       "type": "WHOLE"
+      }
+     },
+     {
+      "details": {
+       "base": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "bonus": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "effective": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "rating": {
+        "type": "DECIMAL",
+        "value": 0
+       },
+       "type": "RATED"
+      },
+      "enum": "MOVEMENTSPEED",
+      "slug": "movement-speed",
+      "value": {
+       "type": "DECIMAL",
+       "value": 0
+      }
+     }
+    ],
+    "secondary": [
+     {
+      "enum": "DAMAGE",
+      "slug": "damage",
+      "value": {
+       "max": {
+        "type": "WHOLE",
+        "value": 85.11429
+       },
+       "min": {
+        "type": "WHOLE",
+        "value": 60.11429
+       },
+       "type": "RANGE"
+      }
+     },
+     {
+      "enum": "ATTACKPOWER",
+      "slug": "attack-power",
+      "value": {
+       "type": "WHOLE",
+       "value": 198
+      }
+     },
+     {
+      "enum": "ATTACKSPEED",
+      "slug": "attack-speed",
+      "value": {
+       "type": "DECIMAL",
+       "value": 1.3
+      }
+     }
+    ]
+   },
+   "groups": [
+    {
+     "name": "General",
+     "stats": [
+      {
+       "enum": "HEALTH",
+       "slug": "health",
+       "value": {
+        "type": "WHOLE",
+        "value": 1118
+       }
+      },
+      {
+       "enum": "MANA",
+       "slug": "mana",
+       "value": {
+        "type": "WHOLE",
+        "value": 1425
+       }
+      },
+      {
+       "enum": "ITEMLEVEL",
+       "slug": "item-level",
+       "value": {
+        "type": "WHOLE"
+       }
+      },
+      {
+       "details": {
+        "base": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "bonus": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "effective": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "rating": {
+         "type": "DECIMAL",
+         "value": 0
+        },
+        "type": "RATED"
+       },
+       "enum": "MOVEMENTSPEED",
+       "slug": "movement-speed",
+       "value": {
+        "type": "DECIMAL",
+        "value": 0
+       }
+      }
+     ]
+    },
+    {
+     "name": "Attributes",
+     "stats": [
+      {
+       "details": {
+        "base": {
+         "type": "WHOLE",
+         "value": 30
+        },
+        "bonus": {
+         "type": "WHOLE",
+         "value": 12
+        },
+        "effective": {
+         "type": "WHOLE",
+         "value": 42
+        },
+        "rating": {
+         "type": "WHOLE",
+         "value": 42
+        },
+        "type": "ENHANCED"
+       },
+       "enum": "STRENGTH",
+       "slug": "strength",
+       "value": {
+        "type": "WHOLE",
+        "value": 42
+       }
+      },
+      {
+       "details": {
+        "base": {
+         "type": "WHOLE",
+         "value": 66
+        },
+        "bonus": {
+         "type": "WHOLE",
+         "value": 32
+        },
+        "effective": {
+         "type": "WHOLE",
+         "value": 98
+        },
+        "rating": {
+         "type": "WHOLE",
+         "value": 98
+        },
+        "type": "ENHANCED"
+       },
+       "enum": "AGILITY",
+       "slug": "agility",
+       "value": {
+        "type": "WHOLE",
+        "value": 98
+       }
+      },
+      {
+       "details": {
+        "base": {
+         "type": "WHOLE",
+         "value": 36
+        },
+        "bonus": {
+         "type": "WHOLE",
+         "value": 28
+        },
+        "effective": {
+         "type": "WHOLE",
+         "value": 64
+        },
+        "rating": {
+         "type": "WHOLE",
+         "value": 64
+        },
+        "type": "ENHANCED"
+       },
+       "enum": "INTELLECT",
+       "slug": "intellect",
+       "value": {
+        "type": "WHOLE",
+        "value": 64
+       }
+      },
+      {
+       "details": {
+        "base": {
+         "type": "WHOLE",
+         "value": 47
+        },
+        "bonus": {
+         "type": "WHOLE",
+         "value": 21
+        },
+        "effective": {
+         "type": "WHOLE",
+         "value": 68
+        },
+        "rating": {
+         "type": "WHOLE",
+         "value": 68
+        },
+        "type": "ENHANCED"
+       },
+       "enum": "STAMINA",
+       "slug": "stamina",
+       "value": {
+        "type": "WHOLE",
+        "value": 68
+       }
+      }
+     ]
+    },
+    {
+     "name": "Enhancements",
+     "stats": [
+      {
+       "details": {
+        "base": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "bonus": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "effective": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "rating": {
+         "type": "DECIMAL",
+         "value": 0
+        },
+        "type": "RATED"
+       },
+       "enum": "CRITICALSTRIKE",
+       "slug": "critical-strike",
+       "value": {
+        "type": "PERCENTAGE",
+        "value": 4.1429996
+       }
+      },
+      {
+       "details": {
+        "base": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "bonus": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "effective": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "rating": {
+         "type": "DECIMAL",
+         "value": 0
+        },
+        "type": "RATED"
+       },
+       "enum": "HASTE",
+       "slug": "haste",
+       "value": {
+        "type": "PERCENTAGE",
+        "value": 0
+       }
+      },
+      {
+       "details": {
+        "base": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "bonus": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "effective": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "rating": {
+         "type": "DECIMAL",
+         "value": 0
+        },
+        "type": "RATED"
+       },
+       "enum": "MASTERY",
+       "slug": "mastery",
+       "value": {
+        "type": "PERCENTAGE",
+        "value": 0
+       }
+      },
+      {
+       "enum": "BONUSARMOR",
+       "slug": "bonus-armor",
+       "value": {
+        "type": "WHOLE",
+        "value": 0
+       }
+      },
+      {
+       "details": {
+        "base": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "bonus": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "effective": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "rating": {
+         "type": "DECIMAL",
+         "value": 0
+        },
+        "type": "RATED"
+       },
+       "enum": "LEECH",
+       "slug": "leech",
+       "value": {
+        "type": "DECIMAL"
+       }
+      },
+      {
+       "enum": "VERSATILITY",
+       "slug": "versatility",
+       "value": {
+        "type": "WHOLE",
+        "value": 0
+       }
+      },
+      {
+       "details": {
+        "base": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "bonus": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "effective": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "rating": {
+         "type": "DECIMAL",
+         "value": 0
+        },
+        "type": "RATED"
+       },
+       "enum": "AVOIDANCE",
+       "slug": "avoidance",
+       "value": {
+        "type": "DECIMAL",
+        "value": 0
+       }
+      }
+     ]
+    },
+    {
+     "name": "Attack",
+     "stats": [
+      {
+       "enum": "DAMAGE",
+       "slug": "damage",
+       "value": {
+        "max": {
+         "type": "WHOLE",
+         "value": 85.11429
+        },
+        "min": {
+         "type": "WHOLE",
+         "value": 60.11429
+        },
+        "type": "RANGE"
+       }
+      },
+      {
+       "enum": "ATTACKPOWER",
+       "slug": "attack-power",
+       "value": {
+        "type": "WHOLE",
+        "value": 198
+       }
+      },
+      {
+       "enum": "ATTACKSPEED",
+       "slug": "attack-speed",
+       "value": {
+        "type": "DECIMAL",
+        "value": 1.3
+       }
+      },
+      {
+       "enum": "ATTACKDPS",
+       "slug": "attack-dps",
+       "value": {
+        "type": "DECIMAL",
+        "value": 33.006493
+       }
+      }
+     ]
+    },
+    {
+     "name": "Spell",
+     "stats": [
+      {
+       "enum": "SPELLPOWER",
+       "slug": "spell-power",
+       "value": {
+        "type": "WHOLE",
+        "value": 12
+       }
+      },
+      {
+       "enum": "MANAREGEN",
+       "slug": "mana-regen",
+       "value": {
+        "type": "DECIMAL",
+        "value": 60
+       }
+      }
+     ]
+    },
+    {
+     "name": "Defense",
+     "stats": [
+      {
+       "details": {
+        "base": {
+         "type": "WHOLE",
+         "value": 0
+        },
+        "bonus": {
+         "type": "WHOLE",
+         "value": 745
+        },
+        "effective": {
+         "type": "WHOLE",
+         "value": 745
+        },
+        "rating": {
+         "type": "WHOLE",
+         "value": 745
+        },
+        "type": "ENHANCED"
+       },
+       "enum": "ARMOR",
+       "slug": "armor",
+       "value": {
+        "type": "WHOLE",
+        "value": 745
+       }
+      },
+      {
+       "details": {
+        "base": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "bonus": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "effective": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "rating": {
+         "type": "DECIMAL",
+         "value": 0
+        },
+        "type": "RATED"
+       },
+       "enum": "DODGE",
+       "slug": "dodge",
+       "value": {
+        "type": "PERCENTAGE",
+        "value": 9.165999
+       }
+      },
+      {
+       "details": {
+        "base": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "bonus": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "effective": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "rating": {
+         "type": "DECIMAL",
+         "value": 0
+        },
+        "type": "RATED"
+       },
+       "enum": "PARRY",
+       "slug": "parry",
+       "value": {
+        "type": "PERCENTAGE",
+        "value": 4.64
+       }
+      },
+      {
+       "details": {
+        "base": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "bonus": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "effective": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "rating": {
+         "type": "DECIMAL",
+         "value": 0
+        },
+        "type": "RATED"
+       },
+       "enum": "BLOCK",
+       "slug": "block",
+       "value": {
+        "type": "PERCENTAGE",
+        "value": 0
+       }
+      }
+     ]
+    }
+   ],
+   "overview": [
+    {
+     "enum": "HEALTH",
+     "slug": "health",
+     "value": {
+      "type": "WHOLE",
+      "value": 1118
+     }
+    },
+    {
+     "enum": "MANA",
+     "slug": "mana",
+     "value": {
+      "type": "WHOLE",
+      "value": 1425
+     }
+    },
+    {
+     "details": {
+      "base": {
+       "type": "WHOLE",
+       "value": 30
+      },
+      "bonus": {
+       "type": "WHOLE",
+       "value": 12
+      },
+      "effective": {
+       "type": "WHOLE",
+       "value": 42
+      },
+      "rating": {
+       "type": "WHOLE",
+       "value": 42
+      },
+      "type": "ENHANCED"
+     },
+     "enum": "STRENGTH",
+     "slug": "strength",
+     "value": {
+      "type": "WHOLE",
+      "value": 42
+     }
+    },
+    {
+     "details": {
+      "base": {
+       "type": "WHOLE",
+       "value": 36
+      },
+      "bonus": {
+       "type": "WHOLE",
+       "value": 28
+      },
+      "effective": {
+       "type": "WHOLE",
+       "value": 64
+      },
+      "rating": {
+       "type": "WHOLE",
+       "value": 64
+      },
+      "type": "ENHANCED"
+     },
+     "enum": "INTELLECT",
+     "slug": "intellect",
+     "value": {
+      "type": "WHOLE",
+      "value": 64
+     }
+    },
+    {
+     "details": {
+      "base": {
+       "type": "WHOLE",
+       "value": 66
+      },
+      "bonus": {
+       "type": "WHOLE",
+       "value": 32
+      },
+      "effective": {
+       "type": "WHOLE",
+       "value": 98
+      },
+      "rating": {
+       "type": "WHOLE",
+       "value": 98
+      },
+      "type": "ENHANCED"
+     },
+     "enum": "AGILITY",
+     "slug": "agility",
+     "value": {
+      "type": "WHOLE",
+      "value": 98
+     }
+    },
+    {
+     "details": {
+      "base": {
+       "type": "WHOLE",
+       "value": 47
+      },
+      "bonus": {
+       "type": "WHOLE",
+       "value": 21
+      },
+      "effective": {
+       "type": "WHOLE",
+       "value": 68
+      },
+      "rating": {
+       "type": "WHOLE",
+       "value": 68
+      },
+      "type": "ENHANCED"
+     },
+     "enum": "STAMINA",
+     "slug": "stamina",
+     "value": {
+      "type": "WHOLE",
+      "value": 68
+     }
+    },
+    {
+     "details": {
+      "base": {
+       "type": "PERCENTAGE",
+       "value": 0
+      },
+      "bonus": {
+       "type": "PERCENTAGE",
+       "value": 0
+      },
+      "effective": {
+       "type": "PERCENTAGE",
+       "value": 0
+      },
+      "rating": {
+       "type": "DECIMAL",
+       "value": 0
+      },
+      "type": "RATED"
+     },
+     "enum": "CRITICALSTRIKE",
+     "slug": "critical-strike",
+     "value": {
+      "type": "PERCENTAGE",
+      "value": 4.1429996
+     }
+    },
+    {
+     "details": {
+      "base": {
+       "type": "WHOLE",
+       "value": 40
+      },
+      "bonus": {
+       "type": "WHOLE",
+       "value": 8
+      },
+      "effective": {
+       "type": "WHOLE",
+       "value": 48
+      },
+      "rating": {
+       "type": "WHOLE",
+       "value": 48
+      },
+      "type": "ENHANCED"
+     },
+     "enum": "SPIRIT",
+     "slug": "spirit",
+     "value": {
+      "type": "WHOLE",
+      "value": 48
+     }
+    }
+   ]
+  },
+  "surname": "Fayce",
+  "url": "/forever/us/armory/character/ghost-fayce/",
+  "render": {
+   "staticFallback": {
+    "url": "https://render.worldofwarcraft.com/shadow/profile-background/hunter-night-elf-male.jpg"
+   },
+   "foregroundFallback": {
+    "url": "https://render.worldofwarcraft.com/shadow/profile-raw/night-elf-male.png"
+   },
+   "background": {
+    "url": "https://render.worldofwarcraft.com/profile-backgrounds/v2/armory_bg_race_night_elf.jpg",
+    "color": null
+   },
+   "shadow": {
+    "url": "https://render.worldofwarcraft.com/profile-foreground/foreground-shadow.png"
+   },
+   "foreground": {
+    "url": "https://render.worldofwarcraft.com/forever-us/character/6794/246/14419702-main-raw.png"
+   },
+   "foregroundSd": {
+    "url": "https://render.worldofwarcraft.com/forever-us/character/6794/246/14419702-main-sd-raw.png"
+   }
+  },
+  "achievementUrl": "/forever/us/armory/character/ghost-fayce/achievements",
+  "isOutdated": false,
+  "showRangedSlot": true
+ },
+ "summary": {
+  "character": {
+   "avatar": {
+    "url": "https://render.worldofwarcraft.com/forever-us/character/6794/246/14419702-avatar.jpg"
+   },
+   "class": {
+    "id": 3,
+    "name": "Hunter",
+    "enum": "HUNTER",
+    "slug": "hunter"
+   },
+   "faction": {
+    "id": 0,
+    "name": "Alliance",
+    "enum": "ALLIANCE",
+    "slug": "alliance"
+   },
+   "gear": {
+    "back": {
+     "id": 6614,
+     "item": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/6614?namespace=static-forever-us"
+      },
+      "id": 6614
+     },
+     "slot": {
+      "type": "BACK",
+      "name": "Back"
+     },
+     "quantity": 1,
+     "context": 1,
+     "bonus_list": [
+      12745
+     ],
+     "quality": {
+      "type": "UNCOMMON",
+      "name": "Uncommon"
+     },
+     "name": "Sage's Cloak of the Sorcerer",
+     "media": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/6614?namespace=static-forever-us"
+      },
+      "id": 6614,
+      "content": {
+       "_links": {
+        "self": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/6614?namespace=static-forever-us"
+        }
+       },
+       "assets": [
+        {
+         "key": "icon",
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/133768.jpg"
+        }
+       ]
+      }
+     },
+     "item_class": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+      },
+      "name": "Armor",
+      "id": 4
+     },
+     "item_subclass": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/1?namespace=static-forever-us"
+      },
+      "name": "Cloth",
+      "id": 1
+     },
+     "inventory_type": {
+      "type": "CLOAK",
+      "name": "Back"
+     },
+     "binding": {
+      "type": "ON_EQUIP",
+      "name": "Binds when equipped"
+     },
+     "armor": {
+      "value": 21
+     },
+     "stats": [
+      {
+       "type": {
+        "type": "INTELLECT",
+        "name": "Intellect"
+       },
+       "value": 4,
+       "display": {
+        "display_string": "+4 Intellect",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      },
+      {
+       "type": {
+        "type": "STAMINA",
+        "name": "Stamina"
+       },
+       "value": 2,
+       "display": {
+        "display_string": "+2 Stamina",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      },
+      {
+       "type": {
+        "type": "SPELL_POWER",
+        "name": "Spell Power"
+       },
+       "value": 2,
+       "display": {
+        "display_string": "+2 Spell Power",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
+      }
+     ],
+     "sell_price": {
+      "value": 1120,
+      "display_strings": {
+       "header": "Sell Price:",
+       "gold": "0",
+       "silver": "11",
+       "copper": "20"
+      }
+     },
+     "requirements": {
+      "level": {
+       "value": 23,
+       "display_string": "Requires Level 23"
+      }
+     },
+     "is_subclass_hidden": true
+    },
+    "chest": {
+     "id": 273026,
+     "item": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273026?namespace=static-forever-us"
+      },
+      "id": 273026
+     },
+     "slot": {
+      "type": "CHEST",
+      "name": "Chest"
+     },
+     "quantity": 1,
+     "context": 1,
+     "quality": {
+      "type": "RARE",
+      "name": "Rare"
+     },
+     "name": "Garb of Florid Feathers",
+     "media": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273026?namespace=static-forever-us"
+      },
+      "id": 273026,
+      "content": {
+       "_links": {
+        "self": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273026?namespace=static-forever-us"
+        }
+       },
+       "assets": [
+        {
+         "key": "icon",
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/133684.jpg"
+        }
+       ]
+      }
+     },
+     "item_class": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+      },
+      "name": "Armor",
+      "id": 4
+     },
+     "item_subclass": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/2?namespace=static-forever-us"
+      },
+      "name": "Leather",
+      "id": 2
+     },
+     "inventory_type": {
+      "type": "CHEST",
+      "name": "Chest"
+     },
+     "binding": {
+      "type": "ON_ACQUIRE",
+      "name": "Binds when picked up"
+     },
+     "armor": {
+      "value": 105
+     },
+     "stats": [
+      {
+       "type": {
+        "type": "INTELLECT",
+        "name": "Intellect"
+       },
+       "value": 15,
+       "display": {
+        "display_string": "+15 Intellect",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      },
+      {
+       "type": {
+        "type": "AGILITY",
+        "name": "Agility"
+       },
+       "value": 9,
+       "display": {
+        "display_string": "+9 Agility",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      }
+     ],
+     "sell_price": {
+      "value": 2894,
+      "display_strings": {
+       "header": "Sell Price:",
+       "gold": "0",
+       "silver": "28",
+       "copper": "94"
+      }
+     },
+     "requirements": {
+      "level": {
+       "value": 26,
+       "display_string": "Requires Level 26"
+      }
+     },
+     "durability": {
+      "value": 94,
+      "display_string": "Durability 94 / 100"
+     }
+    },
+    "foot": {
+     "id": 277226,
+     "item": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/277226?namespace=static-forever-us"
+      },
+      "id": 277226
+     },
+     "slot": {
+      "type": "FEET",
+      "name": "Feet"
+     },
+     "quantity": 1,
+     "context": 11,
+     "quality": {
+      "type": "UNCOMMON",
+      "name": "Uncommon"
+     },
+     "name": "Disjointed Shoes",
+     "media": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/277226?namespace=static-forever-us"
+      },
+      "id": 277226,
+      "content": {
+       "_links": {
+        "self": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/277226?namespace=static-forever-us"
+        }
+       },
+       "assets": [
+        {
+         "key": "icon",
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132540.jpg"
+        }
+       ]
+      }
+     },
+     "item_class": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+      },
+      "name": "Armor",
+      "id": 4
+     },
+     "item_subclass": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/2?namespace=static-forever-us"
+      },
+      "name": "Leather",
+      "id": 2
+     },
+     "inventory_type": {
+      "type": "FEET",
+      "name": "Feet"
+     },
+     "binding": {
+      "type": "ON_ACQUIRE",
+      "name": "Binds when picked up"
+     },
+     "armor": {
+      "value": 62
+     },
+     "stats": [
+      {
+       "type": {
+        "type": "ATTACK_POWER",
+        "name": "Attack Power"
+       },
+       "value": 12,
+       "display": {
+        "display_string": "+12 Attack Power",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
+      },
+      {
+       "type": {
+        "type": "SPELL_POWER",
+        "name": "Spell Power"
+       },
+       "value": 5,
+       "display": {
+        "display_string": "+5 Spell Power",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
+      }
+     ],
+     "sell_price": {
+      "value": 1431,
+      "display_strings": {
+       "header": "Sell Price:",
+       "gold": "0",
+       "silver": "14",
+       "copper": "31"
+      }
+     },
+     "durability": {
+      "value": 37,
+      "display_string": "Durability 37 / 40"
+     }
+    },
+    "hand": {
+     "id": 888,
+     "item": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/888?namespace=static-forever-us"
+      },
+      "id": 888
+     },
+     "slot": {
+      "type": "HANDS",
+      "name": "Hands"
+     },
+     "quantity": 1,
+     "context": 1,
+     "quality": {
+      "type": "RARE",
+      "name": "Rare"
+     },
+     "name": "Naga Battle Gloves",
+     "media": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/888?namespace=static-forever-us"
+      },
+      "id": 888,
+      "content": {
+       "_links": {
+        "self": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/888?namespace=static-forever-us"
+        }
+       },
+       "assets": [
+        {
+         "key": "icon",
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132947.jpg"
+        }
+       ]
+      }
+     },
+     "item_class": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+      },
+      "name": "Armor",
+      "id": 4
+     },
+     "item_subclass": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/2?namespace=static-forever-us"
+      },
+      "name": "Leather",
+      "id": 2
+     },
+     "inventory_type": {
+      "type": "HAND",
+      "name": "Hands"
+     },
+     "binding": {
+      "type": "ON_ACQUIRE",
+      "name": "Binds when picked up"
+     },
+     "armor": {
+      "value": 61
+     },
+     "stats": [
+      {
+       "type": {
+        "type": "STRENGTH",
+        "name": "Strength"
+       },
+       "value": 4,
+       "display": {
+        "display_string": "+4 Strength",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      },
+      {
+       "type": {
+        "type": "STAMINA",
+        "name": "Stamina"
+       },
+       "value": 4,
+       "display": {
+        "display_string": "+4 Stamina",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      },
+      {
+       "type": {
+        "type": "SPELL_DAMAGE_DONE",
+        "name": "Spell Damage"
+       },
+       "value": 5,
+       "display": {
+        "display_string": "+5 Spell Damage",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
+      },
+      {
+       "type": {
+        "type": "SPELL_HEALING_DONE",
+        "name": "Spell Healing"
+       },
+       "value": 15,
+       "display": {
+        "display_string": "+15 Spell Healing",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
+      }
+     ],
+     "sell_price": {
+      "value": 1020,
+      "display_strings": {
+       "header": "Sell Price:",
+       "gold": "0",
+       "silver": "10",
+       "copper": "20"
+      }
+     },
+     "requirements": {
+      "level": {
+       "value": 22,
+       "display_string": "Requires Level 22"
+      }
+     },
+     "durability": {
+      "value": 35,
+      "display_string": "Durability 35 / 35"
+     }
+    },
+    "head": {
+     "id": 4048,
+     "item": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/4048?namespace=static-forever-us"
+      },
+      "id": 4048
+     },
+     "slot": {
+      "type": "HEAD",
+      "name": "Head"
+     },
+     "quantity": 1,
+     "quality": {
+      "type": "UNCOMMON",
+      "name": "Uncommon"
+     },
+     "name": "Emblazoned Hat",
+     "media": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/4048?namespace=static-forever-us"
+      },
+      "id": 4048,
+      "content": {
+       "_links": {
+        "self": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/4048?namespace=static-forever-us"
+        }
+       },
+       "assets": [
+        {
+         "key": "icon",
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/133117.jpg"
+        }
+       ]
+      }
+     },
+     "item_class": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+      },
+      "name": "Armor",
+      "id": 4
+     },
+     "item_subclass": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/2?namespace=static-forever-us"
+      },
+      "name": "Leather",
+      "id": 2
+     },
+     "inventory_type": {
+      "type": "HEAD",
+      "name": "Head"
+     },
+     "binding": {
+      "type": "ON_EQUIP",
+      "name": "Binds when equipped"
+     },
+     "armor": {
+      "value": 77
+     },
+     "stats": [
+      {
+       "type": {
+        "type": "INTELLECT",
+        "name": "Intellect"
+       },
+       "value": 6,
+       "display": {
+        "display_string": "+6 Intellect",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      },
+      {
+       "type": {
+        "type": "STAMINA",
+        "name": "Stamina"
+       },
+       "value": 7,
+       "display": {
+        "display_string": "+7 Stamina",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      },
+      {
+       "type": {
+        "type": "SPIRIT",
+        "name": "Spirit"
+       },
+       "value": 6,
+       "display": {
+        "display_string": "+6 Spirit",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
+      }
+     ],
+     "sell_price": {
+      "value": 1767,
+      "display_strings": {
+       "header": "Sell Price:",
+       "gold": "0",
+       "silver": "17",
+       "copper": "67"
+      }
+     },
+     "requirements": {
+      "level": {
+       "value": 26,
+       "display_string": "Requires Level 26"
+      }
+     },
+     "durability": {
+      "value": 47,
+      "display_string": "Durability 47 / 50"
+     }
+    },
+    "leftFinger": {
+     "id": 12006,
+     "item": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/12006?namespace=static-forever-us"
+      },
+      "id": 12006
+     },
+     "slot": {
+      "type": "FINGER_1",
+      "name": "Ring 1"
+     },
+     "quantity": 1,
+     "context": 0,
+     "bonus_list": [
+      12724
+     ],
+     "quality": {
+      "type": "UNCOMMON",
+      "name": "Uncommon"
+     },
+     "name": "Meadow Ring of the Falcon",
+     "media": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/12006?namespace=static-forever-us"
+      },
+      "id": 12006,
+      "content": {
+       "_links": {
+        "self": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/12006?namespace=static-forever-us"
+        }
+       },
+       "assets": [
+        {
+         "key": "icon",
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/133354.jpg"
+        }
+       ]
+      }
+     },
+     "item_class": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+      },
+      "name": "Armor",
+      "id": 4
+     },
+     "item_subclass": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/0?namespace=static-forever-us"
+      },
+      "name": "Miscellaneous",
+      "id": 0
+     },
+     "inventory_type": {
+      "type": "FINGER",
+      "name": "Finger"
+     },
+     "binding": {
+      "type": "ON_EQUIP",
+      "name": "Binds when equipped"
+     },
+     "stats": [
+      {
+       "type": {
+        "type": "INTELLECT",
+        "name": "Intellect"
+       },
+       "value": 3,
+       "display": {
+        "display_string": "+3 Intellect",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      },
+      {
+       "type": {
+        "type": "AGILITY",
+        "name": "Agility"
+       },
+       "value": 3,
+       "display": {
+        "display_string": "+3 Agility",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      }
+     ],
+     "sell_price": {
+      "value": 1064,
+      "display_strings": {
+       "header": "Sell Price:",
+       "gold": "0",
+       "silver": "10",
+       "copper": "64"
+      }
+     },
+     "requirements": {
+      "level": {
+       "value": 17,
+       "display_string": "Requires Level 17"
+      }
+     },
+     "is_subclass_hidden": true
+    },
+    "leftTrinket": {
+     "id": 280766,
+     "item": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/280766?namespace=static-forever-us"
+      },
+      "id": 280766
+     },
+     "slot": {
+      "type": "TRINKET_1",
+      "name": "Trinket 1"
+     },
+     "quantity": 1,
+     "context": 11,
+     "quality": {
+      "type": "UNCOMMON",
+      "name": "Uncommon"
+     },
+     "name": "Satchel of Potions",
+     "media": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/280766?namespace=static-forever-us"
+      },
+      "id": 280766,
+      "content": {
+       "_links": {
+        "self": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/280766?namespace=static-forever-us"
+        }
+       },
+       "assets": [
+        {
+         "key": "icon",
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/133633.jpg"
+        }
+       ]
+      }
+     },
+     "item_class": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+      },
+      "name": "Armor",
+      "id": 4
+     },
+     "item_subclass": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/0?namespace=static-forever-us"
+      },
+      "name": "Miscellaneous",
+      "id": 0
+     },
+     "inventory_type": {
+      "type": "TRINKET",
+      "name": "Trinket"
+     },
+     "binding": {
+      "type": "ON_ACQUIRE",
+      "name": "Binds when picked up"
+     },
+     "spells": [
+      {
+       "spell": {
+        "key": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/spell/1309685?namespace=static-forever-us"
+        },
+        "name": "Satchel of Potions",
+        "id": 1309685
+       },
+       "description": "Use: Reach into the bag and hope for the best. (10 Min Cooldown)"
+      }
+     ],
+     "sell_price": {
+      "value": 2489,
+      "display_strings": {
+       "header": "Sell Price:",
+       "gold": "0",
+       "silver": "24",
+       "copper": "89"
+      }
+     },
+     "description": "Not every potion is meant for consumption.",
+     "is_subclass_hidden": true
+    },
+    "leg": {
+     "id": 5961,
+     "item": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/5961?namespace=static-forever-us"
+      },
+      "id": 5961
+     },
+     "slot": {
+      "type": "LEGS",
+      "name": "Legs"
+     },
+     "quantity": 1,
+     "quality": {
+      "type": "UNCOMMON",
+      "name": "Uncommon"
+     },
+     "name": "Dark Leather Pants",
+     "media": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/5961?namespace=static-forever-us"
+      },
+      "id": 5961,
+      "content": {
+       "_links": {
+        "self": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/5961?namespace=static-forever-us"
+        }
+       },
+       "assets": [
+        {
+         "key": "icon",
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/134589.jpg"
+        }
+       ]
+      }
+     },
+     "item_class": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+      },
+      "name": "Armor",
+      "id": 4
+     },
+     "item_subclass": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/2?namespace=static-forever-us"
+      },
+      "name": "Leather",
+      "id": 2
+     },
+     "inventory_type": {
+      "type": "LEGS",
+      "name": "Legs"
+     },
+     "binding": {
+      "type": "ON_EQUIP",
+      "name": "Binds when equipped"
+     },
+     "armor": {
+      "value": 72
+     },
+     "stats": [
+      {
+       "type": {
+        "type": "AGILITY",
+        "name": "Agility"
+       },
+       "value": 8,
+       "display": {
+        "display_string": "+8 Agility",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      }
+     ],
+     "sell_price": {
+      "value": 1089,
+      "display_strings": {
+       "header": "Sell Price:",
+       "gold": "0",
+       "silver": "10",
+       "copper": "89"
+      }
+     },
+     "requirements": {
+      "level": {
+       "value": 18,
+       "display_string": "Requires Level 18"
+      }
+     },
+     "durability": {
+      "value": 54,
+      "display_string": "Durability 54 / 55"
+     }
+    },
+    "offhand": {
+     "id": 6904,
+     "item": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/6904?namespace=static-forever-us"
+      },
+      "id": 6904
+     },
+     "slot": {
+      "type": "OFF_HAND",
+      "name": "Off Hand"
+     },
+     "quantity": 1,
+     "context": 1,
+     "quality": {
+      "type": "RARE",
+      "name": "Rare"
+     },
+     "name": "Bite of Serra'kis",
+     "media": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/6904?namespace=static-forever-us"
+      },
+      "id": 6904,
+      "content": {
+       "_links": {
+        "self": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/6904?namespace=static-forever-us"
+        }
+       },
+       "assets": [
+        {
+         "key": "icon",
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/134298.jpg"
+        }
+       ]
+      }
+     },
+     "item_class": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2?namespace=static-forever-us"
+      },
+      "name": "Weapon",
+      "id": 2
+     },
+     "item_subclass": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2/item-subclass/15?namespace=static-forever-us"
+      },
+      "name": "Dagger",
+      "id": 15
+     },
+     "inventory_type": {
+      "type": "WEAPON",
+      "name": "One-Hand"
+     },
+     "binding": {
+      "type": "ON_ACQUIRE",
+      "name": "Binds when picked up"
+     },
+     "weapon": {
+      "damage": {
+       "min_value": 16,
+       "max_value": 30,
+       "display_string": "16 - 30 Damage",
+       "damage_class": {
+        "type": "PHYSICAL",
+        "name": "Physical"
+       }
+      },
+      "attack_speed": {
+       "value": 1300,
+       "display_string": "Speed 1.30"
+      },
+      "dps": {
+       "value": 17.692307,
+       "display_string": "(17.7 damage per second)"
+      }
+     },
+     "stats": [
+      {
+       "type": {
+        "type": "NATURE_RESISTANCE",
+        "name": "Nature Resistance"
+       },
+       "value": 2,
+       "display": {
+        "display_string": "+2 Nature Resistance",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       }
+      }
+     ],
+     "spells": [
+      {
+       "spell": {
+        "key": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/spell/8313?namespace=static-forever-us"
+        },
+        "name": "Poison",
+        "id": 8313
+       },
+       "description": "Chance on hit: Poisons target for 14 Nature damage every 3 sec for 9 sec."
+      }
+     ],
+     "sell_price": {
+      "value": 4455,
+      "display_strings": {
+       "header": "Sell Price:",
+       "gold": "0",
+       "silver": "44",
+       "copper": "55"
+      }
+     },
+     "requirements": {
+      "level": {
+       "value": 23,
+       "display_string": "Requires Level 23"
+      }
+     },
+     "durability": {
+      "value": 60,
+      "display_string": "Durability 60 / 60"
+     }
+    },
+    "ranged": {
+     "id": 273829,
+     "item": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273829?namespace=static-forever-us"
+      },
+      "id": 273829
+     },
+     "slot": {
+      "type": "RANGED",
+      "name": "Ranged"
+     },
+     "quantity": 1,
+     "context": 1,
+     "quality": {
+      "type": "RARE",
+      "name": "Rare"
+     },
+     "name": "Concealed Hand Crossbow",
+     "media": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273829?namespace=static-forever-us"
+      },
+      "id": 273829,
+      "content": {
+       "_links": {
+        "self": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273829?namespace=static-forever-us"
+        }
+       },
+       "assets": [
+        {
+         "key": "icon",
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/135531.jpg"
+        }
+       ]
+      }
+     },
+     "item_class": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2?namespace=static-forever-us"
+      },
+      "name": "Weapon",
+      "id": 2
+     },
+     "item_subclass": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2/item-subclass/18?namespace=static-forever-us"
+      },
+      "name": "Crossbow",
+      "id": 18
+     },
+     "inventory_type": {
+      "type": "RANGEDRIGHT",
+      "name": "Ranged"
+     },
+     "binding": {
+      "type": "ON_ACQUIRE",
+      "name": "Binds when picked up"
+     },
+     "weapon": {
+      "damage": {
+       "min_value": 24,
+       "max_value": 37,
+       "display_string": "24 - 37 Damage",
+       "damage_class": {
+        "type": "PHYSICAL",
+        "name": "Physical"
+       }
+      },
+      "attack_speed": {
+       "value": 2000,
+       "display_string": "Speed 2.00"
+      },
+      "dps": {
+       "value": 15.25,
+       "display_string": "(15.3 damage per second)"
+      }
+     },
+     "stats": [
+      {
+       "type": {
+        "type": "RANGED_ATTACK_POWER",
+        "name": "Ranged Attack Power"
+       },
+       "value": 12,
+       "display": {
+        "display_string": "+12 Ranged Attack Power",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
+      }
+     ],
+     "sell_price": {
+      "value": 4656,
+      "display_strings": {
+       "header": "Sell Price:",
+       "gold": "0",
+       "silver": "46",
+       "copper": "56"
+      }
+     },
+     "requirements": {
+      "level": {
+       "value": 26,
+       "display_string": "Requires Level 26"
+      }
+     },
+     "durability": {
+      "value": 71,
+      "display_string": "Durability 71 / 75"
+     }
+    },
+    "rightFinger": {
+     "id": 1319,
+     "item": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/1319?namespace=static-forever-us"
+      },
+      "id": 1319
+     },
+     "slot": {
+      "type": "FINGER_2",
+      "name": "Ring 2"
+     },
+     "quantity": 1,
+     "context": 11,
+     "quality": {
+      "type": "UNCOMMON",
+      "name": "Uncommon"
+     },
+     "name": "Ring of Iron Will",
+     "media": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/1319?namespace=static-forever-us"
+      },
+      "id": 1319,
+      "content": {
+       "_links": {
+        "self": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/1319?namespace=static-forever-us"
+        }
+       },
+       "assets": [
+        {
+         "key": "icon",
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132520.jpg"
+        }
+       ]
+      }
+     },
+     "item_class": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+      },
+      "name": "Armor",
+      "id": 4
+     },
+     "item_subclass": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/0?namespace=static-forever-us"
+      },
+      "name": "Miscellaneous",
+      "id": 0
+     },
+     "inventory_type": {
+      "type": "FINGER",
+      "name": "Finger"
+     },
+     "binding": {
+      "type": "ON_ACQUIRE",
+      "name": "Binds when picked up"
+     },
+     "stats": [
+      {
+       "type": {
+        "type": "STAMINA",
+        "name": "Stamina"
+       },
+       "value": 4,
+       "display": {
+        "display_string": "+4 Stamina",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      },
+      {
+       "type": {
+        "type": "SPIRIT",
+        "name": "Spirit"
+       },
+       "value": 2,
+       "display": {
+        "display_string": "+2 Spirit",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
+      }
+     ],
+     "sell_price": {
+      "value": 462,
+      "display_strings": {
+       "header": "Sell Price:",
+       "gold": "0",
+       "silver": "4",
+       "copper": "62"
+      }
+     },
+     "is_subclass_hidden": true
+    },
+    "shirt": {
+     "id": 148,
+     "item": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/148?namespace=static-forever-us"
+      },
+      "id": 148
+     },
+     "slot": {
+      "type": "SHIRT",
+      "name": "Shirt"
+     },
+     "quantity": 1,
+     "context": 75,
+     "quality": {
+      "type": "COMMON",
+      "name": "Common"
+     },
+     "name": "Rugged Trapper's Shirt",
+     "media": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/148?namespace=static-forever-us"
+      },
+      "id": 148,
+      "content": {
+       "_links": {
+        "self": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/148?namespace=static-forever-us"
+        }
+       },
+       "assets": [
+        {
+         "key": "icon",
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/135005.jpg"
+        }
+       ]
+      }
+     },
+     "item_class": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+      },
+      "name": "Armor",
+      "id": 4
+     },
+     "item_subclass": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/0?namespace=static-forever-us"
+      },
+      "name": "Miscellaneous",
+      "id": 0
+     },
+     "inventory_type": {
+      "type": "BODY",
+      "name": "Shirt"
+     },
+     "sell_price": {
+      "value": 1,
+      "display_strings": {
+       "header": "Sell Price:",
+       "gold": "0",
+       "silver": "0",
+       "copper": "1"
+      }
+     },
+     "is_subclass_hidden": true
+    },
+    "shoulder": {
+     "id": 4252,
+     "item": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/4252?namespace=static-forever-us"
+      },
+      "id": 4252
+     },
+     "slot": {
+      "type": "SHOULDER",
+      "name": "Shoulders"
+     },
+     "quantity": 1,
+     "quality": {
+      "type": "UNCOMMON",
+      "name": "Uncommon"
+     },
+     "name": "Dark Leather Shoulders",
+     "media": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/4252?namespace=static-forever-us"
+      },
+      "id": 4252,
+      "content": {
+       "_links": {
+        "self": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/4252?namespace=static-forever-us"
+        }
+       },
+       "assets": [
+        {
+         "key": "icon",
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/135043.jpg"
+        }
+       ]
+      }
+     },
+     "item_class": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+      },
+      "name": "Armor",
+      "id": 4
+     },
+     "item_subclass": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/2?namespace=static-forever-us"
+      },
+      "name": "Leather",
+      "id": 2
+     },
+     "inventory_type": {
+      "type": "SHOULDER",
+      "name": "Shoulder"
+     },
+     "binding": {
+      "type": "ON_EQUIP",
+      "name": "Binds when equipped"
+     },
+     "armor": {
+      "value": 68
+     },
+     "stats": [
+      {
+       "type": {
+        "type": "AGILITY",
+        "name": "Agility"
+       },
+       "value": 7,
+       "display": {
+        "display_string": "+7 Agility",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      }
+     ],
+     "sell_price": {
+      "value": 1457,
+      "display_strings": {
+       "header": "Sell Price:",
+       "gold": "0",
+       "silver": "14",
+       "copper": "57"
+      }
+     },
+     "requirements": {
+      "level": {
+       "value": 23,
+       "display_string": "Requires Level 23"
+      }
+     },
+     "durability": {
+      "value": 48,
+      "display_string": "Durability 48 / 50"
+     }
+    },
+    "waist": {
+     "id": 6382,
+     "item": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/6382?namespace=static-forever-us"
+      },
+      "id": 6382
+     },
+     "slot": {
+      "type": "WAIST",
+      "name": "Waist"
+     },
+     "quantity": 1,
+     "context": 1,
+     "quality": {
+      "type": "UNCOMMON",
+      "name": "Uncommon"
+     },
+     "name": "Forest Leather Belt",
+     "media": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/6382?namespace=static-forever-us"
+      },
+      "id": 6382,
+      "content": {
+       "_links": {
+        "self": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/6382?namespace=static-forever-us"
+        }
+       },
+       "assets": [
+        {
+         "key": "icon",
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132492.jpg"
+        }
+       ]
+      }
+     },
+     "item_class": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+      },
+      "name": "Armor",
+      "id": 4
+     },
+     "item_subclass": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/2?namespace=static-forever-us"
+      },
+      "name": "Leather",
+      "id": 2
+     },
+     "inventory_type": {
+      "type": "WAIST",
+      "name": "Waist"
+     },
+     "binding": {
+      "type": "ON_EQUIP",
+      "name": "Binds when equipped"
+     },
+     "armor": {
+      "value": 46
+     },
+     "stats": [
+      {
+       "type": {
+        "type": "STRENGTH",
+        "name": "Strength"
+       },
+       "value": 4,
+       "display": {
+        "display_string": "+4 Strength",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      },
+      {
+       "type": {
+        "type": "STAMINA",
+        "name": "Stamina"
+       },
+       "value": 4,
+       "display": {
+        "display_string": "+4 Stamina",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      }
+     ],
+     "sell_price": {
+      "value": 523,
+      "display_strings": {
+       "header": "Sell Price:",
+       "gold": "0",
+       "silver": "5",
+       "copper": "23"
+      }
+     },
+     "requirements": {
+      "level": {
+       "value": 18,
+       "display_string": "Requires Level 18"
+      }
+     },
+     "durability": {
+      "value": 21,
+      "display_string": "Durability 21 / 25"
+     }
+    },
+    "weapon": {
+     "id": 273809,
+     "item": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273809?namespace=static-forever-us"
+      },
+      "id": 273809
+     },
+     "slot": {
+      "type": "MAIN_HAND",
+      "name": "Main Hand"
+     },
+     "quantity": 1,
+     "context": 1,
+     "quality": {
+      "type": "RARE",
+      "name": "Rare"
+     },
+     "name": "Hamhock's Cleaver",
+     "media": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273809?namespace=static-forever-us"
+      },
+      "id": 273809,
+      "content": {
+       "_links": {
+        "self": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273809?namespace=static-forever-us"
+        }
+       },
+       "assets": [
+        {
+         "key": "icon",
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132392.jpg"
+        }
+       ]
+      }
+     },
+     "item_class": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2?namespace=static-forever-us"
+      },
+      "name": "Weapon",
+      "id": 2
+     },
+     "item_subclass": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2/item-subclass/0?namespace=static-forever-us"
+      },
+      "name": "Axe",
+      "id": 0
+     },
+     "inventory_type": {
+      "type": "WEAPONMAINHAND",
+      "name": "Main Hand"
+     },
+     "binding": {
+      "type": "ON_ACQUIRE",
+      "name": "Binds when picked up"
+     },
+     "weapon": {
+      "damage": {
+       "min_value": 29,
+       "max_value": 54,
+       "display_string": "29 - 54 Damage",
+       "damage_class": {
+        "type": "PHYSICAL",
+        "name": "Physical"
+       }
+      },
+      "attack_speed": {
+       "value": 2200,
+       "display_string": "Speed 2.20"
+      },
+      "dps": {
+       "value": 18.863636,
+       "display_string": "(18.9 damage per second)"
+      }
+     },
+     "stats": [
+      {
+       "type": {
+        "type": "STRENGTH",
+        "name": "Strength"
+       },
+       "value": 4,
+       "display": {
+        "display_string": "+4 Strength",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      },
+      {
+       "type": {
+        "type": "ATTACK_POWER",
+        "name": "Attack Power"
+       },
+       "value": 8,
+       "display": {
+        "display_string": "+8 Attack Power",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
+      },
+      {
+       "type": {
+        "type": "BONUS_STAT_ATTACK_POWER_VS_HUMANOID,",
+        "name": "Attack Power Vs Humanoids"
+       },
+       "value": 9,
+       "display": {
+        "display_string": "+9 Attack Power Vs Humanoids",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
+      }
+     ],
+     "sell_price": {
+      "value": 5644,
+      "display_strings": {
+       "header": "Sell Price:",
+       "gold": "0",
+       "silver": "56",
+       "copper": "44"
+      }
+     },
+     "requirements": {
+      "level": {
+       "value": 25,
+       "display_string": "Requires Level 25"
+      }
+     },
+     "durability": {
+      "value": 88,
+      "display_string": "Durability 88 / 90"
+     }
+    },
+    "wrist": {
+     "id": 3202,
+     "item": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/3202?namespace=static-forever-us"
+      },
+      "id": 3202
+     },
+     "slot": {
+      "type": "WRIST",
+      "name": "Wrist"
+     },
+     "quantity": 1,
+     "quality": {
+      "type": "UNCOMMON",
+      "name": "Uncommon"
+     },
+     "name": "Forest Leather Bracers",
+     "media": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/3202?namespace=static-forever-us"
+      },
+      "id": 3202,
+      "content": {
+       "_links": {
+        "self": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/3202?namespace=static-forever-us"
+        }
+       },
+       "assets": [
+        {
+         "key": "icon",
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132605.jpg"
+        }
+       ]
+      }
+     },
+     "item_class": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4?namespace=static-forever-us"
+      },
+      "name": "Armor",
+      "id": 4
+     },
+     "item_subclass": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/4/item-subclass/2?namespace=static-forever-us"
+      },
+      "name": "Leather",
+      "id": 2
+     },
+     "inventory_type": {
+      "type": "WRIST",
+      "name": "Wrist"
+     },
+     "binding": {
+      "type": "ON_EQUIP",
+      "name": "Binds when equipped"
+     },
+     "armor": {
+      "value": 37
+     },
+     "stats": [
+      {
+       "type": {
+        "type": "AGILITY",
+        "name": "Agility"
+       },
+       "value": 5,
+       "display": {
+        "display_string": "+5 Agility",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      }
+     ],
+     "sell_price": {
+      "value": 584,
+      "display_strings": {
+       "header": "Sell Price:",
+       "gold": "0",
+       "silver": "5",
+       "copper": "84"
+      }
+     },
+     "requirements": {
+      "level": {
+       "value": 19,
+       "display_string": "Requires Level 19"
+      }
+     },
+     "durability": {
+      "value": 24,
+      "display_string": "Durability 24 / 25"
+     }
+    }
+   },
+   "gender": {
+    "id": 0,
+    "name": "Male",
+    "enum": "MALE",
+    "slug": "male"
+   },
+   "isRemix": false,
+   "lastUpdatedTimestamp": {
+    "epoch": 1797306183000,
+    "iso8601": "2026-12-15T03:43:03Z"
+   },
+   "level": 29,
+   "media": {
+    "main-sd-raw": {
+     "url": "https://render.worldofwarcraft.com/forever-us/character/6794/246/14419702-main-sd-raw.png"
+    },
+    "avatar-sd": {
+     "url": "https://render.worldofwarcraft.com/forever-us/character/6794/246/14419702-avatar-sd.jpg"
+    },
+    "main-raw": {
+     "url": "https://render.worldofwarcraft.com/forever-us/character/6794/246/14419702-main-raw.png"
+    },
+    "avatar": {
+     "url": "https://render.worldofwarcraft.com/forever-us/character/6794/246/14419702-avatar.jpg"
+    }
+   },
+   "name": "Ghost",
+   "pets": [
+    {
+     "active": true,
+     "family": {
+      "id": 2,
+      "name": "Cat",
+      "enum": "CAT",
+      "slug": "cat"
+     },
+     "icon": {
+      "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132185.jpg"
+     },
+     "level": 29,
+     "name": "Cat",
+     "render": {
+      "height": 600,
+      "url": "https://render.worldofwarcraft.com/forever-us/npcs/zoom/creature-display-1059.jpg",
+      "width": 800
+     },
+     "slot": 0,
+     "summoned": true,
+     "collected": true
+    }
+   ],
+   "professions": {
+    "primaries": [
+     {
+      "description": "Higher leatherworking skill allows you to learn higher level leatherworking patterns.  Leatherworking patterns can be found on trainers around the world as well as from quests and monsters.",
+      "icon": {
+       "url": "https://render.worldofwarcraft.com/forever-us/icons/56/136247.jpg"
+      },
+      "id": 165,
+      "name": "Leatherworking",
+      "tiers": [
+       {
+        "id": 2945,
+        "maxSkillPoints": 75,
+        "name": "Leatherworking",
+        "skillPoints": 1
+       }
+      ]
+     },
+     {
+      "description": "Higher skinning skill allows you to skin hides from higher level monsters around the world.    Once your skill is above 100, you can divide your skill by 5 to determine the highest level of monster you can skin.",
+      "icon": {
+       "url": "https://render.worldofwarcraft.com/forever-us/icons/56/134366.jpg"
+      },
+      "id": 393,
+      "name": "Skinning",
+      "tiers": [
+       {
+        "id": 2947,
+        "maxSkillPoints": 150,
+        "name": "Skinning",
+        "skillPoints": 150
+       }
+      ]
+     }
+    ],
+    "secondaries": [
+     {
+      "description": "Higher cooking skill allows you to learn higher level cooking recipes.  Recipes can be found on trainers around the world as well as from quests and as drops from monsters.",
+      "icon": {
+       "url": "https://render.worldofwarcraft.com/forever-us/icons/56/133971.jpg"
+      },
+      "id": 185,
+      "name": "Cooking",
+      "tiers": [
+       {
+        "id": 2939,
+        "maxSkillPoints": 75,
+        "name": "Cooking",
+        "skillPoints": 1
+       }
+      ]
+     }
+    ]
+   },
+   "pvp": {
+    "honorableKills": {
+     "tier": 0,
+     "value": 0
+    },
+    "rank": {
+     "value": 0
+    },
+    "region": "us"
+   },
+   "race": {
+    "id": 4,
+    "name": "Night Elf",
+    "enum": "NIGHTELF",
+    "slug": "night-elf"
+   },
+   "region": "us",
+   "ruleset": {
+    "name": "Normal",
+    "rulesetId": 2,
+    "slug": "normal"
+   },
+   "slug": "ghost-fayce",
+   "specs": [
+    {
+     "active": true,
+     "icon": {
+      "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132164.jpg"
+     },
+     "id": "beast-mastery",
+     "name": "Beast Mastery",
+     "spentPoints": 20,
+     "talents": [
+      {
+       "cast": "Passive",
+       "description": "While Aspect of the Hawk is active, Auto Shot has a 10% chance of increasing ranged attack speed by 30% for 12 sec. While Aspect of the Beast is active, all melee auto attacks have a 10% chance of increasing melee attack speed by 30% for 12 sec.",
+       "icon": {
+        "url": "https://render.worldofwarcraft.com/forever-us/icons/56/136076.jpg"
+       },
+       "id": 134422,
+       "name": "Deadly Aspects",
+       "rank": 5
+      },
+      {
+       "cast": "Passive",
+       "description": "Increases the Health and Armor of your pets by 3%.",
+       "icon": {
+        "url": "https://render.worldofwarcraft.com/forever-us/icons/56/136080.jpg"
+       },
+       "id": 134438,
+       "name": "Endurance Training",
+       "rank": 1
+      },
+      {
+       "cast": "Passive",
+       "description": "Increases all damage you and your pet deal by 2% while your pet is active.",
+       "icon": {
+        "url": "https://render.worldofwarcraft.com/forever-us/icons/56/135539.jpg"
+       },
+       "id": 134437,
+       "name": "Focused Fire",
+       "rank": 2
+      },
+      {
+       "cast": "Passive",
+       "description": "Increases the Dodge bonus of your Aspect of the Monkey by 6%. Additionally, your pet gains 50% of the effect of your Aspect of the Monkey ability.",
+       "icon": {
+        "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132159.jpg"
+       },
+       "id": 134436,
+       "name": "Improved Aspect of the Monkey",
+       "rank": 3
+      },
+      {
+       "cast": "Passive",
+       "description": "Increases the speed bonus of your Aspect of the Cheetah and Aspect of the Pack by 6%.",
+       "icon": {
+        "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132242.jpg"
+       },
+       "id": 134435,
+       "name": "Pathfinding",
+       "rank": 2
+      },
+      {
+       "cast": "Passive",
+       "description": "Increases the damage done by your pets and hawks by 12%.",
+       "icon": {
+        "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132091.jpg"
+       },
+       "id": 134431,
+       "name": "Unleashed Fury",
+       "rank": 4
+      },
+      {
+       "cast": "Passive",
+       "description": "Increases the critical strike chance of your pets and hawks by 4%.",
+       "icon": {
+        "url": "https://render.worldofwarcraft.com/forever-us/icons/56/134297.jpg"
+       },
+       "id": 134429,
+       "name": "Ferocity",
+       "rank": 2
+      },
+      {
+       "cast": "Instant",
+       "cooldown": "6 sec cooldown",
+       "cost": "82 Mana",
+       "description": "Command a hawk to dive-bomb your targeted enemy, dealing 49 Physical damage and continuing its assault for 18 sec. Only 2 hawks can be active at once. Summon Hawk shares its cooldown with Arcane Shot.",
+       "icon": {
+        "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132158.jpg"
+       },
+       "id": 134428,
+       "name": "Summon Hawk",
+       "range": "35 yd range",
+       "rank": 1
+      }
+     ]
+    }
+   ],
+   "stats": {
+    "basic": {
+     "primary": [
+      {
+       "enum": "HEALTH",
+       "slug": "health",
+       "value": {
+        "type": "WHOLE",
+        "value": 1118
+       }
+      },
+      {
+       "enum": "MANA",
+       "slug": "mana",
+       "value": {
+        "type": "WHOLE",
+        "value": 1425
+       }
+      },
+      {
+       "enum": "ITEMLEVEL",
+       "slug": "item-level",
+       "value": {
+        "type": "WHOLE"
+       }
+      },
+      {
+       "details": {
+        "base": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "bonus": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "effective": {
+         "type": "PERCENTAGE",
+         "value": 0
+        },
+        "rating": {
+         "type": "DECIMAL",
+         "value": 0
+        },
+        "type": "RATED"
+       },
+       "enum": "MOVEMENTSPEED",
+       "slug": "movement-speed",
+       "value": {
+        "type": "DECIMAL",
+        "value": 0
+       }
+      }
+     ],
+     "secondary": [
+      {
+       "enum": "DAMAGE",
+       "slug": "damage",
+       "value": {
+        "max": {
+         "type": "WHOLE",
+         "value": 85.11429
+        },
+        "min": {
+         "type": "WHOLE",
+         "value": 60.11429
+        },
+        "type": "RANGE"
+       }
+      },
+      {
+       "enum": "ATTACKPOWER",
+       "slug": "attack-power",
+       "value": {
+        "type": "WHOLE",
+        "value": 198
+       }
+      },
+      {
+       "enum": "ATTACKSPEED",
+       "slug": "attack-speed",
+       "value": {
+        "type": "DECIMAL",
+        "value": 1.3
+       }
+      }
+     ]
+    },
+    "groups": [
+     {
+      "name": "General",
+      "stats": [
+       {
+        "enum": "HEALTH",
+        "slug": "health",
+        "value": {
+         "type": "WHOLE",
+         "value": 1118
+        }
+       },
+       {
+        "enum": "MANA",
+        "slug": "mana",
+        "value": {
+         "type": "WHOLE",
+         "value": 1425
+        }
+       },
+       {
+        "enum": "ITEMLEVEL",
+        "slug": "item-level",
+        "value": {
+         "type": "WHOLE"
+        }
+       },
+       {
+        "details": {
+         "base": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "bonus": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "effective": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "rating": {
+          "type": "DECIMAL",
+          "value": 0
+         },
+         "type": "RATED"
+        },
+        "enum": "MOVEMENTSPEED",
+        "slug": "movement-speed",
+        "value": {
+         "type": "DECIMAL",
+         "value": 0
+        }
+       }
+      ]
+     },
+     {
+      "name": "Attributes",
+      "stats": [
+       {
+        "details": {
+         "base": {
+          "type": "WHOLE",
+          "value": 30
+         },
+         "bonus": {
+          "type": "WHOLE",
+          "value": 12
+         },
+         "effective": {
+          "type": "WHOLE",
+          "value": 42
+         },
+         "rating": {
+          "type": "WHOLE",
+          "value": 42
+         },
+         "type": "ENHANCED"
+        },
+        "enum": "STRENGTH",
+        "slug": "strength",
+        "value": {
+         "type": "WHOLE",
+         "value": 42
+        }
+       },
+       {
+        "details": {
+         "base": {
+          "type": "WHOLE",
+          "value": 66
+         },
+         "bonus": {
+          "type": "WHOLE",
+          "value": 32
+         },
+         "effective": {
+          "type": "WHOLE",
+          "value": 98
+         },
+         "rating": {
+          "type": "WHOLE",
+          "value": 98
+         },
+         "type": "ENHANCED"
+        },
+        "enum": "AGILITY",
+        "slug": "agility",
+        "value": {
+         "type": "WHOLE",
+         "value": 98
+        }
+       },
+       {
+        "details": {
+         "base": {
+          "type": "WHOLE",
+          "value": 36
+         },
+         "bonus": {
+          "type": "WHOLE",
+          "value": 28
+         },
+         "effective": {
+          "type": "WHOLE",
+          "value": 64
+         },
+         "rating": {
+          "type": "WHOLE",
+          "value": 64
+         },
+         "type": "ENHANCED"
+        },
+        "enum": "INTELLECT",
+        "slug": "intellect",
+        "value": {
+         "type": "WHOLE",
+         "value": 64
+        }
+       },
+       {
+        "details": {
+         "base": {
+          "type": "WHOLE",
+          "value": 47
+         },
+         "bonus": {
+          "type": "WHOLE",
+          "value": 21
+         },
+         "effective": {
+          "type": "WHOLE",
+          "value": 68
+         },
+         "rating": {
+          "type": "WHOLE",
+          "value": 68
+         },
+         "type": "ENHANCED"
+        },
+        "enum": "STAMINA",
+        "slug": "stamina",
+        "value": {
+         "type": "WHOLE",
+         "value": 68
+        }
+       }
+      ]
+     },
+     {
+      "name": "Enhancements",
+      "stats": [
+       {
+        "details": {
+         "base": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "bonus": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "effective": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "rating": {
+          "type": "DECIMAL",
+          "value": 0
+         },
+         "type": "RATED"
+        },
+        "enum": "CRITICALSTRIKE",
+        "slug": "critical-strike",
+        "value": {
+         "type": "PERCENTAGE",
+         "value": 4.1429996
+        }
+       },
+       {
+        "details": {
+         "base": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "bonus": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "effective": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "rating": {
+          "type": "DECIMAL",
+          "value": 0
+         },
+         "type": "RATED"
+        },
+        "enum": "HASTE",
+        "slug": "haste",
+        "value": {
+         "type": "PERCENTAGE",
+         "value": 0
+        }
+       },
+       {
+        "details": {
+         "base": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "bonus": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "effective": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "rating": {
+          "type": "DECIMAL",
+          "value": 0
+         },
+         "type": "RATED"
+        },
+        "enum": "MASTERY",
+        "slug": "mastery",
+        "value": {
+         "type": "PERCENTAGE",
+         "value": 0
+        }
+       },
+       {
+        "enum": "BONUSARMOR",
+        "slug": "bonus-armor",
+        "value": {
+         "type": "WHOLE",
+         "value": 0
+        }
+       },
+       {
+        "details": {
+         "base": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "bonus": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "effective": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "rating": {
+          "type": "DECIMAL",
+          "value": 0
+         },
+         "type": "RATED"
+        },
+        "enum": "LEECH",
+        "slug": "leech",
+        "value": {
+         "type": "DECIMAL"
+        }
+       },
+       {
+        "enum": "VERSATILITY",
+        "slug": "versatility",
+        "value": {
+         "type": "WHOLE",
+         "value": 0
+        }
+       },
+       {
+        "details": {
+         "base": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "bonus": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "effective": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "rating": {
+          "type": "DECIMAL",
+          "value": 0
+         },
+         "type": "RATED"
+        },
+        "enum": "AVOIDANCE",
+        "slug": "avoidance",
+        "value": {
+         "type": "DECIMAL",
+         "value": 0
+        }
+       }
+      ]
+     },
+     {
+      "name": "Attack",
+      "stats": [
+       {
+        "enum": "DAMAGE",
+        "slug": "damage",
+        "value": {
+         "max": {
+          "type": "WHOLE",
+          "value": 85.11429
+         },
+         "min": {
+          "type": "WHOLE",
+          "value": 60.11429
+         },
+         "type": "RANGE"
+        }
+       },
+       {
+        "enum": "ATTACKPOWER",
+        "slug": "attack-power",
+        "value": {
+         "type": "WHOLE",
+         "value": 198
+        }
+       },
+       {
+        "enum": "ATTACKSPEED",
+        "slug": "attack-speed",
+        "value": {
+         "type": "DECIMAL",
+         "value": 1.3
+        }
+       },
+       {
+        "enum": "ATTACKDPS",
+        "slug": "attack-dps",
+        "value": {
+         "type": "DECIMAL",
+         "value": 33.006493
+        }
+       }
+      ]
+     },
+     {
+      "name": "Spell",
+      "stats": [
+       {
+        "enum": "SPELLPOWER",
+        "slug": "spell-power",
+        "value": {
+         "type": "WHOLE",
+         "value": 12
+        }
+       },
+       {
+        "enum": "MANAREGEN",
+        "slug": "mana-regen",
+        "value": {
+         "type": "DECIMAL",
+         "value": 60
+        }
+       }
+      ]
+     },
+     {
+      "name": "Defense",
+      "stats": [
+       {
+        "details": {
+         "base": {
+          "type": "WHOLE",
+          "value": 0
+         },
+         "bonus": {
+          "type": "WHOLE",
+          "value": 745
+         },
+         "effective": {
+          "type": "WHOLE",
+          "value": 745
+         },
+         "rating": {
+          "type": "WHOLE",
+          "value": 745
+         },
+         "type": "ENHANCED"
+        },
+        "enum": "ARMOR",
+        "slug": "armor",
+        "value": {
+         "type": "WHOLE",
+         "value": 745
+        }
+       },
+       {
+        "details": {
+         "base": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "bonus": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "effective": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "rating": {
+          "type": "DECIMAL",
+          "value": 0
+         },
+         "type": "RATED"
+        },
+        "enum": "DODGE",
+        "slug": "dodge",
+        "value": {
+         "type": "PERCENTAGE",
+         "value": 9.165999
+        }
+       },
+       {
+        "details": {
+         "base": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "bonus": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "effective": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "rating": {
+          "type": "DECIMAL",
+          "value": 0
+         },
+         "type": "RATED"
+        },
+        "enum": "PARRY",
+        "slug": "parry",
+        "value": {
+         "type": "PERCENTAGE",
+         "value": 4.64
+        }
+       },
+       {
+        "details": {
+         "base": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "bonus": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "effective": {
+          "type": "PERCENTAGE",
+          "value": 0
+         },
+         "rating": {
+          "type": "DECIMAL",
+          "value": 0
+         },
+         "type": "RATED"
+        },
+        "enum": "BLOCK",
+        "slug": "block",
+        "value": {
+         "type": "PERCENTAGE",
+         "value": 0
+        }
+       }
+      ]
+     }
+    ],
+    "overview": [
+     {
+      "enum": "HEALTH",
+      "slug": "health",
+      "value": {
+       "type": "WHOLE",
+       "value": 1118
+      }
+     },
+     {
+      "enum": "MANA",
+      "slug": "mana",
+      "value": {
+       "type": "WHOLE",
+       "value": 1425
+      }
+     },
+     {
+      "details": {
+       "base": {
+        "type": "WHOLE",
+        "value": 30
+       },
+       "bonus": {
+        "type": "WHOLE",
+        "value": 12
+       },
+       "effective": {
+        "type": "WHOLE",
+        "value": 42
+       },
+       "rating": {
+        "type": "WHOLE",
+        "value": 42
+       },
+       "type": "ENHANCED"
+      },
+      "enum": "STRENGTH",
+      "slug": "strength",
+      "value": {
+       "type": "WHOLE",
+       "value": 42
+      }
+     },
+     {
+      "details": {
+       "base": {
+        "type": "WHOLE",
+        "value": 36
+       },
+       "bonus": {
+        "type": "WHOLE",
+        "value": 28
+       },
+       "effective": {
+        "type": "WHOLE",
+        "value": 64
+       },
+       "rating": {
+        "type": "WHOLE",
+        "value": 64
+       },
+       "type": "ENHANCED"
+      },
+      "enum": "INTELLECT",
+      "slug": "intellect",
+      "value": {
+       "type": "WHOLE",
+       "value": 64
+      }
+     },
+     {
+      "details": {
+       "base": {
+        "type": "WHOLE",
+        "value": 66
+       },
+       "bonus": {
+        "type": "WHOLE",
+        "value": 32
+       },
+       "effective": {
+        "type": "WHOLE",
+        "value": 98
+       },
+       "rating": {
+        "type": "WHOLE",
+        "value": 98
+       },
+       "type": "ENHANCED"
+      },
+      "enum": "AGILITY",
+      "slug": "agility",
+      "value": {
+       "type": "WHOLE",
+       "value": 98
+      }
+     },
+     {
+      "details": {
+       "base": {
+        "type": "WHOLE",
+        "value": 47
+       },
+       "bonus": {
+        "type": "WHOLE",
+        "value": 21
+       },
+       "effective": {
+        "type": "WHOLE",
+        "value": 68
+       },
+       "rating": {
+        "type": "WHOLE",
+        "value": 68
+       },
+       "type": "ENHANCED"
+      },
+      "enum": "STAMINA",
+      "slug": "stamina",
+      "value": {
+       "type": "WHOLE",
+       "value": 68
+      }
+     },
+     {
+      "details": {
+       "base": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "bonus": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "effective": {
+        "type": "PERCENTAGE",
+        "value": 0
+       },
+       "rating": {
+        "type": "DECIMAL",
+        "value": 0
+       },
+       "type": "RATED"
+      },
+      "enum": "CRITICALSTRIKE",
+      "slug": "critical-strike",
+      "value": {
+       "type": "PERCENTAGE",
+       "value": 4.1429996
+      }
+     },
+     {
+      "details": {
+       "base": {
+        "type": "WHOLE",
+        "value": 40
+       },
+       "bonus": {
+        "type": "WHOLE",
+        "value": 8
+       },
+       "effective": {
+        "type": "WHOLE",
+        "value": 48
+       },
+       "rating": {
+        "type": "WHOLE",
+        "value": 48
+       },
+       "type": "ENHANCED"
+      },
+      "enum": "SPIRIT",
+      "slug": "spirit",
+      "value": {
+       "type": "WHOLE",
+       "value": 48
+      }
+     }
+    ]
+   },
+   "surname": "Fayce",
+   "url": "/forever/us/armory/character/ghost-fayce/",
+   "render": {
+    "staticFallback": {
+     "url": "https://render.worldofwarcraft.com/shadow/profile-background/hunter-night-elf-male.jpg"
+    },
+    "foregroundFallback": {
+     "url": "https://render.worldofwarcraft.com/shadow/profile-raw/night-elf-male.png"
+    },
+    "background": {
+     "url": "https://render.worldofwarcraft.com/profile-backgrounds/v2/armory_bg_race_night_elf.jpg",
+     "color": null
+    },
+    "shadow": {
+     "url": "https://render.worldofwarcraft.com/profile-foreground/foreground-shadow.png"
+    },
+    "foreground": {
+     "url": "https://render.worldofwarcraft.com/forever-us/character/6794/246/14419702-main-raw.png"
+    },
+    "foregroundSd": {
+     "url": "https://render.worldofwarcraft.com/forever-us/character/6794/246/14419702-main-sd-raw.png"
+    }
+   },
+   "achievementUrl": "/forever/us/armory/character/ghost-fayce/achievements",
+   "isOutdated": false,
+   "showRangedSlot": true
+  },
+  "pets": [
+   {
+    "active": true,
+    "family": {
+     "id": 2,
+     "name": "Cat",
+     "enum": "CAT",
+     "slug": "cat"
+    },
+    "icon": {
+     "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132185.jpg"
+    },
+    "level": 29,
+    "name": "Cat",
+    "render": {
+     "height": 600,
+     "url": "https://render.worldofwarcraft.com/forever-us/npcs/zoom/creature-display-1059.jpg",
+     "width": 800
+    },
+    "slot": 0,
+    "summoned": true,
+    "collected": true
+   }
+  ],
+  "raids": [],
+  "pvp": {
+   "honorableKills": {
+    "tier": 0,
+    "value": 0
+   },
+   "rank": {
+    "value": 0
+   },
+   "region": "us",
+   "ratings": {
+    "2v2": {
+     "winCount": 0,
+     "lossCount": 0,
+     "total": 0,
+     "rating": 0,
+     "tier": {
+      "id": 1,
+      "icon": {
+       "url": "https://bnetcmsus-a.akamaihd.net/cms/template_resource/RJ6XE5WS8D6G1528483047503.png"
+      }
+     },
+     "winLoss": 0
+    },
+    "3v3": {
+     "winCount": 0,
+     "lossCount": 0,
+     "total": 0,
+     "rating": 0,
+     "tier": {
+      "id": 1,
+      "icon": {
+       "url": "https://bnetcmsus-a.akamaihd.net/cms/template_resource/RJ6XE5WS8D6G1528483047503.png"
+      }
+     },
+     "winLoss": 0
+    },
+    "battlegrounds": {
+     "winCount": 0,
+     "lossCount": 0,
+     "total": 0,
+     "rating": 0,
+     "tier": {
+      "id": 1,
+      "icon": {
+       "url": "https://bnetcmsus-a.akamaihd.net/cms/template_resource/RJ6XE5WS8D6G1528483047503.png"
+      }
+     },
+     "winLoss": 0
+    },
+    "shuffle": {
+     "winCount": 0,
+     "lossCount": 0,
+     "total": 0,
+     "rating": 0,
+     "tier": {
+      "id": 1,
+      "icon": {
+       "url": "https://bnetcmsus-a.akamaihd.net/cms/template_resource/RJ6XE5WS8D6G1528483047503.png"
+      }
+     },
+     "winLoss": 0
+    },
+    "blitz": {
+     "winCount": 0,
+     "lossCount": 0,
+     "total": 0,
+     "rating": 0,
+     "tier": {
+      "id": 1,
+      "icon": {
+       "url": "https://bnetcmsus-a.akamaihd.net/cms/template_resource/RJ6XE5WS8D6G1528483047503.png"
+      }
+     },
+     "winLoss": 0
+    }
+   }
+  },
+  "region": "us",
+  "mythicKeystoneDungeons": {
+   "dungeons": []
+  }
+ },
+ "supportedArmoryTabs": [
+  "character",
+  "professions",
+  "collections",
+  "pvp",
+  "reputation"
+ ]
+}
