@@ -33,7 +33,7 @@
       const list = document.createElement('div'); list.className = 'list';
       runs.forEach((r) => { const x = document.createElement('a'); x.href = '?run=' + encodeURIComponent(r.id); if (r.id === cur) x.setAttribute('aria-current', 'true');
         const t = document.createElement('b'); t.textContent = (r.label || r.date) + ' · ' + r.dungeon;
-        const sm = document.createElement('small'); sm.textContent = r.pulls + ' pulls · ' + r.minutes + ' min · ' + (r.group || []).slice(0, 2).map((g) => g.split(' ')[0]).join(' & ') + (r.group && r.group.length ? ' + us' : '');
+        const sm = document.createElement('small'); sm.textContent = r.pulls + ' pulls · ' + r.minutes + ' min · ' + ((names) => { const ours = names.filter((n) => ['Haller', 'Aeneran', 'Moray', 'Zadkiel'].includes(n)); const rest = names.length - ours.length; return ours.join(' + ') + (rest ? ` + ${rest} other${rest > 1 ? 's' : ''}` : ''); })((r.group || []).map((g) => g.split(' ')[0]));
         x.append(t, sm); list.append(x); });
       bar.append(h, list);
       const m = document.querySelector('main'); if (m) m.before(bar);
