@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Valkorion · Group runs and gear</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1797296806">
+<link rel="stylesheet" href="assets/site.css?v=1797297120">
 <style>
   .splash{background:linear-gradient(180deg,#182b33,#13222a);border:1px solid var(--edge);border-radius:14px;padding:18px 20px;margin:22px 0 26px}
   .splash h2{font-family:Cinzel,Georgia,serif;font-size:22px;margin:0 0 2px}.splash h3{font-size:15px;margin:0 0 10px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
@@ -14,6 +14,8 @@
   .home h1,.card h2{color:var(--gold)}
   .trends-btn{padding:12px 34px;font-size:17px;font-weight:600;border-color:#6b5a22}.trends-btn:hover{border-color:var(--gold)}
   .howto{margin:0 0 22px;color:var(--mute);line-height:1.6;max-width:860px}
+  .alts{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.alt-runs{list-style:none;padding:12px 0 0;margin:14px 0 0;border-top:1px solid var(--edge);display:grid;gap:6px;font-size:14px}
+  .alt-runs a{color:var(--ink)}.alt-runs span{color:var(--mute)}
   .nx{margin-top:14px;padding-top:12px;border-top:1px solid var(--edge)}
   .nx .lab{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
   .nx .it{font-size:16px;font-weight:600;margin:4px 0 0}.nx .g{color:#43d453;font-weight:600;font-variant-numeric:tabular-nums;margin-left:6px}
@@ -33,7 +35,7 @@
 </style>
 </head>
 <body data-root="." data-kind="home">
-<script src="assets/nav.js?v=1797296806"></script>
+<script src="assets/nav.js?v=1797297120"></script>
 <main class="site-main home">
   <h1>Valkorion</h1>
   <p class="howto">Open Gear to see what each of us is wearing and our upgrade plans, or Dungeons for a pull-by-pull breakdown of every run we've logged. This page is for the team: each card shows that player's next upgrade, the section further down shows the best place for the group to go together, and Trends tracks how we're doing from run to run.</p>
@@ -68,6 +70,15 @@
     <thead><tr><th>Date</th><th>Dungeon</th><th>Pulls</th><th>Minutes</th><th>Haller healing</th><th>Aeneran damage</th><th>Moray damage</th></tr></thead>
     <tbody id="runs"></tbody>
   </table>
+
+  <h2 style="font-family:Cinzel,Georgia,serif;margin-top:34px">Alts</h2>
+  <div class="cards alts">
+    <section class="card" id="zadkiel">
+      <h2>Zadkiel</h2><p class="role">Paladin tank · Haller’s alt</p>
+      <div class="links"><a class="btn" href="zadkiel/runs.html">Dungeons</a></div>
+      <ul class="alt-runs" id="alt-zadkiel"></ul>
+    </section>
+  </div>
 </main>
 <script>
 fetch('data/runs.json').then((r) => r.json()).then((runs) => {
@@ -120,6 +131,15 @@ fetch('data/splash.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
     pl.append(box); document.getElementById('splash').hidden = false;
   }
 }).catch(() => {});
+</script>
+<script>
+fetch('data/runs.json').then((r) => r.json()).then((runs) => {
+  const ul = document.getElementById('alt-zadkiel'); if (!ul) return;
+  runs.filter((r) => r.chars && r.chars.includes('zadkiel')).forEach((r) => {
+    const li = document.createElement('li'), a = document.createElement('a'); a.href = 'zadkiel/runs.html?run=' + encodeURIComponent(r.id); a.textContent = (r.label || r.date) + ' · ' + r.dungeon;
+    const sp = document.createElement('span'); sp.textContent = ` · ${r.pulls} pulls · ${Number(r.zadkiel_taken || 0).toLocaleString('en-US')} damage taken`;
+    li.append(a, sp); ul.append(li); });
+});
 </script>
 </body>
 </html>

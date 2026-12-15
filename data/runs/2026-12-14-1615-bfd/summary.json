@@ -4,9 +4,9 @@
   "dps": 47.1,
   "combat_s": 1783,
   "pulls": 43,
-  "melee_hits": 0,
-  "taken": 0,
-  "healer_mana": 0,
+  "melee_hits": 5,
+  "taken": 1460,
+  "healer_mana": 830,
   "mana_low": 24,
   "immune_casts": 1,
   "immune_mana": 68,
@@ -14,5 +14,19 @@
   "low_start_pulls": 0,
   "multishot_casts": 7,
   "disengage_casts": 3
+ },
+ "zadkiel": {
+  "pulls": 44,
+  "combat_s": 1788,
+  "taken": 30879,
+  "dtps": 17.3,
+  "done": 62625,
+  "dps": 35.0,
+  "avoid_pct": 22.4,
+  "loose_dmg": 10656,
+  "loose_pct": 25.7,
+  "heal_in": 23210,
+  "lowest_hp_pct": 57,
+  "slow_pickups": 5
  }
 }

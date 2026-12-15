@@ -14,5 +14,19 @@
   "low_start_pulls": 1,
   "multishot_casts": 41,
   "disengage_casts": 9
+ },
+ "zadkiel": {
+  "pulls": 44,
+  "combat_s": 2191,
+  "taken": 42979,
+  "dtps": 19.6,
+  "done": 124573,
+  "dps": 56.9,
+  "avoid_pct": 21.7,
+  "loose_dmg": 15815,
+  "loose_pct": 26.9,
+  "heal_in": 34299,
+  "lowest_hp_pct": 18,
+  "slow_pickups": 7
  }
 }

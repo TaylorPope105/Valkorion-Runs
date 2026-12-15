@@ -63,6 +63,10 @@ Commit and push. The plans appear as tabs next to Current gear on that character
 
 Give the run a `"chars"` list in `data/runs.json` (for example `["moray"]`) and build only those characters' data. Pickers, the compare card, Trends and the home table then skip it for the others. For a hunter run with a different healer, pass the healer as `Haller` in `VALK_PARTY` (e.g. `{"Haller":"Kitten-Foreman-Normal-US","Tank":...}`); Moray's page says "the healer", not Haller.
 
+## Alts (tank pages)
+
+Zadkiel (Haller's alt) has a Dungeons page only: `zadkiel/runs.html`. Build a run with `python3 scripts/tank/build_tank.py logs/<log>.txt data/runs/<id>/zadkiel` (adds a `zadkiel` block to that run's summary.json), then add `"zadkiel"` to the run's `chars` and `zadkiel_taken` in data/runs.json.
+
 ## Front-page splash
 
 `data/splash.json` drives "What to go get next" on the home page: each player's biggest Next Gear upgrade, and the best place for the group (places ranked by how many players they help, then by total gain). Built by `python3 scripts/build_splash.py` after importing a plan, and by the armory job every 6 hours. Gains come from each plan's `gain_pct`; if missing, Haller's are scored with his planner's own run simulation (in a headless browser) and others are read from "About +X%" in the plan's `why`.

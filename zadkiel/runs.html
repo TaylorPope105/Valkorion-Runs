@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zadkiel · Dungeons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=1797297120">
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="../assets/dash-shim.js?v=1797297120"></script>
+</head>
+<body data-root=".." data-char="zadkiel" data-kind="runs">
+<script src="../assets/nav.js?v=1797297120"></script>
+<main class="site-main">
+<style>
+.ad{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.ad-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.ad-lede{margin:0;color:var(--color-fg-muted)}
+.ad-lede b{color:var(--color-fg);font-variant-numeric:tabular-nums}
+.ad-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.ad-card h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.ad-hint{margin:0 0 var(--cds-gap-sm);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ad-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--cds-text-secondary);margin-bottom:var(--cds-gap-sm);min-height:16px}
+.ad-legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:4px}
+
+.ad-chart{position:relative;min-height:320px;width:100%}
+.ad-detail{position:relative;min-height:460px;width:100%}
+.ad-detail svg{display:block;width:100%}
+.ad-detail .axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.ad-detail .axis path,.ad-detail .axis line{stroke:var(--cds-chart-axis)}
+.ad-detail .grid line{stroke:var(--cds-chart-grid)}
+.ad-chart .col{cursor:pointer}
+.ad-facts{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs) var(--cds-gap-lg);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-sm)}
+.ad-facts b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.ad-chart svg{display:block;width:100%}
+.ad-chart .axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.ad-chart .axis path,.ad-chart .axis line{stroke:var(--cds-chart-axis)}
+.ad-chart .grid line{stroke:var(--cds-chart-grid)}
+.ad-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-xs) var(--cds-pad-sm);font-size:var(--cds-font-size-caption);z-index:2;max-width:260px}
+.ad-toggles{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs);margin-bottom:var(--cds-gap-sm);min-height:28px}
+.ad-chip{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg);background:transparent;border:1px solid var(--color-border-line);border-radius:999px;padding:3px 10px;cursor:pointer}
+.ad-chip i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.ad-chip[aria-pressed="false"]{color:var(--color-fg-muted);opacity:.55}
+.ad-chip[aria-pressed="false"] i{background:transparent!important;border:1.5px solid var(--color-fg-muted)}
+.ad-head{display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.ad-who{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--cds-gap-sm) var(--cds-gap-lg);margin:0}
+.ad-who dt{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.04em}
+.ad-who dd{margin:2px 0 0}
+.ad-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--cds-gap-sm)}
+.ad-tab{font:inherit;text-align:left;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md) var(--cds-pad-lg);cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px var(--cds-gap-sm);transition:border-color .15s,background .15s}
+.ad-tab:hover{border-color:var(--color-fg-muted)}
+.ad-tab:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.ad-tab b{font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-heading)}
+.ad-tab small{grid-column:1;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ad-tab .chev{grid-row:1/span 2;grid-column:2;font-size:18px;color:var(--color-fg-muted);transition:transform .15s}
+.ad-tab[aria-selected="true"]{background:var(--color-fg);border-color:var(--color-fg);color:var(--color-panel)}
+.ad-tab[aria-selected="true"] small,.ad-tab[aria-selected="true"] .chev{color:var(--color-panel);opacity:.8}
+.ad-tab[aria-selected="true"] .chev{transform:rotate(180deg)}
+.ad-panel{display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.ad-panel[hidden]{display:none}
+.ad-takes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--cds-gap-md)}
+.ad-take h3{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.ad-take p{margin:0;color:var(--color-fg-muted)}
+.ad-take p b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.ad-take{cursor:pointer;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md);transition:border-color .15s,background .15s;position:relative}
+.ad-take:hover{border-color:var(--color-fg-muted)}
+.ad-take:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.ad-take .more{display:block;margin-top:var(--cds-gap-xs);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ad-take[aria-expanded="true"]{border-color:var(--color-fg);background:var(--cds-surface-popover)}
+.ad-take[aria-expanded="true"] .more{color:var(--color-fg)}
+.ad-ex{margin-top:var(--cds-gap-lg);display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.ad-ex[hidden]{display:none}
+.ad-ex h3{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.ad-ex-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-lg)}
+.ad-ex-pair h4{margin:0 0 var(--cds-gap-xs);font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.ad-ex{--rt-red:var(--color-danger,#d1453b)}
+.ad-ex-story{display:flex;flex-direction:column;gap:var(--cds-gap-sm);max-width:72ch}
+.ad-ex-story p{margin:0;line-height:1.5}
+.ad-ex-story b{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.ad-ex-chart{position:relative;min-height:300px;width:100%}
+.ad-ex-chart svg{display:block;width:100%}
+.ad-ex-chart .axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.ad-ex-chart .axis path,.ad-ex-chart .axis line{stroke:var(--cds-chart-axis)}
+.ad-ex-chart .grid line{stroke:var(--cds-chart-grid)}
+.ad-ex-res{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs) var(--cds-gap-lg);font-size:var(--cds-font-size-body);margin:0}
+.ad-ex-res b{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.ad{--rt-red:var(--color-danger,#d1453b)}
+.ad-tip div{display:flex;justify-content:space-between;gap:var(--cds-gap-md);font-variant-numeric:tabular-nums}
+.zk-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.zk-tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.zk-tbl th,.zk-tbl td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--color-border-line)}.zk-tbl th{color:var(--color-fg-muted);font-weight:500}
+.zk-tbl td.n,.zk-tbl th.n{text-align:right}
+.zk-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-md)}
+.zk-dsum{color:var(--color-fg-muted);font-size:14px;line-height:1.5;margin:0 0 8px}.zk-dsum b{color:var(--color-fg);font-weight:500}
+</style>
+<div class="ad">
+  <header class="ad-head" id="overview">
+    <h1 class="ad-title">Zadkiel’s tanking in Blackfathom Deeps</h1>
+    <dl class="ad-who">
+      <div><dt>Who</dt><dd>Zadkiel Valkorion, paladin tank (Haller’s alt)</dd></div>
+      <div><dt>Where</dt><dd>—</dd></div>
+      <div><dt>Why</dt><dd>See how much he took and avoided, what got loose onto the group, and how his health and mana held up, pull by pull</dd></div>
+    </dl>
+    <p class="ad-lede" id="lede">—</p>
+  </header>
+
+  <div class="ad-tabs" role="tablist" aria-label="Views">
+    <button class="ad-tab" role="tab" id="tab-pull" aria-controls="view-pull" aria-selected="true" data-view="view-pull"><b>Damage Taken per Pull</b><small>What hit him each pull, and a pull second by second</small><span class="chev" aria-hidden="true">▾</span></button>
+    <button class="ad-tab" role="tab" id="tab-loose" aria-controls="view-loose" aria-selected="false" data-view="view-loose"><b>Loose Mobs</b><small>Mob hits that landed on someone else</small><span class="chev" aria-hidden="true">▾</span></button>
+    <button class="ad-tab" role="tab" id="tab-done" aria-controls="view-done" aria-selected="false" data-view="view-done"><b>Damage Done</b><small>His damage per pull, by spell</small><span class="chev" aria-hidden="true">▾</span></button>
+  </div>
+
+  <section class="ad-panel" id="view-pull" role="tabpanel" aria-labelledby="tab-pull">
+    <div class="ad-card" id="pulls-card">
+      <h2>Damage taken per pull</h2>
+      <p class="ad-hint">One column per pull: red is melee, purple is spells. ★ marks a boss. Click a column to see that pull second by second.</p>
+      <div class="ad-legend"><span><i class="zk-sw" style="background:#e0605a"></i>Melee taken</span><span><i class="zk-sw" style="background:#a07ce8"></i>Spells taken</span></div>
+      <div class="ad-chart" id="ch-pulls"></div>
+    </div>
+    <div class="ad-card" id="detail-card">
+      <h2 id="d-title">Pull</h2>
+      <p class="zk-dsum" id="d-sum"></p>
+      <div class="ad-legend"><span><i class="zk-sw" style="background:#43d453"></i>His health</span><span><i class="zk-sw" style="background:#6aa7ff"></i>His mana</span><span><i class="zk-sw" style="background:#e0605a"></i>Hits on him (taller is bigger)</span><span><i class="zk-sw" style="background:#8a949b"></i>Dodged, parried or missed</span><span><i class="zk-sw" style="background:#ffb347"></i>Hits on someone else</span><span><i class="zk-sw" style="background:#c9d6db"></i>His casts</span></div>
+      <div class="ad-chart" id="ch-detail"></div>
+    </div>
+  </section>
+
+  <section class="ad-panel" id="view-loose" role="tabpanel" aria-labelledby="tab-loose" hidden>
+    <div class="ad-card">
+      <h2>Damage that landed on someone else</h2>
+      <p class="ad-hint">One column per pull: mob damage on anyone but Zadkiel. Some is unavoidable (area spells, adds that run in); long early stretches usually mean a slow pickup. Click a column to open the pull on the first tab.</p>
+      <div class="ad-chart" id="ch-loose"></div>
+    </div>
+    <div class="zk-two">
+      <div class="ad-card"><h2>Who got hit</h2><table class="zk-tbl" id="t-who"></table></div>
+      <div class="ad-card"><h2>Which mobs got loose most</h2><table class="zk-tbl" id="t-mob"></table></div>
+    </div>
+  </section>
+
+  <section class="ad-panel" id="view-done" role="tabpanel" aria-labelledby="tab-done" hidden>
+    <div class="ad-card">
+      <h2>His damage per pull</h2>
+      <p class="ad-hint">One column per pull, split by spell. Damage builds threat, so more here usually means mobs stick to him better.</p>
+      <div class="ad-legend" id="done-legend"></div>
+      <div class="ad-chart" id="ch-done"></div>
+    </div>
+  </section>
+</div>
+<div class="ad-tip" id="tip" hidden></div>
+</main>
+<script src="../assets/compare.js?v=1797297120"></script>
+<script>
+(async function () {
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const runs = (await fetch('../data/runs.json').then((r) => r.json())).filter((r) => r.chars && r.chars.includes('zadkiel'));
+  const q = new URLSearchParams(location.search).get('run');
+  const RUN = runs.some((r) => r.id === q) ? q : runs[0].id;
+  const B = '../data/runs/' + encodeURIComponent(RUN) + '/zadkiel/';
+  const get = (f) => fetch(B + f).then((r) => r.json()).then((j) => j.rows);
+  const [P, H, C, S, L, D] = await Promise.all(['pulls.json', 'hits.json', 'casts.json', 'state.json', 'loose.json', 'done.json'].map(get));
+  const tip = document.getElementById('tip');
+  const show = (e, rows) => { tip.replaceChildren(...rows.map(([a, b]) => { const d = document.createElement('div'); const x = document.createElement('span'); x.textContent = a; const y = document.createElement('b'); y.textContent = b; d.append(x, y); return d; }));
+    tip.hidden = false; tip.style.left = Math.min(e.clientX + 14, innerWidth - 260) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; };
+  const hide = () => { tip.hidden = true; };
+  // lede
+  const sum = (k) => P.reduce((a, p) => a + (p[k] || 0), 0), secs = sum('dur_s');
+  const sw = sum('swings'), av = sum('dodge') + sum('parry') + sum('miss');
+  const lede = document.getElementById('lede');
+  lede.textContent = `He took ${fmt(sum('taken'))} damage over ${P.length} pulls (${(sum('taken') / secs).toFixed(1)} a second in combat) and dodged, parried or was missed by ${(100 * av / Math.max(sw, 1)).toFixed(0)}% of swings. `
+    + `Another ${fmt(sum('loose_dmg'))} damage (${(100 * sum('loose_dmg') / Math.max(sum('loose_dmg') + sum('taken'), 1)).toFixed(0)}% of what the mobs did) landed on someone else. His health got as low as ${Math.min(...P.map((p) => p.hp_low_pct))}%, and he did ${fmt(sum('done'))} damage himself.`;
+  // tabs
+  document.querySelectorAll('.ad-tab').forEach((t) => t.addEventListener('click', () => {
+    document.querySelectorAll('.ad-tab').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+    document.querySelectorAll('.ad-panel').forEach((p) => { p.hidden = p.id !== t.dataset.view; });
+    draw();
+  }));
+  let sel = (P.find((p) => p.boss) || P[0]).n;
+  function cols(el, rows, series, colors, onclick, H0 = 300) {
+    const W = Math.max(el.clientWidth, 320), mL = 54, mR = 10, mT = 12, mB = 40;
+    const x = d3.scaleBand().domain(rows.map((p) => p.n)).range([mL, W - mR]).padding(0.18);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (p) => d3.sum(series, (s) => p[s])) || 1]).nice().range([H0 - mB, mT]);
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H0}`).attr('width', '100%').attr('role', 'img');
+    svg.append('g').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - mL - mR)).tickFormat(d3.format('~s'))).call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', 'var(--cds-chart-grid, #2a3a42)'));
+    const st = d3.stack().keys(series)(rows);
+    st.forEach((layer, k) => svg.append('g').selectAll('rect').data(layer).join('rect')
+      .attr('x', (d) => x(d.data.n)).attr('width', x.bandwidth()).attr('y', (d) => y(d[1])).attr('height', (d) => Math.max(0, y(d[0]) - y(d[1])))
+      .attr('fill', colors[k]).attr('opacity', (d) => (d.data.n === sel ? 1 : 0.78)).attr('stroke', (d) => (d.data.n === sel ? 'var(--color-fg, #fff)' : null))
+      .style('cursor', 'pointer').on('click', (e, d) => onclick(d.data.n))
+      .on('mousemove', (e, d) => show(e, [['Pull ' + d.data.n, d.data.label], ...series.map((s) => [s, fmt(d.data[s])])])).on('mouseleave', hide));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H0 - mB})`).call(d3.axisBottom(x).tickSize(0).tickPadding(6).tickValues(rows.length > 30 ? rows.filter((p, i) => i % 2 === 0 || p.boss).map((p) => p.n) : null)).call(window.bossStars, rows);
+    el.replaceChildren(svg.node());
+  }
+  function drawPulls() {
+    const rows = P.map((p) => ({n: p.n, label: p.label, boss: p.boss, 'Melee taken': p.taken_melee, 'Spells taken': p.taken_spell}));
+    cols(document.getElementById('ch-pulls'), rows, ['Melee taken', 'Spells taken'], ['#e0605a', '#a07ce8'], (n) => { sel = n; draw(); });
+    drawDetail();
+  }
+  function drawDetail() {
+    const p = P.find((q) => q.n === sel);
+    document.getElementById('d-title').textContent = `Pull ${p.n} · ${p.label} · ${p.dur_s} s`;
+    const s = document.getElementById('d-sum'); s.replaceChildren();
+    const add = (t, b) => { s.append(t); if (b != null) { const x = document.createElement('b'); x.textContent = b; s.append(x); } };
+    add('Against ', p.enemies || '—'); add('. He took ', fmt(p.taken)); add(` (${fmt(p.taken_melee)} melee, ${fmt(p.taken_spell)} spells), avoided `, String(p.dodge + p.parry + p.miss));
+    add(` of ${p.swings} swings (${p.dodge} dodged, ${p.parry} parried, ${p.miss} missed), and got `, fmt(p.heal_in)); add(' healing. Lowest health ', p.hp_low_pct + '%');
+    add(', mana from ', fmt(p.mana_start ?? 0)); add(' down to ', fmt(p.mana_low ?? 0)); add('. On others: ', fmt(p.loose_dmg)); add(` damage in ${p.loose_hits} hits.`);
+    const el = document.getElementById('ch-detail'), W = Math.max(el.clientWidth, 320), Ht = 360, mL = 54, mR = 12;
+    const x = d3.scaleLinear().domain([0, Math.max(p.dur_s, 1)]).range([mL, W - mR]);
+    const yL = d3.scaleLinear().domain([0, 100]).range([200, 12]);
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${Ht}`).attr('width', '100%').attr('role', 'img').attr('aria-label', `Pull ${p.n}: his health and mana, hits on him and on others, second by second`);
+    svg.append('g').attr('transform', `translate(${mL},0)`).call(d3.axisLeft(yL).ticks(5).tickFormat((v) => v + '%').tickSize(-(W - mL - mR))).call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('stroke', 'var(--cds-chart-grid, #2a3a42)'));
+    const st = S.filter((q) => q.pull === p.n);
+    const line = (f) => d3.line().x((q) => x(q.t)).y((q) => yL(f(q))).curve(d3.curveStepAfter);
+    svg.append('path').datum(st).attr('fill', 'none').attr('stroke', '#43d453').attr('stroke-width', 2).attr('d', line((q) => 100 * q.hp / q.maxhp));
+    svg.append('path').datum(st.filter((q) => q.maxmana > 0)).attr('fill', 'none').attr('stroke', '#6aa7ff').attr('stroke-width', 2).attr('d', line((q) => 100 * q.mana / q.maxmana));
+    // bands
+    const band = (y0, label) => svg.append('text').attr('x', mL - 6).attr('y', y0).attr('text-anchor', 'end').attr('dy', '0.35em').style('fill', 'var(--color-fg-muted, #9aa)').style('font-size', '11px').text(label);
+    const hs = H.filter((q) => q.pull === p.n), mx = d3.max(hs, (q) => q.amount) || 1;
+    const hy = d3.scaleLinear().domain([0, mx]).range([0, 46]);
+    band(250, 'on him');
+    svg.append('line').attr('x1', mL).attr('x2', W - mR).attr('y1', 276).attr('y2', 276).attr('stroke', 'var(--cds-chart-grid, #2a3a42)');
+    svg.append('g').selectAll('rect').data(hs).join('rect').attr('x', (q) => x(q.t) - 1.5).attr('width', 3)
+      .attr('y', (q) => (q.amount ? 276 - Math.max(2, hy(q.amount)) : 268)).attr('height', (q) => (q.amount ? Math.max(2, hy(q.amount)) : 8))
+      .attr('fill', (q) => (q.amount ? (q.kind === 'spell' ? '#a07ce8' : '#e0605a') : '#8a949b'))
+      .on('mousemove', (e, q) => show(e, [[q.t + ' s', q.mob], [q.spell, q.amount ? fmt(q.amount) + (q.result === 'crit' ? ' (crit)' : '') : q.result]])).on('mouseleave', hide);
+    const ls = L.filter((q) => q.pull === p.n);
+    band(304, 'on others');
+    svg.append('g').selectAll('circle').data(ls).join('circle').attr('cx', (q) => x(q.t)).attr('cy', 304).attr('r', (q) => 2 + Math.min(6, q.amount / 60)).attr('fill', '#ffb347').attr('opacity', 0.85)
+      .on('mousemove', (e, q) => show(e, [[q.t + ' s', q.mob + ' → ' + q.who], ['Damage', fmt(q.amount)]])).on('mouseleave', hide);
+    const cs = C.filter((q) => q.pull === p.n);
+    band(328, 'his casts');
+    svg.append('g').selectAll('rect').data(cs).join('rect').attr('x', (q) => x(q.t) - 1).attr('width', 2).attr('y', 321).attr('height', 14).attr('fill', '#c9d6db')
+      .on('mousemove', (e, q) => show(e, [[q.t + ' s', q.spell]])).on('mouseleave', hide);
+    svg.append('g').attr('transform', `translate(0,${Ht - 18})`).call(d3.axisBottom(x).ticks(8).tickFormat((v) => v + ' s').tickSize(0)).call((g) => g.select('.domain').remove());
+    el.replaceChildren(svg.node());
+  }
+  function drawLoose() {
+    const rows = P.map((p) => ({n: p.n, label: p.label, boss: p.boss, 'On others': p.loose_dmg}));
+    cols(document.getElementById('ch-loose'), rows, ['On others'], ['#ffb347'], (n) => { sel = n; document.getElementById('tab-pull').click(); });
+    const tbl = (id, key, head) => { const t = document.getElementById(id), agg = d3.rollups(L, (v) => [d3.sum(v, (q) => q.amount), v.length], (q) => q[key]).sort((a, b) => b[1][0] - a[1][0]).slice(0, 10);
+      const tr = (cells, th) => { const r = document.createElement('tr'); cells.forEach((c, i) => { const d = document.createElement(th ? 'th' : 'td'); d.textContent = c; if (i) d.className = 'n'; r.append(d); }); return r; };
+      t.replaceChildren(tr([head, 'Damage', 'Hits'], true), ...agg.map(([k, [a, n]]) => tr([k, fmt(a), n]))); };
+    tbl('t-who', 'who', 'Player'); tbl('t-mob', 'mob', 'Mob');
+  }
+  function drawDone() {
+    const top = d3.rollups(D, (v) => d3.sum(v, (q) => q.amount), (q) => q.spell).sort((a, b) => b[1] - a[1]).map((d) => d[0]);
+    const keys = top.slice(0, 6).concat(top.length > 6 ? ['Other'] : []);
+    const rows = P.map((p) => { const r = {n: p.n, label: p.label, boss: p.boss}; keys.forEach((k) => { r[k] = 0; }); D.filter((q) => q.pull === p.n).forEach((q) => { const k = keys.includes(q.spell) ? q.spell : 'Other'; r[k] += q.amount; }); return r; });
+    const col = (dash && dash.colors) ? dash.colors : ['#6aa7ff', '#ffb347', '#43d453', '#c58cff', '#ff6b5e', '#4fd1c5', '#c9d6db'];
+    const lg = document.getElementById('done-legend'); lg.replaceChildren(...keys.map((k, i) => { const s = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'zk-sw'; sw.style.background = col[i % col.length]; s.append(sw, k); return s; }));
+    cols(document.getElementById('ch-done'), rows, keys, keys.map((k, i) => col[i % col.length]), (n) => { sel = n; document.getElementById('tab-pull').click(); });
+  }
+  function draw() {
+    if (!document.getElementById('view-pull').hidden) drawPulls();
+    if (!document.getElementById('view-loose').hidden) drawLoose();
+    if (!document.getElementById('view-done').hidden) drawDone();
+  }
+  draw(); addEventListener('resize', () => { clearTimeout(window.__rz); window.__rz = setTimeout(draw, 150); });
+})();
+</script>
+</body>
+</html>

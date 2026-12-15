@@ -13,11 +13,13 @@
    "Moray (hunter)"
   ],
   "chars": [
-   "moray"
+   "moray",
+   "zadkiel"
   ],
   "pulls": 44,
   "minutes": 48,
-  "moray_damage": 84028
+  "moray_damage": 84028,
+  "zadkiel_taken": 30879
  },
  {
   "id": "2026-12-14-1500-bfd",
@@ -33,11 +35,13 @@
    "Moray (hunter)"
   ],
   "chars": [
-   "moray"
+   "moray",
+   "zadkiel"
   ],
   "pulls": 44,
   "minutes": 53,
-  "moray_damage": 141833
+  "moray_damage": 141833,
+  "zadkiel_taken": 42979
  },
  {
   "id": "2026-12-13-1857-gnomeregan",
