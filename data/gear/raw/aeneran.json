@@ -2049,8 +2049,8 @@
   },
   "isRemix": false,
   "lastUpdatedTimestamp": {
-   "epoch": 1797221152000,
-   "iso8601": "2026-12-14T04:05:52Z"
+   "epoch": 1797284445000,
+   "iso8601": "2026-12-14T21:40:45Z"
   },
   "level": 33,
   "media": {
@@ -2082,7 +2082,7 @@
        "id": 2948,
        "maxSkillPoints": 225,
        "name": "Tailoring",
-       "skillPoints": 157
+       "skillPoints": 163
       }
      ]
     },
@@ -5137,8 +5137,8 @@
    },
    "isRemix": false,
    "lastUpdatedTimestamp": {
-    "epoch": 1797221152000,
-    "iso8601": "2026-12-14T04:05:52Z"
+    "epoch": 1797284445000,
+    "iso8601": "2026-12-14T21:40:45Z"
    },
    "level": 33,
    "media": {
@@ -5170,7 +5170,7 @@
         "id": 2948,
         "maxSkillPoints": 225,
         "name": "Tailoring",
-        "skillPoints": 157
+        "skillPoints": 163
        }
       ]
      },
