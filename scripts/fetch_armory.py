@@ -6,6 +6,9 @@
 import json, os, re, sys, urllib.request, datetime
 
 CHARS = {'haller': 'haller-valkorion', 'aeneran': 'aeneran-valkorion', 'moray': 'moray-valkorion'}
+# Other players we compare against (e.g. another hunter in a run): data/gear/others.json, {"ghost": "ghost-fayce"}.
+_o = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'gear', 'others.json')
+if os.path.exists(_o): CHARS.update(json.load(open(_o)))
 URL = 'https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/{}'
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'gear')
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
