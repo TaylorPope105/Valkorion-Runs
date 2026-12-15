@@ -6,12 +6,12 @@
 <title>Moray · Runs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=1797315715">
+<link rel="stylesheet" href="../assets/site.css?v=1797316095">
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="../assets/dash-shim.js?v=1797315715"></script>
+<script src="../assets/dash-shim.js?v=1797316095"></script>
 </head>
 <body data-root=".." data-char="moray" data-kind="runs">
-<script src="../assets/nav.js?v=1797315715"></script>
+<script src="../assets/nav.js?v=1797316095"></script>
 <main class="site-main">
 <style>
 .ad{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
@@ -66,6 +66,18 @@
 .ad-take{cursor:pointer;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md);transition:border-color .15s,background .15s;position:relative}
 .ad-take:hover{border-color:var(--color-fg-muted)}
 .ad-take:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.hc-card{border-color:#6b5a22!important;background:linear-gradient(180deg,rgba(255,210,74,.07),transparent)}.hc-card h3 .star{color:var(--gold,#ffd24a);margin-right:6px}
+.hc-card .rank{color:var(--gold,#ffd24a)!important}.hc-card[aria-expanded="true"]{border-color:var(--gold,#ffd24a)!important}
+.hc{margin-top:var(--cds-gap-md);border:1px solid #6b5a22;border-radius:var(--cds-radius);padding:var(--cds-pad-md)}
+.hc h3{margin:0 0 6px;font-size:var(--cds-font-size-heading)}.hc p.lead{color:var(--color-fg-muted);margin:0 0 12px}
+.hc-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:0 0 14px}
+.hc-facts div{border:1px solid var(--color-border-line);border-radius:8px;padding:8px 10px}.hc-facts small{display:block;color:var(--color-fg-muted);font-size:12px}
+.hc-facts b{font-size:15px;font-variant-numeric:tabular-nums}.hc-facts b .vs{color:var(--color-fg-muted);font-weight:400}
+.hc ol{margin:0 0 14px;padding-left:20px;line-height:1.55}.hc ol li{margin-bottom:4px}
+.hc table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;margin-bottom:14px}
+.hc th,.hc td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--color-border-line)}.hc th:first-child,.hc td:first-child{text-align:left}
+.hc th{color:var(--color-fg-muted);font-weight:500}.hc td.me{color:var(--gold,#ffd24a)}.hc .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-md)}
+.hc h4{margin:4px 0 6px;font-size:14px}
 .ad-take .rank{display:block;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em}.ad-take.minor{opacity:.6}.ad-take.minor:hover{opacity:1}
 .ad-take .more{display:block;margin-top:var(--cds-gap-xs);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 .ad-take[aria-expanded="true"]{border-color:var(--color-fg);background:var(--cds-surface-popover)}
@@ -138,6 +150,7 @@
         <article class="ad-take" id="take-sting" data-imp="sting" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Skip stings on mobs about to die</h3><p><b data-draw="cv" data-imp="sting" data-source="ex_meta" data-field="ss_swaps" class="dash-skeleton">—</b> of her <b data-draw="cv" data-imp="sting" data-source="ex_meta" data-field="ss_total" class="dash-skeleton">—</b> Serpent Stings went on mobs that died within 6 s, while Arcane Shot (about <b data-draw="cv" data-imp="sting" data-source="ex_meta" data-field="arc_avg" class="dash-skeleton">—</b>) was ready. About <b data-draw="cv" data-imp="sting" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage.</p><span class="more">Show an example ▾</span></article>
         <article class="ad-take" id="take-drink" data-imp="drink" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Start pulls with mana</h3><p>Her mana ran near empty on several pulls and she sometimes went into the next one low; starting those at full and spending it on Multi-Shot adds about <b data-draw="cv" data-imp="drink" data-source="ex_meta" data-field="run_gain" class="dash-skeleton">—</b> damage.</p><span class="more">Show an example ▾</span></article>
       </div>
+      <div class="hc" id="hcompare" hidden></div>
       <div class="ad-ex" id="example" hidden>
         <h3>Pull <b data-draw="exv" data-source="ex_meta" data-field="pull">—</b> · <b data-draw="exv" data-source="ex_meta" data-field="label">—</b>: <span data-draw="exv" data-source="ex_meta" data-field="how"></span></h3>
         <p class="ad-hint">Same pull, same scale. Dots are when she started each spell (ringed ones are the ones that changed), the red line is her total damage so far (dashed red in the what-if is what really happened), the lower line is her mana. The what-if keeps everything else she did.</p>
@@ -221,7 +234,7 @@ dash.onData(() => {
   const box = document.querySelector('.ad-takes'); if (!box) return;
   const gain = (k) => { const r = m.data.find((q) => q.imp === k); return r ? +r.run_gain || 0 : -1; };
   const pct = (k) => { const r = m.data.find((q) => q.imp === k); return r && r.run_gain_pct != null ? +r.run_gain_pct : null; };
-  const cards = [...box.querySelectorAll('.ad-take')].sort((a, b) => gain(b.dataset.imp) - gain(a.dataset.imp));
+  const cards = [...box.querySelectorAll('.ad-take:not(.hc-card)')].sort((a, b) => gain(b.dataset.imp) - gain(a.dataset.imp));
   cards.forEach((c, i) => {
     box.append(c);
     let tag = c.querySelector('.rank'); if (!tag) { tag = document.createElement('span'); tag.className = 'rank'; c.prepend(tag); }
@@ -229,6 +242,7 @@ dash.onData(() => {
     tag.textContent = (i === 0 ? 'Biggest for this run · ' : `#${i + 1} for this run · `) + (p == null ? '' : p < 1 ? `small here (${p}% of her damage)` : `about +${p}% of her damage`);
     c.classList.toggle('minor', p != null && p < 1);
   });
+  const hc = box.querySelector('.hc-card'); if (hc) box.prepend(hc);
 });
 const STORY = {
   immune: ['In pull {pull} she put {changes} shots and stings into a mob that was immune to them, so that mana bought nothing. Leaving those out and spending only the mana it saves on Multi-Shot when it’s off cooldown takes the pull from {act_dmg} to {new_dmg} damage (+{gain_pct}%).',
@@ -664,6 +678,69 @@ dash.draw('detail', (el) => {
 
 </main>
 <script>
+// "Compared to the other hunter": only when this run has another hunter (hunter_compare.json exists for it).
+(async () => {
+  const all = await fetch('../data/runs.json').then((r) => r.json());
+  const runs = all.filter((r) => !r.chars || r.chars.includes('moray')), q = new URLSearchParams(location.search).get('run');
+  const run = runs.some((r) => r.id === q) ? q : runs[0].id;
+  const d = await fetch('../data/runs/' + encodeURIComponent(run) + '/moray/hunter_compare.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!d) return;
+  const box = document.querySelector('.ad-takes'), panel = document.getElementById('hcompare'), ex = document.getElementById('example');
+  const E = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const f = (n) => (n == null ? '—' : Number(n).toLocaleString('en-US'));
+  const A = d.moray, B = d.other_stats, O = d.other;
+  const card = E('article', 'ad-take hc-card'); card.id = 'take-compare'; card.dataset.imp = 'compare';
+  card.setAttribute('role', 'button'); card.tabIndex = 0; card.setAttribute('aria-expanded', 'false'); card.setAttribute('aria-controls', 'hcompare');
+  const rank = E('span', 'rank', 'Another hunter in this run'); const h = E('h3'); h.append(E('span', 'star', '★'), `Compared to the other hunter: ${O}`);
+  const p = E('p'); p.append(`${O} did `, E('b', null, f(B.damage)), ' himself, Moray ', E('b', null, f(A.damage)), ', and his pets added ', E('b', null, f(B.pet)), '. Same dungeon, same pulls: what each of you used, and when.');
+  card.append(rank, h, p, E('span', 'more', 'Show the comparison ▾')); box.prepend(card);
+  const tr = (cells, th) => { const r = E('tr'); cells.forEach((c, i) => { const x = E(th ? 'th' : 'td', !th && i === 1 ? 'me' : null); x.textContent = c; r.append(x); }); return r; };
+  // panel
+  panel.append(E('h3', null, `Moray and ${O}, same run`));
+  panel.append(E('p', 'lead', `Both were in the same group for every pull, so the mobs and the time were the same. Everything below is from this run’s log; gear and talents are from the armory.`));
+  const facts = E('div', 'hc-facts');
+  const fact = (l, a, b) => { const x = E('div'); const v = E('b'); v.append(a, E('span', 'vs', `  vs ${b}`)); x.append(E('small', null, l + ` (Moray vs ${O})`), v); facts.append(x); };
+  fact('Their own damage', f(A.damage), f(B.damage)); fact('Damage per second', A.dps, B.dps); fact('Pet damage', f(A.pet), f(B.pet));
+  fact('Attack power', f(A.attack_power), f(B.attack_power)); fact('Max mana', f(A.max_mana), f(B.max_mana)); fact('Mana spent', f(A.mana_spent), f(B.mana_spent));
+  fact('Time in melee range', A.melee_pct + '%', B.melee_pct + '%'); fact('First hit after the tank', (A.open_delay ?? '—') + ' s', (B.open_delay ?? '—') + ' s');
+  panel.append(facts);
+  panel.append(E('h4', null, 'What made the difference, biggest first'));
+  const ol = E('ol'); d.findings.forEach((x) => ol.append(E('li', null, x.text))); panel.append(ol);
+  const two = E('div', 'two');
+  const abil = E('div'); abil.append(E('h4', null, 'Damage by ability'));
+  const names = [...new Set(A.abilities.map((x) => x.spell).concat(B.abilities.map((x) => x.spell)))];
+  const get = (S, k) => S.abilities.find((x) => x.spell === k) || {};
+  const t1 = E('table'); t1.append(tr(['Ability', 'Moray', O, 'Avg hit (M / ' + O[0] + ')', 'Crit (M / ' + O[0] + ')'], true));
+  names.sort((a, b) => ((get(B, b).damage || 0) + (get(A, b).damage || 0)) - ((get(B, a).damage || 0) + (get(A, a).damage || 0))).forEach((k) => {
+    const a = get(A, k), b = get(B, k); t1.append(tr([k, f(a.damage || 0), f(b.damage || 0), `${a.avg ?? '—'} / ${b.avg ?? '—'}`, `${a.crit ?? '—'}% / ${b.crit ?? '—'}%`])); });
+  (B.pets || []).forEach((pp) => t1.append(tr([pp.name + ' (pet)', '—', f(pp.damage), '', ''])));
+  abil.append(t1);
+  const cst = E('div'); cst.append(E('h4', null, 'Casts per minute of fighting'));
+  const keys = [...new Set(Object.keys(A.cast_per_min).concat(Object.keys(B.cast_per_min)))].filter((k) => (A.cast_per_min[k] || 0) + (B.cast_per_min[k] || 0) >= 0.1 && !/Skinning|Track|Armor/.test(k))
+    .sort((a, b) => ((B.cast_per_min[b] || 0) + (A.cast_per_min[b] || 0)) - ((B.cast_per_min[a] || 0) + (A.cast_per_min[a] || 0)));
+  const t2 = E('table'); t2.append(tr(['Spell', 'Moray', O], true)); keys.forEach((k) => t2.append(tr([k, (A.cast_per_min[k] || 0).toFixed(1), (B.cast_per_min[k] || 0).toFixed(1)]))); cst.append(t2);
+  two.append(abil, cst); panel.append(two);
+  const g = d.gear || {};
+  if (g.moray && g.other) {
+    const gd = E('div'); gd.append(E('h4', null, 'Gear (armory)'));
+    const spec = (x) => (x.specs || []).map((s) => s.name + (s.points != null ? ' ' + s.points : '')).join(', ') || x.role || '—';
+    const t3 = E('table'); t3.append(tr(['', 'Moray', O], true));
+    t3.append(tr(['Level', String(g.moray.level ?? '—'), String(g.other.level ?? '—')])); t3.append(tr(['Talents', spec(g.moray), spec(g.other)]));
+    const slots = [...new Set(g.moray.slots.map((x) => x.slot).concat(g.other.slots.map((x) => x.slot)))].filter((x) => !/Shirt|Tabard/.test(x));
+    slots.forEach((sl) => { const a = g.moray.slots.find((x) => x.slot === sl) || {}, b = g.other.slots.find((x) => x.slot === sl) || {}; t3.append(tr([sl, a.item || '—', b.item || '—'])); });
+    gd.append(t3); panel.append(gd);
+  }
+  const close = () => { card.setAttribute('aria-expanded', 'false'); card.querySelector('.more').textContent = 'Show the comparison ▾'; panel.hidden = true; };
+  const toggle = () => {
+    const open = card.getAttribute('aria-expanded') !== 'true';
+    if (open) { document.querySelectorAll('.ad-take[aria-expanded="true"]:not(.hc-card)').forEach((o) => o.click()); ex.hidden = true; }
+    card.setAttribute('aria-expanded', String(open)); card.querySelector('.more').textContent = open ? 'Hide the comparison ▴' : 'Show the comparison ▾'; panel.hidden = !open;
+  };
+  card.addEventListener('click', toggle); card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  box.querySelectorAll('.ad-take:not(.hc-card)').forEach((c) => c.addEventListener('click', close));
+})();
+</script>
+<script>
 (async function(){const RUN=await fetch('../data/runs.json').then((r)=>r.json()).then((rs)=>{rs=rs.filter((r)=>!r.chars||r.chars.includes('moray'));const q=new URLSearchParams(location.search).get('run');return rs.some((r)=>r.id===q)?q:rs[0].id;});
 const IDS={"pulls": "pulls", "details": "details", "aen_hits": "aen_hits", "aen_casts": "aen_casts", "aen_mana": "aen_mana", "ex_meta": "ex_meta", "ex_series": "ex_series", "ex_casts": "ex_casts", "aggro_hits": "aggro_hits", "aggro_health": "aggro_health", "aggro_opens": "aggro_opens", "healer_casts": "healer_casts", "healer_cost": "healer_cost", "run_mana": "mana"};
 const BASE='../data/runs/'+encodeURIComponent(RUN)+'/moray/';
@@ -671,7 +748,7 @@ Promise.all([fetch(BASE+'mana.json').then((r)=>r.json()).catch(()=>null),Promise
 if(mj){window.MAXMANA=Math.max(...mj.rows.map((q)=>q.moray))}
 dashBoot(Object.fromEntries(Object.entries(IDS).map(([id,f])=>[id,'../data/runs/'+encodeURIComponent(RUN)+'/moray/'+f+'.json'])));});})();
 </script>
-<script src="../assets/compare.js?v=1797315715"></script>
-<script src="../assets/party.js?v=1797315715"></script>
+<script src="../assets/compare.js?v=1797316095"></script>
+<script src="../assets/party.js?v=1797316095"></script>
 </body>
 </html>

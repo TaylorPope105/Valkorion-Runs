@@ -1,0 +1,650 @@
+{
+ "other": "Ghost",
+ "me": "Moray",
+ "tank": "",
+ "combat_s": 1788,
+ "moray": {
+  "damage": 85751,
+  "dps": 48.0,
+  "pet": 0,
+  "pet_dps": 0.0,
+  "pets": [],
+  "abilities": [
+   {
+    "spell": "Auto Shot",
+    "damage": 53181,
+    "hits": 477,
+    "avg": 111,
+    "crit": 12.4,
+    "casts": 511
+   },
+   {
+    "spell": "Arcane Shot",
+    "damage": 9737,
+    "hits": 65,
+    "avg": 150,
+    "crit": 13.8,
+    "casts": 68
+   },
+   {
+    "spell": "Serpent Sting",
+    "damage": 7645,
+    "hits": 120,
+    "avg": 64,
+    "crit": 9.2,
+    "casts": 57
+   },
+   {
+    "spell": "Melee",
+    "damage": 6210,
+    "hits": 125,
+    "avg": 50,
+    "crit": 15.2,
+    "casts": 0
+   },
+   {
+    "spell": "Aimed Shot",
+    "damage": 5104,
+    "hits": 25,
+    "avg": 204,
+    "crit": 16.0,
+    "casts": 26
+   },
+   {
+    "spell": "Multi-Shot",
+    "damage": 2548,
+    "hits": 17,
+    "avg": 150,
+    "crit": 17.6,
+    "casts": 7
+   },
+   {
+    "spell": "Raptor Strike",
+    "damage": 778,
+    "hits": 8,
+    "avg": 97,
+    "crit": 12.5,
+    "casts": 9
+   },
+   {
+    "spell": "Firebolt",
+    "damage": 411,
+    "hits": 8,
+    "avg": 51,
+    "crit": 12.5,
+    "casts": 0
+   },
+   {
+    "spell": "Mongoose Bite",
+    "damage": 89,
+    "hits": 1,
+    "avg": 89,
+    "crit": 0.0,
+    "casts": 1
+   },
+   {
+    "spell": "Wing Clip",
+    "damage": 48,
+    "hits": 10,
+    "avg": 5,
+    "crit": 20.0,
+    "casts": 10
+   }
+  ],
+  "casts": {
+   "Auto Shot": 511,
+   "Hunter's Mark": 89,
+   "Arcane Shot": 68,
+   "Serpent Sting": 57,
+   "Aimed Shot": 26,
+   "Concussive Shot": 18,
+   "Wing Clip": 10,
+   "Raptor Strike": 9,
+   "Multi-Shot": 7,
+   "Rapid Fire": 4,
+   "Disengage": 3,
+   "Track Hidden": 2,
+   "Track Humanoids": 2,
+   "Elune's Light": 2,
+   "Skinning": 2,
+   "Aspect of the Hawk": 1,
+   "Mongoose Bite": 1,
+   "Aspect of the Beast": 1
+  },
+  "cast_per_min": {
+   "Hunter's Mark": 3.0,
+   "Serpent Sting": 1.9,
+   "Auto Shot": 17.1,
+   "Concussive Shot": 0.6,
+   "Arcane Shot": 2.3,
+   "Aimed Shot": 0.9,
+   "Aspect of the Hawk": 0.0,
+   "Rapid Fire": 0.1,
+   "Multi-Shot": 0.2,
+   "Wing Clip": 0.3,
+   "Raptor Strike": 0.3,
+   "Disengage": 0.1,
+   "Track Hidden": 0.1,
+   "Track Humanoids": 0.1,
+   "Elune's Light": 0.1,
+   "Mongoose Bite": 0.0,
+   "Skinning": 0.1,
+   "Aspect of the Beast": 0.0
+  },
+  "attack_power": 713,
+  "max_mana": 1290,
+  "mana_spent": 20157,
+  "mana_by_spell": {
+   "Arcane Shot": 6392,
+   "Serpent Sting": 4560,
+   "Aimed Shot": 2990,
+   "Hunter's Mark": 2670,
+   "Concussive Shot": 1224,
+   "Multi-Shot": 826,
+   "Raptor Strike": 405,
+   "Rapid Fire": 400
+  },
+  "melee_pct": 14.1,
+  "open_delay": 5.9
+ },
+ "other_stats": {
+  "damage": 86744,
+  "dps": 48.5,
+  "pet": 47670,
+  "pet_dps": 26.7,
+  "pets": [
+   {
+    "name": "Cat",
+    "damage": 40558
+   },
+   {
+    "name": "Hawk",
+    "damage": 7112
+   }
+  ],
+  "abilities": [
+   {
+    "spell": "Auto Shot",
+    "damage": 58702,
+    "hits": 555,
+    "avg": 106,
+    "crit": 15.5,
+    "casts": 583
+   },
+   {
+    "spell": "Serpent Sting",
+    "damage": 14931,
+    "hits": 248,
+    "avg": 60,
+    "crit": 15.7,
+    "casts": 105
+   },
+   {
+    "spell": "Melee",
+    "damage": 5526,
+    "hits": 95,
+    "avg": 58,
+    "crit": 23.2,
+    "casts": 0
+   },
+   {
+    "spell": "Arcane Shot",
+    "damage": 3469,
+    "hits": 25,
+    "avg": 139,
+    "crit": 20.0,
+    "casts": 27
+   },
+   {
+    "spell": "Summon Hawk",
+    "damage": 2680,
+    "hits": 55,
+    "avg": 49,
+    "crit": 9.1,
+    "casts": 58
+   },
+   {
+    "spell": "Aimed Shot",
+    "damage": 621,
+    "hits": 5,
+    "avg": 124,
+    "crit": 0.0,
+    "casts": 5
+   },
+   {
+    "spell": "Immolation Trap",
+    "damage": 458,
+    "hits": 8,
+    "avg": 57,
+    "crit": 12.5,
+    "casts": 3
+   },
+   {
+    "spell": "Raptor Strike",
+    "damage": 276,
+    "hits": 3,
+    "avg": 92,
+    "crit": 0.0,
+    "casts": 5
+   },
+   {
+    "spell": "Wing Clip",
+    "damage": 81,
+    "hits": 21,
+    "avg": 4,
+    "crit": 4.8,
+    "casts": 21
+   }
+  ],
+  "casts": {
+   "Auto Shot": 583,
+   "Serpent Sting": 105,
+   "Summon Hawk": 58,
+   "Arcane Shot": 27,
+   "Wing Clip": 21,
+   "Concussive Shot": 10,
+   "Aimed Shot": 5,
+   "Raptor Strike": 5,
+   "Elune's Light": 3,
+   "Immolation Trap": 3,
+   "Freezing Trap": 1,
+   "Armor": 1,
+   "Scorpid Sting": 1
+  },
+  "cast_per_min": {
+   "Serpent Sting": 3.5,
+   "Auto Shot": 19.6,
+   "Summon Hawk": 1.9,
+   "Concussive Shot": 0.3,
+   "Aimed Shot": 0.2,
+   "Elune's Light": 0.1,
+   "Arcane Shot": 0.9,
+   "Wing Clip": 0.7,
+   "Raptor Strike": 0.2,
+   "Freezing Trap": 0.0,
+   "Armor": 0.0,
+   "Immolation Trap": 0.1,
+   "Scorpid Sting": 0.0
+  },
+  "attack_power": 730,
+  "max_mana": 1680,
+  "mana_spent": 17997,
+  "mana_by_spell": {
+   "Serpent Sting": 8400,
+   "Summon Hawk": 4756,
+   "Arcane Shot": 2214,
+   "Wing Clip": 840,
+   "Concussive Shot": 600,
+   "Aimed Shot": 575,
+   "Immolation Trap": 270,
+   "Raptor Strike": 225
+  },
+  "melee_pct": 9.7,
+  "open_delay": 5.0
+ },
+ "findings": [
+  {
+   "k": "pet",
+   "size": 47670,
+   "text": "Pets: Ghost's pets did 47,670 (26.7 a second). Without them the two of you were even: 85,751 for Moray against 86,744 for Ghost."
+  },
+  {
+   "k": "shots",
+   "size": 13299,
+   "text": "Arcane, Aimed and Multi-Shot: Moray 17,389 against Ghost's 4,090. These are where her Marksmanship talents pay off; with more of them (Multi-Shot on packs especially) she pulls ahead."
+  },
+  {
+   "k": "sting",
+   "size": 7286,
+   "text": "Serpent Sting: Ghost cast it 105 times for 14,931 (17% of his own damage); Moray 57 times for 7,645."
+  },
+  {
+   "k": "auto",
+   "size": 5521,
+   "text": "Auto Shot: Ghost landed 555 shots to Moray's 477 (about 106 against 111 a hit, 15.5% against 12.4% crit). Time standing in melee range: 9.7% for Ghost, 14.1% for Moray."
+  },
+  {
+   "k": "mark",
+   "size": 2670,
+   "text": "Hunter's Mark: Moray cast it 89 times (2,670 mana); Ghost 0. With two hunters only one Mark counts on a mob, so that mana could have gone on shots."
+  },
+  {
+   "k": "mana",
+   "size": 0,
+   "text": "Mana: Ghost has a bigger bar (1,680 against 1,290) and spent 17,997 to Moray's 20,157. Attack power from the log: 730 against 713."
+  },
+  {
+   "k": "level",
+   "size": 0,
+   "text": "Level and talents (armory today, may differ a little from the day of the run): Moray 33 Marksmanship, Ghost 29 Beast Mastery. Same ranged weapon (Concealed Hand Crossbow) as Moray."
+  }
+ ],
+ "gear": {
+  "moray": {
+   "level": 33,
+   "race": "Night Elf",
+   "role": "Hunter",
+   "specs": [
+    {
+     "name": "Marksmanship",
+     "points": null,
+     "talents": [
+      "Hawk Eye 1",
+      "Lethal Attacks 5",
+      "Careful Aim 5",
+      "Rapid Killing 2",
+      "Improved Arcane Shot 3",
+      "Lone Wolf 1",
+      "Mortal Shots 5",
+      "Rapid Recuperation 2"
+     ]
+    }
+   ],
+   "slots": [
+    {
+     "slot": "Head",
+     "item": "Brawler's Leather Hood",
+     "quality": "rare",
+     "stats": "+8 Agility, +10 Stamina"
+    },
+    {
+     "slot": "Neck",
+     "item": "",
+     "quality": "",
+     "stats": ""
+    },
+    {
+     "slot": "Shoulders",
+     "item": "Executioner Mantle",
+     "quality": "rare",
+     "stats": "+10 Attack Power, +9 Spirit"
+    },
+    {
+     "slot": "Back",
+     "item": "Wolfmaster Cape",
+     "quality": "rare",
+     "stats": "+3 Stamina, +10 Attack Power, +9 Attack Power Vs Beasts"
+    },
+    {
+     "slot": "Chest",
+     "item": "Blackened Defias Armor",
+     "quality": "rare",
+     "stats": "+3 Agility, +4 Strength, +10 Stamina, Enchanted: Stamina +3 and Armor +24"
+    },
+    {
+     "slot": "Shirt",
+     "item": "Rugged Trapper's Shirt",
+     "quality": "com",
+     "stats": ""
+    },
+    {
+     "slot": "Wrist",
+     "item": "Cultist's Armguards",
+     "quality": "rare",
+     "stats": "+7 Stamina, +10 Attack Power"
+    },
+    {
+     "slot": "Hands",
+     "item": "Runebound Gloves",
+     "quality": "unc",
+     "stats": "+7 Stamina, +12 Attack Power, +4 Spirit"
+    },
+    {
+     "slot": "Waist",
+     "item": "Slitherwrap Girdle",
+     "quality": "rare",
+     "stats": "+9 Agility, +6 Stamina, Equip: When struck in combat, drain 2 mana from the attacker."
+    },
+    {
+     "slot": "Legs",
+     "item": "Triprunner Dungarees",
+     "quality": "rare",
+     "stats": "+18 Agility, +3 Strength, +6 Stamina"
+    },
+    {
+     "slot": "Feet",
+     "item": "Brawler's Leather Boots",
+     "quality": "rare",
+     "stats": "+5 Agility, +5 Strength, +4 Stamina, Enchanted: Stamina +3 and Armor +24"
+    },
+    {
+     "slot": "Ring 1",
+     "item": "The 1 Ring",
+     "quality": "unc",
+     "stats": "+1 Intellect, +1 Agility, +1 Strength, +1 Stamina, +1 Spirit"
+    },
+    {
+     "slot": "Ring 2",
+     "item": "Defias Renegade Ring",
+     "quality": "rare",
+     "stats": "+4 Agility, +6 Stamina"
+    },
+    {
+     "slot": "Trinket 1",
+     "item": "Satchel of Potions",
+     "quality": "unc",
+     "stats": "Use: Reach into the bag and hope for the best. (10 Min Cooldown)"
+    },
+    {
+     "slot": "Trinket 2",
+     "item": "",
+     "quality": "",
+     "stats": ""
+    },
+    {
+     "slot": "Main Hand",
+     "item": "Meteor Shard",
+     "quality": "rare",
+     "stats": "22 - 42 Damage Speed 1.80 (17.8 damage per second), +3 Fire Resistance, Chance on hit: Blasts a target for 48 Fire damage."
+    },
+    {
+     "slot": "Off Hand",
+     "item": "Bite of Serra'kis",
+     "quality": "rare",
+     "stats": "16 - 30 Damage Speed 1.30 (17.7 damage per second), +2 Nature Resistance, Chance on hit: Poisons target for 16 Nature damage every 3 sec for 9 sec."
+    },
+    {
+     "slot": "Ranged",
+     "item": "Concealed Hand Crossbow",
+     "quality": "rare",
+     "stats": "24 - 37 Damage Speed 2.00 (15.3 damage per second), +12 Ranged Attack Power"
+    }
+   ],
+   "stats": [
+    {
+     "stat": "Health",
+     "value": 1960,
+     "unit": ""
+    },
+    {
+     "stat": "Mana",
+     "value": 1200,
+     "unit": ""
+    },
+    {
+     "stat": "Movementspeed",
+     "value": 0,
+     "unit": ""
+    },
+    {
+     "stat": "Damage",
+     "value": "69\u201392",
+     "unit": ""
+    },
+    {
+     "stat": "Attackpower",
+     "value": 294,
+     "unit": ""
+    },
+    {
+     "stat": "Attackspeed",
+     "value": 1.3,
+     "unit": ""
+    }
+   ]
+  },
+  "other": {
+   "level": 29,
+   "race": "Night Elf",
+   "role": "Beast Mastery",
+   "specs": [
+    {
+     "name": "Beast Mastery",
+     "points": null,
+     "talents": [
+      "Deadly Aspects 5",
+      "Endurance Training 1",
+      "Focused Fire 2",
+      "Improved Aspect of the Monkey 3",
+      "Pathfinding 2",
+      "Unleashed Fury 4",
+      "Ferocity 2",
+      "Summon Hawk 1"
+     ]
+    }
+   ],
+   "slots": [
+    {
+     "slot": "Head",
+     "item": "Emblazoned Hat",
+     "quality": "unc",
+     "stats": "+6 Intellect, +7 Stamina, +6 Spirit"
+    },
+    {
+     "slot": "Neck",
+     "item": "",
+     "quality": "",
+     "stats": ""
+    },
+    {
+     "slot": "Shoulders",
+     "item": "Dark Leather Shoulders",
+     "quality": "unc",
+     "stats": "+7 Agility"
+    },
+    {
+     "slot": "Back",
+     "item": "Sage's Cloak of the Sorcerer",
+     "quality": "unc",
+     "stats": "+4 Intellect, +2 Stamina, +2 Spell Power"
+    },
+    {
+     "slot": "Chest",
+     "item": "Garb of Florid Feathers",
+     "quality": "rare",
+     "stats": "+15 Intellect, +9 Agility"
+    },
+    {
+     "slot": "Shirt",
+     "item": "Rugged Trapper's Shirt",
+     "quality": "com",
+     "stats": ""
+    },
+    {
+     "slot": "Wrist",
+     "item": "Forest Leather Bracers",
+     "quality": "unc",
+     "stats": "+5 Agility"
+    },
+    {
+     "slot": "Hands",
+     "item": "Naga Battle Gloves",
+     "quality": "rare",
+     "stats": "+4 Strength, +4 Stamina, +5 Spell Damage, +15 Spell Healing"
+    },
+    {
+     "slot": "Waist",
+     "item": "Forest Leather Belt",
+     "quality": "unc",
+     "stats": "+4 Strength, +4 Stamina"
+    },
+    {
+     "slot": "Legs",
+     "item": "Dark Leather Pants",
+     "quality": "unc",
+     "stats": "+8 Agility"
+    },
+    {
+     "slot": "Feet",
+     "item": "Disjointed Shoes",
+     "quality": "unc",
+     "stats": "+12 Attack Power, +5 Spell Power"
+    },
+    {
+     "slot": "Ring 1",
+     "item": "Meadow Ring of the Falcon",
+     "quality": "unc",
+     "stats": "+3 Intellect, +3 Agility"
+    },
+    {
+     "slot": "Ring 2",
+     "item": "Ring of Iron Will",
+     "quality": "unc",
+     "stats": "+4 Stamina, +2 Spirit"
+    },
+    {
+     "slot": "Trinket 1",
+     "item": "Satchel of Potions",
+     "quality": "unc",
+     "stats": "Use: Reach into the bag and hope for the best. (10 Min Cooldown)"
+    },
+    {
+     "slot": "Trinket 2",
+     "item": "",
+     "quality": "",
+     "stats": ""
+    },
+    {
+     "slot": "Main Hand",
+     "item": "Hamhock's Cleaver",
+     "quality": "rare",
+     "stats": "29 - 54 Damage Speed 2.20 (18.9 damage per second), +4 Strength, +8 Attack Power, +9 Attack Power Vs Humanoids"
+    },
+    {
+     "slot": "Off Hand",
+     "item": "Bite of Serra'kis",
+     "quality": "rare",
+     "stats": "16 - 30 Damage Speed 1.30 (17.7 damage per second), +2 Nature Resistance, Chance on hit: Poisons target for 14 Nature damage every 3 sec for 9 sec."
+    },
+    {
+     "slot": "Ranged",
+     "item": "Concealed Hand Crossbow",
+     "quality": "rare",
+     "stats": "24 - 37 Damage Speed 2.00 (15.3 damage per second), +12 Ranged Attack Power"
+    }
+   ],
+   "stats": [
+    {
+     "stat": "Health",
+     "value": 1118,
+     "unit": ""
+    },
+    {
+     "stat": "Mana",
+     "value": 1425,
+     "unit": ""
+    },
+    {
+     "stat": "Movementspeed",
+     "value": 0,
+     "unit": ""
+    },
+    {
+     "stat": "Damage",
+     "value": "60\u201385",
+     "unit": ""
+    },
+    {
+     "stat": "Attackpower",
+     "value": 198,
+     "unit": ""
+    },
+    {
+     "stat": "Attackspeed",
+     "value": 1.3,
+     "unit": ""
+    }
+   ]
+  }
+ }
+}

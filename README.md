@@ -67,6 +67,10 @@ Give the run a `"chars"` list in `data/runs.json` (for example `["moray"]`) and 
 
 After the hunter builders, run `python3 scripts/hunter/build_moray_more.py logs/<log>.txt data/runs/<id>/moray`. It adds Multi-Shot on packs, Step back and shoot, and Skip stings on mobs about to die, each estimated from that run's own log (her ranged and melee rates, her Multi-Shot and Arcane hits), and takes the melee seconds out of the Auto Shot estimate so they aren't counted twice. Her page sorts the cards by each run's gain and marks ones under 1% of her damage as small for that run.
 
+## Other hunter comparison
+
+For a run with another hunter in the group, `python3 scripts/hunter/build_hunter_compare.py logs/<log>.txt data/runs/<id>/moray` writes `hunter_compare.json` (it removes it when there's no other hunter). Moray's page then shows a gold-star card, pinned first, comparing them from the same log, with gear from the armory: add the other hunter to `data/gear/others.json` (e.g. `{"ghost": "ghost-fayce"}`) and the armory job reads them.
+
 ## Party view
 
 `python3 scripts/build_party.py logs/<log>.txt data/runs/<id>` writes `party_view.json` for a run: everyone's damage and share, party damage per second, mobs killed, enemy health, fighting time and boss times. Every Dungeons page shows it as "The party this run", and the compare card adds a line on how the party and dungeon size changed. Run it for every new run.
