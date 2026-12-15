@@ -107,5 +107,45 @@
    "name": "Mechanized Sentry",
    "count": 13
   }
+ ],
+ "tank": "Licson",
+ "tank_opened": 71,
+ "starters": [
+  {
+   "name": "Chadwick",
+   "opened": 15,
+   "added": 21,
+   "spells": [
+    "Consecration",
+    "Melee"
+   ]
+  },
+  {
+   "name": "Aeneran",
+   "opened": 6,
+   "added": 17,
+   "spells": [
+    "Shadow Word: Pain",
+    "Shoot"
+   ]
+  },
+  {
+   "name": "Haller",
+   "opened": 7,
+   "added": 6,
+   "spells": [
+    "Shadow Word: Pain",
+    "Shoot"
+   ]
+  },
+  {
+   "name": "Moray",
+   "opened": 1,
+   "added": 6,
+   "spells": [
+    "Auto Shot",
+    "Serpent Sting"
+   ]
+  }
  ]
 }

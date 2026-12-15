@@ -59,6 +59,26 @@ for t, r in ev:
         except (ValueError, IndexError): continue
         heal[short(r[2])] += h - o; over[short(r[2])] += o
 tot = sum(dmg.values())
+# who started on mobs other than the tank (the player who took the most melee swings)
+import bisect
+swung = collections.Counter(r[5] for t, r in ev if r[0] in ('SWING_DAMAGE', 'SWING_MISSED') and len(r) > 6 and r[1].startswith('Creature') and r[5].startswith('Player'))
+TANK = swung.most_common(1)[0][0] if swung else None
+tank_act = sorted(t for t, r in ev if len(r) > 6 and r[1] == TANK and r[5].startswith('Creature') and r[0] in ('SWING_DAMAGE', 'SPELL_DAMAGE', 'SPELL_CAST_SUCCESS', 'SWING_MISSED', 'SPELL_MISSED', 'SPELL_AURA_APPLIED'))
+first = {}
+for t, r in ev:
+    if len(r) < 7: continue
+    if r[5].startswith('Creature') and r[1].startswith(('Player', 'Pet')) and (r[0] in DMG or r[0] in ('SWING_MISSED', 'SPELL_MISSED', 'RANGE_MISSED', 'SPELL_CAST_SUCCESS', 'SPELL_AURA_APPLIED')):
+        if r[5] not in first: first[r[5]] = (t, r[1], r[10] if len(r) > 10 and not r[0].startswith('SWING') else 'Melee')
+    elif r[1].startswith('Creature') and r[5].startswith('Player') and ('_DAMAGE' in r[0] or '_MISSED' in r[0]):
+        first.setdefault(r[1], (t, 'mob', ''))
+def tank_busy(t):
+    k = bisect.bisect_left(tank_act, t - 6); return k < len(tank_act) and tank_act[k] <= t
+op = collections.defaultdict(lambda: dict(opened=0, added=0, spells=collections.Counter()))
+for g, (t, who, spell) in first.items():
+    if who in ('mob', TANK): continue
+    nm = short(owner[who]) + "'s pet" if who in owner else short(pname.get(who, who))
+    o = op[nm]; o['opened' if not tank_busy(t) else 'added'] += 1; o['spells'][spell] += 1
+starters = sorted([dict(name=k, opened=v['opened'], added=v['added'], spells=[s for s, _ in v['spells'].most_common(2)]) for k, v in op.items()], key=lambda x: -(x['opened'] + x['added']))
 players = sorted(set(list(dmg) + list(heal)), key=lambda k: -(dmg[k] + heal[k]))
 rows = [dict(name=k, damage=dmg[k], dps=round(dmg[k] / combat, 1), share=round(100 * dmg[k] / tot, 1) if tot else 0,
              healing=heal[k], hps=round(heal[k] / combat, 1), pet=k.endswith("'s pet")) for k in players if dmg[k] or heal[k] > 500]
@@ -66,7 +86,8 @@ bosses = [dict(name=v['name'], secs=round(v['end'] - v['start']) if v['end'] els
 out = dict(start_to_finish_min=round((ev[-1][0] - ev[0][0]) / 60), combat_min=round(combat / 60, 1), pulls=len(segs),
            mobs_killed=sum(killed.values()), enemy_health=sum(maxhp.values()), party_damage=tot, party_dps=round(tot / combat, 1),
            party_healing=sum(heal.values()), deaths=dict(deaths), bosses=bosses, players=rows,
-           most_killed=[dict(name=n, count=c) for n, c in killed.most_common(5)])
+           most_killed=[dict(name=n, count=c) for n, c in killed.most_common(5)],
+           tank=short(pname.get(TANK, TANK or '')), tank_opened=sum(1 for g, (t, w, sp) in first.items() if w == TANK), starters=starters)
 json.dump(out, open(os.path.join(RUN, 'party_view.json'), 'w'), indent=1)
 print(os.path.basename(RUN), out['combat_min'], 'min fighting,', out['party_dps'], 'party dps,', out['mobs_killed'], 'kills,', f"{out['enemy_health']:,} enemy hp;",
       ', '.join(f"{p['name']} {p['dps']}" for p in rows if p['damage']))

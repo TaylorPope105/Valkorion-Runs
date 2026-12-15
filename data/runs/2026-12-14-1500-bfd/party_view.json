@@ -121,5 +121,27 @@
    "name": "Twilight Loreseeker",
    "count": 9
   }
+ ],
+ "tank": "Zadkiel",
+ "tank_opened": 70,
+ "starters": [
+  {
+   "name": "Gallywop",
+   "opened": 21,
+   "added": 22,
+   "spells": [
+    "Corruption",
+    "Curse of the Elements"
+   ]
+  },
+  {
+   "name": "Moj",
+   "opened": 1,
+   "added": 3,
+   "spells": [
+    "Shadow Word: Pain",
+    "Mind Flay"
+   ]
+  }
  ]
 }

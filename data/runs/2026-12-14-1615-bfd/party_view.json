@@ -107,5 +107,26 @@
    "name": "Twilight Reaver",
    "count": 9
   }
+ ],
+ "tank": "Zadkiel",
+ "tank_opened": 92,
+ "starters": [
+  {
+   "name": "Uncle",
+   "opened": 3,
+   "added": 6,
+   "spells": [
+    "Consecration",
+    "Melee"
+   ]
+  },
+  {
+   "name": "Ghost's pet",
+   "opened": 0,
+   "added": 1,
+   "spells": [
+    "Retribution Aura"
+   ]
+  }
  ]
 }

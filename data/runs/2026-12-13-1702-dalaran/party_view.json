@@ -129,5 +129,35 @@
    "name": "Fragmented Sentry",
    "count": 11
   }
+ ],
+ "tank": "Psyiick",
+ "tank_opened": 62,
+ "starters": [
+  {
+   "name": "Battle",
+   "opened": 2,
+   "added": 8,
+   "spells": [
+    "Consecration",
+    "Thorncurse"
+   ]
+  },
+  {
+   "name": "Aeneran",
+   "opened": 1,
+   "added": 3,
+   "spells": [
+    "Shadow Word: Pain",
+    "Mind Blast"
+   ]
+  },
+  {
+   "name": "Haller",
+   "opened": 0,
+   "added": 1,
+   "spells": [
+    "Shoot"
+   ]
+  }
  ]
 }

@@ -46,6 +46,16 @@
     if (healers.length) { more.append('Healing: '); healers.forEach((p, i) => { more.append((i ? ', ' : ''), E('b', null, p.name), ` ${f(p.healing)} (${f(Math.round(p.hps))}/s)`); }); more.append('. '); }
     if (d.bosses.length) { more.append(E('br'), 'Bosses: '); d.bosses.forEach((b, i) => { more.append((i ? ', ' : ''), E('b', null, b.name), ' ' + (b.secs != null ? b.secs + ' s' : '?') + (b.kill === false ? ' (wipe)' : '')); }); more.append('.'); }
     box.append(more);
+    if ((d.starters || []).length) {
+      const st = E('div', 'pty-more');
+      st.append(E('b', null, 'Who started on mobs, other than the tank'), ` (${d.tank} opened on ${d.tank_opened}): `);
+      d.starters.filter((x) => x.opened + x.added > 0 && !/’s pet$|'s pet$/.test(x.name) || x.opened > 0).forEach((x, i) => {
+        st.append(i ? '; ' : '', E('b', null, x.name), ` started ${x.opened} before ${d.tank} was fighting and was first on ${x.added} more mid-fight`);
+        if (x.spells.length) st.append(` (mostly ${x.spells.filter((sp) => sp && sp !== '0000000000000000').join(', ') || 'melee'})`);
+      });
+      st.append('. A mob someone else starts on tends to go for them instead of the tank.');
+      box.append(st);
+    }
     const anchor = document.getElementById('compare') || document.querySelector('.ad-head');
     if (anchor) anchor.after(box);
   });

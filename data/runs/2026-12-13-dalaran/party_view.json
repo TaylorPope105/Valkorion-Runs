@@ -117,5 +117,17 @@
    "name": "Saturated Remnant",
    "count": 8
   }
+ ],
+ "tank": "Abyssal",
+ "tank_opened": 54,
+ "starters": [
+  {
+   "name": "Aeneran",
+   "opened": 1,
+   "added": 3,
+   "spells": [
+    "Shadow Word: Pain"
+   ]
+  }
  ]
 }
