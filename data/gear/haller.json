@@ -7,178 +7,43 @@
  "spec": "Discipline",
  "source": "Armory",
  "armoryUpdated": "2026-12-14T06:19:54Z",
- "fetched": "2026-12-14T08:57Z",
+ "fetched": "2026-12-16T19:05Z",
  "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/haller-valkorion",
  "slots": [
   {
-   "key": "head",
-   "slot": "Head",
-   "item": "Sage's Circlet of the Prophet",
-   "quality": "unc",
-   "id": 10288,
-   "stats": "+9 Intellect, +3 Spell Damage, +8 Spell Healing, +5 Spirit",
-   "set": "",
-   "req": 26
-  },
-  {
    "key": "neck",
    "slot": "Neck",
-   "item": "Forest Pendant of the Prophet",
-   "quality": "unc",
-   "id": 12040,
-   "stats": "+6 Intellect, +2 Spell Damage, +6 Spell Healing, +3 Spirit",
-   "set": "",
-   "req": 33
-  },
-  {
-   "key": "shoulder",
-   "slot": "Shoulders",
-   "item": "Green Silken Shoulders",
-   "quality": "unc",
-   "id": 7057,
-   "stats": "+11 Intellect, +8 Spell Power",
-   "set": "",
-   "req": 31
-  },
-  {
-   "key": "back",
-   "slot": "Back",
-   "item": "Red Wool Cloak",
-   "quality": "rare",
-   "id": 273825,
-   "stats": "+3 Spell Damage, +9 Spell Healing, +3 Mana Regeneration per 5 sec",
-   "set": "",
-   "req": 26
-  },
-  {
-   "key": "chest",
-   "slot": "Chest",
-   "item": "Civinad Robes",
-   "quality": "rare",
-   "id": 9623,
-   "stats": "+7 Stamina, +9 Spell Damage, +26 Spell Healing, +12 Spirit",
-   "set": "",
-   "req": null
-  },
-  {
-   "key": "shirt",
-   "slot": "Shirt",
-   "item": "Captain Sander's Shirt",
-   "quality": "com",
-   "id": 3342,
-   "stats": "",
-   "set": "",
-   "req": null
-  },
-  {
-   "key": "wrist",
-   "slot": "Wrist",
-   "item": "Bridgebreaker Bindings",
-   "quality": "rare",
-   "id": 273808,
-   "stats": "+3 Spell Damage, +9 Spell Healing, +7 Fire Resistance, Enchanted: Stamina +4",
-   "set": "",
-   "req": 24
-  },
-  {
-   "key": "hand",
-   "slot": "Hands",
-   "item": "Rotmender's Gloves",
-   "quality": "rare",
-   "id": 286979,
-   "stats": "+3 Intellect, +8 Spirit",
-   "set": "Rotmender's Raiment (1/5)",
-   "req": 17
-  },
-  {
-   "key": "waist",
-   "slot": "Waist",
-   "item": "Sage's Sash of the Hierophant",
-   "quality": "unc",
-   "id": 6611,
-   "stats": "+6 Stamina, +2 Spell Damage, +6 Spell Healing, +3 Spirit",
-   "set": "",
-   "req": 24
-  },
-  {
-   "key": "leg",
-   "slot": "Legs",
-   "item": "Earthen Leggings",
-   "quality": "unc",
-   "id": 253999,
-   "stats": "+5 Spell Damage, +15 Spell Healing, +11 Spirit",
-   "set": "",
-   "req": 30
-  },
-  {
-   "key": "foot",
-   "slot": "Feet",
-   "item": "Earthen Silk Slippers",
-   "quality": "unc",
-   "id": 254013,
-   "stats": "+6 Spell Damage, +17 Spell Healing, +7 Spirit",
-   "set": "",
-   "req": 31
+   "item": "",
+   "quality": "",
+   "stats": ""
   },
   {
    "key": "leftFinger",
    "slot": "Ring 1",
-   "item": "Runemender's Seal",
-   "quality": "rare",
-   "id": 273031,
-   "stats": "+6 Intellect, +3 Spell Damage, +9 Spell Healing, +6 Spirit",
-   "set": "",
-   "req": 27
+   "item": "",
+   "quality": "",
+   "stats": ""
   },
   {
    "key": "rightFinger",
    "slot": "Ring 2",
-   "item": "Ring of Power Regulation",
-   "quality": "rare",
-   "id": 273030,
-   "stats": "+3 Mana Regeneration per 5 sec, +6 Spell Power",
-   "set": "",
-   "req": 28
+   "item": "",
+   "quality": "",
+   "stats": ""
   },
   {
    "key": "leftTrinket",
    "slot": "Trinket 1",
-   "item": "Worgenbane Talisman",
-   "quality": "rare",
-   "id": 273643,
-   "stats": "+2 Mana Regeneration per 5 sec, Use: Stuns target Worgen for 4 sec. (5 Min Cooldown)",
-   "set": "",
-   "req": 21
+   "item": "",
+   "quality": "",
+   "stats": ""
   },
   {
    "key": "rightTrinket",
    "slot": "Trinket 2",
-   "item": "Satchel of Potions",
-   "quality": "unc",
-   "id": 280766,
-   "stats": "Use: Reach into the bag and hope for the best. (10 Min Cooldown)",
-   "set": "",
-   "req": null
-  },
-  {
-   "key": "weapon",
-   "slot": "Main Hand",
-   "item": "Healer's Staff",
-   "quality": "rare",
-   "id": 271767,
-   "stats": "43 - 65 Damage Speed 2.60 (20.8 damage per second), +12 Stamina, +5 Mana Regeneration per 5 sec",
-   "set": "",
-   "req": null
-  },
-  {
-   "key": "ranged",
-   "slot": "Ranged",
-   "item": "Wand of Mana Concentration",
-   "quality": "rare",
-   "id": 273043,
-   "stats": "37 - 69 Arcane Damage Speed 1.70 (31.2 damage per second), +4 Intellect, +2 Mana Regeneration per 5 sec",
-   "set": "",
-   "req": 27
+   "item": "",
+   "quality": "",
+   "stats": ""
   }
  ],
  "stats": [
