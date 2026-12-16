@@ -263,8 +263,8 @@
      }
     },
     "durability": {
-     "value": 94,
-     "display_string": "Durability 94 / 100"
+     "value": 98,
+     "display_string": "Durability 98 / 100"
     }
    },
    "foot": {
@@ -376,8 +376,8 @@
      }
     },
     "durability": {
-     "value": 37,
-     "display_string": "Durability 37 / 40"
+     "value": 38,
+     "display_string": "Durability 38 / 40"
     }
    },
    "hand": {
@@ -527,8 +527,8 @@
      }
     },
     "durability": {
-     "value": 35,
-     "display_string": "Durability 35 / 35"
+     "value": 33,
+     "display_string": "Durability 33 / 35"
     }
    },
    "head": {
@@ -660,24 +660,24 @@
      }
     },
     "durability": {
-     "value": 47,
-     "display_string": "Durability 47 / 50"
+     "value": 50,
+     "display_string": "Durability 50 / 50"
     }
    },
    "leftFinger": {
-    "id": 12006,
+    "id": 11968,
     "item": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/12006?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/11968?namespace=static-forever-us"
      },
-     "id": 12006
+     "id": 11968
     },
     "slot": {
      "type": "FINGER_1",
      "name": "Ring 1"
     },
     "quantity": 1,
-    "context": 0,
+    "context": 1,
     "bonus_list": [
      12724
     ],
@@ -685,22 +685,22 @@
      "type": "UNCOMMON",
      "name": "Uncommon"
     },
-    "name": "Meadow Ring of the Falcon",
+    "name": "Amber Hoop of the Falcon",
     "media": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/12006?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/11968?namespace=static-forever-us"
      },
-     "id": 12006,
+     "id": 11968,
      "content": {
       "_links": {
        "self": {
-        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/12006?namespace=static-forever-us"
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/11968?namespace=static-forever-us"
        }
       },
       "assets": [
        {
         "key": "icon",
-        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/133354.jpg"
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/133356.jpg"
        }
       ]
      }
@@ -762,18 +762,18 @@
      }
     ],
     "sell_price": {
-     "value": 1064,
+     "value": 997,
      "display_strings": {
       "header": "Sell Price:",
       "gold": "0",
-      "silver": "10",
-      "copper": "64"
+      "silver": "9",
+      "copper": "97"
      }
     },
     "requirements": {
      "level": {
-      "value": 17,
-      "display_string": "Requires Level 17"
+      "value": 21,
+      "display_string": "Requires Level 21"
      }
     },
     "is_subclass_hidden": true
@@ -863,38 +863,39 @@
     "is_subclass_hidden": true
    },
    "leg": {
-    "id": 5961,
+    "id": 14574,
     "item": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/5961?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/14574?namespace=static-forever-us"
      },
-     "id": 5961
+     "id": 14574
     },
     "slot": {
      "type": "LEGS",
      "name": "Legs"
     },
     "quantity": 1,
+    "context": 1,
     "quality": {
      "type": "UNCOMMON",
      "name": "Uncommon"
     },
-    "name": "Dark Leather Pants",
+    "name": "Bristlebark Britches",
     "media": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/5961?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/14574?namespace=static-forever-us"
      },
-     "id": 5961,
+     "id": 14574,
      "content": {
       "_links": {
        "self": {
-        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/5961?namespace=static-forever-us"
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/14574?namespace=static-forever-us"
        }
       },
       "assets": [
        {
         "key": "icon",
-        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/134589.jpg"
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/134587.jpg"
        }
       ]
      }
@@ -922,7 +923,7 @@
      "name": "Binds when equipped"
     },
     "armor": {
-     "value": 72
+     "value": 76
     },
     "stats": [
      {
@@ -940,26 +941,43 @@
         "a": 1
        }
       }
+     },
+     {
+      "type": {
+       "type": "SPIRIT",
+       "name": "Spirit"
+      },
+      "value": 3,
+      "display": {
+       "display_string": "+3 Spirit",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
      }
     ],
     "sell_price": {
-     "value": 1089,
+     "value": 1568,
      "display_strings": {
       "header": "Sell Price:",
       "gold": "0",
-      "silver": "10",
-      "copper": "89"
+      "silver": "15",
+      "copper": "68"
      }
     },
     "requirements": {
      "level": {
-      "value": 18,
-      "display_string": "Requires Level 18"
+      "value": 21,
+      "display_string": "Requires Level 21"
      }
     },
     "durability": {
-     "value": 54,
-     "display_string": "Durability 54 / 55"
+     "value": 60,
+     "display_string": "Durability 60 / 60"
     }
    },
    "offhand": {
@@ -1092,12 +1110,12 @@
     }
    },
    "ranged": {
-    "id": 273829,
+    "id": 3078,
     "item": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273829?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/3078?namespace=static-forever-us"
      },
-     "id": 273829
+     "id": 3078
     },
     "slot": {
      "type": "RANGED",
@@ -1109,22 +1127,22 @@
      "type": "RARE",
      "name": "Rare"
     },
-    "name": "Concealed Hand Crossbow",
+    "name": "Naga Heartpiercer",
     "media": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273829?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/3078?namespace=static-forever-us"
      },
-     "id": 273829,
+     "id": 3078,
      "content": {
       "_links": {
        "self": {
-        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273829?namespace=static-forever-us"
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/3078?namespace=static-forever-us"
        }
       },
       "assets": [
        {
         "key": "icon",
-        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/135531.jpg"
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/135492.jpg"
        }
       ]
      }
@@ -1138,13 +1156,13 @@
     },
     "item_subclass": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2/item-subclass/18?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2/item-subclass/2?namespace=static-forever-us"
      },
-     "name": "Crossbow",
-     "id": 18
+     "name": "Bow",
+     "id": 2
     },
     "inventory_type": {
-     "type": "RANGEDRIGHT",
+     "type": "RANGED",
      "name": "Ranged"
     },
     "binding": {
@@ -1153,60 +1171,53 @@
     },
     "weapon": {
      "damage": {
-      "min_value": 24,
-      "max_value": 37,
-      "display_string": "24 - 37 Damage",
+      "min_value": 22,
+      "max_value": 42,
+      "display_string": "22 - 42 Damage",
       "damage_class": {
        "type": "PHYSICAL",
        "name": "Physical"
       }
      },
      "attack_speed": {
-      "value": 2000,
-      "display_string": "Speed 2.00"
+      "value": 2400,
+      "display_string": "Speed 2.40"
      },
      "dps": {
-      "value": 15.25,
-      "display_string": "(15.3 damage per second)"
+      "value": 13.333333,
+      "display_string": "(13.3 damage per second)"
      }
     },
-    "stats": [
+    "spells": [
      {
-      "type": {
-       "type": "RANGED_ATTACK_POWER",
-       "name": "Ranged Attack Power"
+      "spell": {
+       "key": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/spell/1292647?namespace=static-forever-us"
+       },
+       "name": "Pierce Heart",
+       "id": 1292647
       },
-      "value": 12,
-      "display": {
-       "display_string": "+12 Ranged Attack Power",
-       "color": {
-        "r": 0,
-        "g": 255,
-        "b": 0,
-        "a": 1
-       }
-      },
-      "is_equip_bonus": true
+      "description": "Chance on hit: Wounds the target for 42 damage. Naga are Stunned for 2 sec."
      }
     ],
     "sell_price": {
-     "value": 4656,
+     "value": 3037,
      "display_strings": {
       "header": "Sell Price:",
       "gold": "0",
-      "silver": "46",
-      "copper": "56"
+      "silver": "30",
+      "copper": "37"
      }
     },
     "requirements": {
      "level": {
-      "value": 26,
-      "display_string": "Requires Level 26"
+      "value": 22,
+      "display_string": "Requires Level 22"
      }
     },
     "durability": {
-     "value": 71,
-     "display_string": "Durability 71 / 75"
+     "value": 69,
+     "display_string": "Durability 69 / 70"
     }
    },
    "rightFinger": {
@@ -1478,8 +1489,8 @@
      }
     },
     "durability": {
-     "value": 48,
-     "display_string": "Durability 48 / 50"
+     "value": 50,
+     "display_string": "Durability 50 / 50"
     }
    },
    "waist": {
@@ -1595,8 +1606,8 @@
      }
     },
     "durability": {
-     "value": 21,
-     "display_string": "Durability 21 / 25"
+     "value": 25,
+     "display_string": "Durability 25 / 25"
     }
    },
    "weapon": {
@@ -1746,8 +1757,8 @@
      }
     },
     "durability": {
-     "value": 88,
-     "display_string": "Durability 88 / 90"
+     "value": 90,
+     "display_string": "Durability 90 / 90"
     }
    },
    "wrist": {
@@ -1859,8 +1870,8 @@
   },
   "isRemix": false,
   "lastUpdatedTimestamp": {
-   "epoch": 1797306183000,
-   "iso8601": "2026-12-15T03:43:03Z"
+   "epoch": 1797409686000,
+   "iso8601": "2026-12-16T08:28:06Z"
   },
   "level": 29,
   "media": {
@@ -2359,7 +2370,7 @@
        "slug": "critical-strike",
        "value": {
         "type": "PERCENTAGE",
-        "value": 4.1429996
+        "value": 4.183
        }
       },
       {
@@ -2547,7 +2558,7 @@
        "slug": "mana-regen",
        "value": {
         "type": "DECIMAL",
-        "value": 60
+        "value": 63
        }
       }
      ]
@@ -2563,15 +2574,15 @@
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 745
+         "value": 749
         },
         "effective": {
          "type": "WHOLE",
-         "value": 745
+         "value": 749
         },
         "rating": {
          "type": "WHOLE",
-         "value": 745
+         "value": 749
         },
         "type": "ENHANCED"
        },
@@ -2579,7 +2590,7 @@
        "slug": "armor",
        "value": {
         "type": "WHOLE",
-        "value": 745
+        "value": 749
        }
       },
       {
@@ -2606,7 +2617,7 @@
        "slug": "dodge",
        "value": {
         "type": "PERCENTAGE",
-        "value": 9.165999
+        "value": 9.205999
        }
       },
       {
@@ -2633,7 +2644,7 @@
        "slug": "parry",
        "value": {
         "type": "PERCENTAGE",
-        "value": 4.64
+        "value": 4.6800003
        }
       },
       {
@@ -2815,7 +2826,7 @@
      "slug": "critical-strike",
      "value": {
       "type": "PERCENTAGE",
-      "value": 4.1429996
+      "value": 4.183
      }
     },
     {
@@ -2826,15 +2837,15 @@
       },
       "bonus": {
        "type": "WHOLE",
-       "value": 8
+       "value": 11
       },
       "effective": {
        "type": "WHOLE",
-       "value": 48
+       "value": 51
       },
       "rating": {
        "type": "WHOLE",
-       "value": 48
+       "value": 51
       },
       "type": "ENHANCED"
      },
@@ -2842,7 +2853,7 @@
      "slug": "spirit",
      "value": {
       "type": "WHOLE",
-      "value": 48
+      "value": 51
      }
     }
    ]
@@ -3139,8 +3150,8 @@
       }
      },
      "durability": {
-      "value": 94,
-      "display_string": "Durability 94 / 100"
+      "value": 98,
+      "display_string": "Durability 98 / 100"
      }
     },
     "foot": {
@@ -3252,8 +3263,8 @@
       }
      },
      "durability": {
-      "value": 37,
-      "display_string": "Durability 37 / 40"
+      "value": 38,
+      "display_string": "Durability 38 / 40"
      }
     },
     "hand": {
@@ -3403,8 +3414,8 @@
       }
      },
      "durability": {
-      "value": 35,
-      "display_string": "Durability 35 / 35"
+      "value": 33,
+      "display_string": "Durability 33 / 35"
      }
     },
     "head": {
@@ -3536,24 +3547,24 @@
       }
      },
      "durability": {
-      "value": 47,
-      "display_string": "Durability 47 / 50"
+      "value": 50,
+      "display_string": "Durability 50 / 50"
      }
     },
     "leftFinger": {
-     "id": 12006,
+     "id": 11968,
      "item": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/12006?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/11968?namespace=static-forever-us"
       },
-      "id": 12006
+      "id": 11968
      },
      "slot": {
       "type": "FINGER_1",
       "name": "Ring 1"
      },
      "quantity": 1,
-     "context": 0,
+     "context": 1,
      "bonus_list": [
       12724
      ],
@@ -3561,22 +3572,22 @@
       "type": "UNCOMMON",
       "name": "Uncommon"
      },
-     "name": "Meadow Ring of the Falcon",
+     "name": "Amber Hoop of the Falcon",
      "media": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/12006?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/11968?namespace=static-forever-us"
       },
-      "id": 12006,
+      "id": 11968,
       "content": {
        "_links": {
         "self": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/12006?namespace=static-forever-us"
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/11968?namespace=static-forever-us"
         }
        },
        "assets": [
         {
          "key": "icon",
-         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/133354.jpg"
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/133356.jpg"
         }
        ]
       }
@@ -3638,18 +3649,18 @@
       }
      ],
      "sell_price": {
-      "value": 1064,
+      "value": 997,
       "display_strings": {
        "header": "Sell Price:",
        "gold": "0",
-       "silver": "10",
-       "copper": "64"
+       "silver": "9",
+       "copper": "97"
       }
      },
      "requirements": {
       "level": {
-       "value": 17,
-       "display_string": "Requires Level 17"
+       "value": 21,
+       "display_string": "Requires Level 21"
       }
      },
      "is_subclass_hidden": true
@@ -3739,38 +3750,39 @@
      "is_subclass_hidden": true
     },
     "leg": {
-     "id": 5961,
+     "id": 14574,
      "item": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/5961?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/14574?namespace=static-forever-us"
       },
-      "id": 5961
+      "id": 14574
      },
      "slot": {
       "type": "LEGS",
       "name": "Legs"
      },
      "quantity": 1,
+     "context": 1,
      "quality": {
       "type": "UNCOMMON",
       "name": "Uncommon"
      },
-     "name": "Dark Leather Pants",
+     "name": "Bristlebark Britches",
      "media": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/5961?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/14574?namespace=static-forever-us"
       },
-      "id": 5961,
+      "id": 14574,
       "content": {
        "_links": {
         "self": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/5961?namespace=static-forever-us"
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/14574?namespace=static-forever-us"
         }
        },
        "assets": [
         {
          "key": "icon",
-         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/134589.jpg"
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/134587.jpg"
         }
        ]
       }
@@ -3798,7 +3810,7 @@
       "name": "Binds when equipped"
      },
      "armor": {
-      "value": 72
+      "value": 76
      },
      "stats": [
       {
@@ -3816,26 +3828,43 @@
          "a": 1
         }
        }
+      },
+      {
+       "type": {
+        "type": "SPIRIT",
+        "name": "Spirit"
+       },
+       "value": 3,
+       "display": {
+        "display_string": "+3 Spirit",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
       }
      ],
      "sell_price": {
-      "value": 1089,
+      "value": 1568,
       "display_strings": {
        "header": "Sell Price:",
        "gold": "0",
-       "silver": "10",
-       "copper": "89"
+       "silver": "15",
+       "copper": "68"
       }
      },
      "requirements": {
       "level": {
-       "value": 18,
-       "display_string": "Requires Level 18"
+       "value": 21,
+       "display_string": "Requires Level 21"
       }
      },
      "durability": {
-      "value": 54,
-      "display_string": "Durability 54 / 55"
+      "value": 60,
+      "display_string": "Durability 60 / 60"
      }
     },
     "offhand": {
@@ -3968,12 +3997,12 @@
      }
     },
     "ranged": {
-     "id": 273829,
+     "id": 3078,
      "item": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273829?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/3078?namespace=static-forever-us"
       },
-      "id": 273829
+      "id": 3078
      },
      "slot": {
       "type": "RANGED",
@@ -3985,22 +4014,22 @@
       "type": "RARE",
       "name": "Rare"
      },
-     "name": "Concealed Hand Crossbow",
+     "name": "Naga Heartpiercer",
      "media": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273829?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/3078?namespace=static-forever-us"
       },
-      "id": 273829,
+      "id": 3078,
       "content": {
        "_links": {
         "self": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/273829?namespace=static-forever-us"
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/3078?namespace=static-forever-us"
         }
        },
        "assets": [
         {
          "key": "icon",
-         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/135531.jpg"
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/135492.jpg"
         }
        ]
       }
@@ -4014,13 +4043,13 @@
      },
      "item_subclass": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2/item-subclass/18?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2/item-subclass/2?namespace=static-forever-us"
       },
-      "name": "Crossbow",
-      "id": 18
+      "name": "Bow",
+      "id": 2
      },
      "inventory_type": {
-      "type": "RANGEDRIGHT",
+      "type": "RANGED",
       "name": "Ranged"
      },
      "binding": {
@@ -4029,60 +4058,53 @@
      },
      "weapon": {
       "damage": {
-       "min_value": 24,
-       "max_value": 37,
-       "display_string": "24 - 37 Damage",
+       "min_value": 22,
+       "max_value": 42,
+       "display_string": "22 - 42 Damage",
        "damage_class": {
         "type": "PHYSICAL",
         "name": "Physical"
        }
       },
       "attack_speed": {
-       "value": 2000,
-       "display_string": "Speed 2.00"
+       "value": 2400,
+       "display_string": "Speed 2.40"
       },
       "dps": {
-       "value": 15.25,
-       "display_string": "(15.3 damage per second)"
+       "value": 13.333333,
+       "display_string": "(13.3 damage per second)"
       }
      },
-     "stats": [
+     "spells": [
       {
-       "type": {
-        "type": "RANGED_ATTACK_POWER",
-        "name": "Ranged Attack Power"
+       "spell": {
+        "key": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/spell/1292647?namespace=static-forever-us"
+        },
+        "name": "Pierce Heart",
+        "id": 1292647
        },
-       "value": 12,
-       "display": {
-        "display_string": "+12 Ranged Attack Power",
-        "color": {
-         "r": 0,
-         "g": 255,
-         "b": 0,
-         "a": 1
-        }
-       },
-       "is_equip_bonus": true
+       "description": "Chance on hit: Wounds the target for 42 damage. Naga are Stunned for 2 sec."
       }
      ],
      "sell_price": {
-      "value": 4656,
+      "value": 3037,
       "display_strings": {
        "header": "Sell Price:",
        "gold": "0",
-       "silver": "46",
-       "copper": "56"
+       "silver": "30",
+       "copper": "37"
       }
      },
      "requirements": {
       "level": {
-       "value": 26,
-       "display_string": "Requires Level 26"
+       "value": 22,
+       "display_string": "Requires Level 22"
       }
      },
      "durability": {
-      "value": 71,
-      "display_string": "Durability 71 / 75"
+      "value": 69,
+      "display_string": "Durability 69 / 70"
      }
     },
     "rightFinger": {
@@ -4354,8 +4376,8 @@
       }
      },
      "durability": {
-      "value": 48,
-      "display_string": "Durability 48 / 50"
+      "value": 50,
+      "display_string": "Durability 50 / 50"
      }
     },
     "waist": {
@@ -4471,8 +4493,8 @@
       }
      },
      "durability": {
-      "value": 21,
-      "display_string": "Durability 21 / 25"
+      "value": 25,
+      "display_string": "Durability 25 / 25"
      }
     },
     "weapon": {
@@ -4622,8 +4644,8 @@
       }
      },
      "durability": {
-      "value": 88,
-      "display_string": "Durability 88 / 90"
+      "value": 90,
+      "display_string": "Durability 90 / 90"
      }
     },
     "wrist": {
@@ -4735,8 +4757,8 @@
    },
    "isRemix": false,
    "lastUpdatedTimestamp": {
-    "epoch": 1797306183000,
-    "iso8601": "2026-12-15T03:43:03Z"
+    "epoch": 1797409686000,
+    "iso8601": "2026-12-16T08:28:06Z"
    },
    "level": 29,
    "media": {
@@ -5235,7 +5257,7 @@
         "slug": "critical-strike",
         "value": {
          "type": "PERCENTAGE",
-         "value": 4.1429996
+         "value": 4.183
         }
        },
        {
@@ -5423,7 +5445,7 @@
         "slug": "mana-regen",
         "value": {
          "type": "DECIMAL",
-         "value": 60
+         "value": 63
         }
        }
       ]
@@ -5439,15 +5461,15 @@
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 745
+          "value": 749
          },
          "effective": {
           "type": "WHOLE",
-          "value": 745
+          "value": 749
          },
          "rating": {
           "type": "WHOLE",
-          "value": 745
+          "value": 749
          },
          "type": "ENHANCED"
         },
@@ -5455,7 +5477,7 @@
         "slug": "armor",
         "value": {
          "type": "WHOLE",
-         "value": 745
+         "value": 749
         }
        },
        {
@@ -5482,7 +5504,7 @@
         "slug": "dodge",
         "value": {
          "type": "PERCENTAGE",
-         "value": 9.165999
+         "value": 9.205999
         }
        },
        {
@@ -5509,7 +5531,7 @@
         "slug": "parry",
         "value": {
          "type": "PERCENTAGE",
-         "value": 4.64
+         "value": 4.6800003
         }
        },
        {
@@ -5691,7 +5713,7 @@
       "slug": "critical-strike",
       "value": {
        "type": "PERCENTAGE",
-       "value": 4.1429996
+       "value": 4.183
       }
      },
      {
@@ -5702,15 +5724,15 @@
        },
        "bonus": {
         "type": "WHOLE",
-        "value": 8
+        "value": 11
        },
        "effective": {
         "type": "WHOLE",
-        "value": 48
+        "value": 51
        },
        "rating": {
         "type": "WHOLE",
-        "value": 48
+        "value": 51
        },
        "type": "ENHANCED"
       },
@@ -5718,7 +5740,7 @@
       "slug": "spirit",
       "value": {
        "type": "WHOLE",
-       "value": 48
+       "value": 51
       }
      }
     ]

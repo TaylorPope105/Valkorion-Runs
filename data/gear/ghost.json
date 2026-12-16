@@ -6,8 +6,8 @@
  "cls": "Hunter",
  "spec": "Beast Mastery",
  "source": "Armory",
- "armoryUpdated": "2026-12-15T03:43:03Z",
- "fetched": "2026-12-15T06:26Z",
+ "armoryUpdated": "2026-12-16T08:28:06Z",
+ "fetched": "2026-12-16T13:24Z",
  "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/ghost-fayce",
  "slots": [
   {
@@ -100,12 +100,12 @@
   {
    "key": "leg",
    "slot": "Legs",
-   "item": "Dark Leather Pants",
+   "item": "Bristlebark Britches",
    "quality": "unc",
-   "id": 5961,
-   "stats": "+8 Agility",
+   "id": 14574,
+   "stats": "+8 Agility, +3 Spirit",
    "set": "",
-   "req": 18
+   "req": 21
   },
   {
    "key": "foot",
@@ -120,12 +120,12 @@
   {
    "key": "leftFinger",
    "slot": "Ring 1",
-   "item": "Meadow Ring of the Falcon",
+   "item": "Amber Hoop of the Falcon",
    "quality": "unc",
-   "id": 12006,
+   "id": 11968,
    "stats": "+3 Intellect, +3 Agility",
    "set": "",
-   "req": 17
+   "req": 21
   },
   {
    "key": "rightFinger",
@@ -177,12 +177,12 @@
   {
    "key": "ranged",
    "slot": "Ranged",
-   "item": "Concealed Hand Crossbow",
+   "item": "Naga Heartpiercer",
    "quality": "rare",
-   "id": 273829,
-   "stats": "24 - 37 Damage Speed 2.00 (15.3 damage per second), +12 Ranged Attack Power",
+   "id": 3078,
+   "stats": "22 - 42 Damage Speed 2.40 (13.3 damage per second), Chance on hit: Wounds the target for 42 damage. Naga are Stunned for 2 sec.",
    "set": "",
-   "req": 26
+   "req": 22
   }
  ],
  "stats": [
