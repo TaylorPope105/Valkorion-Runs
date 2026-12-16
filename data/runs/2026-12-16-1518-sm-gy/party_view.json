@@ -1,0 +1,158 @@
+{
+ "start_to_finish_min": 11,
+ "combat_min": 7.8,
+ "pulls": 5,
+ "mobs_killed": 47,
+ "enemy_health": 161551,
+ "party_damage": 127237,
+ "party_dps": 272.5,
+ "party_healing": 15508,
+ "deaths": {},
+ "bosses": [
+  {
+   "name": "Interrogator Vishas",
+   "secs": 21,
+   "kill": true
+  },
+  {
+   "name": "Bloodmage Thalnos",
+   "secs": 50,
+   "kill": true
+  }
+ ],
+ "players": [
+  {
+   "name": "Hammer",
+   "damage": 44099,
+   "dps": 94.5,
+   "share": 34.7,
+   "healing": 832,
+   "hps": 1.8,
+   "pet": false
+  },
+  {
+   "name": "Moray",
+   "damage": 28719,
+   "dps": 61.5,
+   "share": 22.6,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": false
+  },
+  {
+   "name": "Ditty",
+   "damage": 26077,
+   "dps": 55.9,
+   "share": 20.5,
+   "healing": 1339,
+   "hps": 2.9,
+   "pet": false
+  },
+  {
+   "name": "Haller",
+   "damage": 12440,
+   "dps": 26.6,
+   "share": 9.8,
+   "healing": 12812,
+   "hps": 27.4,
+   "pet": false
+  },
+  {
+   "name": "Aeneran",
+   "damage": 15902,
+   "dps": 34.1,
+   "share": 12.5,
+   "healing": 525,
+   "hps": 1.1,
+   "pet": false
+  }
+ ],
+ "most_killed": [
+  {
+   "name": "Unfettered Spirit",
+   "count": 23
+  },
+  {
+   "name": "Scarlet Torturer",
+   "count": 7
+  },
+  {
+   "name": "Anguished Dead",
+   "count": 6
+  },
+  {
+   "name": "Haunting Phantasm",
+   "count": 3
+  },
+  {
+   "name": "Scarlet Sentry",
+   "count": 2
+  }
+ ],
+ "main_healer": "Haller",
+ "other_healing": {
+  "emergency": 832,
+  "builtin": 1864,
+  "emergency_pct": 5.4,
+  "builtin_pct": 12.0,
+  "sources": [
+   {
+    "name": "Ditty",
+    "spell": "Gore Drinker",
+    "amount": 972,
+    "casts": 51,
+    "kind": "builtin"
+   },
+   {
+    "name": "Hammer",
+    "spell": "Lay on Hands",
+    "amount": 832,
+    "casts": 1,
+    "kind": "emergency"
+   },
+   {
+    "name": "Aeneran",
+    "spell": "Devouring Plague",
+    "amount": 525,
+    "casts": 31,
+    "kind": "builtin"
+   },
+   {
+    "name": "Ditty",
+    "spell": "Blood Craze",
+    "amount": 256,
+    "casts": 18,
+    "kind": "builtin"
+   },
+   {
+    "name": "Ditty",
+    "spell": "Victory Rush",
+    "amount": 111,
+    "casts": 2,
+    "kind": "builtin"
+   }
+  ]
+ },
+ "tank": "Hammer",
+ "tank_opened": 12,
+ "starters": [
+  {
+   "name": "Ditty",
+   "opened": 3,
+   "added": 2,
+   "spells": [
+    "Charge",
+    "Thunder Clap"
+   ]
+  },
+  {
+   "name": "Moray",
+   "opened": 0,
+   "added": 2,
+   "spells": [
+    "Multi-Shot",
+    "Auto Shot"
+   ]
+  }
+ ]
+}

@@ -17,7 +17,17 @@ A static site (GitHub Pages) for Haller, Aeneran and Moray: gear plans, and inte
 | `scripts/` | Python (standard library only) that turns a combat log into the run data. `scripts/hunter/` is the hunter version |
 | `assets/` | Shared CSS, the nav bar, and `dash-shim.js`, which lets the run pages load their JSON files |
 
-## Adding a run (by hand, until it's automated)
+## Adding a run
+
+One command runs every builder and adds the run to the top of `data/runs.json` (see the usage at the top of `scripts/add_run.py`):
+```
+python3 scripts/add_run.py --id 2026-12-16-1445-sm-gy --log logs/WoWCombatLog-121626_144529.txt --label "Dec 16, 2:45 pm" \
+  --dungeon "Scarlet Monastery: Graveyard" --tank Malisfleure-Duparterre-Normal-US --other Angelic-Morningstar-Normal-US \
+  --group "Malisfleure (warrior tank),Angelic (shadow priest),Haller (healer),Aeneran (shadow priest),Moray (hunter)"
+```
+A log holding several runs is split first at each run's re-entry (`ZONE_CHANGE` into the dungeon).
+
+### The same steps by hand
 
 1. Put the log in `logs/`.
 2. If the tank or paladin changed, set them for this run (the others are fixed in `NAMES` in `scripts/build_run_data.py` and `scripts/hunter/build_run_data.py`):
@@ -42,7 +52,6 @@ A static site (GitHub Pages) for Haller, Aeneran and Moray: gear plans, and inte
 Notes:
 - Max mana is read from each run's data, and Haller's party labels from `haller/party.json`.
 - Each run page shows a "Compared with the last run" card (`assets/compare.js`), comparing `summary.json` with the next-older run in `data/runs.json`.
-- Moray's "Bring Crouton" improvement card is known to be wrong: she has Lone Wolf (+20% damage without a pet).
 - Everything here is public, logs included.
 
 ## Gear plans from other Claude chats

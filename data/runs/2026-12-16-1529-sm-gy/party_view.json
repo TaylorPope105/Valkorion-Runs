@@ -1,0 +1,152 @@
+{
+ "start_to_finish_min": 9,
+ "combat_min": 7.2,
+ "pulls": 5,
+ "mobs_killed": 51,
+ "enemy_health": 163839,
+ "party_damage": 140898,
+ "party_dps": 327.3,
+ "party_healing": 14150,
+ "deaths": {},
+ "bosses": [
+  {
+   "name": "Interrogator Vishas",
+   "secs": 38,
+   "kill": true
+  },
+  {
+   "name": "Bloodmage Thalnos",
+   "secs": 33,
+   "kill": true
+  }
+ ],
+ "players": [
+  {
+   "name": "Hammer",
+   "damage": 48902,
+   "dps": 113.6,
+   "share": 34.7,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": false
+  },
+  {
+   "name": "Aeneran",
+   "damage": 34543,
+   "dps": 80.2,
+   "share": 24.5,
+   "healing": 746,
+   "hps": 1.7,
+   "pet": false
+  },
+  {
+   "name": "Moray",
+   "damage": 28892,
+   "dps": 67.1,
+   "share": 20.5,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": false
+  },
+  {
+   "name": "Haller",
+   "damage": 11425,
+   "dps": 26.5,
+   "share": 8.1,
+   "healing": 12793,
+   "hps": 29.7,
+   "pet": false
+  },
+  {
+   "name": "Ditty",
+   "damage": 17136,
+   "dps": 39.8,
+   "share": 12.2,
+   "healing": 611,
+   "hps": 1.4,
+   "pet": false
+  }
+ ],
+ "most_killed": [
+  {
+   "name": "Unfettered Spirit",
+   "count": 21
+  },
+  {
+   "name": "Scarlet Torturer",
+   "count": 8
+  },
+  {
+   "name": "Anguished Dead",
+   "count": 8
+  },
+  {
+   "name": "Scarlet Scryer",
+   "count": 4
+  },
+  {
+   "name": "Suffering Victim",
+   "count": 2
+  }
+ ],
+ "main_healer": "Haller",
+ "other_healing": {
+  "emergency": 0,
+  "builtin": 1357,
+  "emergency_pct": 0.0,
+  "builtin_pct": 9.6,
+  "sources": [
+   {
+    "name": "Aeneran",
+    "spell": "Devouring Plague",
+    "amount": 746,
+    "casts": 94,
+    "kind": "builtin"
+   },
+   {
+    "name": "Ditty",
+    "spell": "Gore Drinker",
+    "amount": 527,
+    "casts": 30,
+    "kind": "builtin"
+   },
+   {
+    "name": "Ditty",
+    "spell": "Blood Craze",
+    "amount": 84,
+    "casts": 4,
+    "kind": "builtin"
+   }
+  ]
+ },
+ "tank": "Hammer",
+ "tank_opened": 13,
+ "starters": [
+  {
+   "name": "Aeneran",
+   "opened": 0,
+   "added": 4,
+   "spells": [
+    "Devouring Plague",
+    "Mind Flay"
+   ]
+  },
+  {
+   "name": "Ditty",
+   "opened": 1,
+   "added": 1,
+   "spells": [
+    "Melee",
+    "Charge Stun"
+   ]
+  },
+  {
+   "name": "Haller",
+   "opened": 1,
+   "added": 0,
+   "spells": [
+    "Shadow Word: Pain"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "start_to_finish_min": 9,
+ "combat_min": 5.7,
+ "pulls": 8,
+ "mobs_killed": 37,
+ "enemy_health": 154870,
+ "party_damage": 121592,
+ "party_dps": 354.0,
+ "party_healing": 8194,
+ "deaths": {},
+ "bosses": [
+  {
+   "name": "Interrogator Vishas",
+   "secs": 25,
+   "kill": true
+  },
+  {
+   "name": "Bloodmage Thalnos",
+   "secs": 30,
+   "kill": true
+  }
+ ],
+ "players": [
+  {
+   "name": "Hammer",
+   "damage": 39870,
+   "dps": 116.1,
+   "share": 32.8,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": false
+  },
+  {
+   "name": "Aeneran",
+   "damage": 27834,
+   "dps": 81.0,
+   "share": 22.9,
+   "healing": 877,
+   "hps": 2.6,
+   "pet": false
+  },
+  {
+   "name": "Ditty",
+   "damage": 23684,
+   "dps": 69.0,
+   "share": 19.5,
+   "healing": 808,
+   "hps": 2.4,
+   "pet": false
+  },
+  {
+   "name": "Moray",
+   "damage": 21542,
+   "dps": 62.7,
+   "share": 17.7,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": false
+  },
+  {
+   "name": "Haller",
+   "damage": 8662,
+   "dps": 25.2,
+   "share": 7.1,
+   "healing": 6509,
+   "hps": 18.9,
+   "pet": false
+  }
+ ],
+ "most_killed": [
+  {
+   "name": "Unfettered Spirit",
+   "count": 12
+  },
+  {
+   "name": "Scarlet Torturer",
+   "count": 6
+  },
+  {
+   "name": "Haunting Phantasm",
+   "count": 6
+  },
+  {
+   "name": "Anguished Dead",
+   "count": 5
+  },
+  {
+   "name": "Scarlet Sentry",
+   "count": 2
+  }
+ ],
+ "main_healer": "Haller",
+ "other_healing": {
+  "emergency": 0,
+  "builtin": 1685,
+  "emergency_pct": 0.0,
+  "builtin_pct": 20.6,
+  "sources": [
+   {
+    "name": "Ditty",
+    "spell": "Gore Drinker",
+    "amount": 808,
+    "casts": 40,
+    "kind": "builtin"
+   },
+   {
+    "name": "Aeneran",
+    "spell": "Devouring Plague",
+    "amount": 677,
+    "casts": 64,
+    "kind": "builtin"
+   },
+   {
+    "name": "Aeneran",
+    "spell": "Vampiric Embrace",
+    "amount": 200,
+    "casts": 89,
+    "kind": "builtin"
+   }
+  ]
+ },
+ "tank": "Hammer",
+ "tank_opened": 9,
+ "starters": [
+  {
+   "name": "Aeneran",
+   "opened": 0,
+   "added": 1,
+   "spells": [
+    "Devouring Plague"
+   ]
+  },
+  {
+   "name": "Ditty",
+   "opened": 1,
+   "added": 0,
+   "spells": [
+    "Charge Stun"
+   ]
+  }
+ ]
+}

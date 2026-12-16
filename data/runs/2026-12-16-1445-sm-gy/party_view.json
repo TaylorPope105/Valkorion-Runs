@@ -1,0 +1,153 @@
+{
+ "start_to_finish_min": 14,
+ "combat_min": 8.7,
+ "pulls": 18,
+ "mobs_killed": 51,
+ "enemy_health": 169431,
+ "party_damage": 146667,
+ "party_dps": 280.0,
+ "party_healing": 16417,
+ "deaths": {},
+ "bosses": [
+  {
+   "name": "Interrogator Vishas",
+   "secs": 40,
+   "kill": true
+  },
+  {
+   "name": "Bloodmage Thalnos",
+   "secs": 35,
+   "kill": true
+  }
+ ],
+ "players": [
+  {
+   "name": "Angelic",
+   "damage": 45957,
+   "dps": 87.7,
+   "share": 31.3,
+   "healing": 1562,
+   "hps": 3.0,
+   "pet": false
+  },
+  {
+   "name": "Aeneran",
+   "damage": 40520,
+   "dps": 77.4,
+   "share": 27.6,
+   "healing": 2043,
+   "hps": 3.9,
+   "pet": false
+  },
+  {
+   "name": "Moray",
+   "damage": 33275,
+   "dps": 63.5,
+   "share": 22.7,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": false
+  },
+  {
+   "name": "Haller",
+   "damage": 15944,
+   "dps": 30.4,
+   "share": 10.9,
+   "healing": 12673,
+   "hps": 24.2,
+   "pet": false
+  },
+  {
+   "name": "Malisfleure",
+   "damage": 10379,
+   "dps": 19.8,
+   "share": 7.1,
+   "healing": 139,
+   "hps": 0.3,
+   "pet": false
+  },
+  {
+   "name": "Angelic's pet",
+   "damage": 592,
+   "dps": 1.1,
+   "share": 0.4,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": true
+  }
+ ],
+ "most_killed": [
+  {
+   "name": "Unfettered Spirit",
+   "count": 24
+  },
+  {
+   "name": "Scarlet Scryer",
+   "count": 6
+  },
+  {
+   "name": "Scarlet Torturer",
+   "count": 6
+  },
+  {
+   "name": "Anguished Dead",
+   "count": 5
+  },
+  {
+   "name": "Haunting Phantasm",
+   "count": 5
+  }
+ ],
+ "main_healer": "Haller",
+ "other_healing": {
+  "emergency": 0,
+  "builtin": 3744,
+  "emergency_pct": 0.0,
+  "builtin_pct": 22.8,
+  "sources": [
+   {
+    "name": "Aeneran",
+    "spell": "Devouring Plague",
+    "amount": 2043,
+    "casts": 69,
+    "kind": "builtin"
+   },
+   {
+    "name": "Angelic",
+    "spell": "Devouring Plague",
+    "amount": 1562,
+    "casts": 72,
+    "kind": "builtin"
+   },
+   {
+    "name": "Malisfleure",
+    "spell": "Victory Rush",
+    "amount": 139,
+    "casts": 1,
+    "kind": "builtin"
+   }
+  ]
+ },
+ "tank": "Malisfleure",
+ "tank_opened": 11,
+ "starters": [
+  {
+   "name": "Angelic",
+   "opened": 15,
+   "added": 8,
+   "spells": [
+    "Shadow Word: Pain",
+    "Mind Control"
+   ]
+  },
+  {
+   "name": "Aeneran",
+   "opened": 2,
+   "added": 1,
+   "spells": [
+    "Shadow Word: Pain",
+    "Mind Blast"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "haller": {
+  "healing": 19838,
+  "hps": 46.0,
+  "over_pct": 17.4,
+  "mana_spent": 13475,
+  "mana_low": 577,
+  "renew_waste": 510,
+  "shield_waste": 0,
+  "plague_mana": 350,
+  "dispels": 7,
+  "combat_s": 431,
+  "damage": 11365,
+  "wand_dmg": 5891,
+  "swp_dmg": 3906,
+  "swp_casts": 10,
+  "dps": 26.4,
+  "others_emergency_heal": 0,
+  "others_emergency_pct": 0.0
+ },
+ "aeneran": {
+  "damage": 33964,
+  "dps": 78.8,
+  "combat_s": 431,
+  "pulls": 5,
+  "melee_hits": 26,
+  "taken": 1762,
+  "healer_mana": 1065,
+  "mana_low": 3,
+  "wand_shots": 38,
+  "flay_casts": 48,
+  "plague_casts": 10,
+  "fade_casts": 0,
+  "flay_gain_left": 0
+ },
+ "moray": {
+  "damage": 28867,
+  "dps": 67.0,
+  "combat_s": 431,
+  "pulls": 5,
+  "melee_hits": 2,
+  "taken": 134,
+  "healer_mana": 210,
+  "mana_low": 9,
+  "immune_casts": 1,
+  "immune_mana": 70,
+  "autoshot_gain_left": 4900,
+  "low_start_pulls": 1,
+  "multishot_casts": 14,
+  "disengage_casts": 2
+ }
+}

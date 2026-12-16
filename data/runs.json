@@ -1,5 +1,101 @@
 [
  {
+  "id": "2026-12-16-1529-sm-gy",
+  "date": "2026-12-16",
+  "label": "Dec 16, 3:29 pm",
+  "dungeon": "Scarlet Monastery: Graveyard",
+  "log": "logs/WoWCombatLog-121626_152946.txt",
+  "group": [
+   "Hammer (paladin tank)",
+   "Ditty (warrior)",
+   "Haller (healer)",
+   "Aeneran (shadow priest)",
+   "Moray (hunter)"
+  ],
+  "chars": [
+   "haller",
+   "aeneran",
+   "moray"
+  ],
+  "pulls": 5,
+  "minutes": 7,
+  "haller_healing": 19838,
+  "aeneran_damage": 33964,
+  "moray_damage": 28867
+ },
+ {
+  "id": "2026-12-16-1518-sm-gy",
+  "date": "2026-12-16",
+  "label": "Dec 16, 3:18 pm",
+  "dungeon": "Scarlet Monastery: Graveyard",
+  "log": "logs/WoWCombatLog-121626_151759.txt",
+  "group": [
+   "Hammer (paladin tank)",
+   "Ditty (warrior)",
+   "Haller (healer)",
+   "Aeneran (shadow priest)",
+   "Moray (hunter)"
+  ],
+  "chars": [
+   "haller",
+   "aeneran",
+   "moray"
+  ],
+  "pulls": 5,
+  "minutes": 8,
+  "haller_healing": 19878,
+  "aeneran_damage": 15766,
+  "moray_damage": 28018
+ },
+ {
+  "id": "2026-12-16-1506-sm-gy",
+  "date": "2026-12-16",
+  "label": "Dec 16, 3:06 pm",
+  "dungeon": "Scarlet Monastery: Graveyard",
+  "log": "logs/WoWCombatLog-121626_150635.txt",
+  "group": [
+   "Hammer (paladin tank)",
+   "Ditty (warrior)",
+   "Haller (healer)",
+   "Aeneran (shadow priest)",
+   "Moray (hunter)"
+  ],
+  "chars": [
+   "haller",
+   "aeneran",
+   "moray"
+  ],
+  "pulls": 8,
+  "minutes": 6,
+  "haller_healing": 14992,
+  "aeneran_damage": 27609,
+  "moray_damage": 21542
+ },
+ {
+  "id": "2026-12-16-1445-sm-gy",
+  "date": "2026-12-16",
+  "label": "Dec 16, 2:45 pm",
+  "dungeon": "Scarlet Monastery: Graveyard",
+  "log": "logs/WoWCombatLog-121626_144529.txt",
+  "group": [
+   "Malisfleure (warrior tank)",
+   "Angelic (shadow priest)",
+   "Haller (healer)",
+   "Aeneran (shadow priest)",
+   "Moray (hunter)"
+  ],
+  "chars": [
+   "haller",
+   "aeneran",
+   "moray"
+  ],
+  "pulls": 18,
+  "minutes": 9,
+  "haller_healing": 17351,
+  "aeneran_damage": 40520,
+  "moray_damage": 33275
+ },
+ {
   "id": "2026-12-14-1615-bfd",
   "date": "2026-12-14",
   "label": "Dec 14, late afternoon (4:15 pm)",
