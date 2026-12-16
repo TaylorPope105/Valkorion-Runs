@@ -370,8 +370,8 @@
      "display_string": "Defias Leather (1/5)"
     },
     "durability": {
-     "value": 45,
-     "display_string": "Durability 45 / 90"
+     "value": 38,
+     "display_string": "Durability 38 / 90"
     }
    },
    "foot": {
@@ -519,8 +519,8 @@
      }
     },
     "durability": {
-     "value": 21,
-     "display_string": "Durability 21 / 40"
+     "value": 20,
+     "display_string": "Durability 20 / 40"
     }
    },
    "hand": {
@@ -648,8 +648,8 @@
      }
     },
     "durability": {
-     "value": 23,
-     "display_string": "Durability 23 / 30"
+     "value": 20,
+     "display_string": "Durability 20 / 30"
     }
    },
    "head": {
@@ -764,8 +764,8 @@
      }
     },
     "durability": {
-     "value": 16,
-     "display_string": "Durability 16 / 50"
+     "value": 13,
+     "display_string": "Durability 13 / 50"
     }
    },
    "leftFinger": {
@@ -1135,8 +1135,8 @@
      }
     },
     "durability": {
-     "value": 68,
-     "display_string": "Durability 68 / 75"
+     "value": 67,
+     "display_string": "Durability 67 / 75"
     }
    },
    "offhand": {
@@ -1264,8 +1264,8 @@
      }
     },
     "durability": {
-     "value": 59,
-     "display_string": "Durability 59 / 60"
+     "value": 57,
+     "display_string": "Durability 57 / 60"
     }
    },
    "ranged": {
@@ -1382,8 +1382,8 @@
      }
     },
     "durability": {
-     "value": 23,
-     "display_string": "Durability 23 / 75"
+     "value": 20,
+     "display_string": "Durability 20 / 75"
     }
    },
    "rightFinger": {
@@ -1680,8 +1680,8 @@
      }
     },
     "durability": {
-     "value": 34,
-     "display_string": "Durability 34 / 60"
+     "value": 30,
+     "display_string": "Durability 30 / 60"
     }
    },
    "waist": {
@@ -1809,8 +1809,8 @@
      }
     },
     "durability": {
-     "value": 28,
-     "display_string": "Durability 28 / 35"
+     "value": 26,
+     "display_string": "Durability 26 / 35"
     }
    },
    "weapon": {
@@ -1939,8 +1939,8 @@
      }
     },
     "durability": {
-     "value": 48,
-     "display_string": "Durability 48 / 60"
+     "value": 45,
+     "display_string": "Durability 45 / 60"
     }
    },
    "wrist": {
@@ -2064,8 +2064,8 @@
   },
   "isRemix": false,
   "lastUpdatedTimestamp": {
-   "epoch": 1797303622000,
-   "iso8601": "2026-12-15T03:00:22Z"
+   "epoch": 1797387706000,
+   "iso8601": "2026-12-16T02:21:46Z"
   },
   "level": 33,
   "media": {
@@ -2593,7 +2593,7 @@
        "slug": "critical-strike",
        "value": {
         "type": "PERCENTAGE",
-        "value": 9.151999
+        "value": 9.272
        }
       },
       {
@@ -2840,7 +2840,7 @@
        "slug": "dodge",
        "value": {
         "type": "PERCENTAGE",
-        "value": 9.304
+        "value": 9.424
        }
       },
       {
@@ -2867,7 +2867,7 @@
        "slug": "parry",
        "value": {
         "type": "PERCENTAGE",
-        "value": 4.28
+        "value": 4.4
        }
       },
       {
@@ -3049,7 +3049,7 @@
      "slug": "critical-strike",
      "value": {
       "type": "PERCENTAGE",
-      "value": 9.151999
+      "value": 9.272
      }
     },
     {
@@ -3480,8 +3480,8 @@
       "display_string": "Defias Leather (1/5)"
      },
      "durability": {
-      "value": 45,
-      "display_string": "Durability 45 / 90"
+      "value": 38,
+      "display_string": "Durability 38 / 90"
      }
     },
     "foot": {
@@ -3629,8 +3629,8 @@
       }
      },
      "durability": {
-      "value": 21,
-      "display_string": "Durability 21 / 40"
+      "value": 20,
+      "display_string": "Durability 20 / 40"
      }
     },
     "hand": {
@@ -3758,8 +3758,8 @@
       }
      },
      "durability": {
-      "value": 23,
-      "display_string": "Durability 23 / 30"
+      "value": 20,
+      "display_string": "Durability 20 / 30"
      }
     },
     "head": {
@@ -3874,8 +3874,8 @@
       }
      },
      "durability": {
-      "value": 16,
-      "display_string": "Durability 16 / 50"
+      "value": 13,
+      "display_string": "Durability 13 / 50"
      }
     },
     "leftFinger": {
@@ -4245,8 +4245,8 @@
       }
      },
      "durability": {
-      "value": 68,
-      "display_string": "Durability 68 / 75"
+      "value": 67,
+      "display_string": "Durability 67 / 75"
      }
     },
     "offhand": {
@@ -4374,8 +4374,8 @@
       }
      },
      "durability": {
-      "value": 59,
-      "display_string": "Durability 59 / 60"
+      "value": 57,
+      "display_string": "Durability 57 / 60"
      }
     },
     "ranged": {
@@ -4492,8 +4492,8 @@
       }
      },
      "durability": {
-      "value": 23,
-      "display_string": "Durability 23 / 75"
+      "value": 20,
+      "display_string": "Durability 20 / 75"
      }
     },
     "rightFinger": {
@@ -4790,8 +4790,8 @@
       }
      },
      "durability": {
-      "value": 34,
-      "display_string": "Durability 34 / 60"
+      "value": 30,
+      "display_string": "Durability 30 / 60"
      }
     },
     "waist": {
@@ -4919,8 +4919,8 @@
       }
      },
      "durability": {
-      "value": 28,
-      "display_string": "Durability 28 / 35"
+      "value": 26,
+      "display_string": "Durability 26 / 35"
      }
     },
     "weapon": {
@@ -5049,8 +5049,8 @@
       }
      },
      "durability": {
-      "value": 48,
-      "display_string": "Durability 48 / 60"
+      "value": 45,
+      "display_string": "Durability 45 / 60"
      }
     },
     "wrist": {
@@ -5174,8 +5174,8 @@
    },
    "isRemix": false,
    "lastUpdatedTimestamp": {
-    "epoch": 1797303622000,
-    "iso8601": "2026-12-15T03:00:22Z"
+    "epoch": 1797387706000,
+    "iso8601": "2026-12-16T02:21:46Z"
    },
    "level": 33,
    "media": {
@@ -5703,7 +5703,7 @@
         "slug": "critical-strike",
         "value": {
          "type": "PERCENTAGE",
-         "value": 9.151999
+         "value": 9.272
         }
        },
        {
@@ -5950,7 +5950,7 @@
         "slug": "dodge",
         "value": {
          "type": "PERCENTAGE",
-         "value": 9.304
+         "value": 9.424
         }
        },
        {
@@ -5977,7 +5977,7 @@
         "slug": "parry",
         "value": {
          "type": "PERCENTAGE",
-         "value": 4.28
+         "value": 4.4
         }
        },
        {
@@ -6159,7 +6159,7 @@
       "slug": "critical-strike",
       "value": {
        "type": "PERCENTAGE",
-       "value": 9.151999
+       "value": 9.272
       }
      },
      {
