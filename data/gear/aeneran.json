@@ -1,13 +1,13 @@
 {
  "key": "aeneran",
  "name": "Aeneran",
- "level": 33,
+ "level": 34,
  "race": "Human",
  "cls": "Priest",
  "spec": "Shadow Magic",
  "source": "Armory",
- "armoryUpdated": "2026-12-14T21:40:45Z",
- "fetched": "2026-12-15T02:06Z",
+ "armoryUpdated": "2026-12-16T23:41:36Z",
+ "fetched": "2026-12-17T01:26Z",
  "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/aeneran-valkorion",
  "slots": [
   {
@@ -56,7 +56,7 @@
    "item": "Robe of Power",
    "quality": "rare",
    "id": 7054,
-   "stats": "+12 Intellect, +14 Spell Power, +8 Spirit",
+   "stats": "+12 Intellect, +14 Spell Power, +8 Spirit, Enchanted: Intellect +4",
    "set": "",
    "req": 33
   },
@@ -76,7 +76,7 @@
    "item": "Spidertank Oilrag",
    "quality": "rare",
    "id": 9448,
-   "stats": "+3 Mana Regeneration per 5 sec, +9 Spell Power",
+   "stats": "+3 Mana Regeneration per 5 sec, +9 Spell Power, Enchanted: Intellect +3",
    "set": "",
    "req": 29
   },
@@ -184,12 +184,12 @@
  "stats": [
   {
    "stat": "Health",
-   "value": 1110,
+   "value": 1143,
    "unit": ""
   },
   {
    "stat": "Mana",
-   "value": 2488,
+   "value": 2647,
    "unit": ""
   },
   {
@@ -240,7 +240,7 @@
   },
   {
    "name": "Shadow Magic",
-   "points": 21,
+   "points": 22,
    "active": true,
    "talents": [
     {
@@ -290,8 +290,8 @@
     },
     {
      "name": "Devouring Contagion",
-     "rank": 1,
-     "text": "Reduces the mana cost of your Devouring Plague by 25%.\r\n\r\nTargets that die while Devouring Plague is active spreads it, jumping to 2 nearby enemies within 5 yds for the remaining duration.\r\n"
+     "rank": 2,
+     "text": "Reduces the mana cost of your Devouring Plague by 50%.\r\n\r\nTargets that die while Devouring Plague is active spreads it, jumping to 2 nearby enemies within 10 yds for the remaining duration.\r\n"
     }
    ]
   }

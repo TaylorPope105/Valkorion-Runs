@@ -6,8 +6,8 @@
  "cls": "Hunter",
  "spec": "Marksmanship",
  "source": "Armory",
- "armoryUpdated": "2026-12-16T02:21:46Z",
- "fetched": "2026-12-16T07:26Z",
+ "armoryUpdated": "2026-12-16T23:52:51Z",
+ "fetched": "2026-12-17T01:26Z",
  "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/moray-valkorion",
  "slots": [
   {
@@ -167,12 +167,12 @@
   {
    "key": "offhand",
    "slot": "Off Hand",
-   "item": "Bite of Serra'kis",
+   "item": "Torturing Poker",
    "quality": "rare",
-   "id": 6904,
-   "stats": "16 - 30 Damage Speed 1.30 (17.7 damage per second), +2 Nature Resistance, Chance on hit: Poisons target for 16 Nature damage every 3 sec for 9 sec.",
+   "id": 7682,
+   "stats": "21 - 45 Damage Speed 1.70 (19.6 damage per second), Equip: Melee attacks with this weapon torture the target, dealing 1 Fire damage and increasing your damage dealt to that target with this effect by 1, stacking up to 10 times.",
    "set": "",
-   "req": 23
+   "req": 29
   },
   {
    "key": "ranged",
@@ -213,7 +213,7 @@
   },
   {
    "stat": "Attackspeed",
-   "value": 1.3,
+   "value": 1.7,
    "unit": ""
   }
  ],

@@ -1,5 +1,5 @@
 {
- "built": "2026-12-16T19:05Z",
+ "built": "2026-12-17T01:26Z",
  "people": [
   {
    "key": "haller",
@@ -11,29 +11,29 @@
    "top": {
     "who": "haller",
     "name": "Haller",
-    "slot": "f1",
-    "item": "Electrocutioner Lagnut",
+    "slot": "wrist",
+    "item": "Spidertank Oilrag",
     "quality": "rare",
     "source": "Electrocutioner 6000, Gnomeregan",
     "drop": "",
     "req": 29,
     "owned": false,
-    "gain": 4.1,
+    "gain": 2.2,
     "basis": "planner sim",
     "place": "Gnomeregan",
     "kind": "dungeon",
     "how": "drop",
-    "why": "Electrocutioner 6000 in Gnomeregan: +7 Spirit and +9 healing. Ring of Power Regulation is within 0.5%."
+    "why": "Electrocutioner 6000 in Gnomeregan: 3 mp5 and +9 spell power."
    },
-   "count": 7,
-   "total": 19.5
+   "count": 4,
+   "total": 4.7
   },
   {
    "key": "aeneran",
    "name": "Aeneran",
    "role": "Shadow priest",
    "metric": "damage per second",
-   "level": 33,
+   "level": 34,
    "has_plan": true,
    "top": {
     "who": "aeneran",
@@ -349,70 +349,6 @@
    }
   },
   {
-   "place": "Gnomeregan",
-   "kind": "dungeon",
-   "items": [
-    {
-     "who": "haller",
-     "name": "Haller",
-     "slot": "neck",
-     "item": "Thermaplugg Medal of Honor",
-     "quality": "rare",
-     "source": "Crowd Pummeler 9-60, Gnomeregan",
-     "drop": "",
-     "req": 29,
-     "owned": false,
-     "gain": 2.8,
-     "basis": "planner sim",
-     "place": "Gnomeregan",
-     "kind": "dungeon",
-     "how": "drop",
-     "why": "Crowd Pummeler 9-60 in Gnomeregan: +6 Spirit and +6 Stamina. Thallium Choker of the Prophet is within 0.5% on a run and better on a single boss."
-    },
-    {
-     "who": "haller",
-     "name": "Haller",
-     "slot": "wrist",
-     "item": "Spidertank Oilrag",
-     "quality": "rare",
-     "source": "Electrocutioner 6000, Gnomeregan",
-     "drop": "",
-     "req": 29,
-     "owned": false,
-     "gain": 2.8,
-     "basis": "planner sim",
-     "place": "Gnomeregan",
-     "kind": "dungeon",
-     "how": "drop",
-     "why": "Electrocutioner 6000 in Gnomeregan: 3 mp5 and +9 spell power."
-    },
-    {
-     "who": "haller",
-     "name": "Haller",
-     "slot": "f1",
-     "item": "Electrocutioner Lagnut",
-     "quality": "rare",
-     "source": "Electrocutioner 6000, Gnomeregan",
-     "drop": "",
-     "req": 29,
-     "owned": false,
-     "gain": 4.1,
-     "basis": "planner sim",
-     "place": "Gnomeregan",
-     "kind": "dungeon",
-     "how": "drop",
-     "why": "Electrocutioner 6000 in Gnomeregan: +7 Spirit and +9 healing. Ring of Power Regulation is within 0.5%."
-    }
-   ],
-   "players": [
-    "Haller"
-   ],
-   "gain": 9.7,
-   "per_player": {
-    "Haller": 9.7
-   }
-  },
-  {
    "place": "Excavation Site: Wetlands",
    "kind": "dungeon",
    "items": [
@@ -441,43 +377,73 @@
    "per_player": {
     "Moray": 3.3
    }
+  },
+  {
+   "place": "Gnomeregan",
+   "kind": "dungeon",
+   "items": [
+    {
+     "who": "haller",
+     "name": "Haller",
+     "slot": "neck",
+     "item": "Thermaplugg Medal of Honor",
+     "quality": "rare",
+     "source": "Crowd Pummeler 9-60, Gnomeregan",
+     "drop": "",
+     "req": 29,
+     "owned": false,
+     "gain": 0.4,
+     "basis": "planner sim",
+     "place": "Gnomeregan",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "Crowd Pummeler 9-60 in Gnomeregan: +6 Spirit and +6 Stamina. Thallium Choker of the Prophet is within 0.5% on a run and better on a single boss."
+    },
+    {
+     "who": "haller",
+     "name": "Haller",
+     "slot": "wrist",
+     "item": "Spidertank Oilrag",
+     "quality": "rare",
+     "source": "Electrocutioner 6000, Gnomeregan",
+     "drop": "",
+     "req": 29,
+     "owned": false,
+     "gain": 2.2,
+     "basis": "planner sim",
+     "place": "Gnomeregan",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "Electrocutioner 6000 in Gnomeregan: 3 mp5 and +9 spell power."
+    },
+    {
+     "who": "haller",
+     "name": "Haller",
+     "slot": "f1",
+     "item": "Electrocutioner Lagnut",
+     "quality": "rare",
+     "source": "Electrocutioner 6000, Gnomeregan",
+     "drop": "",
+     "req": 29,
+     "owned": false,
+     "gain": 0.5,
+     "basis": "planner sim",
+     "place": "Gnomeregan",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "Electrocutioner 6000 in Gnomeregan: +7 Spirit and +9 healing. Ring of Power Regulation is within 0.5%."
+    }
+   ],
+   "players": [
+    "Haller"
+   ],
+   "gain": 3.1,
+   "per_player": {
+    "Haller": 3.1
+   }
   }
  ],
  "buys": [
-  {
-   "who": "haller",
-   "name": "Haller",
-   "slot": "legs",
-   "item": "Sage's Pants of Healing",
-   "quality": "unc",
-   "source": "Auction house (world drop)",
-   "drop": "AH ~3g",
-   "req": 27,
-   "owned": false,
-   "gain": 2.1,
-   "basis": "planner sim",
-   "place": "Auction house",
-   "kind": "buy",
-   "how": "buy",
-   "why": "AH (~3g): +26 healing. Heavy Woolen Pants (cheap crafted, +6 Spirit) score the same over a run."
-  },
-  {
-   "who": "haller",
-   "name": "Haller",
-   "slot": "feet",
-   "item": "Earthen Silk Slippers",
-   "quality": "unc",
-   "source": "Crafted (Tailoring)",
-   "drop": "AH",
-   "req": 31,
-   "owned": false,
-   "gain": 1.5,
-   "basis": "planner sim",
-   "place": "Auction house",
-   "kind": "buy",
-   "how": "buy",
-   "why": "Crafted, bind on equip, needs 31: +7 Spirit and +17 healing."
-  },
   {
    "who": "aeneran",
    "name": "Aeneran",

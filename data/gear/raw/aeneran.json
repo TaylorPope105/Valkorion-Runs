@@ -138,6 +138,23 @@
      },
      "id": 7054
     },
+    "enchantments": [
+     {
+      "display_string": "Enchanted: Intellect +4",
+      "source_item": {
+       "key": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273492?namespace=static-forever-us"
+       },
+       "name": "Enchant Chest - Intellect",
+       "id": 273492
+      },
+      "enchantment_id": 843,
+      "enchantment_slot": {
+       "id": 0,
+       "type": "PERMANENT"
+      }
+     }
+    ],
     "slot": {
      "type": "CHEST",
      "name": "Chest"
@@ -260,8 +277,8 @@
      }
     },
     "durability": {
-     "value": 76,
-     "display_string": "Durability 76 / 80"
+     "value": 47,
+     "display_string": "Durability 47 / 80"
     }
    },
    "foot": {
@@ -410,8 +427,8 @@
      }
     },
     "durability": {
-     "value": 32,
-     "display_string": "Durability 32 / 40"
+     "value": 24,
+     "display_string": "Durability 24 / 40"
     }
    },
    "hand": {
@@ -543,8 +560,8 @@
      }
     },
     "durability": {
-     "value": 16,
-     "display_string": "Durability 16 / 20"
+     "value": 13,
+     "display_string": "Durability 13 / 20"
     }
    },
    "head": {
@@ -660,8 +677,8 @@
      }
     },
     "durability": {
-     "value": 39,
-     "display_string": "Durability 39 / 50"
+     "value": 30,
+     "display_string": "Durability 30 / 50"
     }
    },
    "leftFinger": {
@@ -1014,8 +1031,8 @@
      }
     },
     "durability": {
-     "value": 49,
-     "display_string": "Durability 49 / 65"
+     "value": 44,
+     "display_string": "Durability 44 / 65"
     }
    },
    "neck": {
@@ -1267,8 +1284,8 @@
      }
     },
     "durability": {
-     "value": 53,
-     "display_string": "Durability 53 / 65"
+     "value": 47,
+     "display_string": "Durability 47 / 65"
     }
    },
    "rightFinger": {
@@ -1654,8 +1671,8 @@
      }
     },
     "durability": {
-     "value": 38,
-     "display_string": "Durability 38 / 45"
+     "value": 29,
+     "display_string": "Durability 29 / 45"
     }
    },
    "waist": {
@@ -1789,8 +1806,8 @@
      }
     },
     "durability": {
-     "value": 29,
-     "display_string": "Durability 29 / 30"
+     "value": 20,
+     "display_string": "Durability 20 / 30"
     }
    },
    "weapon": {
@@ -1917,8 +1934,8 @@
      }
     },
     "durability": {
-     "value": 100,
-     "display_string": "Durability 100 / 100"
+     "value": 70,
+     "display_string": "Durability 70 / 100"
     }
    },
    "wrist": {
@@ -1929,6 +1946,23 @@
      },
      "id": 9448
     },
+    "enchantments": [
+     {
+      "display_string": "Enchanted: Intellect +3",
+      "source_item": {
+       "key": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273496?namespace=static-forever-us"
+       },
+       "name": "Enchant Bracer - Lesser Intellect",
+       "id": 273496
+      },
+      "enchantment_id": 8734,
+      "enchantment_slot": {
+       "id": 0,
+       "type": "PERMANENT"
+      }
+     }
+    ],
     "slot": {
      "type": "WRIST",
      "name": "Wrist"
@@ -2036,8 +2070,8 @@
      }
     },
     "durability": {
-     "value": 30,
-     "display_string": "Durability 30 / 30"
+     "value": 19,
+     "display_string": "Durability 19 / 30"
     }
    }
   },
@@ -2049,10 +2083,10 @@
   },
   "isRemix": false,
   "lastUpdatedTimestamp": {
-   "epoch": 1797284445000,
-   "iso8601": "2026-12-14T21:40:45Z"
+   "epoch": 1797464496000,
+   "iso8601": "2026-12-16T23:41:36Z"
   },
-  "level": 33,
+  "level": 34,
   "media": {
    "main-sd-raw": {
     "url": "https://render.worldofwarcraft.com/forever-us/character/6794/149/5772437-main-sd-raw.png"
@@ -2098,7 +2132,7 @@
        "id": 2940,
        "maxSkillPoints": 225,
        "name": "Enchanting",
-       "skillPoints": 152
+       "skillPoints": 154
       }
      ]
     }
@@ -2177,7 +2211,7 @@
     },
     "id": "shadow-magic",
     "name": "Shadow Magic",
-    "spentPoints": 21,
+    "spentPoints": 22,
     "talents": [
      {
       "cast": "Passive",
@@ -2276,13 +2310,13 @@
      },
      {
       "cast": "Passive",
-      "description": "Reduces the mana cost of your Devouring Plague by 25%.\r\n\r\nTargets that die while Devouring Plague is active spreads it, jumping to 2 nearby enemies within 5 yds for the remaining duration.\r\n",
+      "description": "Reduces the mana cost of your Devouring Plague by 50%.\r\n\r\nTargets that die while Devouring Plague is active spreads it, jumping to 2 nearby enemies within 10 yds for the remaining duration.\r\n",
       "icon": {
        "url": "https://render.worldofwarcraft.com/forever-us/icons/56/252996.jpg"
       },
       "id": 135349,
       "name": "Devouring Contagion",
-      "rank": 1
+      "rank": 2
      }
     ]
    }
@@ -2295,7 +2329,7 @@
       "slug": "health",
       "value": {
        "type": "WHOLE",
-       "value": 1110
+       "value": 1143
       }
      },
      {
@@ -2303,7 +2337,7 @@
       "slug": "mana",
       "value": {
        "type": "WHOLE",
-       "value": 2488
+       "value": 2647
       }
      },
      {
@@ -2384,7 +2418,7 @@
        "slug": "health",
        "value": {
         "type": "WHOLE",
-        "value": 1110
+        "value": 1143
        }
       },
       {
@@ -2392,7 +2426,7 @@
        "slug": "mana",
        "value": {
         "type": "WHOLE",
-        "value": 2488
+        "value": 2647
        }
       },
       {
@@ -2492,19 +2526,19 @@
        "details": {
         "base": {
          "type": "WHOLE",
-         "value": 66
+         "value": 68
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 70
+         "value": 77
         },
         "effective": {
          "type": "WHOLE",
-         "value": 136
+         "value": 145
         },
         "rating": {
          "type": "WHOLE",
-         "value": 136
+         "value": 145
         },
         "type": "ENHANCED"
        },
@@ -2512,14 +2546,14 @@
        "slug": "intellect",
        "value": {
         "type": "WHOLE",
-        "value": 136
+        "value": 145
        }
       },
       {
        "details": {
         "base": {
          "type": "WHOLE",
-         "value": 33
+         "value": 34
         },
         "bonus": {
          "type": "WHOLE",
@@ -2527,11 +2561,11 @@
         },
         "effective": {
          "type": "WHOLE",
-         "value": 62
+         "value": 63
         },
         "rating": {
          "type": "WHOLE",
-         "value": 62
+         "value": 63
         },
         "type": "ENHANCED"
        },
@@ -2539,7 +2573,7 @@
        "slug": "stamina",
        "value": {
         "type": "WHOLE",
-        "value": 62
+        "value": 63
        }
       }
      ]
@@ -2818,7 +2852,7 @@
        "slug": "dodge",
        "value": {
         "type": "PERCENTAGE",
-        "value": 4.601
+        "value": 4.521
        }
       },
       {
@@ -2884,7 +2918,7 @@
      "slug": "health",
      "value": {
       "type": "WHOLE",
-      "value": 1110
+      "value": 1143
      }
     },
     {
@@ -2892,7 +2926,7 @@
      "slug": "mana",
      "value": {
       "type": "WHOLE",
-      "value": 2488
+      "value": 2647
      }
     },
     {
@@ -2926,19 +2960,19 @@
      "details": {
       "base": {
        "type": "WHOLE",
-       "value": 66
+       "value": 68
       },
       "bonus": {
        "type": "WHOLE",
-       "value": 70
+       "value": 77
       },
       "effective": {
        "type": "WHOLE",
-       "value": 136
+       "value": 145
       },
       "rating": {
        "type": "WHOLE",
-       "value": 136
+       "value": 145
       },
       "type": "ENHANCED"
      },
@@ -2946,7 +2980,7 @@
      "slug": "intellect",
      "value": {
       "type": "WHOLE",
-      "value": 136
+      "value": 145
      }
     },
     {
@@ -2980,7 +3014,7 @@
      "details": {
       "base": {
        "type": "WHOLE",
-       "value": 33
+       "value": 34
       },
       "bonus": {
        "type": "WHOLE",
@@ -2988,11 +3022,11 @@
       },
       "effective": {
        "type": "WHOLE",
-       "value": 62
+       "value": 63
       },
       "rating": {
        "type": "WHOLE",
-       "value": 62
+       "value": 63
       },
       "type": "ENHANCED"
      },
@@ -3000,7 +3034,7 @@
      "slug": "stamina",
      "value": {
       "type": "WHOLE",
-      "value": 62
+      "value": 63
      }
     },
     {
@@ -3034,7 +3068,7 @@
      "details": {
       "base": {
        "type": "WHOLE",
-       "value": 69
+       "value": 70
       },
       "bonus": {
        "type": "WHOLE",
@@ -3042,11 +3076,11 @@
       },
       "effective": {
        "type": "WHOLE",
-       "value": 110
+       "value": 111
       },
       "rating": {
        "type": "WHOLE",
-       "value": 110
+       "value": 111
       },
       "type": "ENHANCED"
      },
@@ -3054,7 +3088,7 @@
      "slug": "spirit",
      "value": {
       "type": "WHOLE",
-      "value": 110
+      "value": 111
      }
     }
    ]
@@ -3226,6 +3260,23 @@
       },
       "id": 7054
      },
+     "enchantments": [
+      {
+       "display_string": "Enchanted: Intellect +4",
+       "source_item": {
+        "key": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273492?namespace=static-forever-us"
+        },
+        "name": "Enchant Chest - Intellect",
+        "id": 273492
+       },
+       "enchantment_id": 843,
+       "enchantment_slot": {
+        "id": 0,
+        "type": "PERMANENT"
+       }
+      }
+     ],
      "slot": {
       "type": "CHEST",
       "name": "Chest"
@@ -3348,8 +3399,8 @@
       }
      },
      "durability": {
-      "value": 76,
-      "display_string": "Durability 76 / 80"
+      "value": 47,
+      "display_string": "Durability 47 / 80"
      }
     },
     "foot": {
@@ -3498,8 +3549,8 @@
       }
      },
      "durability": {
-      "value": 32,
-      "display_string": "Durability 32 / 40"
+      "value": 24,
+      "display_string": "Durability 24 / 40"
      }
     },
     "hand": {
@@ -3631,8 +3682,8 @@
       }
      },
      "durability": {
-      "value": 16,
-      "display_string": "Durability 16 / 20"
+      "value": 13,
+      "display_string": "Durability 13 / 20"
      }
     },
     "head": {
@@ -3748,8 +3799,8 @@
       }
      },
      "durability": {
-      "value": 39,
-      "display_string": "Durability 39 / 50"
+      "value": 30,
+      "display_string": "Durability 30 / 50"
      }
     },
     "leftFinger": {
@@ -4102,8 +4153,8 @@
       }
      },
      "durability": {
-      "value": 49,
-      "display_string": "Durability 49 / 65"
+      "value": 44,
+      "display_string": "Durability 44 / 65"
      }
     },
     "neck": {
@@ -4355,8 +4406,8 @@
       }
      },
      "durability": {
-      "value": 53,
-      "display_string": "Durability 53 / 65"
+      "value": 47,
+      "display_string": "Durability 47 / 65"
      }
     },
     "rightFinger": {
@@ -4742,8 +4793,8 @@
       }
      },
      "durability": {
-      "value": 38,
-      "display_string": "Durability 38 / 45"
+      "value": 29,
+      "display_string": "Durability 29 / 45"
      }
     },
     "waist": {
@@ -4877,8 +4928,8 @@
       }
      },
      "durability": {
-      "value": 29,
-      "display_string": "Durability 29 / 30"
+      "value": 20,
+      "display_string": "Durability 20 / 30"
      }
     },
     "weapon": {
@@ -5005,8 +5056,8 @@
       }
      },
      "durability": {
-      "value": 100,
-      "display_string": "Durability 100 / 100"
+      "value": 70,
+      "display_string": "Durability 70 / 100"
      }
     },
     "wrist": {
@@ -5017,6 +5068,23 @@
       },
       "id": 9448
      },
+     "enchantments": [
+      {
+       "display_string": "Enchanted: Intellect +3",
+       "source_item": {
+        "key": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/273496?namespace=static-forever-us"
+        },
+        "name": "Enchant Bracer - Lesser Intellect",
+        "id": 273496
+       },
+       "enchantment_id": 8734,
+       "enchantment_slot": {
+        "id": 0,
+        "type": "PERMANENT"
+       }
+      }
+     ],
      "slot": {
       "type": "WRIST",
       "name": "Wrist"
@@ -5124,8 +5192,8 @@
       }
      },
      "durability": {
-      "value": 30,
-      "display_string": "Durability 30 / 30"
+      "value": 19,
+      "display_string": "Durability 19 / 30"
      }
     }
    },
@@ -5137,10 +5205,10 @@
    },
    "isRemix": false,
    "lastUpdatedTimestamp": {
-    "epoch": 1797284445000,
-    "iso8601": "2026-12-14T21:40:45Z"
+    "epoch": 1797464496000,
+    "iso8601": "2026-12-16T23:41:36Z"
    },
-   "level": 33,
+   "level": 34,
    "media": {
     "main-sd-raw": {
      "url": "https://render.worldofwarcraft.com/forever-us/character/6794/149/5772437-main-sd-raw.png"
@@ -5186,7 +5254,7 @@
         "id": 2940,
         "maxSkillPoints": 225,
         "name": "Enchanting",
-        "skillPoints": 152
+        "skillPoints": 154
        }
       ]
      }
@@ -5265,7 +5333,7 @@
      },
      "id": "shadow-magic",
      "name": "Shadow Magic",
-     "spentPoints": 21,
+     "spentPoints": 22,
      "talents": [
       {
        "cast": "Passive",
@@ -5364,13 +5432,13 @@
       },
       {
        "cast": "Passive",
-       "description": "Reduces the mana cost of your Devouring Plague by 25%.\r\n\r\nTargets that die while Devouring Plague is active spreads it, jumping to 2 nearby enemies within 5 yds for the remaining duration.\r\n",
+       "description": "Reduces the mana cost of your Devouring Plague by 50%.\r\n\r\nTargets that die while Devouring Plague is active spreads it, jumping to 2 nearby enemies within 10 yds for the remaining duration.\r\n",
        "icon": {
         "url": "https://render.worldofwarcraft.com/forever-us/icons/56/252996.jpg"
        },
        "id": 135349,
        "name": "Devouring Contagion",
-       "rank": 1
+       "rank": 2
       }
      ]
     }
@@ -5383,7 +5451,7 @@
        "slug": "health",
        "value": {
         "type": "WHOLE",
-        "value": 1110
+        "value": 1143
        }
       },
       {
@@ -5391,7 +5459,7 @@
        "slug": "mana",
        "value": {
         "type": "WHOLE",
-        "value": 2488
+        "value": 2647
        }
       },
       {
@@ -5472,7 +5540,7 @@
         "slug": "health",
         "value": {
          "type": "WHOLE",
-         "value": 1110
+         "value": 1143
         }
        },
        {
@@ -5480,7 +5548,7 @@
         "slug": "mana",
         "value": {
          "type": "WHOLE",
-         "value": 2488
+         "value": 2647
         }
        },
        {
@@ -5580,19 +5648,19 @@
         "details": {
          "base": {
           "type": "WHOLE",
-          "value": 66
+          "value": 68
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 70
+          "value": 77
          },
          "effective": {
           "type": "WHOLE",
-          "value": 136
+          "value": 145
          },
          "rating": {
           "type": "WHOLE",
-          "value": 136
+          "value": 145
          },
          "type": "ENHANCED"
         },
@@ -5600,14 +5668,14 @@
         "slug": "intellect",
         "value": {
          "type": "WHOLE",
-         "value": 136
+         "value": 145
         }
        },
        {
         "details": {
          "base": {
           "type": "WHOLE",
-          "value": 33
+          "value": 34
          },
          "bonus": {
           "type": "WHOLE",
@@ -5615,11 +5683,11 @@
          },
          "effective": {
           "type": "WHOLE",
-          "value": 62
+          "value": 63
          },
          "rating": {
           "type": "WHOLE",
-          "value": 62
+          "value": 63
          },
          "type": "ENHANCED"
         },
@@ -5627,7 +5695,7 @@
         "slug": "stamina",
         "value": {
          "type": "WHOLE",
-         "value": 62
+         "value": 63
         }
        }
       ]
@@ -5906,7 +5974,7 @@
         "slug": "dodge",
         "value": {
          "type": "PERCENTAGE",
-         "value": 4.601
+         "value": 4.521
         }
        },
        {
@@ -5972,7 +6040,7 @@
       "slug": "health",
       "value": {
        "type": "WHOLE",
-       "value": 1110
+       "value": 1143
       }
      },
      {
@@ -5980,7 +6048,7 @@
       "slug": "mana",
       "value": {
        "type": "WHOLE",
-       "value": 2488
+       "value": 2647
       }
      },
      {
@@ -6014,19 +6082,19 @@
       "details": {
        "base": {
         "type": "WHOLE",
-        "value": 66
+        "value": 68
        },
        "bonus": {
         "type": "WHOLE",
-        "value": 70
+        "value": 77
        },
        "effective": {
         "type": "WHOLE",
-        "value": 136
+        "value": 145
        },
        "rating": {
         "type": "WHOLE",
-        "value": 136
+        "value": 145
        },
        "type": "ENHANCED"
       },
@@ -6034,7 +6102,7 @@
       "slug": "intellect",
       "value": {
        "type": "WHOLE",
-       "value": 136
+       "value": 145
       }
      },
      {
@@ -6068,7 +6136,7 @@
       "details": {
        "base": {
         "type": "WHOLE",
-        "value": 33
+        "value": 34
        },
        "bonus": {
         "type": "WHOLE",
@@ -6076,11 +6144,11 @@
        },
        "effective": {
         "type": "WHOLE",
-        "value": 62
+        "value": 63
        },
        "rating": {
         "type": "WHOLE",
-        "value": 62
+        "value": 63
        },
        "type": "ENHANCED"
       },
@@ -6088,7 +6156,7 @@
       "slug": "stamina",
       "value": {
        "type": "WHOLE",
-       "value": 62
+       "value": 63
       }
      },
      {
@@ -6122,7 +6190,7 @@
       "details": {
        "base": {
         "type": "WHOLE",
-        "value": 69
+        "value": 70
        },
        "bonus": {
         "type": "WHOLE",
@@ -6130,11 +6198,11 @@
        },
        "effective": {
         "type": "WHOLE",
-        "value": 110
+        "value": 111
        },
        "rating": {
         "type": "WHOLE",
-        "value": 110
+        "value": 111
        },
        "type": "ENHANCED"
       },
@@ -6142,7 +6210,7 @@
       "slug": "spirit",
       "value": {
        "type": "WHOLE",
-       "value": 110
+       "value": 111
       }
      }
     ]
