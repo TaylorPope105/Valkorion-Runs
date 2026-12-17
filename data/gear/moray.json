@@ -6,8 +6,8 @@
  "cls": "Hunter",
  "spec": "Marksmanship",
  "source": "Armory",
- "armoryUpdated": "2026-12-16T23:52:51Z",
- "fetched": "2026-12-17T01:26Z",
+ "armoryUpdated": "2026-12-17T02:16:24Z",
+ "fetched": "2026-12-17T04:17Z",
  "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/moray-valkorion",
  "slots": [
   {
@@ -157,22 +157,22 @@
   {
    "key": "weapon",
    "slot": "Main Hand",
-   "item": "Meteor Shard",
-   "quality": "rare",
-   "id": 6220,
-   "stats": "22 - 42 Damage Speed 1.80 (17.8 damage per second), +3 Fire Resistance, Chance on hit: Blasts a target for 48 Fire damage.",
-   "set": "",
-   "req": 23
-  },
-  {
-   "key": "offhand",
-   "slot": "Off Hand",
    "item": "Torturing Poker",
    "quality": "rare",
    "id": 7682,
    "stats": "21 - 45 Damage Speed 1.70 (19.6 damage per second), Equip: Melee attacks with this weapon torture the target, dealing 1 Fire damage and increasing your damage dealt to that target with this effect by 1, stacking up to 10 times.",
    "set": "",
    "req": 29
+  },
+  {
+   "key": "offhand",
+   "slot": "Off Hand",
+   "item": "Meteor Shard",
+   "quality": "rare",
+   "id": 6220,
+   "stats": "22 - 42 Damage Speed 1.80 (17.8 damage per second), +3 Fire Resistance, Chance on hit: Blasts a target for 48 Fire damage.",
+   "set": "",
+   "req": 23
   },
   {
    "key": "ranged",
@@ -203,7 +203,7 @@
   },
   {
    "stat": "Damage",
-   "value": "69\u201392",
+   "value": "66\u201393",
    "unit": ""
   },
   {
@@ -213,7 +213,7 @@
   },
   {
    "stat": "Attackspeed",
-   "value": 1.7,
+   "value": 1.8,
    "unit": ""
   }
  ],
