@@ -1,0 +1,302 @@
+{
+ "other": "Angelic",
+ "other_key": "angelic",
+ "me": "Aeneran",
+ "tank": "Malisfleure",
+ "combat_s": 523,
+ "aeneran": {
+  "damage": 42478,
+  "dps": 81.2,
+  "abilities": [
+   {
+    "spell": "Mind Flay",
+    "damage": 11284,
+    "hits": 131,
+    "avg": 86,
+    "crit": 6.1,
+    "casts": 54,
+    "mana": 3780
+   },
+   {
+    "spell": "Shadow Word: Pain",
+    "damage": 11080,
+    "hits": 175,
+    "avg": 63,
+    "crit": 6.9,
+    "casts": 43,
+    "mana": 6665
+   },
+   {
+    "spell": "Mind Blast",
+    "damage": 9084,
+    "hits": 38,
+    "avg": 239,
+    "crit": 7.9,
+    "casts": 38,
+    "mana": 5700
+   },
+   {
+    "spell": "Shadow Word: Death",
+    "damage": 4002,
+    "hits": 10,
+    "avg": 400,
+    "crit": 0.0,
+    "casts": 11,
+    "mana": 1925
+   },
+   {
+    "spell": "Wand",
+    "damage": 3520,
+    "hits": 65,
+    "avg": 54,
+    "crit": 4.6,
+    "casts": 70,
+    "mana": 0
+   },
+   {
+    "spell": "Devouring Plague",
+    "damage": 3325,
+    "hits": 69,
+    "avg": 48,
+    "crit": 2.9,
+    "casts": 15,
+    "mana": 5250
+   },
+   {
+    "spell": "Cursed Murloc Eye",
+    "damage": 183,
+    "hits": 98,
+    "avg": 2,
+    "crit": 7.1,
+    "casts": 0,
+    "mana": 0
+   }
+  ],
+  "casts": {
+   "Wand": 70,
+   "Mind Flay": 54,
+   "Shadow Word: Pain": 43,
+   "Mind Blast": 38,
+   "Devouring Plague": 15,
+   "Shadow Word: Death": 11,
+   "Restore Mana": 4,
+   "Power Word: Fortitude": 1
+  },
+  "cast_per_min": {
+   "Power Word: Fortitude": 0.1,
+   "Mind Blast": 4.4,
+   "Shadow Word: Pain": 4.9,
+   "Mind Flay": 6.2,
+   "Wand": 8.0,
+   "Devouring Plague": 1.7,
+   "Shadow Word: Death": 1.3,
+   "Restore Mana": 0.5
+  },
+  "max_mana": 2647,
+  "mana_spent": 23720,
+  "mana_by_spell": {
+   "Shadow Word: Pain": 6665,
+   "Mind Blast": 5700,
+   "Devouring Plague": 5250,
+   "Mind Flay": 3780,
+   "Shadow Word: Death": 1925,
+   "Power Word: Fortitude": 400,
+   "Wand": 0,
+   "Restore Mana": 0
+  },
+  "dmg_per_mana": 1.64,
+  "wand_pct": 8.3,
+  "low_mana_pct": 39.8,
+  "start_mana_pct": 48,
+  "swp_casts": 43,
+  "swp_ticks_per": 4.1,
+  "swp_cover": 71.4,
+  "ranks": {
+   "Mind Blast": 4,
+   "Shadow Word: Pain": 4
+  },
+  "open_delay": 3.6,
+  "taken": 7037,
+  "hits_taken": 88,
+  "deaths": 0
+ },
+ "other_stats": {
+  "damage": 47200,
+  "dps": 90.2,
+  "abilities": [
+   {
+    "spell": "Shadow Word: Pain",
+    "damage": 22682,
+    "hits": 280,
+    "avg": 81,
+    "crit": 8.2,
+    "casts": 50,
+    "mana": 11500
+   },
+   {
+    "spell": "Mind Flay",
+    "damage": 10173,
+    "hits": 112,
+    "avg": 91,
+    "crit": 13.4,
+    "casts": 40,
+    "mana": 2800
+   },
+   {
+    "spell": "Shadow Word: Death",
+    "damage": 6046,
+    "hits": 15,
+    "avg": 403,
+    "crit": 0.0,
+    "casts": 15,
+    "mana": 2625
+   },
+   {
+    "spell": "Wand",
+    "damage": 3671,
+    "hits": 75,
+    "avg": 49,
+    "crit": 6.7,
+    "casts": 76,
+    "mana": 0
+   },
+   {
+    "spell": "Devouring Plague",
+    "damage": 3442,
+    "hits": 72,
+    "avg": 48,
+    "crit": 2.8,
+    "casts": 14,
+    "mana": 4900
+   },
+   {
+    "spell": "Mind Blast",
+    "damage": 1186,
+    "hits": 4,
+    "avg": 296,
+    "crit": 0.0,
+    "casts": 4,
+    "mana": 740
+   }
+  ],
+  "casts": {
+   "Wand": 76,
+   "Shadow Word: Pain": 50,
+   "Mind Flay": 40,
+   "Shadow Word: Death": 15,
+   "Devouring Plague": 14,
+   "Power Word: Shield": 6,
+   "Mind Blast": 4,
+   "Mind Control": 1
+  },
+  "cast_per_min": {
+   "Shadow Word: Pain": 5.7,
+   "Devouring Plague": 1.6,
+   "Mind Flay": 4.6,
+   "Shadow Word: Death": 1.7,
+   "Power Word: Shield": 0.7,
+   "Wand": 8.7,
+   "Mind Blast": 0.5,
+   "Mind Control": 0.1
+  },
+  "max_mana": 3110,
+  "mana_spent": 24175,
+  "mana_by_spell": {
+   "Shadow Word: Pain": 11500,
+   "Devouring Plague": 4900,
+   "Mind Flay": 2800,
+   "Shadow Word: Death": 2625,
+   "Power Word: Shield": 1260,
+   "Mind Blast": 740,
+   "Mind Control": 350,
+   "Wand": 0
+  },
+  "dmg_per_mana": 1.8,
+  "wand_pct": 7.8,
+  "low_mana_pct": 15.3,
+  "start_mana_pct": 75,
+  "swp_casts": 50,
+  "swp_ticks_per": 5.6,
+  "swp_cover": 83.9,
+  "ranks": {
+   "Shadow Word: Pain": 5,
+   "Mind Blast": 5
+  },
+  "open_delay": 2.9,
+  "taken": 6054,
+  "hits_taken": 87,
+  "deaths": 0
+ },
+ "findings": [
+  {
+   "k": "Shadow Word: Pain",
+   "size": 11602,
+   "text": "Shadow Word: Pain: Aeneran 11,080 from 43 casts, Angelic 22,682 from 50. Pain on 71.4% / 83.9% of the mobs fought, 4.1 / 5.6 ticks per cast."
+  },
+  {
+   "k": "Mind Blast",
+   "size": -7898,
+   "text": "Mind Blast: Aeneran 9,084 from 38 casts, Angelic 1,186 from 4 (about 239 / 296 a hit). Per mana, Mind Blast gave Aeneran 1.6 damage against Mind Flay's 3.0: 5,700 mana went on Blasts, and he was near empty for 39.8% of the fighting against 15.3% for Angelic."
+  },
+  {
+   "k": "ranks",
+   "size": 5316,
+   "text": "Spell ranks: Aeneran cast Shadow Word: Pain Rank 4 against Angelic's Rank 5 (needs level 34): about 63 a hit against 81; Mind Blast Rank 4 against Angelic's Rank 5 (needs level 34): about 239 a hit against 296. Over his casts that's up to about 5,316 damage. Higher ranks cost more mana, though, so with his mana running dry the real gain is smaller."
+  },
+  {
+   "k": "Shadow Word: Death",
+   "size": 2044,
+   "text": "Shadow Word: Death: Aeneran 4,002 from 11 casts, Angelic 6,046 from 15 (about 400 / 403 a hit)."
+  },
+  {
+   "k": "Mind Flay",
+   "size": -1111,
+   "text": "Mind Flay: Aeneran 11,284 from 54 casts, Angelic 10,173 from 40 (about 86 / 91 a hit)."
+  },
+  {
+   "k": "Wand",
+   "size": 151,
+   "text": "Wand: Aeneran 3,520 from 70 casts, Angelic 3,671 from 76 (about 54 / 49 a hit). That's 8.3% of Aeneran's damage and 7.8% of Angelic's."
+  },
+  {
+   "k": "Devouring Plague",
+   "size": 117,
+   "text": "Devouring Plague: Aeneran 3,325 from 15 casts, Angelic 3,442 from 14 (about 48 / 48 a hit)."
+  },
+  {
+   "k": "mana",
+   "size": 0,
+   "text": "Mana: bars of 2,647 / 3,110; spent 23,720 / 24,175, for 1.64 / 1.8 spell damage per mana. Near empty (under 10%) for 39.8% / 15.3% of the fighting."
+  },
+  {
+   "k": "aggro",
+   "size": 0,
+   "text": "Hits taken from mobs: 88 for 7,037 on Aeneran, 87 for 6,054 on Angelic."
+  }
+ ],
+ "outlook": {
+  "actual": 42478,
+  "other": 47200,
+  "habits": [
+   {
+    "k": "ranks",
+    "title": "Rank 5 Pain and Mind Blast",
+    "gain": 5316
+   },
+   {
+    "k": "flay",
+    "title": "Mind Flay instead of wand",
+    "gain": 446
+   },
+   {
+    "k": "swp",
+    "title": "Keep Shadow Word: Pain on every mob",
+    "gain": 189
+   }
+  ],
+  "realistic": 45454,
+  "gear_pct": null,
+  "with_gear": null,
+  "gear_label": "Next Gear"
+ }
+}

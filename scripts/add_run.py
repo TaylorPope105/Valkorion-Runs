@@ -25,6 +25,7 @@ for c in chars: os.makedirs(os.path.join(ROOT, run, c), exist_ok=True)
 if 'haller' in chars: sh(py, 'scripts/build_haller.py', A.log, f'{run}/haller')
 if 'aeneran' in chars:
     sh(py, 'scripts/build_examples.py', A.log, f'{run}/aeneran'); sh(py, 'scripts/build_aggro.py', A.log, f'{run}/aeneran')
+    sh(py, 'scripts/build_priest_compare.py', A.log, f'{run}/aeneran')
 if 'moray' in chars:
     sh(py, 'scripts/hunter/build_hunter_examples.py', A.log, f'{run}/moray'); sh(py, 'scripts/hunter/build_aggro.py', A.log, f'{run}/moray')
     D = os.path.join(ROOT, run, 'moray')

@@ -39,6 +39,7 @@ A log holding several runs is split first at each run's re-entry (`ZONE_CHANGE` 
    python3 scripts/build_haller.py logs/<log>.txt data/runs/<id>/haller
    python3 scripts/build_examples.py logs/<log>.txt data/runs/<id>/aeneran
    python3 scripts/build_aggro.py    logs/<log>.txt data/runs/<id>/aeneran
+   python3 scripts/build_priest_compare.py logs/<log>.txt data/runs/<id>/aeneran   # only writes a file when another shadow priest was there
    python3 scripts/hunter/build_hunter_examples.py logs/<log>.txt data/runs/<id>/moray
    python3 scripts/hunter/build_aggro.py           logs/<log>.txt data/runs/<id>/moray
    ```

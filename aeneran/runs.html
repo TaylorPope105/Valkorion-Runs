@@ -6,12 +6,12 @@
 <title>Aeneran · Runs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=1797481008">
+<link rel="stylesheet" href="../assets/site.css?v=1797481324">
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="../assets/dash-shim.js?v=1797481008"></script>
+<script src="../assets/dash-shim.js?v=1797481324"></script>
 </head>
 <body data-root=".." data-char="aeneran" data-kind="runs">
-<script src="../assets/nav.js?v=1797481008"></script>
+<script src="../assets/nav.js?v=1797481324"></script>
 <main class="site-main">
 <style>
 .ad{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
@@ -87,6 +87,24 @@
 .ad-ex-res b{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
 .ad{--rt-red:var(--color-danger,#d1453b)}
 .ad-tip div{display:flex;justify-content:space-between;gap:var(--cds-gap-md);font-variant-numeric:tabular-nums}
+.hc-card{border-color:#6b5a22!important;background:linear-gradient(180deg,rgba(255,210,74,.07),transparent)}.hc-card h3 .star{color:var(--gold,#ffd24a);margin-right:6px}
+.hc-card .rank{color:var(--gold,#ffd24a)!important}.hc-card[aria-expanded="true"]{border-color:var(--gold,#ffd24a)!important}
+.hc{margin-top:var(--cds-gap-md);border:1px solid #6b5a22;border-radius:var(--cds-radius);padding:var(--cds-pad-md)}
+.hc h3{margin:0 0 6px;font-size:var(--cds-font-size-heading)}.hc p.lead{color:var(--color-fg-muted);margin:0 0 12px}
+.hc-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:0 0 14px}
+.hc-facts div{border:1px solid var(--color-border-line);border-radius:8px;padding:8px 10px}.hc-facts small{display:block;color:var(--color-fg-muted);font-size:12px}
+.hc-facts b{font-size:15px;font-variant-numeric:tabular-nums}.hc-facts b .vs{color:var(--color-fg-muted);font-weight:400}
+.hc ol{margin:0 0 14px;padding-left:20px;line-height:1.55}.hc ol li{margin-bottom:4px}
+.hc table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;margin-bottom:14px}
+.hc th,.hc td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--color-border-line)}.hc th:first-child,.hc td:first-child{text-align:left}
+.hc th{color:var(--color-fg-muted);font-weight:500}.hc-out{border:1px solid var(--color-border-line);border-radius:10px;padding:12px 14px;margin:0 0 14px}.hc-out h4{margin:0 0 10px}
+.hc-bar{display:grid;grid-template-columns:minmax(180px,330px) 1fr 60px;gap:10px;align-items:center;font-size:13.5px;margin:5px 0}
+.hc-bar .tr{height:14px;background:rgba(255,255,255,.05);border-radius:4px}.hc-bar .fill{height:100%;border-radius:4px;background:#5c7a88}
+.hc-bar.now .fill{background:var(--gold,#ffd24a)}.hc-bar.habit .fill{background:#c9a43a}.hc-bar.habit2 .fill{background:#c9a43a;opacity:.55}.hc-bar.gear .fill{background:#43d453}
+.hc-bar.other .fill{background:#8a949b}.hc-bar.other1 .fill{background:#8a949b;opacity:.6}.hc-bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.hc-bar .l{color:var(--color-fg-muted)}
+.hc-why{color:var(--color-fg-muted);font-size:13.5px;line-height:1.55;margin:10px 0 0}.hc-why b{color:var(--color-fg);font-weight:500}
+.hc .win{color:var(--gold,#ffd24a);font-weight:600}.hc tr.tot td{border-top:2px solid var(--color-border-line);font-weight:600}.hc .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-md)}
+.hc h4{margin:4px 0 6px;font-size:14px}
 </style>
 <div class="ad">
   <header class="ad-head" id="overview">
@@ -136,6 +154,7 @@
         <article class="ad-take" id="take-swp" data-imp="swp" role="button" tabindex="0" aria-expanded="false" aria-controls="example"><h3>Keep Shadow Word: Pain on every mob</h3><p>It’s his biggest source at <b data-draw="tk" data-source="take" data-field="swp_dmg" data-row="0" class="dash-skeleton">—</b> damage, and it fell off some targets mid-fight, so reapplying the moment it drops is the cheapest damage he has.</p><span class="more">Show an example ▾</span></article>
         <article class="ad-take" id="take-fade" data-imp="fade" role="button" tabindex="0" aria-expanded="false" aria-controls="example-fade"><h3>Open with Fade</h3><p>He never cast Fade, yet mobs came onto him in <b data-draw="fv" data-source="fade_sum" data-field="pulls" data-row="0" class="dash-skeleton">—</b> pulls, costing <b data-draw="fv" data-source="fade_sum" data-field="taken" data-row="0" class="dash-skeleton">—</b> health and <b data-draw="fv" data-source="fade_sum" data-field="mana" data-row="0" class="dash-skeleton">—</b> of Haller’s mana that could have gone to the tank.</p><span class="more">Show an example ▾</span></article>
       </div>
+      <div class="hc" id="hcompare" hidden></div>
       <div class="ad-ex" id="example-fade" hidden>
         <h3>Pulls where a mob came onto him</h3>
         <p class="ad-hint">What happened in each likely-aggro pull, and what Fade would have changed. Fade is free, lasts 10 seconds, comes back after 30, and doesn’t use his global cooldown.</p>
@@ -735,7 +754,88 @@ Promise.all([fetch(BASE+'mana.json').then((r)=>r.json()).catch(()=>null),Promise
 if(mj){window.MAXMANA=Math.max(...mj.rows.map((q)=>q.aeneran))}
 dashBoot(Object.fromEntries(Object.entries(IDS).map(([id,f])=>[id,'../data/runs/'+encodeURIComponent(RUN)+'/aeneran/'+f+'.json'])));});})();
 </script>
-<script src="../assets/compare.js?v=1797481008"></script>
-<script src="../assets/party.js?v=1797481008"></script>
+<script>
+// "Compared to the other shadow priest": only when this run has another one (priest_compare.json exists for it).
+(async () => {
+  const all = await fetch('../data/runs.json').then((r) => r.json());
+  const runs = all.filter((r) => !r.chars || r.chars.includes('aeneran')), q = new URLSearchParams(location.search).get('run');
+  const run = runs.some((r) => r.id === q) ? q : runs[0].id;
+  const d = await fetch('../data/runs/' + encodeURIComponent(run) + '/aeneran/priest_compare.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!d) return;
+  const box = document.querySelector('.ad-takes'), panel = document.getElementById('hcompare');
+  const E = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const f = (n) => (n == null ? '—' : Number(n).toLocaleString('en-US')), k = (v) => f(Math.round(v / 1000)) + 'k';
+  const A = d.aeneran, B = d.other_stats, O = d.other, OL = d.outlook;
+  const card = E('article', 'ad-take hc-card'); card.id = 'take-compare'; card.dataset.imp = 'compare';
+  card.setAttribute('role', 'button'); card.tabIndex = 0; card.setAttribute('aria-expanded', 'false'); card.setAttribute('aria-controls', 'hcompare');
+  const h = E('h3'); h.append(E('span', 'star', '★'), `Compared to the other shadow priest: ${O}`);
+  const p = E('p'); p.append('Aeneran ', E('b', null, f(A.damage)), `, ${O} `, E('b', null, f(B.damage)), '.');
+  if (OL) p.append(' Better habits and spell ranks get him to about ', E('b', null, k(OL.realistic)), '.');
+  card.append(E('span', 'rank', 'Another shadow priest in this run'), h, p, E('span', 'more', 'Show the comparison ▾')); box.prepend(card);
+  const tr = (cells, th) => { const r = E('tr'); cells.forEach((c) => { const x = E(th ? 'th' : 'td'); if (c instanceof Node) x.append(c); else x.textContent = c; r.append(x); }); return r; };
+  // gold marks the better of two numbers; dir 1 = higher is better, -1 = lower is better, 0 = neither
+  const win = (a, b, dir) => (!dir || a == null || b == null || a === b ? 0 : (a > b) === (dir > 0) ? 1 : 2);
+  const cell = (txt, on) => E('span', on ? 'win' : null, txt);
+  const pair = (a, b, fm, dir) => { const w = win(a, b, dir), x = E('span'); x.append(cell(a == null ? '—' : fm(a), w === 1), ' / ', cell(b == null ? '—' : fm(b), w === 2)); return x; };
+  panel.append(E('h3', null, `Aeneran and ${O}, same run`));
+  panel.append(E('p', 'lead', `Both were in the same group for every pull, so the mobs and the time were the same. Everything below is from this run’s log.`));
+  if (OL) {
+    const ob = E('div', 'hc-out'); ob.append(E('h4', null, 'How close could he get?'));
+    const bars = [['What he did', OL.actual, 'now'], ['Better habits and spell ranks', OL.realistic, 'habit'], ...(OL.with_gear ? [[`+ his ${OL.gear_label} plan (about +${OL.gear_pct}%)`, OL.with_gear, 'gear']] : []), [O, OL.other, 'other']];
+    const top = Math.max(...bars.map((b) => b[1]));
+    bars.forEach(([l, v, c]) => { const r = E('div', 'hc-bar ' + c), t2 = E('div', 'tr'), fill = E('div', 'fill'); fill.style.width = (100 * v / top) + '%'; t2.append(fill); r.append(E('span', 'l', l), t2, E('span', 'v', k(v))); ob.append(r); });
+    const why = E('p', 'hc-why'); why.append('Where the gain comes from, biggest first: ');
+    OL.habits.forEach((x, i) => { why.append(i ? '; ' : '', E('b', null, x.title), ' up to +' + (x.gain >= 1000 ? k(x.gain) : f(x.gain))); }); why.append('. Counted at half, since not every chance can be taken.');
+    ob.append(why); panel.append(ob);
+  }
+  const facts = E('div', 'hc-facts');
+  const fact = (l, a, b, fm, dir) => { const x = E('div'), w = win(a, b, dir), v = E('b'); v.append(cell(fm(a), w === 1), E('span', 'vs', '  vs '), cell(fm(b), w === 2)); x.append(E('small', null, l + ` (Aeneran vs ${O})`), v); facts.append(x); };
+  const pc = (v) => (v == null ? '—' : v + '%'), sec = (v) => (v == null ? '—' : v + ' s'), num = (v) => String(v ?? '—');
+  fact('Damage', A.damage, B.damage, f, 1); fact('Damage per second', A.dps, B.dps, num, 1); fact('Spell damage per mana', A.dmg_per_mana, B.dmg_per_mana, num, 1);
+  fact('Near empty (under 10% mana)', A.low_mana_pct, B.low_mana_pct, pc, -1); fact('Mana at the start of a pull (typical)', A.start_mana_pct, B.start_mana_pct, pc, 1); fact('Mana spent', A.mana_spent, B.mana_spent, f, 0);
+  fact('Mobs with his Pain on them', A.swp_cover, B.swp_cover, pc, 1); fact('Pain ticks per cast', A.swp_ticks_per, B.swp_ticks_per, num, 1); fact('Share of damage from the wand', A.wand_pct, B.wand_pct, pc, 0);
+  fact('First hit after the tank', A.open_delay, B.open_delay, sec, 0); fact('Hits taken from mobs', A.hits_taken, B.hits_taken, num, -1);
+  panel.append(facts);
+  panel.append(E('h4', null, 'What made the difference, biggest first'));
+  const ol = E('ol'); d.findings.forEach((x) => ol.append(E('li', null, x.text))); panel.append(ol);
+  const two = E('div', 'two');
+  const abil = E('div'); abil.append(E('h4', null, 'Damage by ability'));
+  const get = (S, kk) => S.abilities.find((x) => x.spell === kk) || {};
+  const nm = [...new Set(A.abilities.map((x) => x.spell).concat(B.abilities.map((x) => x.spell)))].filter((kk) => (get(A, kk).damage || 0) + (get(B, kk).damage || 0) >= 300)
+    .sort((a, b) => ((get(B, b).damage || 0) + (get(A, b).damage || 0)) - ((get(B, a).damage || 0) + (get(A, a).damage || 0)));
+  const rk = (S, kk) => (S.ranks && S.ranks[kk] ? ' (R' + S.ranks[kk] + ')' : '');
+  const t1 = E('table'); t1.append(tr(['Ability', 'Aeneran', O, 'Avg hit (A / ' + O[0] + ')', 'Crit (A / ' + O[0] + ')'], true));
+  nm.forEach((kk) => { const a = get(A, kk), b = get(B, kk), w = win(a.damage || 0, b.damage || 0, 1);
+    t1.append(tr([kk, cell(f(a.damage || 0) + rk(A, kk), w === 1), cell(f(b.damage || 0) + rk(B, kk), w === 2), pair(a.avg, b.avg, String, 1), pair(a.crit, b.crit, (v) => v + '%', 1)])); });
+  { const w = win(A.damage, B.damage, 1), r = tr([E('b', null, 'Total'), cell(f(A.damage), w === 1), cell(f(B.damage), w === 2), '', '']); r.className = 'tot'; t1.append(r); }
+  abil.append(t1);
+  const cst = E('div'); cst.append(E('h4', null, 'Casts per minute of fighting'));
+  const keys = [...new Set(Object.keys(A.cast_per_min).concat(Object.keys(B.cast_per_min)))].filter((kk) => (A.cast_per_min[kk] || 0) + (B.cast_per_min[kk] || 0) >= 0.2 && !/Fortitude|Inner Fire|Shadowform/.test(kk))
+    .sort((a, b) => ((B.cast_per_min[b] || 0) + (A.cast_per_min[b] || 0)) - ((B.cast_per_min[a] || 0) + (A.cast_per_min[a] || 0)));
+  const t2 = E('table'); t2.append(tr(['Spell', 'Aeneran', O], true)); keys.forEach((kk) => t2.append(tr([kk, (A.cast_per_min[kk] || 0).toFixed(1), (B.cast_per_min[kk] || 0).toFixed(1)]))); cst.append(t2);
+  two.append(abil, cst); panel.append(two);
+  // gear and talents from the armory, once it has read the other priest (every 6 hours)
+  const [ga, gb] = await Promise.all(['aeneran', d.other_key].map((n) => fetch('../data/gear/' + n + '.json', {cache: 'no-cache'}).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
+  if (ga && gb) {
+    const gd = E('div'); gd.append(E('h4', null, 'Gear and talents (armory today, may differ a little from the day of the run)'));
+    const spec = (x) => (x.specs || []).filter((s) => (s.talents || []).length).map((s) => s.name + ': ' + s.talents.map((t) => t.name + (t.rank ? ' ' + t.rank : '')).join(', ')).join(' · ') || x.spec || '—';
+    const t3 = E('table'); t3.append(tr(['', 'Aeneran', O], true));
+    t3.append(tr(['Level', String(ga.level ?? '—'), String(gb.level ?? '—')])); t3.append(tr(['Talents', spec(ga), spec(gb)]));
+    const slots = [...new Set((ga.slots || []).map((x) => x.slot).concat((gb.slots || []).map((x) => x.slot)))].filter((x) => !/Shirt|Tabard/.test(x));
+    slots.forEach((sl) => { const a = ga.slots.find((x) => x.slot === sl) || {}, b = gb.slots.find((x) => x.slot === sl) || {}; t3.append(tr([sl, a.item || '—', b.item || '—'])); });
+    gd.append(t3); panel.append(gd);
+  } else panel.append(E('p', 'lead', `${O}’s gear and talents will show here once the armory has been read (every 6 hours).`));
+  const close = () => { card.setAttribute('aria-expanded', 'false'); card.querySelector('.more').textContent = 'Show the comparison ▾'; panel.hidden = true; };
+  const toggle = () => {
+    const open = card.getAttribute('aria-expanded') !== 'true';
+    if (open && window.ad && window.ad.imp) { const o = document.querySelector(`.ad-take[data-imp="${window.ad.imp}"]`); if (o) o.click(); }
+    card.setAttribute('aria-expanded', String(open)); card.querySelector('.more').textContent = open ? 'Hide the comparison ▴' : 'Show the comparison ▾'; panel.hidden = !open;
+  };
+  card.addEventListener('click', toggle); card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  box.querySelectorAll('.ad-take:not(.hc-card)').forEach((c) => c.addEventListener('click', close));
+})();
+</script>
+<script src="../assets/compare.js?v=1797481324"></script>
+<script src="../assets/party.js?v=1797481324"></script>
 </body>
 </html>
