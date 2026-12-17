@@ -40,9 +40,11 @@
       .runbar b{font-weight:600}.runbar small{opacity:.75;font-size:12.5px}`;
       document.head.append(css);
       const bar = document.createElement('section'); bar.className = 'runbar'; bar.setAttribute('aria-label', 'Runs');
-      const h = document.createElement('h2'); h.textContent = 'Choose a run (' + runs.length + ')';
+      // only the five newest as buttons (plus the open run if it's older); the rest stay in the Run menu
+      const shown = runs.filter((r, i) => i < 5 || r.id === cur);
+      const h = document.createElement('h2'); h.textContent = runs.length > 5 ? `Latest runs (older ones in the Run menu, top right)` : 'Choose a run';
       const list = document.createElement('div'); list.className = 'list';
-      runs.forEach((r) => { const x = document.createElement('a'); x.href = '?run=' + encodeURIComponent(r.id); if (r.id === cur) x.setAttribute('aria-current', 'true');
+      shown.forEach((r) => { const x = document.createElement('a'); x.href = '?run=' + encodeURIComponent(r.id); if (r.id === cur) x.setAttribute('aria-current', 'true');
         const t = document.createElement('b'); t.textContent = (r.label || r.date) + ' · ' + r.dungeon;
         const sm = document.createElement('small'); sm.textContent = r.pulls + ' pulls · ' + r.minutes + ' min · ' + ((names) => { const ours = names.filter((n) => ['Haller', 'Aeneran', 'Moray', 'Zadkiel'].includes(n)); const rest = names.length - ours.length; return ours.join(' + ') + (rest ? ` + ${rest} other${rest > 1 ? 's' : ''}` : ''); })((r.group || []).map((g) => g.split(' ')[0]));
         x.append(t, sm); list.append(x); });
