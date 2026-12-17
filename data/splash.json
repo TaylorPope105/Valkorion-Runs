@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T04:17Z",
+ "built": "2026-12-17T05:45Z",
  "people": [
   {
    "key": "haller",
@@ -60,7 +60,7 @@
    "name": "Moray",
    "role": "Hunter",
    "metric": "damage per second",
-   "level": 33,
+   "level": 34,
    "has_plan": true,
    "top": {
     "who": "moray",

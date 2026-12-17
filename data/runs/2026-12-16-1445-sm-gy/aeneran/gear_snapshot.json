@@ -1,0 +1,576 @@
+{
+ "fetched": "2026-12-17T05:45Z",
+ "players": {
+  "angelic": {
+   "key": "angelic",
+   "name": "Angelic",
+   "level": 34,
+   "race": "Gnome",
+   "cls": "Priest",
+   "spec": "Shadow Magic",
+   "source": "Armory",
+   "armoryUpdated": "2026-12-16T23:01:08Z",
+   "fetched": "2026-12-17T05:45Z",
+   "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/angelic-morningstar",
+   "slots": [
+    {
+     "key": "head",
+     "slot": "Head",
+     "item": "Electromagnetic Gigaflux Reactivator",
+     "quality": "rare",
+     "id": 9492,
+     "stats": "+8 Intellect, +8 Spell Power, +9 Spirit, Use: Channels a bolt of lightning and hurls it towards all enemies in front of the caster causing 186 to 206 Nature damage. The caster is then surrounded by a barrier of electricity for 5 min. (5 Min Cooldown)",
+     "set": "",
+     "req": 31
+    },
+    {
+     "key": "neck",
+     "slot": "Neck",
+     "item": "Ephemeral Choker",
+     "quality": "rare",
+     "id": 270227,
+     "stats": "+5 Spirit",
+     "set": "",
+     "req": 13
+    },
+    {
+     "key": "shoulder",
+     "slot": "Shoulders",
+     "item": "Violet Sorcerer's Mantle",
+     "quality": "rare",
+     "id": 273051,
+     "stats": "+9 Intellect, +4 Spell Piercing",
+     "set": "Violet Sorcerer's Vestments (5/5)",
+     "req": 30
+    },
+    {
+     "key": "back",
+     "slot": "Back",
+     "item": "Vine Pruner's Cloak",
+     "quality": "unc",
+     "id": 279835,
+     "stats": "+6 Stamina, +5 Spell Power, +5 Spell Damage Vs Elementals",
+     "set": "",
+     "req": null
+    },
+    {
+     "key": "chest",
+     "slot": "Chest",
+     "item": "Violet Sorcerer's Robes",
+     "quality": "rare",
+     "id": 273044,
+     "stats": "+15 Intellect, +9 Spell Power, Enchanted: Intellect +6, Equip: When damaged, has a chance to reduce threat level on all enemies by a small amount for 10 sec.",
+     "set": "Violet Sorcerer's Vestments (5/5)",
+     "req": 27
+    },
+    {
+     "key": "shirt",
+     "slot": "Shirt",
+     "item": "Neophyte's Shirt",
+     "quality": "com",
+     "id": 53,
+     "stats": "",
+     "set": "",
+     "req": null
+    },
+    {
+     "key": "wrist",
+     "slot": "Wrist",
+     "item": "Graveweave Bindings",
+     "quality": "rare",
+     "id": 273036,
+     "stats": "+6 Strength, +2 Mana Regeneration per 5 sec, +5 Spell Power, Enchanted: Stamina +5",
+     "set": "",
+     "req": 26
+    },
+    {
+     "key": "hand",
+     "slot": "Hands",
+     "item": "Violet Sorcerer's Wraps",
+     "quality": "rare",
+     "id": 286989,
+     "stats": "+9 Intellect, +10 Hit",
+     "set": "Violet Sorcerer's Vestments (5/5)",
+     "req": 28
+    },
+    {
+     "key": "waist",
+     "slot": "Waist",
+     "item": "Blightleaf Rope",
+     "quality": "rare",
+     "id": 273039,
+     "stats": "+10 Intellect, +7 Spell Power, +5 Health Per 5 Sec.",
+     "set": "",
+     "req": 29
+    },
+    {
+     "key": "leg",
+     "slot": "Legs",
+     "item": "Violet Sorcerer's Leggings",
+     "quality": "rare",
+     "id": 286988,
+     "stats": "+13 Intellect, +12 Spell Power, +5 Spirit",
+     "set": "Violet Sorcerer's Vestments (5/5)",
+     "req": 29
+    },
+    {
+     "key": "foot",
+     "slot": "Feet",
+     "item": "Violet Sorcerer's Sandals",
+     "quality": "rare",
+     "id": 286987,
+     "stats": "+11 Intellect, +7 Stamina, Enchanted: Stamina +4",
+     "set": "Violet Sorcerer's Vestments (5/5)",
+     "req": 28
+    },
+    {
+     "key": "leftFinger",
+     "slot": "Ring 1",
+     "item": "Runemender's Seal",
+     "quality": "rare",
+     "id": 273031,
+     "stats": "+6 Intellect, +3 Spell Damage, +9 Spell Healing, +6 Spirit",
+     "set": "",
+     "req": 27
+    },
+    {
+     "key": "rightFinger",
+     "slot": "Ring 2",
+     "item": "Dark Horde Band",
+     "quality": "rare",
+     "id": 273806,
+     "stats": "+6 Stamina, +6 Spell Power",
+     "set": "",
+     "req": 21
+    },
+    {
+     "key": "leftTrinket",
+     "slot": "Trinket 1",
+     "item": "Satchel of Potions",
+     "quality": "unc",
+     "id": 280766,
+     "stats": "Use: Reach into the bag and hope for the best. (10 Min Cooldown)",
+     "set": "",
+     "req": null
+    },
+    {
+     "key": "rightTrinket",
+     "slot": "Trinket 2",
+     "item": "",
+     "quality": "",
+     "stats": ""
+    },
+    {
+     "key": "weapon",
+     "slot": "Main Hand",
+     "item": "Hypnotic Blade",
+     "quality": "rare",
+     "id": 7714,
+     "stats": "17 - 32 Damage Speed 1.40 (17.5 damage per second), +8 Intellect, +3 Spirit",
+     "set": "",
+     "req": 34
+    },
+    {
+     "key": "ranged",
+     "slot": "Ranged",
+     "item": "Gravestone Scepter",
+     "quality": "rare",
+     "id": 7001,
+     "stats": "30 - 57 Shadow Damage Speed 1.50 (29.0 damage per second), +3 Spirit, +6 Shadow Damage",
+     "set": "",
+     "req": null
+    }
+   ],
+   "stats": [
+    {
+     "stat": "Health",
+     "value": 1113,
+     "unit": ""
+    },
+    {
+     "stat": "Mana",
+     "value": 3110,
+     "unit": ""
+    },
+    {
+     "stat": "Movementspeed",
+     "value": 0,
+     "unit": ""
+    },
+    {
+     "stat": "Damage",
+     "value": "19\u201334",
+     "unit": ""
+    },
+    {
+     "stat": "Attackpower",
+     "value": 18,
+     "unit": ""
+    },
+    {
+     "stat": "Attackspeed",
+     "value": 2,
+     "unit": ""
+    }
+   ],
+   "specs": [
+    {
+     "name": "Shadow Magic",
+     "points": 29,
+     "active": true,
+     "talents": [
+      {
+       "name": "Shadow Focus",
+       "rank": 5,
+       "text": "Improves your chance to hit with Shadow spells by 5%."
+      },
+      {
+       "name": "Blackout",
+       "rank": 4,
+       "text": "Gives your Shadow damage spells a 8% chance to stun the target for 3 sec."
+      },
+      {
+       "name": "Spirit Tap",
+       "rank": 5,
+       "text": "Gives you a 100% chance to increase your Spirit by 100% for 15 sec after killing a non-trivial target or when an enemy afflicted by your Vampiric Embrace dies. For the duration, 50% of your Mana regeneration will continue while casting."
+      },
+      {
+       "name": "Improved Shadow Word: Pain",
+       "rank": 2,
+       "text": "Increases the duration of your Shadow Word: Pain spell by 6 sec."
+      },
+      {
+       "name": "Mind Flay",
+       "rank": 1,
+       "text": "Assault the target's mind with Shadow energy, causing 124 Shadow damage over 3 sec  and slowing their movement speed by 50%."
+      },
+      {
+       "name": "Improved Mind Flay",
+       "rank": 2,
+       "text": "Each instance of damage of Mind Flay deals 35% more damage than its previous instance of damage."
+      },
+      {
+       "name": "Vampiric Embrace",
+       "rank": 1,
+       "text": "Afflicts your target with Shadow energy that causes all party members to be healed for 10% of any Shadow spell damage you deal for 30 sec. You receive 100% increased healing on yourself from this effect."
+      },
+      {
+       "name": "Shadow Weaving",
+       "rank": 3,
+       "text": "Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 3% for 15 sec, stacking up to 5 times."
+      },
+      {
+       "name": "Devouring Contagion",
+       "rank": 2,
+       "text": "Reduces the mana cost of your Devouring Plague by 50%.\r\n\r\nTargets that die while Devouring Plague is active spreads it, jumping to 2 nearby enemies within 10 yds for the remaining duration.\r\n"
+      },
+      {
+       "name": "Darkness",
+       "rank": 4,
+       "text": "Increases your Shadow damage done by 8%."
+      }
+     ]
+    }
+   ]
+  },
+  "aeneran": {
+   "key": "aeneran",
+   "name": "Aeneran",
+   "level": 34,
+   "race": "Human",
+   "cls": "Priest",
+   "spec": "Shadow Magic",
+   "source": "Armory",
+   "armoryUpdated": "2026-12-16T23:41:36Z",
+   "fetched": "2026-12-17T05:45Z",
+   "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/aeneran-valkorion",
+   "slots": [
+    {
+     "key": "head",
+     "slot": "Head",
+     "item": "Filigreed Shadow Circlet",
+     "quality": "rare",
+     "id": 253981,
+     "stats": "+12 Stamina, +14 Shadow Damage",
+     "set": "",
+     "req": 25
+    },
+    {
+     "key": "neck",
+     "slot": "Neck",
+     "item": "Sorcerer Collar",
+     "quality": "rare",
+     "id": 273457,
+     "stats": "+2 Intellect, +2 Spirit, Equip: Reduces the hit chance of Silence effects against you by 4%.",
+     "set": "",
+     "req": 17
+    },
+    {
+     "key": "shoulder",
+     "slot": "Shoulders",
+     "item": "Green Silken Shoulders",
+     "quality": "unc",
+     "id": 7057,
+     "stats": "+11 Intellect, +8 Spell Power",
+     "set": "",
+     "req": 31
+    },
+    {
+     "key": "back",
+     "slot": "Back",
+     "item": "Long Silken Cloak",
+     "quality": "unc",
+     "id": 4326,
+     "stats": "+5 Intellect, +6 Spell Power",
+     "set": "",
+     "req": 32
+    },
+    {
+     "key": "chest",
+     "slot": "Chest",
+     "item": "Robe of Power",
+     "quality": "rare",
+     "id": 7054,
+     "stats": "+12 Intellect, +14 Spell Power, +8 Spirit, Enchanted: Intellect +4",
+     "set": "",
+     "req": 33
+    },
+    {
+     "key": "shirt",
+     "slot": "Shirt",
+     "item": "Stylish Green Shirt",
+     "quality": "com",
+     "id": 6385,
+     "stats": "",
+     "set": "",
+     "req": null
+    },
+    {
+     "key": "wrist",
+     "slot": "Wrist",
+     "item": "Spidertank Oilrag",
+     "quality": "rare",
+     "id": 9448,
+     "stats": "+3 Mana Regeneration per 5 sec, +9 Spell Power, Enchanted: Intellect +3",
+     "set": "",
+     "req": 29
+    },
+    {
+     "key": "hand",
+     "slot": "Hands",
+     "item": "Shadow Gloves",
+     "quality": "rare",
+     "id": 253919,
+     "stats": "+3 Intellect, +4 Stamina, +7 Shadow Damage",
+     "set": "",
+     "req": 15
+    },
+    {
+     "key": "waist",
+     "slot": "Waist",
+     "item": "Blightleaf Rope",
+     "quality": "rare",
+     "id": 273039,
+     "stats": "+10 Intellect, +7 Spell Power, +5 Health Per 5 Sec.",
+     "set": "",
+     "req": 29
+    },
+    {
+     "key": "leg",
+     "slot": "Legs",
+     "item": "Shadow Leggings",
+     "quality": "rare",
+     "id": 253993,
+     "stats": "+7 Intellect, +7 Stamina, +5 Spirit, +14 Shadow Damage",
+     "set": "",
+     "req": 25
+    },
+    {
+     "key": "foot",
+     "slot": "Feet",
+     "item": "Spidersilk Boots",
+     "quality": "rare",
+     "id": 4320,
+     "stats": "+4 Intellect, +4 Stamina, +7 Spell Power, Enchanted: Stamina +2 and Armor +16",
+     "set": "",
+     "req": 20
+    },
+    {
+     "key": "leftFinger",
+     "slot": "Ring 1",
+     "item": "Ring of Power Regulation",
+     "quality": "rare",
+     "id": 273030,
+     "stats": "+3 Mana Regeneration per 5 sec, +6 Spell Power",
+     "set": "",
+     "req": 28
+    },
+    {
+     "key": "rightFinger",
+     "slot": "Ring 2",
+     "item": "Azora's Will",
+     "quality": "unc",
+     "id": 4999,
+     "stats": "+5 Intellect",
+     "set": "",
+     "req": 22
+    },
+    {
+     "key": "leftTrinket",
+     "slot": "Trinket 1",
+     "item": "Cursed Murloc Eye",
+     "quality": "rare",
+     "id": 273840,
+     "stats": "Equip: Spells and attacks deal 2 Shadow damage. Deals 4 times as much damage to Murlocs.",
+     "set": "",
+     "req": 24
+    },
+    {
+     "key": "rightTrinket",
+     "slot": "Trinket 2",
+     "item": "Worgenbane Talisman",
+     "quality": "rare",
+     "id": 273643,
+     "stats": "+2 Mana Regeneration per 5 sec, Use: Stuns target Worgen for 4 sec. (5 Min Cooldown)",
+     "set": "",
+     "req": 21
+    },
+    {
+     "key": "weapon",
+     "slot": "Main Hand",
+     "item": "Fallen Dragon's Scepter",
+     "quality": "rare",
+     "id": 281312,
+     "stats": "54 - 81 Damage Speed 3.40 (19.9 damage per second), +11 Intellect, +13 Spirit",
+     "set": "",
+     "req": null
+    },
+    {
+     "key": "ranged",
+     "slot": "Ranged",
+     "item": "Gravestone Scepter",
+     "quality": "rare",
+     "id": 7001,
+     "stats": "30 - 57 Shadow Damage Speed 1.50 (29.0 damage per second), +3 Spirit, +6 Shadow Damage",
+     "set": "",
+     "req": null
+    }
+   ],
+   "stats": [
+    {
+     "stat": "Health",
+     "value": 1143,
+     "unit": ""
+    },
+    {
+     "stat": "Mana",
+     "value": 2647,
+     "unit": ""
+    },
+    {
+     "stat": "Movementspeed",
+     "value": 0,
+     "unit": ""
+    },
+    {
+     "stat": "Damage",
+     "value": "58\u201385",
+     "unit": ""
+    },
+    {
+     "stat": "Attackpower",
+     "value": 17,
+     "unit": ""
+    },
+    {
+     "stat": "Attackspeed",
+     "value": 2,
+     "unit": ""
+    }
+   ],
+   "specs": [
+    {
+     "name": "Discipline",
+     "points": 2,
+     "active": true,
+     "talents": [
+      {
+       "name": "Wand Specialization",
+       "rank": 2,
+       "text": "Increases your damage with Wands by 25%."
+      }
+     ]
+    },
+    {
+     "name": "Holy",
+     "points": 1,
+     "active": true,
+     "talents": [
+      {
+       "name": "Twilight Focus",
+       "rank": 1,
+       "text": "Gives your spells a 23% chance to not lose casting time when you take damage."
+      }
+     ]
+    },
+    {
+     "name": "Shadow Magic",
+     "points": 22,
+     "active": true,
+     "talents": [
+      {
+       "name": "Shadow Focus",
+       "rank": 4,
+       "text": "Improves your chance to hit with Shadow spells by 4%."
+      },
+      {
+       "name": "Spirit Tap",
+       "rank": 5,
+       "text": "Gives you a 100% chance to increase your Spirit by 100% for 15 sec after killing a non-trivial target or when an enemy afflicted by your Vampiric Embrace dies. For the duration, 50% of your Mana regeneration will continue while casting."
+      },
+      {
+       "name": "Improved Shadow Word: Pain",
+       "rank": 2,
+       "text": "Increases the duration of your Shadow Word: Pain spell by 6 sec."
+      },
+      {
+       "name": "Shadow Reach",
+       "rank": 1,
+       "text": "Increases the range of your offensive Shadow spells by 10%."
+      },
+      {
+       "name": "Mind Flay",
+       "rank": 1,
+       "text": "Assault the target's mind with Shadow energy, causing 130 Shadow damage over 3 sec  and slowing their movement speed by 50%."
+      },
+      {
+       "name": "Improved Mind Flay",
+       "rank": 2,
+       "text": "Each instance of damage of Mind Flay deals 35% more damage than its previous instance of damage."
+      },
+      {
+       "name": "Dark Inspiration",
+       "rank": 1,
+       "text": "Your Mind Blast and fully channeled Mind Flay causes Dark Inspiration, increasing yours and your party's Spirit by 3% for 10 sec."
+      },
+      {
+       "name": "Vampiric Embrace",
+       "rank": 1,
+       "text": "Afflicts your target with Shadow energy that causes all party members to be healed for 10% of any Shadow spell damage you deal for 30 sec. You receive 100% increased healing on yourself from this effect."
+      },
+      {
+       "name": "Shadow Weaving",
+       "rank": 3,
+       "text": "Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 3% for 15 sec, stacking up to 5 times."
+      },
+      {
+       "name": "Devouring Contagion",
+       "rank": 2,
+       "text": "Reduces the mana cost of your Devouring Plague by 50%.\r\n\r\nTargets that die while Devouring Plague is active spreads it, jumping to 2 nearby enemies within 10 yds for the remaining duration.\r\n"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

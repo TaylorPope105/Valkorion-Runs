@@ -370,8 +370,8 @@
      "display_string": "Defias Leather (1/5)"
     },
     "durability": {
-     "value": 66,
-     "display_string": "Durability 66 / 90"
+     "value": 57,
+     "display_string": "Durability 57 / 90"
     }
    },
    "foot": {
@@ -519,8 +519,8 @@
      }
     },
     "durability": {
-     "value": 26,
-     "display_string": "Durability 26 / 40"
+     "value": 22,
+     "display_string": "Durability 22 / 40"
     }
    },
    "hand": {
@@ -648,8 +648,8 @@
      }
     },
     "durability": {
-     "value": 21,
-     "display_string": "Durability 21 / 30"
+     "value": 19,
+     "display_string": "Durability 19 / 30"
     }
    },
    "head": {
@@ -764,8 +764,8 @@
      }
     },
     "durability": {
-     "value": 36,
-     "display_string": "Durability 36 / 50"
+     "value": 35,
+     "display_string": "Durability 35 / 50"
     }
    },
    "leftFinger": {
@@ -1020,6 +1020,23 @@
      },
      "id": 9624
     },
+    "enchantments": [
+     {
+      "display_string": "Enchanted: Stamina +3 and Armor +24",
+      "source_item": {
+       "key": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/4265?namespace=static-forever-us"
+       },
+       "name": "Heavy Armor Kit",
+       "id": 4265
+      },
+      "enchantment_id": 8484,
+      "enchantment_slot": {
+       "id": 0,
+       "type": "PERMANENT"
+      }
+     }
+    ],
     "slot": {
      "type": "LEGS",
      "name": "Legs"
@@ -1135,8 +1152,8 @@
      }
     },
     "durability": {
-     "value": 53,
-     "display_string": "Durability 53 / 75"
+     "value": 52,
+     "display_string": "Durability 52 / 75"
     }
    },
    "offhand": {
@@ -1265,8 +1282,8 @@
      }
     },
     "durability": {
-     "value": 47,
-     "display_string": "Durability 47 / 60"
+     "value": 46,
+     "display_string": "Durability 46 / 60"
     }
    },
    "ranged": {
@@ -1383,8 +1400,8 @@
      }
     },
     "durability": {
-     "value": 47,
-     "display_string": "Durability 47 / 75"
+     "value": 30,
+     "display_string": "Durability 30 / 75"
     }
    },
    "rightFinger": {
@@ -1681,8 +1698,8 @@
      }
     },
     "durability": {
-     "value": 42,
-     "display_string": "Durability 42 / 60"
+     "value": 39,
+     "display_string": "Durability 39 / 60"
     }
    },
    "waist": {
@@ -1810,8 +1827,8 @@
      }
     },
     "durability": {
-     "value": 26,
-     "display_string": "Durability 26 / 35"
+     "value": 23,
+     "display_string": "Durability 23 / 35"
     }
    },
    "weapon": {
@@ -1922,8 +1939,8 @@
      }
     },
     "durability": {
-     "value": 65,
-     "display_string": "Durability 65 / 65"
+     "value": 63,
+     "display_string": "Durability 63 / 65"
     }
    },
    "wrist": {
@@ -2034,8 +2051,8 @@
      }
     },
     "durability": {
-     "value": 28,
-     "display_string": "Durability 28 / 35"
+     "value": 25,
+     "display_string": "Durability 25 / 35"
     }
    }
   },
@@ -2047,10 +2064,10 @@
   },
   "isRemix": false,
   "lastUpdatedTimestamp": {
-   "epoch": 1797473784000,
-   "iso8601": "2026-12-17T02:16:24Z"
+   "epoch": 1797483956000,
+   "iso8601": "2026-12-17T05:05:56Z"
   },
-  "level": 33,
+  "level": 34,
   "media": {
    "main-sd-raw": {
     "url": "https://render.worldofwarcraft.com/forever-us/character/6921/93/39937885-main-sd-raw.png"
@@ -2078,7 +2095,7 @@
     "icon": {
      "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132187.jpg"
     },
-    "level": 29,
+    "level": 30,
     "name": "Crouton",
     "render": {
      "height": 600,
@@ -2120,7 +2137,7 @@
        "id": 2947,
        "maxSkillPoints": 300,
        "name": "Skinning",
-       "skillPoints": 221
+       "skillPoints": 226
       }
      ]
     }
@@ -2138,7 +2155,7 @@
        "id": 2939,
        "maxSkillPoints": 150,
        "name": "Cooking",
-       "skillPoints": 142
+       "skillPoints": 150
       }
      ]
     },
@@ -2207,7 +2224,7 @@
     },
     "id": "marksmanship",
     "name": "Marksmanship",
-    "spentPoints": 24,
+    "spentPoints": 25,
     "talents": [
      {
       "cast": "Passive",
@@ -2251,13 +2268,13 @@
      },
      {
       "cast": "Passive",
-      "description": "Reduces the cooldown of your Arcane Shot by 0.9 sec. Does not affect the cooldown of abilities which share a cooldown with Arcane Shot.",
+      "description": "Reduces the cooldown of your Arcane Shot by 1.2 sec. Does not affect the cooldown of abilities which share a cooldown with Arcane Shot.",
       "icon": {
        "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132218.jpg"
       },
       "id": 134471,
       "name": "Improved Arcane Shot",
-      "rank": 3
+      "rank": 4
      },
      {
       "cast": "Passive",
@@ -2300,7 +2317,7 @@
       "slug": "health",
       "value": {
        "type": "WHOLE",
-       "value": 1960
+       "value": 2048
       }
      },
      {
@@ -2308,7 +2325,7 @@
       "slug": "mana",
       "value": {
        "type": "WHOLE",
-       "value": 1200
+       "value": 1245
       }
      },
      {
@@ -2353,11 +2370,11 @@
       "value": {
        "max": {
         "type": "WHOLE",
-        "value": 92.5175
+        "value": 93.21571
        },
        "min": {
         "type": "WHOLE",
-        "value": 66.067505
+        "value": 66.76572
        },
        "type": "RANGE"
       }
@@ -2367,7 +2384,7 @@
       "slug": "attack-power",
       "value": {
        "type": "WHOLE",
-       "value": 294
+       "value": 299
       }
      },
      {
@@ -2389,7 +2406,7 @@
        "slug": "health",
        "value": {
         "type": "WHOLE",
-        "value": 1960
+        "value": 2048
        }
       },
       {
@@ -2397,7 +2414,7 @@
        "slug": "mana",
        "value": {
         "type": "WHOLE",
-        "value": 1200
+        "value": 1245
        }
       },
       {
@@ -2470,7 +2487,7 @@
        "details": {
         "base": {
          "type": "WHOLE",
-         "value": 72
+         "value": 74
         },
         "bonus": {
          "type": "WHOLE",
@@ -2478,11 +2495,11 @@
         },
         "effective": {
          "type": "WHOLE",
-         "value": 120
+         "value": 122
         },
         "rating": {
          "type": "WHOLE",
-         "value": 120
+         "value": 122
         },
         "type": "ENHANCED"
        },
@@ -2490,14 +2507,14 @@
        "slug": "agility",
        "value": {
         "type": "WHOLE",
-        "value": 120
+        "value": 122
        }
       },
       {
        "details": {
         "base": {
          "type": "WHOLE",
-         "value": 39
+         "value": 40
         },
         "bonus": {
          "type": "WHOLE",
@@ -2505,11 +2522,11 @@
         },
         "effective": {
          "type": "WHOLE",
-         "value": 40
+         "value": 41
         },
         "rating": {
          "type": "WHOLE",
-         "value": 40
+         "value": 41
         },
         "type": "ENHANCED"
        },
@@ -2517,26 +2534,26 @@
        "slug": "intellect",
        "value": {
         "type": "WHOLE",
-        "value": 40
+        "value": 41
        }
       },
       {
        "details": {
         "base": {
          "type": "WHOLE",
-         "value": 52
+         "value": 53
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 66
+         "value": 69
         },
         "effective": {
          "type": "WHOLE",
-         "value": 118
+         "value": 122
         },
         "rating": {
          "type": "WHOLE",
-         "value": 118
+         "value": 122
         },
         "type": "ENHANCED"
        },
@@ -2544,7 +2561,7 @@
        "slug": "stamina",
        "value": {
         "type": "WHOLE",
-        "value": 118
+        "value": 122
        }
       }
      ]
@@ -2576,7 +2593,7 @@
        "slug": "critical-strike",
        "value": {
         "type": "PERCENTAGE",
-        "value": 9.311999
+        "value": 9.093
        }
       },
       {
@@ -2638,7 +2655,7 @@
        "slug": "bonus-armor",
        "value": {
         "type": "WHOLE",
-        "value": 48
+        "value": 72
        }
       },
       {
@@ -2713,11 +2730,11 @@
        "value": {
         "max": {
          "type": "WHOLE",
-         "value": 92.5175
+         "value": 93.21571
         },
         "min": {
          "type": "WHOLE",
-         "value": 66.067505
+         "value": 66.76572
         },
         "type": "RANGE"
        }
@@ -2727,7 +2744,7 @@
        "slug": "attack-power",
        "value": {
         "type": "WHOLE",
-        "value": 294
+        "value": 299
        }
       },
       {
@@ -2743,7 +2760,7 @@
        "slug": "attack-dps",
        "value": {
         "type": "DECIMAL",
-        "value": 46.642647
+        "value": 47.05336
        }
       }
      ]
@@ -2764,7 +2781,7 @@
        "slug": "mana-regen",
        "value": {
         "type": "DECIMAL",
-        "value": 66
+        "value": 67
        }
       }
      ]
@@ -2776,19 +2793,19 @@
        "details": {
         "base": {
          "type": "WHOLE",
-         "value": 48
+         "value": 72
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 830
+         "value": 834
         },
         "effective": {
          "type": "WHOLE",
-         "value": 878
+         "value": 906
         },
         "rating": {
          "type": "WHOLE",
-         "value": 878
+         "value": 906
         },
         "type": "ENHANCED"
        },
@@ -2796,7 +2813,7 @@
        "slug": "armor",
        "value": {
         "type": "WHOLE",
-        "value": 878
+        "value": 906
        }
       },
       {
@@ -2823,7 +2840,7 @@
        "slug": "dodge",
        "value": {
         "type": "PERCENTAGE",
-        "value": 9.584
+        "value": 9.306
        }
       },
       {
@@ -2850,7 +2867,7 @@
        "slug": "parry",
        "value": {
         "type": "PERCENTAGE",
-        "value": 4.56
+        "value": 4.4
        }
       },
       {
@@ -2889,7 +2906,7 @@
      "slug": "health",
      "value": {
       "type": "WHOLE",
-      "value": 1960
+      "value": 2048
      }
     },
     {
@@ -2897,7 +2914,7 @@
      "slug": "mana",
      "value": {
       "type": "WHOLE",
-      "value": 1200
+      "value": 1245
      }
     },
     {
@@ -2931,7 +2948,7 @@
      "details": {
       "base": {
        "type": "WHOLE",
-       "value": 39
+       "value": 40
       },
       "bonus": {
        "type": "WHOLE",
@@ -2939,11 +2956,11 @@
       },
       "effective": {
        "type": "WHOLE",
-       "value": 40
+       "value": 41
       },
       "rating": {
        "type": "WHOLE",
-       "value": 40
+       "value": 41
       },
       "type": "ENHANCED"
      },
@@ -2951,14 +2968,14 @@
      "slug": "intellect",
      "value": {
       "type": "WHOLE",
-      "value": 40
+      "value": 41
      }
     },
     {
      "details": {
       "base": {
        "type": "WHOLE",
-       "value": 72
+       "value": 74
       },
       "bonus": {
        "type": "WHOLE",
@@ -2966,11 +2983,11 @@
       },
       "effective": {
        "type": "WHOLE",
-       "value": 120
+       "value": 122
       },
       "rating": {
        "type": "WHOLE",
-       "value": 120
+       "value": 122
       },
       "type": "ENHANCED"
      },
@@ -2978,26 +2995,26 @@
      "slug": "agility",
      "value": {
       "type": "WHOLE",
-      "value": 120
+      "value": 122
      }
     },
     {
      "details": {
       "base": {
        "type": "WHOLE",
-       "value": 52
+       "value": 53
       },
       "bonus": {
        "type": "WHOLE",
-       "value": 66
+       "value": 69
       },
       "effective": {
        "type": "WHOLE",
-       "value": 118
+       "value": 122
       },
       "rating": {
        "type": "WHOLE",
-       "value": 118
+       "value": 122
       },
       "type": "ENHANCED"
      },
@@ -3005,7 +3022,7 @@
      "slug": "stamina",
      "value": {
       "type": "WHOLE",
-      "value": 118
+      "value": 122
      }
     },
     {
@@ -3032,14 +3049,14 @@
      "slug": "critical-strike",
      "value": {
       "type": "PERCENTAGE",
-      "value": 9.311999
+      "value": 9.093
      }
     },
     {
      "details": {
       "base": {
        "type": "WHOLE",
-       "value": 43
+       "value": 44
       },
       "bonus": {
        "type": "WHOLE",
@@ -3047,11 +3064,11 @@
       },
       "effective": {
        "type": "WHOLE",
-       "value": 57
+       "value": 58
       },
       "rating": {
        "type": "WHOLE",
-       "value": 57
+       "value": 58
       },
       "type": "ENHANCED"
      },
@@ -3059,7 +3076,7 @@
      "slug": "spirit",
      "value": {
       "type": "WHOLE",
-      "value": 57
+      "value": 58
      }
     }
    ]
@@ -3463,8 +3480,8 @@
       "display_string": "Defias Leather (1/5)"
      },
      "durability": {
-      "value": 66,
-      "display_string": "Durability 66 / 90"
+      "value": 57,
+      "display_string": "Durability 57 / 90"
      }
     },
     "foot": {
@@ -3612,8 +3629,8 @@
       }
      },
      "durability": {
-      "value": 26,
-      "display_string": "Durability 26 / 40"
+      "value": 22,
+      "display_string": "Durability 22 / 40"
      }
     },
     "hand": {
@@ -3741,8 +3758,8 @@
       }
      },
      "durability": {
-      "value": 21,
-      "display_string": "Durability 21 / 30"
+      "value": 19,
+      "display_string": "Durability 19 / 30"
      }
     },
     "head": {
@@ -3857,8 +3874,8 @@
       }
      },
      "durability": {
-      "value": 36,
-      "display_string": "Durability 36 / 50"
+      "value": 35,
+      "display_string": "Durability 35 / 50"
      }
     },
     "leftFinger": {
@@ -4113,6 +4130,23 @@
       },
       "id": 9624
      },
+     "enchantments": [
+      {
+       "display_string": "Enchanted: Stamina +3 and Armor +24",
+       "source_item": {
+        "key": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/4265?namespace=static-forever-us"
+        },
+        "name": "Heavy Armor Kit",
+        "id": 4265
+       },
+       "enchantment_id": 8484,
+       "enchantment_slot": {
+        "id": 0,
+        "type": "PERMANENT"
+       }
+      }
+     ],
      "slot": {
       "type": "LEGS",
       "name": "Legs"
@@ -4228,8 +4262,8 @@
       }
      },
      "durability": {
-      "value": 53,
-      "display_string": "Durability 53 / 75"
+      "value": 52,
+      "display_string": "Durability 52 / 75"
      }
     },
     "offhand": {
@@ -4358,8 +4392,8 @@
       }
      },
      "durability": {
-      "value": 47,
-      "display_string": "Durability 47 / 60"
+      "value": 46,
+      "display_string": "Durability 46 / 60"
      }
     },
     "ranged": {
@@ -4476,8 +4510,8 @@
       }
      },
      "durability": {
-      "value": 47,
-      "display_string": "Durability 47 / 75"
+      "value": 30,
+      "display_string": "Durability 30 / 75"
      }
     },
     "rightFinger": {
@@ -4774,8 +4808,8 @@
       }
      },
      "durability": {
-      "value": 42,
-      "display_string": "Durability 42 / 60"
+      "value": 39,
+      "display_string": "Durability 39 / 60"
      }
     },
     "waist": {
@@ -4903,8 +4937,8 @@
       }
      },
      "durability": {
-      "value": 26,
-      "display_string": "Durability 26 / 35"
+      "value": 23,
+      "display_string": "Durability 23 / 35"
      }
     },
     "weapon": {
@@ -5015,8 +5049,8 @@
       }
      },
      "durability": {
-      "value": 65,
-      "display_string": "Durability 65 / 65"
+      "value": 63,
+      "display_string": "Durability 63 / 65"
      }
     },
     "wrist": {
@@ -5127,8 +5161,8 @@
       }
      },
      "durability": {
-      "value": 28,
-      "display_string": "Durability 28 / 35"
+      "value": 25,
+      "display_string": "Durability 25 / 35"
      }
     }
    },
@@ -5140,10 +5174,10 @@
    },
    "isRemix": false,
    "lastUpdatedTimestamp": {
-    "epoch": 1797473784000,
-    "iso8601": "2026-12-17T02:16:24Z"
+    "epoch": 1797483956000,
+    "iso8601": "2026-12-17T05:05:56Z"
    },
-   "level": 33,
+   "level": 34,
    "media": {
     "main-sd-raw": {
      "url": "https://render.worldofwarcraft.com/forever-us/character/6921/93/39937885-main-sd-raw.png"
@@ -5171,7 +5205,7 @@
      "icon": {
       "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132187.jpg"
      },
-     "level": 29,
+     "level": 30,
      "name": "Crouton",
      "render": {
       "height": 600,
@@ -5213,7 +5247,7 @@
         "id": 2947,
         "maxSkillPoints": 300,
         "name": "Skinning",
-        "skillPoints": 221
+        "skillPoints": 226
        }
       ]
      }
@@ -5231,7 +5265,7 @@
         "id": 2939,
         "maxSkillPoints": 150,
         "name": "Cooking",
-        "skillPoints": 142
+        "skillPoints": 150
        }
       ]
      },
@@ -5300,7 +5334,7 @@
      },
      "id": "marksmanship",
      "name": "Marksmanship",
-     "spentPoints": 24,
+     "spentPoints": 25,
      "talents": [
       {
        "cast": "Passive",
@@ -5344,13 +5378,13 @@
       },
       {
        "cast": "Passive",
-       "description": "Reduces the cooldown of your Arcane Shot by 0.9 sec. Does not affect the cooldown of abilities which share a cooldown with Arcane Shot.",
+       "description": "Reduces the cooldown of your Arcane Shot by 1.2 sec. Does not affect the cooldown of abilities which share a cooldown with Arcane Shot.",
        "icon": {
         "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132218.jpg"
        },
        "id": 134471,
        "name": "Improved Arcane Shot",
-       "rank": 3
+       "rank": 4
       },
       {
        "cast": "Passive",
@@ -5393,7 +5427,7 @@
        "slug": "health",
        "value": {
         "type": "WHOLE",
-        "value": 1960
+        "value": 2048
        }
       },
       {
@@ -5401,7 +5435,7 @@
        "slug": "mana",
        "value": {
         "type": "WHOLE",
-        "value": 1200
+        "value": 1245
        }
       },
       {
@@ -5446,11 +5480,11 @@
        "value": {
         "max": {
          "type": "WHOLE",
-         "value": 92.5175
+         "value": 93.21571
         },
         "min": {
          "type": "WHOLE",
-         "value": 66.067505
+         "value": 66.76572
         },
         "type": "RANGE"
        }
@@ -5460,7 +5494,7 @@
        "slug": "attack-power",
        "value": {
         "type": "WHOLE",
-        "value": 294
+        "value": 299
        }
       },
       {
@@ -5482,7 +5516,7 @@
         "slug": "health",
         "value": {
          "type": "WHOLE",
-         "value": 1960
+         "value": 2048
         }
        },
        {
@@ -5490,7 +5524,7 @@
         "slug": "mana",
         "value": {
          "type": "WHOLE",
-         "value": 1200
+         "value": 1245
         }
        },
        {
@@ -5563,7 +5597,7 @@
         "details": {
          "base": {
           "type": "WHOLE",
-          "value": 72
+          "value": 74
          },
          "bonus": {
           "type": "WHOLE",
@@ -5571,11 +5605,11 @@
          },
          "effective": {
           "type": "WHOLE",
-          "value": 120
+          "value": 122
          },
          "rating": {
           "type": "WHOLE",
-          "value": 120
+          "value": 122
          },
          "type": "ENHANCED"
         },
@@ -5583,14 +5617,14 @@
         "slug": "agility",
         "value": {
          "type": "WHOLE",
-         "value": 120
+         "value": 122
         }
        },
        {
         "details": {
          "base": {
           "type": "WHOLE",
-          "value": 39
+          "value": 40
          },
          "bonus": {
           "type": "WHOLE",
@@ -5598,11 +5632,11 @@
          },
          "effective": {
           "type": "WHOLE",
-          "value": 40
+          "value": 41
          },
          "rating": {
           "type": "WHOLE",
-          "value": 40
+          "value": 41
          },
          "type": "ENHANCED"
         },
@@ -5610,26 +5644,26 @@
         "slug": "intellect",
         "value": {
          "type": "WHOLE",
-         "value": 40
+         "value": 41
         }
        },
        {
         "details": {
          "base": {
           "type": "WHOLE",
-          "value": 52
+          "value": 53
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 66
+          "value": 69
          },
          "effective": {
           "type": "WHOLE",
-          "value": 118
+          "value": 122
          },
          "rating": {
           "type": "WHOLE",
-          "value": 118
+          "value": 122
          },
          "type": "ENHANCED"
         },
@@ -5637,7 +5671,7 @@
         "slug": "stamina",
         "value": {
          "type": "WHOLE",
-         "value": 118
+         "value": 122
         }
        }
       ]
@@ -5669,7 +5703,7 @@
         "slug": "critical-strike",
         "value": {
          "type": "PERCENTAGE",
-         "value": 9.311999
+         "value": 9.093
         }
        },
        {
@@ -5731,7 +5765,7 @@
         "slug": "bonus-armor",
         "value": {
          "type": "WHOLE",
-         "value": 48
+         "value": 72
         }
        },
        {
@@ -5806,11 +5840,11 @@
         "value": {
          "max": {
           "type": "WHOLE",
-          "value": 92.5175
+          "value": 93.21571
          },
          "min": {
           "type": "WHOLE",
-          "value": 66.067505
+          "value": 66.76572
          },
          "type": "RANGE"
         }
@@ -5820,7 +5854,7 @@
         "slug": "attack-power",
         "value": {
          "type": "WHOLE",
-         "value": 294
+         "value": 299
         }
        },
        {
@@ -5836,7 +5870,7 @@
         "slug": "attack-dps",
         "value": {
          "type": "DECIMAL",
-         "value": 46.642647
+         "value": 47.05336
         }
        }
       ]
@@ -5857,7 +5891,7 @@
         "slug": "mana-regen",
         "value": {
          "type": "DECIMAL",
-         "value": 66
+         "value": 67
         }
        }
       ]
@@ -5869,19 +5903,19 @@
         "details": {
          "base": {
           "type": "WHOLE",
-          "value": 48
+          "value": 72
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 830
+          "value": 834
          },
          "effective": {
           "type": "WHOLE",
-          "value": 878
+          "value": 906
          },
          "rating": {
           "type": "WHOLE",
-          "value": 878
+          "value": 906
          },
          "type": "ENHANCED"
         },
@@ -5889,7 +5923,7 @@
         "slug": "armor",
         "value": {
          "type": "WHOLE",
-         "value": 878
+         "value": 906
         }
        },
        {
@@ -5916,7 +5950,7 @@
         "slug": "dodge",
         "value": {
          "type": "PERCENTAGE",
-         "value": 9.584
+         "value": 9.306
         }
        },
        {
@@ -5943,7 +5977,7 @@
         "slug": "parry",
         "value": {
          "type": "PERCENTAGE",
-         "value": 4.56
+         "value": 4.4
         }
        },
        {
@@ -5982,7 +6016,7 @@
       "slug": "health",
       "value": {
        "type": "WHOLE",
-       "value": 1960
+       "value": 2048
       }
      },
      {
@@ -5990,7 +6024,7 @@
       "slug": "mana",
       "value": {
        "type": "WHOLE",
-       "value": 1200
+       "value": 1245
       }
      },
      {
@@ -6024,7 +6058,7 @@
       "details": {
        "base": {
         "type": "WHOLE",
-        "value": 39
+        "value": 40
        },
        "bonus": {
         "type": "WHOLE",
@@ -6032,11 +6066,11 @@
        },
        "effective": {
         "type": "WHOLE",
-        "value": 40
+        "value": 41
        },
        "rating": {
         "type": "WHOLE",
-        "value": 40
+        "value": 41
        },
        "type": "ENHANCED"
       },
@@ -6044,14 +6078,14 @@
       "slug": "intellect",
       "value": {
        "type": "WHOLE",
-       "value": 40
+       "value": 41
       }
      },
      {
       "details": {
        "base": {
         "type": "WHOLE",
-        "value": 72
+        "value": 74
        },
        "bonus": {
         "type": "WHOLE",
@@ -6059,11 +6093,11 @@
        },
        "effective": {
         "type": "WHOLE",
-        "value": 120
+        "value": 122
        },
        "rating": {
         "type": "WHOLE",
-        "value": 120
+        "value": 122
        },
        "type": "ENHANCED"
       },
@@ -6071,26 +6105,26 @@
       "slug": "agility",
       "value": {
        "type": "WHOLE",
-       "value": 120
+       "value": 122
       }
      },
      {
       "details": {
        "base": {
         "type": "WHOLE",
-        "value": 52
+        "value": 53
        },
        "bonus": {
         "type": "WHOLE",
-        "value": 66
+        "value": 69
        },
        "effective": {
         "type": "WHOLE",
-        "value": 118
+        "value": 122
        },
        "rating": {
         "type": "WHOLE",
-        "value": 118
+        "value": 122
        },
        "type": "ENHANCED"
       },
@@ -6098,7 +6132,7 @@
       "slug": "stamina",
       "value": {
        "type": "WHOLE",
-       "value": 118
+       "value": 122
       }
      },
      {
@@ -6125,14 +6159,14 @@
       "slug": "critical-strike",
       "value": {
        "type": "PERCENTAGE",
-       "value": 9.311999
+       "value": 9.093
       }
      },
      {
       "details": {
        "base": {
         "type": "WHOLE",
-        "value": 43
+        "value": 44
        },
        "bonus": {
         "type": "WHOLE",
@@ -6140,11 +6174,11 @@
        },
        "effective": {
         "type": "WHOLE",
-        "value": 57
+        "value": 58
        },
        "rating": {
         "type": "WHOLE",
-        "value": 57
+        "value": 58
        },
        "type": "ENHANCED"
       },
@@ -6152,7 +6186,7 @@
       "slug": "spirit",
       "value": {
        "type": "WHOLE",
-       "value": 57
+       "value": 58
       }
      }
     ]
@@ -6196,7 +6230,7 @@
     "icon": {
      "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132187.jpg"
     },
-    "level": 29,
+    "level": 30,
     "name": "Crouton",
     "render": {
      "height": 600,

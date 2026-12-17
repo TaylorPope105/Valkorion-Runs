@@ -1,13 +1,13 @@
 {
  "key": "moray",
  "name": "Moray",
- "level": 33,
+ "level": 34,
  "race": "Night Elf",
  "cls": "Hunter",
  "spec": "Marksmanship",
  "source": "Armory",
- "armoryUpdated": "2026-12-17T02:16:24Z",
- "fetched": "2026-12-17T04:17Z",
+ "armoryUpdated": "2026-12-17T05:05:56Z",
+ "fetched": "2026-12-17T05:45Z",
  "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/moray-valkorion",
  "slots": [
   {
@@ -103,7 +103,7 @@
    "item": "Triprunner Dungarees",
    "quality": "rare",
    "id": 9624,
-   "stats": "+18 Agility, +3 Strength, +6 Stamina",
+   "stats": "+18 Agility, +3 Strength, +6 Stamina, Enchanted: Stamina +3 and Armor +24",
    "set": "",
    "req": null
   },
@@ -188,12 +188,12 @@
  "stats": [
   {
    "stat": "Health",
-   "value": 1960,
+   "value": 2048,
    "unit": ""
   },
   {
    "stat": "Mana",
-   "value": 1200,
+   "value": 1245,
    "unit": ""
   },
   {
@@ -203,12 +203,12 @@
   },
   {
    "stat": "Damage",
-   "value": "66\u201393",
+   "value": "67\u201393",
    "unit": ""
   },
   {
    "stat": "Attackpower",
-   "value": 294,
+   "value": 299,
    "unit": ""
   },
   {
@@ -220,7 +220,7 @@
  "specs": [
   {
    "name": "Marksmanship",
-   "points": 24,
+   "points": 25,
    "active": true,
    "talents": [
     {
@@ -245,8 +245,8 @@
     },
     {
      "name": "Improved Arcane Shot",
-     "rank": 3,
-     "text": "Reduces the cooldown of your Arcane Shot by 0.9 sec. Does not affect the cooldown of abilities which share a cooldown with Arcane Shot."
+     "rank": 4,
+     "text": "Reduces the cooldown of your Arcane Shot by 1.2 sec. Does not affect the cooldown of abilities which share a cooldown with Arcane Shot."
     },
     {
      "name": "Lone Wolf",
