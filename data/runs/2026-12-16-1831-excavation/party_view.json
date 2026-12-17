@@ -1,0 +1,189 @@
+{
+ "start_to_finish_min": 25,
+ "combat_min": 13.8,
+ "pulls": 20,
+ "mobs_killed": 73,
+ "enemy_health": 231188,
+ "party_damage": 230870,
+ "party_dps": 279.7,
+ "party_healing": 31202,
+ "deaths": {},
+ "bosses": [
+  {
+   "name": "Saltspine",
+   "secs": 33,
+   "kill": true
+  },
+  {
+   "name": "Shadetooth",
+   "secs": 76,
+   "kill": true
+  },
+  {
+   "name": "Relic Guardian",
+   "secs": 36,
+   "kill": true
+  }
+ ],
+ "players": [
+  {
+   "name": "Moray",
+   "damage": 78225,
+   "dps": 94.8,
+   "share": 33.9,
+   "healing": 656,
+   "hps": 0.8,
+   "pet": false
+  },
+  {
+   "name": "Egg",
+   "damage": 56486,
+   "dps": 68.4,
+   "share": 24.5,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": false
+  },
+  {
+   "name": "Dark",
+   "damage": 38815,
+   "dps": 47.0,
+   "share": 16.8,
+   "healing": 1851,
+   "hps": 2.2,
+   "pet": false
+  },
+  {
+   "name": "Zadkiel",
+   "damage": 36154,
+   "dps": 43.8,
+   "share": 15.7,
+   "healing": 1824,
+   "hps": 2.2,
+   "pet": false
+  },
+  {
+   "name": "Martin",
+   "damage": 9127,
+   "dps": 11.1,
+   "share": 4.0,
+   "healing": 26871,
+   "hps": 32.6,
+   "pet": false
+  },
+  {
+   "name": "Dark's pet",
+   "damage": 12063,
+   "dps": 14.6,
+   "share": 5.2,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": true
+  }
+ ],
+ "most_killed": [
+  {
+   "name": "Thicket Hunter",
+   "count": 10
+  },
+  {
+   "name": "Thicket Lurker",
+   "count": 10
+  },
+  {
+   "name": "Young Riptooth",
+   "count": 9
+  },
+  {
+   "name": "Highland Spider",
+   "count": 7
+  },
+  {
+   "name": "Dragonmaw Warder",
+   "count": 5
+  }
+ ],
+ "main_healer": "Martin",
+ "other_healing": {
+  "emergency": 2919,
+  "builtin": 1412,
+  "emergency_pct": 9.4,
+  "builtin_pct": 4.5,
+  "sources": [
+   {
+    "name": "Zadkiel",
+    "spell": "Lay on Hands",
+    "amount": 1824,
+    "casts": 1,
+    "kind": "emergency"
+   },
+   {
+    "name": "Dark",
+    "spell": "Siphon Life",
+    "amount": 988,
+    "casts": 117,
+    "kind": "builtin"
+   },
+   {
+    "name": "Moray",
+    "spell": "Healing Potion",
+    "amount": 656,
+    "casts": 1,
+    "kind": "emergency"
+   },
+   {
+    "name": "Dark",
+    "spell": "Healing Potion",
+    "amount": 439,
+    "casts": 1,
+    "kind": "emergency"
+   },
+   {
+    "name": "Dark",
+    "spell": "Drain Life",
+    "amount": 424,
+    "casts": 24,
+    "kind": "builtin"
+   }
+  ]
+ },
+ "tank": "Zadkiel",
+ "tank_opened": 30,
+ "starters": [
+  {
+   "name": "Dark",
+   "opened": 6,
+   "added": 3,
+   "spells": [
+    "Corruption",
+    "Bane of Agony"
+   ]
+  },
+  {
+   "name": "Egg",
+   "opened": 1,
+   "added": 5,
+   "spells": [
+    "Consecration",
+    "Judgement"
+   ]
+  },
+  {
+   "name": "Moray",
+   "opened": 1,
+   "added": 2,
+   "spells": [
+    "Hunter's Mark",
+    "Auto Shot"
+   ]
+  },
+  {
+   "name": "Dark's pet",
+   "opened": 1,
+   "added": 1,
+   "spells": [
+    "Retribution Aura"
+   ]
+  }
+ ]
+}

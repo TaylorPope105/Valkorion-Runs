@@ -1,5 +1,51 @@
 [
  {
+  "id": "2026-12-16-1906-excavation",
+  "date": "2026-12-16",
+  "label": "Dec 16, 7:06 pm",
+  "dungeon": "Excavation Site: Wetlands",
+  "log": "logs/WoWCombatLog-121626_190619.txt",
+  "group": [
+   "Zadkiel (Haller's alt",
+   "paladin tank)",
+   "Martin (priest healer)",
+   "Kieran (paladin)",
+   "Basil (mage)",
+   "Moray (hunter)"
+  ],
+  "chars": [
+   "moray",
+   "zadkiel"
+  ],
+  "pulls": 20,
+  "minutes": 10,
+  "moray_damage": 55295,
+  "zadkiel_taken": 12210
+ },
+ {
+  "id": "2026-12-16-1831-excavation",
+  "date": "2026-12-16",
+  "label": "Dec 16, 6:31 pm",
+  "dungeon": "Excavation Site: Wetlands",
+  "log": "logs/WoWCombatLog-121626_183113.txt",
+  "group": [
+   "Zadkiel (Haller's alt",
+   "paladin tank)",
+   "Martin (priest healer)",
+   "Egg (paladin)",
+   "Dark (warlock)",
+   "Moray (hunter)"
+  ],
+  "chars": [
+   "moray",
+   "zadkiel"
+  ],
+  "pulls": 22,
+  "minutes": 14,
+  "moray_damage": 77873,
+  "zadkiel_taken": 16362
+ },
+ {
   "id": "2026-12-16-1529-sm-gy",
   "date": "2026-12-16",
   "label": "Dec 16, 3:29 pm",

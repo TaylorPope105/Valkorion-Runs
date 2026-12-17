@@ -1,0 +1,125 @@
+{
+ "start_to_finish_min": 20,
+ "combat_min": 10.5,
+ "pulls": 20,
+ "mobs_killed": 59,
+ "enemy_health": 179743,
+ "party_damage": 170744,
+ "party_dps": 272.2,
+ "party_healing": 18385,
+ "deaths": {},
+ "bosses": [
+  {
+   "name": "Saltspine",
+   "secs": 31,
+   "kill": true
+  },
+  {
+   "name": "Shadetooth",
+   "secs": 30,
+   "kill": true
+  },
+  {
+   "name": "Relic Guardian",
+   "secs": 38,
+   "kill": true
+  }
+ ],
+ "players": [
+  {
+   "name": "Moray",
+   "damage": 55461,
+   "dps": 88.4,
+   "share": 32.5,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": false
+  },
+  {
+   "name": "Kieran",
+   "damage": 46255,
+   "dps": 73.7,
+   "share": 27.1,
+   "healing": 67,
+   "hps": 0.1,
+   "pet": false
+  },
+  {
+   "name": "Basil",
+   "damage": 32806,
+   "dps": 52.3,
+   "share": 19.2,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": false
+  },
+  {
+   "name": "Zadkiel",
+   "damage": 27458,
+   "dps": 43.8,
+   "share": 16.1,
+   "healing": 0,
+   "hps": 0.0,
+   "pet": false
+  },
+  {
+   "name": "Martin",
+   "damage": 8764,
+   "dps": 14.0,
+   "share": 5.1,
+   "healing": 18318,
+   "hps": 29.2,
+   "pet": false
+  }
+ ],
+ "most_killed": [
+  {
+   "name": "Young Riptooth",
+   "count": 9
+  },
+  {
+   "name": "Thicket Hunter",
+   "count": 9
+  },
+  {
+   "name": "Highland Spider",
+   "count": 7
+  },
+  {
+   "name": "Thicket Lurker",
+   "count": 6
+  },
+  {
+   "name": "Highland Lurker",
+   "count": 5
+  }
+ ],
+ "main_healer": "Martin",
+ "other_healing": {
+  "emergency": 67,
+  "builtin": 0,
+  "emergency_pct": 0.4,
+  "builtin_pct": 0.0,
+  "sources": [
+   {
+    "name": "Kieran",
+    "spell": "Holy Light",
+    "amount": 67,
+    "casts": 1,
+    "kind": "emergency"
+   }
+  ]
+ },
+ "tank": "Zadkiel",
+ "tank_opened": 39,
+ "starters": [
+  {
+   "name": "Basil",
+   "opened": 0,
+   "added": 3,
+   "spells": [
+    "Frost Nova"
+   ]
+  }
+ ]
+}
