@@ -10,6 +10,16 @@ LOG, D = sys.argv[1], sys.argv[2]
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 def ts(s): return datetime.strptime(s.split('-')[0].strip(), '%m/%d/%Y %H:%M:%S.%f').timestamp()
 DMG = ('SWING_DAMAGE', 'SPELL_DAMAGE', 'SPELL_PERIODIC_DAMAGE', 'RANGE_DAMAGE')
+def queue_snapshot(full_name, me, run_dir):
+    # ask the armory job to read this player once, close to the run (see fetch_armory.py), unless already done
+    if os.path.exists(os.path.join(run_dir, 'gear_snapshot.json')): return
+    q_path = os.path.join(ROOT, 'data', 'gear', 'others.json'); Q = json.load(open(q_path)) if os.path.exists(q_path) else {}
+    Q = {k: v for k, v in Q.items() if isinstance(v, dict)}
+    key = full_name.split('-')[0].lower(); run = os.path.relpath(os.path.abspath(run_dir), os.path.join(ROOT, 'data', 'runs'))
+    e = Q.setdefault(key, dict(slug='-'.join(full_name.split('-')[:2]).lower(), runs=[], me=me))
+    if run not in e['runs']: e['runs'].append(run)
+    json.dump(Q, open(q_path, 'w'), indent=1); print('queued armory snapshot of', key, 'for', run)
+
 ev = []
 for line in open(LOG, encoding='utf-8', errors='ignore'):
     if '  ' not in line: continue
@@ -154,3 +164,4 @@ out = dict(outlook=outlook, other=oname, me='Moray', tank=names.get(TANK, ''), c
 json.dump(out, open(out_path, 'w'), indent=1)
 print('compared with', oname, '| Moray', A['damage'], oname, B['damage'], '+pet', B['pet'])
 for f in F: print('  ', f['k'], f['size'], '|', f['text'][:150])
+queue_snapshot(next(r[2] for t, r in ev if r[1:2] == [OTHER]), 'moray', D)

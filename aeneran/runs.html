@@ -6,12 +6,12 @@
 <title>Aeneran · Runs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=1797481324">
+<link rel="stylesheet" href="../assets/site.css?v=1797486256">
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-<script src="../assets/dash-shim.js?v=1797481324"></script>
+<script src="../assets/dash-shim.js?v=1797486256"></script>
 </head>
 <body data-root=".." data-char="aeneran" data-kind="runs">
-<script src="../assets/nav.js?v=1797481324"></script>
+<script src="../assets/nav.js?v=1797486256"></script>
 <main class="site-main">
 <style>
 .ad{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
@@ -814,17 +814,18 @@ dashBoot(Object.fromEntries(Object.entries(IDS).map(([id,f])=>[id,'../data/runs/
     .sort((a, b) => ((B.cast_per_min[b] || 0) + (A.cast_per_min[b] || 0)) - ((B.cast_per_min[a] || 0) + (A.cast_per_min[a] || 0)));
   const t2 = E('table'); t2.append(tr(['Spell', 'Aeneran', O], true)); keys.forEach((kk) => t2.append(tr([kk, (A.cast_per_min[kk] || 0).toFixed(1), (B.cast_per_min[kk] || 0).toFixed(1)]))); cst.append(t2);
   two.append(abil, cst); panel.append(two);
-  // gear and talents from the armory, once it has read the other priest (every 6 hours)
-  const [ga, gb] = await Promise.all(['aeneran', d.other_key].map((n) => fetch('../data/gear/' + n + '.json', {cache: 'no-cache'}).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
+  // gear and talents: one armory snapshot of both, taken soon after the run and never updated after
+  const snap = await fetch('../data/runs/' + encodeURIComponent(run) + '/aeneran/gear_snapshot.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const ga = snap && snap.players.aeneran, gb = snap && snap.players[d.other_key];
   if (ga && gb) {
-    const gd = E('div'); gd.append(E('h4', null, 'Gear and talents (armory today, may differ a little from the day of the run)'));
+    const gd = E('div'); gd.append(E('h4', null, `Gear and talents (armory, read ${new Date(snap.fetched.replace('Z', ':00Z')).toLocaleString('en-US', {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'})}, soon after the run)`));
     const spec = (x) => (x.specs || []).filter((s) => (s.talents || []).length).map((s) => s.name + ': ' + s.talents.map((t) => t.name + (t.rank ? ' ' + t.rank : '')).join(', ')).join(' · ') || x.spec || '—';
     const t3 = E('table'); t3.append(tr(['', 'Aeneran', O], true));
     t3.append(tr(['Level', String(ga.level ?? '—'), String(gb.level ?? '—')])); t3.append(tr(['Talents', spec(ga), spec(gb)]));
     const slots = [...new Set((ga.slots || []).map((x) => x.slot).concat((gb.slots || []).map((x) => x.slot)))].filter((x) => !/Shirt|Tabard/.test(x));
     slots.forEach((sl) => { const a = ga.slots.find((x) => x.slot === sl) || {}, b = gb.slots.find((x) => x.slot === sl) || {}; t3.append(tr([sl, a.item || '—', b.item || '—'])); });
     gd.append(t3); panel.append(gd);
-  } else panel.append(E('p', 'lead', `${O}’s gear and talents will show here once the armory has been read (every 6 hours).`));
+  } else panel.append(E('p', 'lead', `${O}’s gear and talents will show here once the armory has read them (within 6 hours of the run), and won’t change after that.`));
   const close = () => { card.setAttribute('aria-expanded', 'false'); card.querySelector('.more').textContent = 'Show the comparison ▾'; panel.hidden = true; };
   const toggle = () => {
     const open = card.getAttribute('aria-expanded') !== 'true';
@@ -835,7 +836,7 @@ dashBoot(Object.fromEntries(Object.entries(IDS).map(([id,f])=>[id,'../data/runs/
   box.querySelectorAll('.ad-take:not(.hc-card)').forEach((c) => c.addEventListener('click', close));
 })();
 </script>
-<script src="../assets/compare.js?v=1797481324"></script>
-<script src="../assets/party.js?v=1797481324"></script>
+<script src="../assets/compare.js?v=1797486256"></script>
+<script src="../assets/party.js?v=1797486256"></script>
 </body>
 </html>

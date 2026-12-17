@@ -6,9 +6,14 @@
 import json, os, re, sys, urllib.request, datetime
 
 CHARS = {'haller': 'haller-valkorion', 'aeneran': 'aeneran-valkorion', 'moray': 'moray-valkorion'}
-# Other players we compare against (e.g. another hunter in a run): data/gear/others.json, {"ghost": "ghost-fayce"}.
+# Other players we compare against (another hunter or shadow priest in a run) are read ONCE, as a snapshot close to the
+# run, not kept up to date: data/gear/others.json is a queue, {"angelic": {"slug": "angelic-morningstar",
+# "runs": ["2026-12-16-1445-sm-gy/aeneran"], "me": "aeneran"}}. Each queued player is written, with our own character
+# as read at the same moment, to data/runs/<run>/<char>/gear_snapshot.json, then removed from the queue.
 _o = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'gear', 'others.json')
-if os.path.exists(_o): CHARS.update(json.load(open(_o)))
+QUEUE = {k: v for k, v in (json.load(open(_o)) if os.path.exists(_o) else {}).items() if isinstance(v, dict)}
+CHARS.update({k: v['slug'] for k, v in QUEUE.items()})
+RUNS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'runs')
 URL = 'https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/{}'
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'gear')
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
@@ -98,8 +103,19 @@ def main():
         for k, v in browser(missing).items():
             data[k] = v; print(k, 'from browser:', 'yes' if v else 'no')
     ok = 0
+    norm = {k: normalise(k, raw) for k, raw in data.items() if raw}
+    for k, q in list(QUEUE.items()):
+        if k not in norm: continue
+        for run in q.get('runs', []):
+            d = os.path.join(RUNS, run); os.makedirs(d, exist_ok=True)
+            snap = dict(fetched=norm[k]['fetched'], players={k: norm[k]})
+            if q.get('me') in norm: snap['players'][q['me']] = norm[q['me']]
+            json.dump(snap, open(os.path.join(d, 'gear_snapshot.json'), 'w'), indent=1)
+            print(k, 'snapshot written to', run)
+        del QUEUE[k]
+    if os.path.exists(_o): json.dump(QUEUE, open(_o, 'w'), indent=1)
     for k, raw in data.items():
-        if not raw: continue
+        if not raw or k not in ('haller', 'aeneran', 'moray'): continue  # others only go into run snapshots
         json.dump(raw, open(os.path.join(OUT, 'raw', k + '.json'), 'w'), indent=1)
         g = normalise(k, raw)
         old = os.path.join(OUT, k + '.json')

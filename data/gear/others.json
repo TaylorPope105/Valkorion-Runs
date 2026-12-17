@@ -1,1 +1,9 @@
-{"ghost": "ghost-fayce", "angelic": "angelic-morningstar"}
+{
+ "angelic": {
+  "slug": "angelic-morningstar",
+  "runs": [
+   "2026-12-16-1445-sm-gy/aeneran"
+  ],
+  "me": "aeneran"
+ }
+}
