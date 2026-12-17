@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T01:26Z",
+ "built": "2026-12-17T04:16Z",
  "people": [
   {
    "key": "haller",
@@ -11,22 +11,22 @@
    "top": {
     "who": "haller",
     "name": "Haller",
-    "slot": "wrist",
-    "item": "Spidertank Oilrag",
+    "slot": "head",
+    "item": "Embalmed Shroud",
     "quality": "rare",
-    "source": "Electrocutioner 6000, Gnomeregan",
+    "source": "Fallen Champion, Scarlet Monastery: Graveyard",
     "drop": "",
-    "req": 29,
+    "req": 30,
     "owned": false,
-    "gain": 2.2,
-    "basis": "planner sim",
-    "place": "Gnomeregan",
+    "gain": 3.5,
+    "basis": "plan",
+    "place": "Scarlet Monastery: Graveyard",
     "kind": "dungeon",
     "how": "drop",
-    "why": "Electrocutioner 6000 in Gnomeregan: 3 mp5 and +9 spell power."
+    "why": "Fallen Champion (rare spawn) in Scarlet Monastery Graveyard: +12 Spirit and +24 healing. About 3% better than Sage’s Circlet of the Prophet over a run."
    },
-   "count": 4,
-   "total": 4.7
+   "count": 10,
+   "total": 20.5
   },
   {
    "key": "aeneran",
@@ -89,6 +89,23 @@
    "kind": "dungeon",
    "items": [
     {
+     "who": "haller",
+     "name": "Haller",
+     "slot": "shoulder",
+     "item": "Mantle of Doan",
+     "quality": "rare",
+     "source": "Arcanist Doan, Scarlet Monastery: Library",
+     "drop": "",
+     "req": 34,
+     "owned": false,
+     "gain": 2.4,
+     "basis": "plan",
+     "place": "Scarlet Monastery: Library",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "Arcanist Doan in Scarlet Monastery Library: +8 Spirit, +6 Int, +7 healing. About 0.8% over Mantle of Honor on runs and a little better on bosses. Wear Green Silken Shoulders until then."
+    },
+    {
      "who": "aeneran",
      "name": "Aeneran",
      "slot": "main",
@@ -141,13 +158,168 @@
     }
    ],
    "players": [
+    "Haller",
     "Aeneran",
     "Moray"
    ],
-   "gain": 10.4,
+   "gain": 12.8,
    "per_player": {
+    "Haller": 2.4,
     "Aeneran": 0,
     "Moray": 10.4
+   }
+  },
+  {
+   "place": "Scarlet Monastery: Graveyard",
+   "kind": "dungeon",
+   "items": [
+    {
+     "who": "haller",
+     "name": "Haller",
+     "slot": "head",
+     "item": "Embalmed Shroud",
+     "quality": "rare",
+     "source": "Fallen Champion, Scarlet Monastery: Graveyard",
+     "drop": "",
+     "req": 30,
+     "owned": false,
+     "gain": 3.5,
+     "basis": "plan",
+     "place": "Scarlet Monastery: Graveyard",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "Fallen Champion (rare spawn) in Scarlet Monastery Graveyard: +12 Spirit and +24 healing. About 3% better than Sage’s Circlet of the Prophet over a run."
+    },
+    {
+     "who": "aeneran",
+     "name": "Aeneran",
+     "slot": "off",
+     "item": "Orb of the Forgotten Seer",
+     "quality": "rare",
+     "source": "Bloodmage Thalnos, Scarlet Monastery: Graveyard",
+     "drop": "~50%",
+     "req": 33,
+     "owned": false,
+     "gain": null,
+     "basis": null,
+     "place": "Scarlet Monastery: Graveyard",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "+12.0 points over an empty slot on the page’s shadow weights."
+    },
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "f1",
+     "item": "Ironspine's Eye",
+     "quality": "rare",
+     "source": "Ironspine (rare spawn), Scarlet Monastery (Graveyard)",
+     "drop": "",
+     "req": 30,
+     "owned": false,
+     "gain": 2.0,
+     "basis": "plan text",
+     "place": "Scarlet Monastery: Graveyard",
+     "kind": "dungeon",
+     "how": "rare spawn",
+     "why": "About +2%. Replaces The 1 Ring."
+    }
+   ],
+   "players": [
+    "Haller",
+    "Aeneran",
+    "Moray"
+   ],
+   "gain": 5.5,
+   "per_player": {
+    "Haller": 3.5,
+    "Aeneran": 0,
+    "Moray": 2.0
+   }
+  },
+  {
+   "place": "Razorfen Kraul",
+   "kind": "dungeon",
+   "items": [
+    {
+     "who": "haller",
+     "name": "Haller",
+     "slot": "t1",
+     "item": "Roogug's Severed Head",
+     "quality": "rare",
+     "source": "Roogug, Razorfen Kraul",
+     "drop": "",
+     "req": 25,
+     "owned": false,
+     "gain": 2.0,
+     "basis": "plan",
+     "place": "Razorfen Kraul",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "Roogug in Razorfen Kraul: +6 Spirit. About 2% over Satchel of Potions across a run."
+    },
+    {
+     "who": "aeneran",
+     "name": "Aeneran",
+     "slot": "neck",
+     "item": "Stygian Bone Amulet",
+     "quality": "rare",
+     "source": "Blind Hunter (rare spawn), Razorfen Kraul",
+     "drop": "",
+     "req": 29,
+     "owned": false,
+     "gain": null,
+     "basis": null,
+     "place": "Razorfen Kraul",
+     "kind": "dungeon",
+     "how": "rare spawn",
+     "why": "5 spell power and 4 Stamina beat the Archmagister’s Pendant’s 6 Int. Blind Hunter is a rare spawn in Razorfen Kraul; the Pendant is the fallback. Guardian’s Emblem (bind on equip) is better still if the AH has one."
+    },
+    {
+     "who": "aeneran",
+     "name": "Aeneran",
+     "slot": "f1",
+     "item": "Snake Hoop",
+     "quality": "unc",
+     "source": "Quest: Willix the Importer (Razorfen Kraul: escort Willix out. Choose Snake Hoop)",
+     "drop": "",
+     "req": 22,
+     "owned": false,
+     "gain": null,
+     "basis": null,
+     "place": "Razorfen Kraul",
+     "kind": "dungeon",
+     "how": "quest",
+     "why": "5 Int and 6 spell power from a Razorfen Kraul quest: edges out Dark Horde Band."
+    },
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "f2",
+     "item": "Monkey Ring",
+     "quality": "unc",
+     "source": "Quest Willix the Importer, Razorfen Kraul",
+     "drop": "",
+     "req": 22,
+     "owned": false,
+     "gain": 0.3,
+     "basis": "plan text",
+     "place": "Razorfen Kraul",
+     "kind": "dungeon",
+     "how": "quest",
+     "why": "Small, about +0.3% over Defias Renegade Ring, but free while she's in Razorfen Kraul for the gun quest."
+    }
+   ],
+   "players": [
+    "Haller",
+    "Aeneran",
+    "Moray"
+   ],
+   "gain": 2.3,
+   "per_player": {
+    "Haller": 2.0,
+    "Aeneran": 0,
+    "Moray": 0.3
    }
   },
   {
@@ -234,171 +406,58 @@
    }
   },
   {
-   "place": "Scarlet Monastery: Graveyard",
-   "kind": "dungeon",
+   "place": "Theramore Expeditionary Force vendor",
+   "kind": "vendor",
    "items": [
     {
-     "who": "aeneran",
-     "name": "Aeneran",
-     "slot": "off",
-     "item": "Orb of the Forgotten Seer",
+     "who": "haller",
+     "name": "Haller",
+     "slot": "t2",
+     "item": "Enriched Seal",
      "quality": "rare",
-     "source": "Bloodmage Thalnos, Scarlet Monastery: Graveyard",
-     "drop": "~50%",
+     "source": "Bryanna Embreeze (Theramore Expeditionary Force)",
+     "drop": "Friendly",
+     "req": 33,
+     "owned": false,
+     "gain": 2.2,
+     "basis": "plan",
+     "place": "Theramore Expeditionary Force vendor",
+     "kind": "vendor",
+     "how": "vendor",
+     "why": "3 mp5 and +7 Stamina. Needs level 33 and Friendly with the Theramore Expeditionary Force."
+    },
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "t1",
+     "item": "Enriched Seal",
+     "quality": "rare",
+     "source": "Vendor Bryanna Embreeze, needs Theramore Expeditionary Force Friendly",
+     "drop": "",
      "req": 33,
      "owned": false,
      "gain": null,
      "basis": null,
-     "place": "Scarlet Monastery: Graveyard",
-     "kind": "dungeon",
-     "how": "drop",
-     "why": "+12.0 points over an empty slot on the page’s shadow weights."
-    },
-    {
-     "who": "moray",
-     "name": "Moray",
-     "slot": "f1",
-     "item": "Ironspine's Eye",
-     "quality": "rare",
-     "source": "Ironspine (rare spawn), Scarlet Monastery (Graveyard)",
-     "drop": "",
-     "req": 30,
-     "owned": false,
-     "gain": 2.0,
-     "basis": "plan text",
-     "place": "Scarlet Monastery: Graveyard",
-     "kind": "dungeon",
-     "how": "rare spawn",
-     "why": "About +2%. Replaces The 1 Ring."
+     "place": "Theramore Expeditionary Force vendor",
+     "kind": "vendor",
+     "how": "vendor",
+     "why": "No trinket at level 34 or lower adds Agility or Intellect, so this slot goes to mana. Up to 9 mana per 5 sec outdoors in forest and grassland, 3 elsewhere. Replaces Satchel of Potions, which gives no stats."
     }
    ],
    "players": [
-    "Aeneran",
+    "Haller",
     "Moray"
    ],
-   "gain": 2.0,
+   "gain": 2.2,
    "per_player": {
-    "Aeneran": 0,
-    "Moray": 2.0
-   }
-  },
-  {
-   "place": "Razorfen Kraul",
-   "kind": "dungeon",
-   "items": [
-    {
-     "who": "aeneran",
-     "name": "Aeneran",
-     "slot": "neck",
-     "item": "Stygian Bone Amulet",
-     "quality": "rare",
-     "source": "Blind Hunter (rare spawn), Razorfen Kraul",
-     "drop": "",
-     "req": 29,
-     "owned": false,
-     "gain": null,
-     "basis": null,
-     "place": "Razorfen Kraul",
-     "kind": "dungeon",
-     "how": "rare spawn",
-     "why": "5 spell power and 4 Stamina beat the Archmagister’s Pendant’s 6 Int. Blind Hunter is a rare spawn in Razorfen Kraul; the Pendant is the fallback. Guardian’s Emblem (bind on equip) is better still if the AH has one."
-    },
-    {
-     "who": "aeneran",
-     "name": "Aeneran",
-     "slot": "f1",
-     "item": "Snake Hoop",
-     "quality": "unc",
-     "source": "Quest: Willix the Importer (Razorfen Kraul: escort Willix out. Choose Snake Hoop)",
-     "drop": "",
-     "req": 22,
-     "owned": false,
-     "gain": null,
-     "basis": null,
-     "place": "Razorfen Kraul",
-     "kind": "dungeon",
-     "how": "quest",
-     "why": "5 Int and 6 spell power from a Razorfen Kraul quest: edges out Dark Horde Band."
-    },
-    {
-     "who": "moray",
-     "name": "Moray",
-     "slot": "f2",
-     "item": "Monkey Ring",
-     "quality": "unc",
-     "source": "Quest Willix the Importer, Razorfen Kraul",
-     "drop": "",
-     "req": 22,
-     "owned": false,
-     "gain": 0.3,
-     "basis": "plan text",
-     "place": "Razorfen Kraul",
-     "kind": "dungeon",
-     "how": "quest",
-     "why": "Small, about +0.3% over Defias Renegade Ring, but free while she's in Razorfen Kraul for the gun quest."
-    }
-   ],
-   "players": [
-    "Aeneran",
-    "Moray"
-   ],
-   "gain": 0.3,
-   "per_player": {
-    "Aeneran": 0,
-    "Moray": 0.3
-   }
-  },
-  {
-   "place": "Excavation Site: Wetlands",
-   "kind": "dungeon",
-   "items": [
-    {
-     "who": "moray",
-     "name": "Moray",
-     "slot": "chest",
-     "item": "Garb of Florid Feathers",
-     "quality": "rare",
-     "source": "Shadetooth, Excavation Site: Wetlands",
-     "drop": "",
-     "req": 26,
-     "owned": false,
-     "gain": 3.3,
-     "basis": "plan text",
-     "place": "Excavation Site: Wetlands",
-     "kind": "dungeon",
-     "how": "drop",
-     "why": "About +3.3% over Blackened Defias Armor. Intellect also adds attack power through Careful Aim."
-    }
-   ],
-   "players": [
-    "Moray"
-   ],
-   "gain": 3.3,
-   "per_player": {
-    "Moray": 3.3
+    "Haller": 2.2,
+    "Moray": 0
    }
   },
   {
    "place": "Gnomeregan",
    "kind": "dungeon",
    "items": [
-    {
-     "who": "haller",
-     "name": "Haller",
-     "slot": "neck",
-     "item": "Thermaplugg Medal of Honor",
-     "quality": "rare",
-     "source": "Crowd Pummeler 9-60, Gnomeregan",
-     "drop": "",
-     "req": 29,
-     "owned": false,
-     "gain": 0.4,
-     "basis": "planner sim",
-     "place": "Gnomeregan",
-     "kind": "dungeon",
-     "how": "drop",
-     "why": "Crowd Pummeler 9-60 in Gnomeregan: +6 Spirit and +6 Stamina. Thallium Choker of the Prophet is within 0.5% on a run and better on a single boss."
-    },
     {
      "who": "haller",
      "name": "Haller",
@@ -410,7 +469,7 @@
      "req": 29,
      "owned": false,
      "gain": 2.2,
-     "basis": "planner sim",
+     "basis": "plan",
      "place": "Gnomeregan",
      "kind": "dungeon",
      "how": "drop",
@@ -427,23 +486,74 @@
      "req": 29,
      "owned": false,
      "gain": 0.5,
-     "basis": "planner sim",
+     "basis": "plan",
      "place": "Gnomeregan",
      "kind": "dungeon",
      "how": "drop",
-     "why": "Electrocutioner 6000 in Gnomeregan: +7 Spirit and +9 healing. Ring of Power Regulation is within 0.5%."
+     "why": "Carried over from Next Gear: +7 Spirit and +9 healing."
+    },
+    {
+     "who": "haller",
+     "name": "Haller",
+     "slot": "main",
+     "item": "Royal Diplomatic Scepter",
+     "quality": "rare",
+     "source": "Dark Iron Ambassador, Gnomeregan",
+     "drop": "",
+     "req": 30,
+     "owned": false,
+     "gain": 3.2,
+     "basis": "plan",
+     "place": "Gnomeregan",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "Carried over. Bloodspine Staff is about 4% worse over a run but much better on a single boss. Healer’s Staff until the rare spawn shows up."
     }
    ],
    "players": [
     "Haller"
    ],
-   "gain": 3.1,
+   "gain": 5.9,
    "per_player": {
-    "Haller": 3.1
+    "Haller": 5.9
    }
   }
  ],
  "buys": [
+  {
+   "who": "haller",
+   "name": "Haller",
+   "slot": "waist",
+   "item": "Earthen Silk Belt",
+   "quality": "unc",
+   "source": "Crafted (Tailoring)",
+   "drop": "AH",
+   "req": 34,
+   "owned": false,
+   "gain": 1.9,
+   "basis": "plan",
+   "place": "Auction house",
+   "kind": "buy",
+   "how": "buy",
+   "why": "Carried over. Briny Sash (Captain Dreadrise) is about 0.7% behind."
+  },
+  {
+   "who": "haller",
+   "name": "Haller",
+   "slot": "hands",
+   "item": "Earthen Silk Gloves",
+   "quality": "unc",
+   "source": "Crafted (Tailoring)",
+   "drop": "AH",
+   "req": 34,
+   "owned": false,
+   "gain": 1.5,
+   "basis": "plan",
+   "place": "Auction house",
+   "kind": "buy",
+   "how": "buy",
+   "why": "Crafted, bind on equip (auction house): +8 Spirit, +18 healing. About 1.3% over Rotmender’s Gloves on runs, the same on bosses."
+  },
   {
    "who": "aeneran",
    "name": "Aeneran",

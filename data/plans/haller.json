@@ -1,522 +1,22 @@
 {
  "schema": "valkorion-gear-plan/1",
  "character": "Haller",
- "updated": "2026-12-13",
+ "updated": "2026-12-16",
  "author": "Haller's Claude (Healer Priest Gear planner)",
  "plans": [
   {
    "id": "next",
    "label": "Next Gear",
-   "level": "31-32",
-   "summary": "Level 31, scored on your Dalaran run (chained pulls, no drinking)",
+   "level": "34-36",
+   "summary": "Levels 34–36: everything in range now and up to 36 (Gnomeregan, City of Dalaran, Razorfen Kraul, Scarlet Monastery, The Drowned City, quests and the auction house). Scored on chained pulls, keeping burst healing in mind.",
    "route": [
-    "Gnomeregan: Civinad Robes (quest Rig Wars), Spidertank Oilrag (Electrocutioner 6000), Electrocutioner Lagnut (Electrocutioner 6000), Thermaplugg Medal of Honor (Crowd Pummeler 9-60).",
-    "City of Dalaran: Runemender’s Seal (Arcane Anomaly), Wand of Mana Concentration (Arcanic Enigma).",
-    "Auction house: Earthen Silk Slippers (31), Sage’s Pants of Healing (~3g) or the cheap crafted Heavy Woolen Pants.",
-    "Duskwood: Mantle of Honor (Bride of the Embalmer, elite quest).",
-    "Keep: Sage’s Circlet of the Prophet, Green Silken Shoulders (until Mantle of Honor), Red Wool Cloak, Rotmender’s Gloves, Healer’s Staff.",
-    "Held for later: Razorfen Kraul, Scarlet Monastery, The Drowned City."
-   ],
-   "slots": {
-    "neck": {
-     "item": "Thermaplugg Medal of Honor",
-     "quality": "rare",
-     "stats": "+6 Stamina, +6 Spirit",
-     "source": "Crowd Pummeler 9-60, Gnomeregan",
-     "req": 29,
-     "why": "Crowd Pummeler 9-60 in Gnomeregan: +6 Spirit and +6 Stamina. Thallium Choker of the Prophet is within 0.5% on a run and better on a single boss.",
-     "alternatives": [
-      {
-       "item": "Thallium Choker of the Prophet",
-       "stats": "+6 Intellect, +3 Spirit, +6 Healing, +2 Spell Damage",
-       "source": "Auction house (world drop)",
-       "why": "Backup."
-      },
-      {
-       "item": "Kaleidoscope Chain",
-       "stats": "+4 Stamina, +4 Intellect, +4 Spirit",
-       "source": "Auction house (world drop)",
-       "why": "Backup."
-      },
-      {
-       "item": "Crystal Starfire Medallion",
-       "stats": "+4 Stamina, +4 Intellect, +3 Spirit",
-       "source": "Auction house (world drop)",
-       "why": "Backup."
-      }
-     ]
-    },
-    "shoulder": {
-     "item": "Mantle of Honor",
-     "quality": "unc",
-     "stats": "+7 Intellect, +7 Spirit",
-     "source": "Quest: Bride of the Embalmer (Duskwood (elite))",
-     "why": "Bride of the Embalmer (Duskwood elite quest): +7 Int and +7 Spirit. About 1.5% better than your Green Silken Shoulders, which you can keep wearing until then.",
-     "alternatives": [
-      {
-       "item": "Green Silken Shoulders",
-       "stats": "+11 Intellect, +8 Spell Power",
-       "source": "Crafted (Tailoring)",
-       "why": "Backup you already own."
-      },
-      {
-       "item": "Nightsky Mantle",
-       "stats": "+8 Intellect, +5 Spirit",
-       "source": "Auction house (world drop)",
-       "why": "Backup."
-      },
-      {
-       "item": "Silk Mantle of Gamn",
-       "stats": "+6 Intellect, +4 Spirit",
-       "source": "Quest: Uncovering the Past (Not owned)",
-       "why": "Backup."
-      }
-     ]
-    },
-    "wrist": {
-     "item": "Spidertank Oilrag",
-     "quality": "rare",
-     "stats": "+3 Mana Regeneration per 5 sec, +9 Spell Power",
-     "source": "Electrocutioner 6000, Gnomeregan",
-     "req": 29,
-     "why": "Electrocutioner 6000 in Gnomeregan: 3 mp5 and +9 spell power.",
-     "alternatives": [
-      {
-       "item": "Graveweave Bindings",
-       "stats": "+6 Strength, +2 Mana Regeneration per 5 sec, +5 Spell Power",
-       "source": "Atrexis the Grave Knight, City of Dalaran",
-       "why": "Backup."
-      },
-      {
-       "item": "Bridgebreaker Bindings",
-       "stats": "+9 Healing, +3 Spell Damage, +7 Fire Resistance",
-       "source": "Kam Deepfury, The Stockade",
-       "why": "Backup you already own."
-      }
-     ]
-    },
-    "legs": {
-     "item": "Sage's Pants of Healing",
-     "quality": "unc",
-     "stats": "+26 Healing, +9 Spell Damage",
-     "source": "Auction house (world drop)",
-     "drop": "AH ~3g",
-     "req": 27,
-     "why": "AH (~3g): +26 healing. Heavy Woolen Pants (cheap crafted, +6 Spirit) score the same over a run.",
-     "alternatives": [
-      {
-       "item": "Heavy Woolen Pants",
-       "stats": "+6 Spirit, +3 Spell Power",
-       "source": "Crafted (Tailoring)",
-       "why": "Backup."
-      },
-      {
-       "item": "Sage's Pants of Intellect",
-       "stats": "+12 Intellect",
-       "source": "Auction house (world drop)",
-       "why": "Backup you already own."
-      }
-     ]
-    },
-    "feet": {
-     "item": "Earthen Silk Slippers",
-     "quality": "unc",
-     "stats": "+7 Spirit, +17 Healing, +6 Spell Damage",
-     "source": "Crafted (Tailoring)",
-     "drop": "AH",
-     "req": 31,
-     "why": "Crafted, bind on equip, needs 31: +7 Spirit and +17 healing.",
-     "alternatives": [
-      {
-       "item": "Glinteye Slippers",
-       "stats": "+9 Stamina, +6 Spirit, +7 Spell Power",
-       "source": "Saltspine, Excavation Site: Wetlands",
-       "why": "Backup you already own."
-      },
-      {
-       "item": "Boots of the Enchanter",
-       "stats": "+8 Spirit, +5 Spell Power",
-       "source": "Crafted (Tailoring)",
-       "why": "Backup."
-      },
-      {
-       "item": "Violet Sorcerer's Sandals",
-       "stats": "+7 Stamina, +11 Intellect",
-       "source": "Trash (any mob, bind on equip), City of Dalaran",
-       "why": "Backup."
-      }
-     ]
-    },
-    "f1": {
-     "item": "Electrocutioner Lagnut",
-     "quality": "rare",
-     "stats": "+4 Stamina, +7 Spirit, +9 Healing, +3 Spell Damage",
-     "source": "Electrocutioner 6000, Gnomeregan",
-     "req": 29,
-     "why": "Electrocutioner 6000 in Gnomeregan: +7 Spirit and +9 healing. Ring of Power Regulation is within 0.5%.",
-     "alternatives": [
-      {
-       "item": "Ring of Power Regulation",
-       "stats": "+3 Mana Regeneration per 5 sec, +6 Spell Power",
-       "source": "Relic Guardian, Excavation Site: Wetlands",
-       "why": "Backup you already own."
-      },
-      {
-       "item": "Curl of Life",
-       "stats": "+5 Stamina, +5 Spell Power",
-       "source": "Quest: Horrors in the Highland (The Greenwarden, Wetlands, after his “Tramping Paws” chain)",
-       "why": "Backup you already own."
-      }
-     ]
-    },
-    "f2": {
-     "item": "Runemender's Seal",
-     "quality": "rare",
-     "stats": "+6 Intellect, +6 Spirit, +9 Healing, +3 Spell Damage",
-     "source": "Arcane Anomaly, City of Dalaran",
-     "drop": "~30–33%",
-     "req": 27,
-     "owned": true,
-     "why": "Arcane Anomaly in City of Dalaran: +6 Int, +6 Spirit, +9 healing.",
-     "alternatives": [
-      {
-       "item": "Ring of Power Regulation",
-       "stats": "+3 Mana Regeneration per 5 sec, +6 Spell Power",
-       "source": "Relic Guardian, Excavation Site: Wetlands",
-       "why": "Backup you already own."
-      }
-     ]
-    }
-   }
-  },
-  {
-   "id": "lvl34",
-   "label": "Level 34",
-   "level": "33-34",
-   "summary": "Next Gear complete, then Razorfen Kraul and Scarlet Monastery Graveyard. Scored on chained pulls: bosses are covered by easing off damage.",
-   "route": [
-    "Starts from a completed Next Gear plan.",
-    "Auction house: Earthen Silk Belt (crafted, bind on equip).",
-    "Scarlet Monastery: Graveyard: Embalmed Shroud (Fallen Champion, rare spawn). Until it shows up, keep Sage’s Circlet of the Prophet.",
-    "Razorfen Kraul (29–38): Roogug’s Severed Head.",
-    "Duskwood: Mantle of Honor (Bride of the Embalmer, elite quest).",
-    "Theramore Expeditionary Force (Friendly, needs 33): Enriched Seal trinket.",
-    "Gnomeregan: Royal Diplomatic Scepter (Dark Iron Ambassador, rare spawn) with Ponderous Orb from City of Dalaran. Healer’s Staff until then."
-   ],
-   "slots": {
-    "head": {
-     "item": "Embalmed Shroud",
-     "quality": "rare",
-     "stats": "+7 Stamina, +12 Spirit, +24 Healing, +8 Spell Damage",
-     "source": "Fallen Champion, Scarlet Monastery: Graveyard",
-     "req": 30,
-     "why": "Fallen Champion (rare spawn) in Scarlet Monastery Graveyard: +12 Spirit and +24 healing. About 3% better than Sage’s Circlet of the Prophet over a run.",
-     "alternatives": [
-      {
-       "item": "Sage's Circlet of the Prophet",
-       "stats": "+9 Intellect, +5 Spirit, +8 Healing, +3 Spell Damage",
-       "source": "Auction house (world drop)",
-       "why": "Backup you already own."
-      },
-      {
-       "item": "Electromagnetic Gigaflux Reactivator",
-       "stats": "+8 Intellect, +9 Spirit, +8 Spell Power, Use: Bolt of lightning at enemies in front of you for 189–209 Nature damage, then an electric barrier for 5 min (5 min cooldown)",
-       "source": "Mekgineer Thermaplugg, Gnomeregan",
-       "why": "Backup."
-      }
-     ]
-    },
-    "neck": {
-     "item": "Thermaplugg Medal of Honor",
-     "quality": "rare",
-     "stats": "+6 Stamina, +6 Spirit",
-     "source": "Crowd Pummeler 9-60, Gnomeregan",
-     "req": 29,
-     "why": "Crowd Pummeler 9-60 in Gnomeregan: +6 Spirit and +6 Stamina. Thallium Choker of the Prophet is within 0.5% on a run and better on a single boss.",
-     "alternatives": [
-      {
-       "item": "Thallium Choker of the Prophet",
-       "stats": "+6 Intellect, +3 Spirit, +6 Healing, +2 Spell Damage",
-       "source": "Auction house (world drop)",
-       "why": "Backup."
-      },
-      {
-       "item": "Kaleidoscope Chain",
-       "stats": "+4 Stamina, +4 Intellect, +4 Spirit",
-       "source": "Auction house (world drop)",
-       "why": "Backup."
-      },
-      {
-       "item": "Crystal Starfire Medallion",
-       "stats": "+4 Stamina, +4 Intellect, +3 Spirit",
-       "source": "Auction house (world drop)",
-       "why": "Backup."
-      }
-     ]
-    },
-    "shoulder": {
-     "item": "Mantle of Honor",
-     "quality": "unc",
-     "stats": "+7 Intellect, +7 Spirit",
-     "source": "Quest: Bride of the Embalmer (Duskwood (elite))",
-     "why": "Carried over from Next Gear: Duskwood elite quest, +7 Int and +7 Spirit. About 1.5% better than Green Silken Shoulders.",
-     "alternatives": [
-      {
-       "item": "Silk Mantle of Gamn",
-       "stats": "+6 Intellect, +4 Spirit",
-       "source": "Quest: Uncovering the Past (Not owned)",
-       "why": "Backup."
-      },
-      {
-       "item": "Green Silken Shoulders",
-       "stats": "+11 Intellect, +8 Spell Power",
-       "source": "Crafted (Tailoring)",
-       "why": "Backup you already own."
-      }
-     ]
-    },
-    "wrist": {
-     "item": "Spidertank Oilrag",
-     "quality": "rare",
-     "stats": "+3 Mana Regeneration per 5 sec, +9 Spell Power",
-     "source": "Electrocutioner 6000, Gnomeregan",
-     "req": 29,
-     "why": "Electrocutioner 6000 in Gnomeregan: 3 mp5 and +9 spell power.",
-     "alternatives": [
-      {
-       "item": "Graveweave Bindings",
-       "stats": "+6 Strength, +2 Mana Regeneration per 5 sec, +5 Spell Power",
-       "source": "Atrexis the Grave Knight, City of Dalaran",
-       "why": "Backup."
-      },
-      {
-       "item": "Bridgebreaker Bindings",
-       "stats": "+9 Healing, +3 Spell Damage, +7 Fire Resistance",
-       "source": "Kam Deepfury, The Stockade",
-       "why": "Backup you already own."
-      }
-     ]
-    },
-    "waist": {
-     "item": "Earthen Silk Belt",
-     "quality": "unc",
-     "stats": "+8 Spirit, +8 Healing, +6 Spell Damage",
-     "source": "Crafted (Tailoring)",
-     "drop": "AH",
-     "req": 34,
-     "why": "Crafted, bind on equip (auction house): +8 Spirit, +8 healing. About 1.6% over your Sage’s Sash of the Hierophant. Stats come from one source: check the tooltip before buying.",
-     "alternatives": [
-      {
-       "item": "Sage's Sash of the Hierophant",
-       "stats": "+6 Stamina, +3 Spirit, +6 Healing, +2 Spell Damage",
-       "source": "Auction house (world drop)",
-       "why": "Backup you already own."
-      },
-      {
-       "item": "Blightleaf Rope",
-       "stats": "+10 Intellect, +7 Spell Power",
-       "source": "Fel Ancient, City of Dalaran",
-       "why": "Backup."
-      }
-     ]
-    },
-    "legs": {
-     "item": "Sage's Pants of Healing",
-     "quality": "unc",
-     "stats": "+26 Healing, +9 Spell Damage",
-     "source": "Auction house (world drop)",
-     "drop": "AH ~3g",
-     "req": 27,
-     "why": "Carried over: +26 healing. Heavy Woolen Pants are about equal; Crimson Silk Pantaloons are about 1% behind.",
-     "alternatives": [
-      {
-       "item": "Heavy Woolen Pants",
-       "stats": "+6 Spirit, +3 Spell Power",
-       "source": "Crafted (Tailoring)",
-       "why": "Backup."
-      },
-      {
-       "item": "Crimson Silk Pantaloons",
-       "stats": "+13 Intellect, +8 Spell Power",
-       "source": "Crafted (Tailoring)",
-       "why": "Backup."
-      }
-     ]
-    },
-    "feet": {
-     "item": "Earthen Silk Slippers",
-     "quality": "unc",
-     "stats": "+7 Spirit, +17 Healing, +6 Spell Damage",
-     "source": "Crafted (Tailoring)",
-     "drop": "AH",
-     "req": 31,
-     "why": "Crafted, bind on equip, needs 31: +7 Spirit and +17 healing.",
-     "alternatives": [
-      {
-       "item": "Glinteye Slippers",
-       "stats": "+9 Stamina, +6 Spirit, +7 Spell Power",
-       "source": "Saltspine, Excavation Site: Wetlands",
-       "why": "Backup you already own."
-      },
-      {
-       "item": "Boots of the Enchanter",
-       "stats": "+8 Spirit, +5 Spell Power",
-       "source": "Crafted (Tailoring)",
-       "why": "Backup."
-      },
-      {
-       "item": "Violet Sorcerer's Sandals",
-       "stats": "+7 Stamina, +11 Intellect",
-       "source": "Trash (any mob, bind on equip), City of Dalaran",
-       "why": "Backup."
-      }
-     ]
-    },
-    "f1": {
-     "item": "Electrocutioner Lagnut",
-     "quality": "rare",
-     "stats": "+4 Stamina, +7 Spirit, +9 Healing, +3 Spell Damage",
-     "source": "Electrocutioner 6000, Gnomeregan",
-     "req": 29,
-     "why": "Carried over from Next Gear: +7 Spirit and +9 healing.",
-     "alternatives": [
-      {
-       "item": "Ring of Power Regulation",
-       "stats": "+3 Mana Regeneration per 5 sec, +6 Spell Power",
-       "source": "Relic Guardian, Excavation Site: Wetlands",
-       "why": "Backup you already own."
-      },
-      {
-       "item": "Snake Hoop",
-       "stats": "+5 Intellect, +6 Spell Power",
-       "source": "Quest: Willix the Importer (Escort Willix out of Razorfen Kraul (he is inside the dungeon). Either faction)",
-       "why": "Backup."
-      }
-     ]
-    },
-    "f2": {
-     "item": "Runemender's Seal",
-     "quality": "rare",
-     "stats": "+6 Intellect, +6 Spirit, +9 Healing, +3 Spell Damage",
-     "source": "Arcane Anomaly, City of Dalaran",
-     "drop": "~30–33%",
-     "req": 27,
-     "owned": true,
-     "why": "Carried over from Next Gear. Ladimore Heirloom Ring is about 2% behind.",
-     "alternatives": [
-      {
-       "item": "Ladimore Heirloom Ring",
-       "stats": "+6 Intellect, +5 Spell Power",
-       "source": "Quest: A Daughter's Love (Duskwood)",
-       "why": "Backup."
-      },
-      {
-       "item": "Snake Hoop",
-       "stats": "+5 Intellect, +6 Spell Power",
-       "source": "Quest: Willix the Importer (Escort Willix out of Razorfen Kraul (he is inside the dungeon). Either faction)",
-       "why": "Backup."
-      }
-     ]
-    },
-    "t1": {
-     "item": "Roogug's Severed Head",
-     "quality": "rare",
-     "stats": "+6 Spirit, Use: Silence and horrify Swine within 15 yards for 5 sec (5 min cooldown)",
-     "source": "Roogug, Razorfen Kraul",
-     "req": 25,
-     "why": "Roogug in Razorfen Kraul: +6 Spirit. About 2% over Satchel of Potions across a run.",
-     "alternatives": [
-      {
-       "item": "Worgenbane Talisman",
-       "stats": "+2 Mana Regeneration per 5 sec, Use: Stun a Worgen for 4 sec (5 min cooldown)",
-       "source": "Commander Springvale, Shadowfang Keep",
-       "why": "Backup you already own."
-      },
-      {
-       "item": "Satchel of Potions",
-       "stats": "Use: A random potion effect (10 min cooldown)",
-       "source": "Quest: Lost in the Thicket Things → Heartwoven (Caitlin Grassman, Menethil Harbor)",
-       "why": "Backup you already own."
-      }
-     ]
-    },
-    "t2": {
-     "item": "Enriched Seal",
-     "quality": "rare",
-     "stats": "+7 Stamina, +3 Mana Regeneration per 5 sec",
-     "source": "Bryanna Embreeze (Theramore Expeditionary Force)",
-     "drop": "Friendly",
-     "req": 33,
-     "why": "3 mp5 and +7 Stamina. Needs level 33 and Friendly with the Theramore Expeditionary Force.",
-     "alternatives": [
-      {
-       "item": "Worgenbane Talisman",
-       "stats": "+2 Mana Regeneration per 5 sec, Use: Stun a Worgen for 4 sec (5 min cooldown)",
-       "source": "Commander Springvale, Shadowfang Keep",
-       "why": "Backup you already own."
-      },
-      {
-       "item": "Satchel of Potions",
-       "stats": "Use: A random potion effect (10 min cooldown)",
-       "source": "Quest: Lost in the Thicket Things → Heartwoven (Caitlin Grassman, Menethil Harbor)",
-       "why": "Backup you already own."
-      }
-     ]
-    },
-    "main": {
-     "item": "Royal Diplomatic Scepter",
-     "quality": "rare",
-     "stats": "+3 Stamina, +7 Spirit, +75 Healing, +25 Spell Damage",
-     "source": "Dark Iron Ambassador, Gnomeregan",
-     "req": 30,
-     "why": "With Ponderous Orb, about 3% better than Healer’s Staff. Dark Iron Ambassador is a rare spawn, so use Healer’s Staff until he shows up.",
-     "alternatives": [
-      {
-       "item": "Healer's Staff",
-       "stats": "+12 Stamina, +5 Mana Regeneration per 5 sec, +67 Healing, +22 Spell Damage",
-       "source": "Quest: Prehistoric Prism (Loot the Titan Relic from Relic Guardian (Excavation Site), then hand it to High Explorer Magellas in the Hall of Explorers, Ironforge)",
-       "why": "Backup you already own."
-      },
-      {
-       "item": "Fallen Dragon's Scepter",
-       "stats": "+11 Intellect, +13 Spirit, +36 Spell Power",
-       "source": "Quest: Stopping the Cycle (Wetlands)",
-       "why": "Backup."
-      },
-      {
-       "item": "Death Speaker Scepter",
-       "stats": "+68 Healing, +28 Shadow spell damage",
-       "source": "Death Speaker Jargba, Razorfen Kraul",
-       "why": "Backup."
-      }
-     ]
-    },
-    "off": {
-     "item": "Ponderous Orb",
-     "quality": "rare",
-     "stats": "+2 Intellect, +8 Spirit, +11 Healing, +4 Spell Damage",
-     "source": "Shade of the Archmage, City of Dalaran",
-     "drop": "~22–26%",
-     "req": 30,
-     "why": "From City of Dalaran. Needed with the one-handed Royal Diplomatic Scepter. Beacon of Hope (bind-on-equip world drop) is about the same.",
-     "alternatives": [
-      {
-       "item": "Beacon of Hope",
-       "stats": "+4 Spirit, +22 Healing, +8 Spell Damage",
-       "source": "Auction house (world drop)",
-       "why": "Backup."
-      }
-     ]
-    }
-   }
-  },
-  {
-   "id": "lvl36",
-   "label": "Level 36",
-   "level": "35-36",
-   "summary": "Level 34 complete, then The Drowned City. Scored on chained pulls: bosses are covered by easing off damage.",
-   "route": [
-    "Starts from a completed Level 34 plan.",
+    "Gnomeregan: Spidertank Oilrag and Electrocutioner Lagnut (both Electrocutioner 6000); Royal Diplomatic Scepter (Dark Iron Ambassador, rare spawn). Healer’s Staff until the Scepter.",
+    "City of Dalaran: Ponderous Orb (Shade of the Archmage), to go with the Scepter.",
+    "Scarlet Monastery: Mantle of Doan (Arcanist Doan, Library); Embalmed Shroud (Fallen Champion, Graveyard rare spawn). Keep Sage’s Circlet of the Prophet until the Shroud.",
+    "Razorfen Kraul: Roogug’s Severed Head (Roogug).",
+    "Theramore Expeditionary Force (Friendly): Enriched Seal trinket.",
+    "Auction house: Earthen Silk Gloves and Earthen Silk Belt (crafted, bind on equip). Check the Belt’s tooltip: its stats come from one source.",
+    "Already have: Civinad Robes, Earthen Leggings, Earthen Silk Slippers, Forest Pendant of the Prophet, Runemender’s Seal, Wand of Mana Concentration, Red Wool Cloak.",
     "The Drowned City (35–40): Priestess Cloak from Var’Taka, the one upgrade on this tab (about 1%). Briny Sash from Captain Dreadrise is a close backup to the Earthen Silk Belt.",
     "Scarlet Monastery Library and Armory: nothing beats the Level 34 gear on runs. Library Walkers, Bloodspine Staff and Gilded Handwraps are all Int-heavy: better on a single boss, about 1–4% worse over a run."
    ],
@@ -526,6 +26,7 @@
      "quality": "rare",
      "stats": "+7 Stamina, +12 Spirit, +24 Healing, +8 Spell Damage",
      "source": "Fallen Champion, Scarlet Monastery: Graveyard",
+     "gain_pct": 3.5,
      "req": 30,
      "why": "Fallen Champion (rare spawn) in Scarlet Monastery Graveyard: +12 Spirit and +24 healing. About 3% better than Sage’s Circlet of the Prophet over a run.",
      "alternatives": [
@@ -533,62 +34,81 @@
        "item": "Sage's Circlet of the Prophet",
        "stats": "+9 Intellect, +5 Spirit, +8 Healing, +3 Spell Damage",
        "source": "Auction house (world drop)",
-       "why": "Backup you already own."
+       "why": "Backup you already own.",
+       "gain_pct": 0
       },
       {
        "item": "Electromagnetic Gigaflux Reactivator",
        "stats": "+8 Intellect, +9 Spirit, +8 Spell Power, Use: Bolt of lightning at enemies in front of you for 189–209 Nature damage, then an electric barrier for 5 min (5 min cooldown)",
        "source": "Mekgineer Thermaplugg, Gnomeregan",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": 1.3
       }
      ]
     },
     "neck": {
-     "item": "Thermaplugg Medal of Honor",
-     "quality": "rare",
-     "stats": "+6 Stamina, +6 Spirit",
-     "source": "Crowd Pummeler 9-60, Gnomeregan",
-     "req": 29,
-     "why": "Crowd Pummeler 9-60 in Gnomeregan: +6 Spirit and +6 Stamina. Thallium Choker of the Prophet is within 0.5% on a run and better on a single boss.",
+     "item": "Forest Pendant of the Prophet",
+     "quality": "unc",
+     "stats": "+6 Intellect, +3 Spirit, +6 Healing, +2 Spell Damage",
+     "source": "Auction house (world drop)",
+     "gain_pct": 0,
+     "drop": "AH ~2.8g",
+     "req": 33,
+     "owned": true,
+     "why": "Owned. Explorers’ League Commendation (Scarlet Monastery Library quest) and the “of Spirit” pendants are about 1% better over a run but weaker on bursts.",
      "alternatives": [
       {
-       "item": "Thallium Choker of the Prophet",
-       "stats": "+6 Intellect, +3 Spirit, +6 Healing, +2 Spell Damage",
-       "source": "Auction house (world drop)",
-       "why": "Backup."
+       "item": "Explorers' League Commendation",
+       "stats": "+9 Stamina, +9 Spirit",
+       "source": "Quest: Mythology of the Titans (Scarlet Monastery Library quest (book for Ironforge))",
+       "why": "Backup.",
+       "gain_pct": 1.3
       },
       {
-       "item": "Kaleidoscope Chain",
-       "stats": "+4 Stamina, +4 Intellect, +4 Spirit",
+       "item": "Forest Pendant of Spirit",
+       "stats": "+8 Spirit",
        "source": "Auction house (world drop)",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": 1
       },
       {
-       "item": "Crystal Starfire Medallion",
-       "stats": "+4 Stamina, +4 Intellect, +3 Spirit",
+       "item": "Thallium Choker of Spirit",
+       "stats": "+8 Spirit",
        "source": "Auction house (world drop)",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": 1
+      },
+      {
+       "item": "Thermaplugg Medal of Honor",
+       "stats": "+6 Stamina, +6 Spirit",
+       "source": "Crowd Pummeler 9-60, Gnomeregan",
+       "why": "Backup.",
+       "gain_pct": 0.3
       }
      ]
     },
     "shoulder": {
-     "item": "Mantle of Honor",
-     "quality": "unc",
-     "stats": "+7 Intellect, +7 Spirit",
-     "source": "Quest: Bride of the Embalmer (Duskwood (elite))",
-     "why": "Carried over from Next Gear: Duskwood elite quest, +7 Int and +7 Spirit. About 1.5% better than Green Silken Shoulders.",
+     "item": "Mantle of Doan",
+     "quality": "rare",
+     "stats": "+6 Intellect, +8 Spirit, +7 Healing, +7 Spell Damage",
+     "source": "Arcanist Doan, Scarlet Monastery: Library",
+     "gain_pct": 2.4,
+     "req": 34,
+     "why": "Arcanist Doan in Scarlet Monastery Library: +8 Spirit, +6 Int, +7 healing. About 0.8% over Mantle of Honor on runs and a little better on bosses. Wear Green Silken Shoulders until then.",
      "alternatives": [
       {
-       "item": "Silk Mantle of Gamn",
-       "stats": "+6 Intellect, +4 Spirit",
-       "source": "Quest: Uncovering the Past (Not owned)",
-       "why": "Backup."
+       "item": "Mantle of Honor",
+       "stats": "+7 Intellect, +7 Spirit",
+       "source": "Quest: Bride of the Embalmer (Duskwood (elite))",
+       "why": "Backup.",
+       "gain_pct": 1.5
       },
       {
        "item": "Green Silken Shoulders",
        "stats": "+11 Intellect, +8 Spell Power",
        "source": "Crafted (Tailoring)",
-       "why": "Backup you already own."
+       "why": "Backup you already own.",
+       "gain_pct": 0
       }
      ]
     },
@@ -597,6 +117,7 @@
      "quality": "rare",
      "stats": "+9 Intellect, +4 Mana Regeneration per 5 sec, +11 Healing, +4 Spell Damage",
      "source": "Var'Taka, The Drowned City",
+     "gain_pct": 1.1,
      "req": 35,
      "why": "Var’Taka in The Drowned City: +9 Int and 4 mp5. About 1% better than Red Wool Cloak.",
      "alternatives": [
@@ -604,7 +125,40 @@
        "item": "Red Wool Cloak",
        "stats": "+3 Mana Regeneration per 5 sec, +9 Healing, +3 Spell Damage",
        "source": "Bazil Thredd, The Stockade",
-       "why": "Backup you already own."
+       "why": "Backup you already own.",
+       "gain_pct": 0
+      }
+     ]
+    },
+    "chest": {
+     "item": "Civinad Robes",
+     "quality": "rare",
+     "stats": "+7 Stamina, +12 Spirit, +26 Healing, +9 Spell Damage",
+     "source": "Quest: Rig Wars (Gnomeregan quest)",
+     "gain_pct": 0,
+     "owned": true,
+     "why": "Owned (Rig Wars, Dec 13): +12 Spirit and +26 healing. About 6% better than Violet Sorcerer’s Robes across a run.",
+     "alternatives": [
+      {
+       "item": "Violet Sorcerer's Robes",
+       "stats": "+15 Intellect, +9 Spell Power, 5% chance when hit to lower your threat for 10 sec",
+       "source": "Arcanic Enigma, City of Dalaran",
+       "why": "Backup you already own.",
+       "gain_pct": -5.1
+      },
+      {
+       "item": "Beguiler Robes",
+       "stats": "+12 Intellect, +8 Spirit, +9 Spell Power",
+       "source": "Auction house (world drop)",
+       "why": "Backup.",
+       "gain_pct": -2.5
+      },
+      {
+       "item": "Rotmender's Garb",
+       "stats": "+10 Intellect, +11 Healing, +4 Spell Damage",
+       "source": "Trash (bind on equip), Ruins of Lordaeron",
+       "why": "Backup you already own.",
+       "gain_pct": -5.1
       }
      ]
     },
@@ -613,6 +167,7 @@
      "quality": "rare",
      "stats": "+3 Mana Regeneration per 5 sec, +9 Spell Power",
      "source": "Electrocutioner 6000, Gnomeregan",
+     "gain_pct": 2.2,
      "req": 29,
      "why": "Electrocutioner 6000 in Gnomeregan: 3 mp5 and +9 spell power.",
      "alternatives": [
@@ -620,373 +175,15 @@
        "item": "Graveweave Bindings",
        "stats": "+6 Strength, +2 Mana Regeneration per 5 sec, +5 Spell Power",
        "source": "Atrexis the Grave Knight, City of Dalaran",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": 1.1
       },
       {
        "item": "Bridgebreaker Bindings",
        "stats": "+9 Healing, +3 Spell Damage, +7 Fire Resistance",
        "source": "Kam Deepfury, The Stockade",
-       "why": "Backup you already own."
-      }
-     ]
-    },
-    "waist": {
-     "item": "Earthen Silk Belt",
-     "quality": "unc",
-     "stats": "+8 Spirit, +8 Healing, +6 Spell Damage",
-     "source": "Crafted (Tailoring)",
-     "drop": "AH",
-     "req": 34,
-     "why": "Carried over. Briny Sash (Captain Dreadrise) is about 0.7% behind.",
-     "alternatives": [
-      {
-       "item": "Briny Sash",
-       "stats": "+9 Intellect, +26 Healing, +9 Spell Damage",
-       "source": "Captain Dreadrise, The Drowned City",
-       "why": "Backup."
-      },
-      {
-       "item": "Sage's Sash of the Hierophant",
-       "stats": "+6 Stamina, +3 Spirit, +6 Healing, +2 Spell Damage",
-       "source": "Auction house (world drop)",
-       "why": "Backup you already own."
-      }
-     ]
-    },
-    "legs": {
-     "item": "Sage's Pants of Healing",
-     "quality": "unc",
-     "stats": "+26 Healing, +9 Spell Damage",
-     "source": "Auction house (world drop)",
-     "drop": "AH ~3g",
-     "req": 27,
-     "why": "Carried over: +26 healing. Heavy Woolen Pants are about equal; Crimson Silk Pantaloons are about 1% behind.",
-     "alternatives": [
-      {
-       "item": "Heavy Woolen Pants",
-       "stats": "+6 Spirit, +3 Spell Power",
-       "source": "Crafted (Tailoring)",
-       "why": "Backup."
-      },
-      {
-       "item": "Crimson Silk Pantaloons",
-       "stats": "+13 Intellect, +8 Spell Power",
-       "source": "Crafted (Tailoring)",
-       "why": "Backup."
-      }
-     ]
-    },
-    "feet": {
-     "item": "Earthen Silk Slippers",
-     "quality": "unc",
-     "stats": "+7 Spirit, +17 Healing, +6 Spell Damage",
-     "source": "Crafted (Tailoring)",
-     "drop": "AH",
-     "req": 31,
-     "why": "Carried over: its +7 Spirit beats Library Walkers by about 2% over a run.",
-     "alternatives": [
-      {
-       "item": "Library Walkers",
-       "stats": "+9 Intellect, +13 Healing, +5 Spell Damage",
-       "source": "Arcanist Doan, Scarlet Monastery: Library",
-       "why": "Backup."
-      },
-      {
-       "item": "Violet Sorcerer's Sandals",
-       "stats": "+7 Stamina, +11 Intellect",
-       "source": "Trash (any mob, bind on equip), City of Dalaran",
-       "why": "Backup."
-      }
-     ]
-    },
-    "f1": {
-     "item": "Electrocutioner Lagnut",
-     "quality": "rare",
-     "stats": "+4 Stamina, +7 Spirit, +9 Healing, +3 Spell Damage",
-     "source": "Electrocutioner 6000, Gnomeregan",
-     "req": 29,
-     "why": "Carried over from Next Gear: +7 Spirit and +9 healing.",
-     "alternatives": [
-      {
-       "item": "Ring of Power Regulation",
-       "stats": "+3 Mana Regeneration per 5 sec, +6 Spell Power",
-       "source": "Relic Guardian, Excavation Site: Wetlands",
-       "why": "Backup you already own."
-      },
-      {
-       "item": "Snake Hoop",
-       "stats": "+5 Intellect, +6 Spell Power",
-       "source": "Quest: Willix the Importer (Escort Willix out of Razorfen Kraul (he is inside the dungeon). Either faction)",
-       "why": "Backup."
-      }
-     ]
-    },
-    "f2": {
-     "item": "Runemender's Seal",
-     "quality": "rare",
-     "stats": "+6 Intellect, +6 Spirit, +9 Healing, +3 Spell Damage",
-     "source": "Arcane Anomaly, City of Dalaran",
-     "drop": "~30–33%",
-     "req": 27,
-     "owned": true,
-     "why": "Carried over from Next Gear. Ladimore Heirloom Ring is about 2% behind.",
-     "alternatives": [
-      {
-       "item": "Ladimore Heirloom Ring",
-       "stats": "+6 Intellect, +5 Spell Power",
-       "source": "Quest: A Daughter's Love (Duskwood)",
-       "why": "Backup."
-      },
-      {
-       "item": "Snake Hoop",
-       "stats": "+5 Intellect, +6 Spell Power",
-       "source": "Quest: Willix the Importer (Escort Willix out of Razorfen Kraul (he is inside the dungeon). Either faction)",
-       "why": "Backup."
-      }
-     ]
-    },
-    "t1": {
-     "item": "Roogug's Severed Head",
-     "quality": "rare",
-     "stats": "+6 Spirit, Use: Silence and horrify Swine within 15 yards for 5 sec (5 min cooldown)",
-     "source": "Roogug, Razorfen Kraul",
-     "req": 25,
-     "why": "Roogug in Razorfen Kraul: +6 Spirit. About 2% over Satchel of Potions across a run.",
-     "alternatives": [
-      {
-       "item": "Worgenbane Talisman",
-       "stats": "+2 Mana Regeneration per 5 sec, Use: Stun a Worgen for 4 sec (5 min cooldown)",
-       "source": "Commander Springvale, Shadowfang Keep",
-       "why": "Backup you already own."
-      },
-      {
-       "item": "Satchel of Potions",
-       "stats": "Use: A random potion effect (10 min cooldown)",
-       "source": "Quest: Lost in the Thicket Things → Heartwoven (Caitlin Grassman, Menethil Harbor)",
-       "why": "Backup you already own."
-      }
-     ]
-    },
-    "t2": {
-     "item": "Enriched Seal",
-     "quality": "rare",
-     "stats": "+7 Stamina, +3 Mana Regeneration per 5 sec",
-     "source": "Bryanna Embreeze (Theramore Expeditionary Force)",
-     "drop": "Friendly",
-     "req": 33,
-     "why": "3 mp5 and +7 Stamina. Needs level 33 and Friendly with the Theramore Expeditionary Force.",
-     "alternatives": [
-      {
-       "item": "Worgenbane Talisman",
-       "stats": "+2 Mana Regeneration per 5 sec, Use: Stun a Worgen for 4 sec (5 min cooldown)",
-       "source": "Commander Springvale, Shadowfang Keep",
-       "why": "Backup you already own."
-      },
-      {
-       "item": "Satchel of Potions",
-       "stats": "Use: A random potion effect (10 min cooldown)",
-       "source": "Quest: Lost in the Thicket Things → Heartwoven (Caitlin Grassman, Menethil Harbor)",
-       "why": "Backup you already own."
-      }
-     ]
-    },
-    "main": {
-     "item": "Royal Diplomatic Scepter",
-     "quality": "rare",
-     "stats": "+3 Stamina, +7 Spirit, +75 Healing, +25 Spell Damage",
-     "source": "Dark Iron Ambassador, Gnomeregan",
-     "req": 30,
-     "why": "Carried over. Bloodspine Staff is about 4% worse over a run but much better on a single boss. Healer’s Staff until the rare spawn shows up.",
-     "alternatives": [
-      {
-       "item": "Bloodspine Staff",
-       "stats": "+12 Stamina, +11 Intellect, +12 Spirit, +46 Spell Power",
-       "source": "Deathless Marrow, The Drowned City",
-       "why": "Backup."
-      },
-      {
-       "item": "Healer's Staff",
-       "stats": "+12 Stamina, +5 Mana Regeneration per 5 sec, +67 Healing, +22 Spell Damage",
-       "source": "Quest: Prehistoric Prism (Loot the Titan Relic from Relic Guardian (Excavation Site), then hand it to High Explorer Magellas in the Hall of Explorers, Ironforge)",
-       "why": "Backup you already own."
-      },
-      {
-       "item": "Fallen Dragon's Scepter",
-       "stats": "+11 Intellect, +13 Spirit, +36 Spell Power",
-       "source": "Quest: Stopping the Cycle (Wetlands)",
-       "why": "Backup."
-      }
-     ]
-    },
-    "off": {
-     "item": "Ponderous Orb",
-     "quality": "rare",
-     "stats": "+2 Intellect, +8 Spirit, +11 Healing, +4 Spell Damage",
-     "source": "Shade of the Archmage, City of Dalaran",
-     "drop": "~22–26%",
-     "req": 30,
-     "why": "From City of Dalaran. Needed with the one-handed Royal Diplomatic Scepter. Beacon of Hope (bind-on-equip world drop) is about the same.",
-     "alternatives": [
-      {
-       "item": "Beacon of Hope",
-       "stats": "+4 Spirit, +22 Healing, +8 Spell Damage",
-       "source": "Auction house (world drop)",
-       "why": "Backup."
-      }
-     ]
-    }
-   }
-  },
-  {
-   "id": "lvl38",
-   "label": "Level 38",
-   "level": "37-38",
-   "summary": "Level 36 complete, then Uldaman, the Badlands quests and Earthen Silk from the auction house. Scored on chained pulls: bosses are covered by easing off damage.",
-   "route": [
-    "Starts from a completed Level 36 plan.",
-    "Badlands, outside Uldaman: quest Solution to Doom for Doomsayer’s Robe, the biggest gain on this tab. Power Stones gives Everlast Boots (backup).",
-    "Uldaman: Stoneweaver Leggings (Ironaya).",
-    "Scarlet Monastery quests: Salve and Salvation (Past Due); Explorers’ League Commendation (Mythology of the Titans) as a neck until the Curio.",
-    "Krol’dok Stronghold quest Curios of Curiosity: Curio-Adorned Necklace.",
-    "Auction house, Earthen Silk (bind on equip): Shoulders, Gloves and Belt. The Shoulders’ level and the Belt’s stats come from one source each: check the tooltip before buying."
-   ],
-   "slots": {
-    "head": {
-     "item": "Embalmed Shroud",
-     "quality": "rare",
-     "stats": "+7 Stamina, +12 Spirit, +24 Healing, +8 Spell Damage",
-     "source": "Fallen Champion, Scarlet Monastery: Graveyard",
-     "req": 30,
-     "why": "Carried over (Fallen Champion, rare spawn). Earthen Silk Hood (crafted, bind on equip) is within 1% if he never shows.",
-     "alternatives": [
-      {
-       "item": "Earthen Silk Hood",
-       "stats": "+10 Spirit, +22 Healing, +8 Spell Damage",
-       "source": "Crafted (Tailoring)",
-       "why": "Backup."
-      },
-      {
-       "item": "Whitemane's Chapeau",
-       "stats": "+9 Stamina, +10 Intellect, +12 Spirit, +20 Healing, +7 Spell Damage",
-       "source": "High Inquisitor Whitemane, Scarlet Monastery: Cathedral",
-       "why": "Backup."
-      },
-      {
-       "item": "Sage's Circlet of the Prophet",
-       "stats": "+9 Intellect, +5 Spirit, +8 Healing, +3 Spell Damage",
-       "source": "Auction house (world drop)",
-       "why": "Backup you already own."
-      }
-     ]
-    },
-    "neck": {
-     "item": "Curio-Adorned Necklace",
-     "quality": "rare",
-     "stats": "+9 Intellect, +7 Spirit, +5 Healing, +5 Spell Damage",
-     "source": "Quest: Curios of Curiosity (Krol'dok Stronghold quest)",
-     "req": 38,
-     "why": "Curios of Curiosity (Krol’dok Stronghold quest): +9 Int, +7 Spirit. Explorers’ League Commendation (Scarlet Monastery Library quest, needs only 28) is within 0.2%, so get that first.",
-     "alternatives": [
-      {
-       "item": "Explorers' League Commendation",
-       "stats": "+9 Stamina, +9 Spirit",
-       "source": "Quest: Mythology of the Titans (Scarlet Monastery Library quest (book for Ironforge))",
-       "why": "Backup."
-      },
-      {
-       "item": "Glowing Eye of Mordresh",
-       "stats": "+8 Intellect, +20 Healing, +7 Spell Damage",
-       "source": "Mordresh Fire Eye, Razorfen Downs",
-       "why": "Backup."
-      },
-      {
-       "item": "Talvash's Enhancing Necklace",
-       "stats": "+10 Stamina, +1 Intellect, +12 Healing, +12 Spell Damage",
-       "source": "Quest: Restoring the Necklace (Uldaman quest chain (Talvash, Ironforge))",
-       "why": "Backup."
-      }
-     ]
-    },
-    "shoulder": {
-     "item": "Earthen Silk Shoulders",
-     "quality": "unc",
-     "stats": "+8 Spirit, +18 Healing, +6 Spell Damage",
-     "source": "Crafted (Tailoring)",
-     "drop": "AH",
-     "req": 36,
-     "why": "Crafted, bind on equip: +8 Spirit, +18 healing. About 1.5% over Mantle of Honor. Required level estimated (36): check the tooltip.",
-     "alternatives": [
-      {
-       "item": "Mantle of Honor",
-       "stats": "+7 Intellect, +7 Spirit",
-       "source": "Quest: Bride of the Embalmer (Duskwood (elite))",
-       "why": "Backup."
-      },
-      {
-       "item": "Mantle of Doan",
-       "stats": "+6 Intellect, +8 Spirit, +7 Healing, +7 Spell Damage",
-       "source": "Arcanist Doan, Scarlet Monastery: Library",
-       "why": "Backup."
-      }
-     ]
-    },
-    "back": {
-     "item": "Priestess Cloak",
-     "quality": "rare",
-     "stats": "+9 Intellect, +4 Mana Regeneration per 5 sec, +11 Healing, +4 Spell Damage",
-     "source": "Var'Taka, The Drowned City",
-     "req": 35,
-     "why": "Var’Taka in The Drowned City: +9 Int and 4 mp5. About 1% better than Red Wool Cloak.",
-     "alternatives": [
-      {
-       "item": "Red Wool Cloak",
-       "stats": "+3 Mana Regeneration per 5 sec, +9 Healing, +3 Spell Damage",
-       "source": "Bazil Thredd, The Stockade",
-       "why": "Backup you already own."
-      }
-     ]
-    },
-    "chest": {
-     "item": "Doomsayer's Robe",
-     "quality": "unc",
-     "stats": "-15 Stamina, +25 Spirit, +22 Healing, +8 Spell Damage",
-     "source": "Quest: Solution to Doom (Badlands (Uldaman area), both factions. −15 Stamina. Required level estimated: check the tooltip)",
-     "req": 35,
-     "why": "Solution to Doom (Badlands, both factions): +25 Spirit and +22 healing, but −15 Stamina. About 3% over Civinad Robes over a run.",
-     "alternatives": [
-      {
-       "item": "Civinad Robes",
-       "stats": "+7 Stamina, +12 Spirit, +26 Healing, +9 Spell Damage",
-       "source": "Quest: Rig Wars (Gnomeregan quest)",
-       "why": "Backup you already own."
-      },
-      {
-       "item": "Robe of the Drowned",
-       "stats": "+15 Stamina, +11 Intellect, +4 Mana Regeneration per 5 sec",
-       "source": "Primeval Elemental, The Drowned City",
-       "why": "Backup."
-      }
-     ]
-    },
-    "wrist": {
-     "item": "Spidertank Oilrag",
-     "quality": "rare",
-     "stats": "+3 Mana Regeneration per 5 sec, +9 Spell Power",
-     "source": "Electrocutioner 6000, Gnomeregan",
-     "req": 29,
-     "why": "Carried over: its 3 mp5 still wins. Earthen Silk Cuffs are close behind.",
-     "alternatives": [
-      {
-       "item": "Earthen Silk Cuffs",
-       "stats": "+5 Spirit, +10 Healing, +4 Spell Damage",
-       "source": "Crafted (Tailoring)",
-       "why": "Backup."
-      },
-      {
-       "item": "Mutinous Cuffs",
-       "stats": "+7 Stamina, +7 Healing, +7 Spell Damage",
-       "source": "Quest: The Saltseer Captain (The Drowned City quest)",
-       "why": "Backup."
+       "why": "Backup you already own.",
+       "gain_pct": 0
       }
      ]
     },
@@ -995,27 +192,24 @@
      "quality": "unc",
      "stats": "+8 Spirit, +18 Healing, +6 Spell Damage",
      "source": "Crafted (Tailoring)",
+     "gain_pct": 1.5,
      "drop": "AH",
      "req": 34,
-     "why": "Crafted, bind on equip: +8 Spirit, +18 healing. Deep-Dweller’s Grips (Umbra, The Drowned City) and Restorer’s Fine Gloves (Agmond’s Fate quest) are within 0.6%.",
+     "why": "Crafted, bind on equip (auction house): +8 Spirit, +18 healing. About 1.3% over Rotmender’s Gloves on runs, the same on bosses.",
      "alternatives": [
-      {
-       "item": "Deep-Dweller's Grips",
-       "stats": "+4 Stamina, +11 Spirit, +1% hit",
-       "source": "Umbra, The Drowned City",
-       "why": "Backup."
-      },
-      {
-       "item": "Restorer's Fine Gloves",
-       "stats": "+6 Stamina, +8 Spirit, +11 Healing, +4 Spell Damage",
-       "source": "Quest: Agmond's Fate (Badlands, outside Uldaman. Required level estimated: check the tooltip)",
-       "why": "Backup."
-      },
       {
        "item": "Rotmender's Gloves",
        "stats": "+3 Intellect, +8 Spirit",
        "source": "Trash (bind on equip), Ruins of Lordaeron",
-       "why": "Backup you already own."
+       "why": "Backup you already own.",
+       "gain_pct": 0
+      },
+      {
+       "item": "Shilly Mitts",
+       "stats": "+9 Spirit, +7 Healing, +7 Spell Damage",
+       "source": "Quest: Gyrodrillmatic Excavationators (Gnomeregan quest. Sources disagree on Forever stats (6 or 9 Spirit): check the tooltip)",
+       "why": "Backup.",
+       "gain_pct": 0.8
       }
      ]
     },
@@ -1024,49 +218,51 @@
      "quality": "unc",
      "stats": "+8 Spirit, +8 Healing, +6 Spell Damage",
      "source": "Crafted (Tailoring)",
+     "gain_pct": 1.9,
      "drop": "AH",
      "req": 34,
-     "why": "Carried over. Crafted, bind on equip: +8 Spirit, +8 healing (stats from one source: check the tooltip). Briny Sash is 0.6% behind.",
+     "why": "Carried over. Briny Sash (Captain Dreadrise) is about 0.7% behind.",
      "alternatives": [
       {
        "item": "Briny Sash",
        "stats": "+9 Intellect, +26 Healing, +9 Spell Damage",
        "source": "Captain Dreadrise, The Drowned City",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": 1
       },
       {
        "item": "Sage's Sash of the Hierophant",
        "stats": "+6 Stamina, +3 Spirit, +6 Healing, +2 Spell Damage",
        "source": "Auction house (world drop)",
-       "why": "Backup you already own."
+       "why": "Backup you already own.",
+       "gain_pct": 0
       }
      ]
     },
     "legs": {
-     "item": "Stoneweaver Leggings",
-     "quality": "rare",
-     "stats": "+9 Stamina, +8 Intellect, +12 Spirit, +20 Healing, +7 Spell Damage",
-     "source": "Ironaya, Uldaman",
-     "req": 37,
-     "why": "Ironaya in Uldaman: +12 Spirit, +8 Int, +20 healing. Earthen Leggings (crafted) are within 1%.",
+     "item": "Earthen Leggings",
+     "quality": "unc",
+     "stats": "+11 Spirit, +15 Healing, +5 Spell Damage",
+     "source": "Crafted (Tailoring)",
+     "gain_pct": 0,
+     "drop": "AH",
+     "req": 30,
+     "owned": true,
+     "why": "Carried over (owned).",
      "alternatives": [
       {
-       "item": "Earthen Leggings",
-       "stats": "+11 Spirit, +15 Healing, +5 Spell Damage",
-       "source": "Crafted (Tailoring)",
-       "why": "Backup."
+       "item": "Twilight Pants of the Prophet",
+       "stats": "+12 Intellect, +7 Spirit, +11 Healing, +4 Spell Damage",
+       "source": "Auction house (world drop)",
+       "why": "Backup.",
+       "gain_pct": -1.4
       },
       {
        "item": "Blighted Leggings",
        "stats": "+14 Spirit, +10 Shadow spell damage (no healing)",
        "source": "Azshir the Sleepless, Scarlet Monastery: Graveyard",
-       "why": "Backup."
-      },
-      {
-       "item": "Sage's Pants of Healing",
-       "stats": "+26 Healing, +9 Spell Damage",
-       "source": "Auction house (world drop)",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": -0.3
       }
      ]
     },
@@ -1075,21 +271,25 @@
      "quality": "unc",
      "stats": "+7 Spirit, +17 Healing, +6 Spell Damage",
      "source": "Crafted (Tailoring)",
+     "gain_pct": 0,
      "drop": "AH",
      "req": 31,
-     "why": "Carried over. Everlast Boots (Power Stones quest) are about equal.",
+     "owned": true,
+     "why": "Carried over: its +7 Spirit beats Library Walkers by about 2% over a run.",
      "alternatives": [
-      {
-       "item": "Everlast Boots",
-       "stats": "+9 Spirit, +10 Healing, +3 Spell Damage",
-       "source": "Quest: Power Stones (Badlands (Uldaman area), both factions. Required level estimated: check the tooltip)",
-       "why": "Backup."
-      },
       {
        "item": "Library Walkers",
        "stats": "+9 Intellect, +13 Healing, +5 Spell Damage",
        "source": "Arcanist Doan, Scarlet Monastery: Library",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": -2.5
+      },
+      {
+       "item": "Violet Sorcerer's Sandals",
+       "stats": "+7 Stamina, +11 Intellect",
+       "source": "Trash (any mob, bind on equip), City of Dalaran",
+       "why": "Backup.",
+       "gain_pct": -3.5
       }
      ]
     },
@@ -1098,6 +298,7 @@
      "quality": "rare",
      "stats": "+4 Stamina, +7 Spirit, +9 Healing, +3 Spell Damage",
      "source": "Electrocutioner 6000, Gnomeregan",
+     "gain_pct": 0.5,
      "req": 29,
      "why": "Carried over from Next Gear: +7 Spirit and +9 healing.",
      "alternatives": [
@@ -1105,13 +306,15 @@
        "item": "Ring of Power Regulation",
        "stats": "+3 Mana Regeneration per 5 sec, +6 Spell Power",
        "source": "Relic Guardian, Excavation Site: Wetlands",
-       "why": "Backup you already own."
+       "why": "Backup you already own.",
+       "gain_pct": 0
       },
       {
        "item": "Snake Hoop",
        "stats": "+5 Intellect, +6 Spell Power",
        "source": "Quest: Willix the Importer (Escort Willix out of Razorfen Kraul (he is inside the dungeon). Either faction)",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": -2
       }
      ]
     },
@@ -1120,6 +323,7 @@
      "quality": "rare",
      "stats": "+6 Intellect, +6 Spirit, +9 Healing, +3 Spell Damage",
      "source": "Arcane Anomaly, City of Dalaran",
+     "gain_pct": 0,
      "drop": "~30–33%",
      "req": 27,
      "owned": true,
@@ -1129,13 +333,15 @@
        "item": "Ladimore Heirloom Ring",
        "stats": "+6 Intellect, +5 Spell Power",
        "source": "Quest: A Daughter's Love (Duskwood)",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": -2.1
       },
       {
        "item": "Snake Hoop",
        "stats": "+5 Intellect, +6 Spell Power",
        "source": "Quest: Willix the Importer (Escort Willix out of Razorfen Kraul (he is inside the dungeon). Either faction)",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": -2
       }
      ]
     },
@@ -1144,6 +350,7 @@
      "quality": "rare",
      "stats": "+6 Spirit, Use: Silence and horrify Swine within 15 yards for 5 sec (5 min cooldown)",
      "source": "Roogug, Razorfen Kraul",
+     "gain_pct": 2,
      "req": 25,
      "why": "Roogug in Razorfen Kraul: +6 Spirit. About 2% over Satchel of Potions across a run.",
      "alternatives": [
@@ -1151,13 +358,15 @@
        "item": "Worgenbane Talisman",
        "stats": "+2 Mana Regeneration per 5 sec, Use: Stun a Worgen for 4 sec (5 min cooldown)",
        "source": "Commander Springvale, Shadowfang Keep",
-       "why": "Backup you already own."
+       "why": "Backup you already own.",
+       "gain_pct": 0
       },
       {
        "item": "Satchel of Potions",
        "stats": "Use: A random potion effect (10 min cooldown)",
        "source": "Quest: Lost in the Thicket Things → Heartwoven (Caitlin Grassman, Menethil Harbor)",
-       "why": "Backup you already own."
+       "why": "Backup you already own.",
+       "gain_pct": 0
       }
      ]
     },
@@ -1166,6 +375,7 @@
      "quality": "rare",
      "stats": "+7 Stamina, +3 Mana Regeneration per 5 sec",
      "source": "Bryanna Embreeze (Theramore Expeditionary Force)",
+     "gain_pct": 2.2,
      "drop": "Friendly",
      "req": 33,
      "why": "3 mp5 and +7 Stamina. Needs level 33 and Friendly with the Theramore Expeditionary Force.",
@@ -1174,13 +384,15 @@
        "item": "Worgenbane Talisman",
        "stats": "+2 Mana Regeneration per 5 sec, Use: Stun a Worgen for 4 sec (5 min cooldown)",
        "source": "Commander Springvale, Shadowfang Keep",
-       "why": "Backup you already own."
+       "why": "Backup you already own.",
+       "gain_pct": 0
       },
       {
        "item": "Satchel of Potions",
        "stats": "Use: A random potion effect (10 min cooldown)",
        "source": "Quest: Lost in the Thicket Things → Heartwoven (Caitlin Grassman, Menethil Harbor)",
-       "why": "Backup you already own."
+       "why": "Backup you already own.",
+       "gain_pct": 0
       }
      ]
     },
@@ -1189,42 +401,69 @@
      "quality": "rare",
      "stats": "+3 Stamina, +7 Spirit, +75 Healing, +25 Spell Damage",
      "source": "Dark Iron Ambassador, Gnomeregan",
+     "gain_pct": 3.2,
      "req": 30,
-     "why": "Carried over (Dark Iron Ambassador, rare spawn). Healer’s Staff until he shows up.",
+     "why": "Carried over. Bloodspine Staff is about 4% worse over a run but much better on a single boss. Healer’s Staff until the rare spawn shows up.",
      "alternatives": [
+      {
+       "item": "Bloodspine Staff",
+       "stats": "+12 Stamina, +11 Intellect, +12 Spirit, +46 Spell Power",
+       "source": "Deathless Marrow, The Drowned City",
+       "why": "Backup.",
+       "gain_pct": -1.1
+      },
       {
        "item": "Healer's Staff",
        "stats": "+12 Stamina, +5 Mana Regeneration per 5 sec, +67 Healing, +22 Spell Damage",
        "source": "Quest: Prehistoric Prism (Loot the Titan Relic from Relic Guardian (Excavation Site), then hand it to High Explorer Magellas in the Hall of Explorers, Ironforge)",
-       "why": "Backup you already own."
+       "why": "Backup you already own.",
+       "gain_pct": 0
       },
       {
-       "item": "Illusionary Rod",
-       "stats": "+10 Stamina, +6 Intellect, +7 Spirit, +44 Healing, +44 Spell Damage",
-       "source": "Arcanist Doan, Scarlet Monastery: Library",
-       "why": "Backup."
+       "item": "Fallen Dragon's Scepter",
+       "stats": "+11 Intellect, +13 Spirit, +36 Spell Power",
+       "source": "Quest: Stopping the Cycle (Wetlands)",
+       "why": "Backup.",
+       "gain_pct": -1.6
       }
      ]
     },
     "off": {
-     "item": "Salve and Salvation",
+     "item": "Ponderous Orb",
      "quality": "rare",
-     "stats": "+9 Spirit, +9 Healing, +3 Spell Damage",
-     "source": "Quest: Past Due (Scarlet Monastery quest)",
+     "stats": "+2 Intellect, +8 Spirit, +11 Healing, +4 Spell Damage",
+     "source": "Shade of the Archmage, City of Dalaran",
+     "gain_pct": 0,
+     "drop": "~22–26%",
      "req": 30,
-     "why": "Past Due (Scarlet Monastery quest): +9 Spirit, +9 healing. About 1.4% over Orb of Lorica over a run.",
+     "why": "From City of Dalaran. Needed with the one-handed Royal Diplomatic Scepter. Beacon of Hope (bind-on-equip world drop) is about the same. Its gain is counted in the main-hand slot (the pair together).",
      "alternatives": [
       {
-       "item": "Orb of Lorica",
-       "stats": "+10 Intellect, +18 Healing, +6 Spell Damage",
-       "source": "Quest: In the Name of the Light (Scarlet Monastery (Cathedral) quest chain)",
-       "why": "Backup."
-      },
+       "item": "Beacon of Hope",
+       "stats": "+4 Spirit, +22 Healing, +8 Spell Damage",
+       "source": "Auction house (world drop)",
+       "why": "Backup.",
+       "gain_pct": 0
+      }
+     ]
+    },
+    "ranged": {
+     "item": "Wand of Mana Concentration",
+     "quality": "rare",
+     "stats": "+4 Intellect, +2 Mana Regeneration per 5 sec",
+     "source": "Arcanic Enigma, City of Dalaran",
+     "gain_pct": 0,
+     "drop": "~30–33%",
+     "req": 27,
+     "owned": true,
+     "why": "Arcanic Enigma in City of Dalaran: +4 Int and 2 mp5.",
+     "alternatives": [
       {
-       "item": "Ponderous Orb",
-       "stats": "+2 Intellect, +8 Spirit, +11 Healing, +4 Spell Damage",
-       "source": "Shade of the Archmage, City of Dalaran",
-       "why": "Backup."
+       "item": "Gravestone Scepter",
+       "stats": "+3 Spirit, Equip: Increases damage done by Shadow spells and effects by up to 6",
+       "source": "Quest: Blackfathom Deeps dungeon quest (Rare reward from a Blackfathom Deeps dungeon quest)",
+       "why": "Backup you already own.",
+       "gain_pct": -0.5
       }
      ]
     }
@@ -1233,10 +472,15 @@
   {
    "id": "lvl40",
    "label": "Level 40",
-   "level": "39-40",
-   "summary": "Level 38 complete, then Krol’dok Stronghold and quests from Zul’Farrak and Razorfen Downs. Scored on chained pulls: bosses are covered by easing off damage.",
+   "level": "37-40",
+   "summary": "Levels 37–40: Next Gear complete, then Uldaman and the Badlands quests, Earthen Silk from the auction house, Krol’dok Stronghold, and quests from Zul’Farrak and Razorfen Downs. Scored on chained pulls, keeping burst healing in mind.",
    "route": [
-    "Starts from a completed Level 38 plan.",
+    "Starts from a completed Next Gear plan.",
+    "Badlands, outside Uldaman: quest Solution to Doom for Doomsayer’s Robe, the biggest gain on this tab. Power Stones gives Everlast Boots (backup).",
+    "Uldaman: Stoneweaver Leggings (Ironaya).",
+    "Scarlet Monastery quests: Salve and Salvation (Past Due); Explorers’ League Commendation (Mythology of the Titans) as a neck until the Curio.",
+    "Krol’dok Stronghold quest Curios of Curiosity: Curio-Adorned Necklace.",
+    "Auction house: Earthen Silk Shoulders (crafted, bind on equip). The required level (36) is an estimate: check the tooltip before buying.",
     "Krol’dok Stronghold: Big-Belly Belt and Band of Bossman (both Bossman Toof); quest Eye of Mugg for Stick No Rock.",
     "Zul’Farrak quest Divino-matic Rod: Magister Cowl.",
     "Razorfen Downs quest Bring the Light: take Amberglow Talisman, not Purified Ring.",
@@ -1248,6 +492,7 @@
      "quality": "rare",
      "stats": "+8 Mana Regeneration per 5 sec, +18 Healing, +18 Spell Damage",
      "source": "Quest: Divino-matic Rod (Zul'Farrak quest, both factions)",
+     "gain_pct": 4.7,
      "req": 40,
      "why": "Divino-matic Rod (Zul’Farrak quest, both factions): 8 mp5 and +18 healing. About 1% over Whitemane’s Chapeau or Embalmed Shroud.",
      "alternatives": [
@@ -1255,19 +500,22 @@
        "item": "Whitemane's Chapeau",
        "stats": "+9 Stamina, +10 Intellect, +12 Spirit, +20 Healing, +7 Spell Damage",
        "source": "High Inquisitor Whitemane, Scarlet Monastery: Cathedral",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": 3.4
       },
       {
        "item": "Embalmed Shroud",
        "stats": "+7 Stamina, +12 Spirit, +24 Healing, +8 Spell Damage",
        "source": "Fallen Champion, Scarlet Monastery: Graveyard",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": 3.5
       },
       {
        "item": "Earthen Silk Hood",
        "stats": "+10 Spirit, +22 Healing, +8 Spell Damage",
        "source": "Crafted (Tailoring)",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": 2.7
       }
      ]
     },
@@ -1276,6 +524,7 @@
      "quality": "rare",
      "stats": "+7 Stamina, +10 Spirit",
      "source": "Quest: Bring the Light (Razorfen Downs quest. Same quest as Purified Ring: pick one)",
+     "gain_pct": 1.6,
      "req": 39,
      "why": "Bring the Light (Razorfen Downs quest): +10 Spirit, +7 Stamina. The same quest offers Purified Ring: take the Talisman. Curio-Adorned Necklace is within 0.2%.",
      "alternatives": [
@@ -1283,19 +532,22 @@
        "item": "Curio-Adorned Necklace",
        "stats": "+9 Intellect, +7 Spirit, +5 Healing, +5 Spell Damage",
        "source": "Quest: Curios of Curiosity (Krol'dok Stronghold quest)",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": 1.3
       },
       {
        "item": "Explorers' League Commendation",
        "stats": "+9 Stamina, +9 Spirit",
        "source": "Quest: Mythology of the Titans (Scarlet Monastery Library quest (book for Ironforge))",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": 1.3
       },
       {
        "item": "Triune Amulet",
        "stats": "+7 Stamina, +7 Spirit, +8 Healing, +8 Spell Damage",
        "source": "High Inquisitor Whitemane, Scarlet Monastery: Cathedral",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": 1.3
       }
      ]
     },
@@ -1304,6 +556,7 @@
      "quality": "unc",
      "stats": "+8 Spirit, +18 Healing, +6 Spell Damage",
      "source": "Crafted (Tailoring)",
+     "gain_pct": 3.3,
      "drop": "AH",
      "req": 36,
      "why": "Crafted, bind on equip: +8 Spirit, +18 healing. About 1.5% over Mantle of Honor. Required level estimated (36): check the tooltip.",
@@ -1312,13 +565,15 @@
        "item": "Mantle of Honor",
        "stats": "+7 Intellect, +7 Spirit",
        "source": "Quest: Bride of the Embalmer (Duskwood (elite))",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": 1.5
       },
       {
        "item": "Mantle of Doan",
        "stats": "+6 Intellect, +8 Spirit, +7 Healing, +7 Spell Damage",
        "source": "Arcanist Doan, Scarlet Monastery: Library",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": 2.4
       }
      ]
     },
@@ -1327,6 +582,7 @@
      "quality": "rare",
      "stats": "+9 Intellect, +4 Mana Regeneration per 5 sec, +11 Healing, +4 Spell Damage",
      "source": "Var'Taka, The Drowned City",
+     "gain_pct": 1.1,
      "req": 35,
      "why": "Var’Taka in The Drowned City: +9 Int and 4 mp5. About 1% better than Red Wool Cloak.",
      "alternatives": [
@@ -1334,7 +590,8 @@
        "item": "Red Wool Cloak",
        "stats": "+3 Mana Regeneration per 5 sec, +9 Healing, +3 Spell Damage",
        "source": "Bazil Thredd, The Stockade",
-       "why": "Backup you already own."
+       "why": "Backup you already own.",
+       "gain_pct": 0
       }
      ]
     },
@@ -1343,6 +600,7 @@
      "quality": "unc",
      "stats": "-15 Stamina, +25 Spirit, +22 Healing, +8 Spell Damage",
      "source": "Quest: Solution to Doom (Badlands (Uldaman area), both factions. −15 Stamina. Required level estimated: check the tooltip)",
+     "gain_pct": 4,
      "req": 35,
      "why": "Solution to Doom (Badlands, both factions): +25 Spirit and +22 healing, but −15 Stamina. About 3% over Civinad Robes over a run.",
      "alternatives": [
@@ -1350,13 +608,15 @@
        "item": "Civinad Robes",
        "stats": "+7 Stamina, +12 Spirit, +26 Healing, +9 Spell Damage",
        "source": "Quest: Rig Wars (Gnomeregan quest)",
-       "why": "Backup you already own."
+       "why": "Backup you already own.",
+       "gain_pct": 0
       },
       {
        "item": "Robe of the Drowned",
        "stats": "+15 Stamina, +11 Intellect, +4 Mana Regeneration per 5 sec",
        "source": "Primeval Elemental, The Drowned City",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": -3.2
       }
      ]
     },
@@ -1365,6 +625,7 @@
      "quality": "rare",
      "stats": "+3 Mana Regeneration per 5 sec, +9 Spell Power",
      "source": "Electrocutioner 6000, Gnomeregan",
+     "gain_pct": 2.2,
      "req": 29,
      "why": "Carried over: its 3 mp5 still wins. Earthen Silk Cuffs are close behind.",
      "alternatives": [
@@ -1372,13 +633,15 @@
        "item": "Earthen Silk Cuffs",
        "stats": "+5 Spirit, +10 Healing, +4 Spell Damage",
        "source": "Crafted (Tailoring)",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": 1.8
       },
       {
        "item": "Mutinous Cuffs",
        "stats": "+7 Stamina, +7 Healing, +7 Spell Damage",
        "source": "Quest: The Saltseer Captain (The Drowned City quest)",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": -0.2
       }
      ]
     },
@@ -1387,6 +650,7 @@
      "quality": "unc",
      "stats": "+8 Spirit, +18 Healing, +6 Spell Damage",
      "source": "Crafted (Tailoring)",
+     "gain_pct": 1.5,
      "drop": "AH",
      "req": 34,
      "why": "Crafted, bind on equip: +8 Spirit, +18 healing. Deep-Dweller’s Grips (Umbra, The Drowned City) and Restorer’s Fine Gloves (Agmond’s Fate quest) are within 0.6%.",
@@ -1395,19 +659,22 @@
        "item": "Deep-Dweller's Grips",
        "stats": "+4 Stamina, +11 Spirit, +1% hit",
        "source": "Umbra, The Drowned City",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": 0.9
       },
       {
        "item": "Restorer's Fine Gloves",
        "stats": "+6 Stamina, +8 Spirit, +11 Healing, +4 Spell Damage",
        "source": "Quest: Agmond's Fate (Badlands, outside Uldaman. Required level estimated: check the tooltip)",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": 0.9
       },
       {
        "item": "Rotmender's Gloves",
        "stats": "+3 Intellect, +8 Spirit",
        "source": "Trash (bind on equip), Ruins of Lordaeron",
-       "why": "Backup you already own."
+       "why": "Backup you already own.",
+       "gain_pct": 0
       }
      ]
     },
@@ -1416,6 +683,7 @@
      "quality": "rare",
      "stats": "+8 Strength, +9 Spirit, +26 Healing, +9 Spell Damage",
      "source": "Bossman Toof, Krol'dok Stronghold",
+     "gain_pct": 3.8,
      "req": 40,
      "why": "Bossman Toof in Krol’dok Stronghold: +9 Spirit, +26 healing. About 1.6% over Earthen Silk Belt.",
      "alternatives": [
@@ -1423,13 +691,15 @@
        "item": "Earthen Silk Belt",
        "stats": "+8 Spirit, +8 Healing, +6 Spell Damage",
        "source": "Crafted (Tailoring)",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": 1.9
       },
       {
        "item": "Briny Sash",
        "stats": "+9 Intellect, +26 Healing, +9 Spell Damage",
        "source": "Captain Dreadrise, The Drowned City",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": 1
       }
      ]
     },
@@ -1438,6 +708,7 @@
      "quality": "rare",
      "stats": "+9 Stamina, +8 Intellect, +12 Spirit, +20 Healing, +7 Spell Damage",
      "source": "Ironaya, Uldaman",
+     "gain_pct": 1,
      "req": 37,
      "why": "Ironaya in Uldaman: +12 Spirit, +8 Int, +20 healing. Earthen Leggings (crafted) are within 1%.",
      "alternatives": [
@@ -1445,19 +716,22 @@
        "item": "Earthen Leggings",
        "stats": "+11 Spirit, +15 Healing, +5 Spell Damage",
        "source": "Crafted (Tailoring)",
-       "why": "Backup."
+       "why": "Backup you already own.",
+       "gain_pct": 0
       },
       {
        "item": "Blighted Leggings",
        "stats": "+14 Spirit, +10 Shadow spell damage (no healing)",
        "source": "Azshir the Sleepless, Scarlet Monastery: Graveyard",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": -0.3
       },
       {
-       "item": "Sage's Pants of Healing",
-       "stats": "+26 Healing, +9 Spell Damage",
+       "item": "Twilight Pants of the Prophet",
+       "stats": "+12 Intellect, +7 Spirit, +11 Healing, +4 Spell Damage",
        "source": "Auction house (world drop)",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": -1.4
       }
      ]
     },
@@ -1466,21 +740,25 @@
      "quality": "unc",
      "stats": "+7 Spirit, +17 Healing, +6 Spell Damage",
      "source": "Crafted (Tailoring)",
+     "gain_pct": 0,
      "drop": "AH",
      "req": 31,
+     "owned": true,
      "why": "Carried over. Everlast Boots (Power Stones quest) are about equal.",
      "alternatives": [
       {
        "item": "Everlast Boots",
        "stats": "+9 Spirit, +10 Healing, +3 Spell Damage",
        "source": "Quest: Power Stones (Badlands (Uldaman area), both factions. Required level estimated: check the tooltip)",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": 0.1
       },
       {
        "item": "Library Walkers",
        "stats": "+9 Intellect, +13 Healing, +5 Spell Damage",
        "source": "Arcanist Doan, Scarlet Monastery: Library",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": -2.5
       }
      ]
     },
@@ -1489,6 +767,7 @@
      "quality": "rare",
      "stats": "+6 Stamina, +5 Spirit, +22 Healing, +7 Spell Damage",
      "source": "Bossman Toof, Krol'dok Stronghold",
+     "gain_pct": 0.9,
      "req": 40,
      "why": "Bossman Toof in Krol’dok Stronghold: +5 Spirit, +22 healing. Replaces Runemender’s Seal.",
      "alternatives": [
@@ -1496,13 +775,15 @@
        "item": "Band of Crimson Light",
        "stats": "+18 Healing, +6 Spell Damage",
        "source": "Herod, Scarlet Monastery: Armory",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": -1.1
       },
       {
        "item": "Runemender's Seal",
        "stats": "+6 Intellect, +6 Spirit, +9 Healing, +3 Spell Damage",
        "source": "Arcane Anomaly, City of Dalaran",
-       "why": "Backup you already own."
+       "why": "Backup you already own.",
+       "gain_pct": 0
       }
      ]
     },
@@ -1511,6 +792,7 @@
      "quality": "rare",
      "stats": "+4 Stamina, +7 Spirit, +9 Healing, +3 Spell Damage",
      "source": "Electrocutioner 6000, Gnomeregan",
+     "gain_pct": 0.5,
      "req": 29,
      "why": "Carried over: +7 Spirit, +9 healing.",
      "alternatives": [
@@ -1518,13 +800,15 @@
        "item": "Runemender's Seal",
        "stats": "+6 Intellect, +6 Spirit, +9 Healing, +3 Spell Damage",
        "source": "Arcane Anomaly, City of Dalaran",
-       "why": "Backup you already own."
+       "why": "Backup you already own.",
+       "gain_pct": 0
       },
       {
        "item": "Band of Crimson Light",
        "stats": "+18 Healing, +6 Spell Damage",
        "source": "Herod, Scarlet Monastery: Armory",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": -1.1
       }
      ]
     },
@@ -1533,6 +817,7 @@
      "quality": "rare",
      "stats": "+6 Spirit, Use: Silence and horrify Swine within 15 yards for 5 sec (5 min cooldown)",
      "source": "Roogug, Razorfen Kraul",
+     "gain_pct": 2,
      "req": 25,
      "why": "Roogug in Razorfen Kraul: +6 Spirit. About 2% over Satchel of Potions across a run.",
      "alternatives": [
@@ -1540,13 +825,15 @@
        "item": "Worgenbane Talisman",
        "stats": "+2 Mana Regeneration per 5 sec, Use: Stun a Worgen for 4 sec (5 min cooldown)",
        "source": "Commander Springvale, Shadowfang Keep",
-       "why": "Backup you already own."
+       "why": "Backup you already own.",
+       "gain_pct": 0
       },
       {
        "item": "Satchel of Potions",
        "stats": "Use: A random potion effect (10 min cooldown)",
        "source": "Quest: Lost in the Thicket Things → Heartwoven (Caitlin Grassman, Menethil Harbor)",
-       "why": "Backup you already own."
+       "why": "Backup you already own.",
+       "gain_pct": 0
       }
      ]
     },
@@ -1555,6 +842,7 @@
      "quality": "rare",
      "stats": "+7 Stamina, +3 Mana Regeneration per 5 sec",
      "source": "Bryanna Embreeze (Theramore Expeditionary Force)",
+     "gain_pct": 2.2,
      "drop": "Friendly",
      "req": 33,
      "why": "3 mp5 and +7 Stamina. Needs level 33 and Friendly with the Theramore Expeditionary Force.",
@@ -1563,13 +851,15 @@
        "item": "Worgenbane Talisman",
        "stats": "+2 Mana Regeneration per 5 sec, Use: Stun a Worgen for 4 sec (5 min cooldown)",
        "source": "Commander Springvale, Shadowfang Keep",
-       "why": "Backup you already own."
+       "why": "Backup you already own.",
+       "gain_pct": 0
       },
       {
        "item": "Satchel of Potions",
        "stats": "Use: A random potion effect (10 min cooldown)",
        "source": "Quest: Lost in the Thicket Things → Heartwoven (Caitlin Grassman, Menethil Harbor)",
-       "why": "Backup you already own."
+       "why": "Backup you already own.",
+       "gain_pct": 0
       }
      ]
     },
@@ -1578,6 +868,7 @@
      "quality": "rare",
      "stats": "+10 Strength, +18 Spirit, +101 Healing, +33 Spell Damage, Restores 22 health per 5 sec",
      "source": "Quest: Eye of Mugg (Krol'dok Stronghold quest, both factions)",
+     "gain_pct": 5.4,
      "req": 40,
      "why": "Eye of Mugg (Krol’dok quest, both factions): +18 Spirit, +101 healing. Hand of Righteousness (Whitemane) with Salve and Salvation is about equal; Bloodspine Staff is 5% behind.",
      "alternatives": [
@@ -1585,23 +876,51 @@
        "item": "Hand of Righteousness",
        "stats": "+7 Stamina, +8 Spirit, +94 Healing, +31 Spell Damage",
        "source": "High Inquisitor Whitemane, Scarlet Monastery: Cathedral",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": 1.4
       },
       {
        "item": "Royal Diplomatic Scepter",
        "stats": "+3 Stamina, +7 Spirit, +75 Healing, +25 Spell Damage",
        "source": "Dark Iron Ambassador, Gnomeregan",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": -0.5
       },
       {
        "item": "Bloodspine Staff",
        "stats": "+12 Stamina, +11 Intellect, +12 Spirit, +46 Spell Power",
        "source": "Deathless Marrow, The Drowned City",
-       "why": "Backup."
+       "why": "Backup.",
+       "gain_pct": -1.1
+      }
+     ]
+    },
+    "off": {
+     "item": "",
+     "why": "Left empty: Stick No Rock is two-handed."
+    },
+    "ranged": {
+     "item": "Wand of Mana Concentration",
+     "quality": "rare",
+     "stats": "+4 Intellect, +2 Mana Regeneration per 5 sec",
+     "source": "Arcanic Enigma, City of Dalaran",
+     "gain_pct": 0,
+     "drop": "~30–33%",
+     "req": 27,
+     "owned": true,
+     "why": "Arcanic Enigma in City of Dalaran: +4 Int and 2 mp5.",
+     "alternatives": [
+      {
+       "item": "Gravestone Scepter",
+       "stats": "+3 Spirit, Equip: Increases damage done by Shadow spells and effects by up to 6",
+       "source": "Quest: Blackfathom Deeps dungeon quest (Rare reward from a Blackfathom Deeps dungeon quest)",
+       "why": "Backup you already own.",
+       "gain_pct": -0.5
       }
      ]
     }
    }
   }
- ]
+ ],
+ "replaceAllPlans": true
 }
