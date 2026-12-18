@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="../assets/site.css?v=1797486256">
+<link rel="stylesheet" href="../assets/site.css?v=1797617439">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Healer Priest Gear</title>
@@ -133,7 +133,7 @@ h2{font:700 24px/1.1 Cinzel,Georgia,serif;margin:0 0 14px}
 </style>
 </head>
 <body data-root=".." data-char="haller" data-kind="gear">
-<script src="../assets/nav.js?v=1797486256"></script>
+<script src="../assets/nav.js?v=1797617439"></script>
 <main class="band"><div class="wrap">
 <h1>Healer Priest Gear Plan</h1>
 <p class="sub">Four tabs: what the priest wears now; Next Gear, everything in range at level 31 (City of Dalaran, Gnomeregan, earlier dungeons, quests and the auction house); Level 34, which adds Razorfen Kraul; and Level 36, which adds three Scarlet Monastery wings and The Drowned City. Hover or tap a slot to see the planned item, its stats, where it drops and the backups.</p>
@@ -474,9 +474,10 @@ const slotTip=k=>{const p=P[k];const head=p.b?full(I[p.b]):`<div class="t">${p.l
  const alts=(p.a||[]).map(id=>{const it=I[id];return `<div class="alt"><span style="color:${qc(it)};font-weight:600">${it.n}</span> <span class="mu">(${brief(it)||it.slot})</span><div class="mu">${it.src.k==='quest'?'Quest: '+it.src.who:it.src.who+' · '+it.src.w+(it.src.rate?' · '+it.src.rate:'')}${it.use?'. '+it.use:''}</div></div>`}).join('');
  const st=status(k),cu=PLANS.cur.P[k];const cmp=st==='Upgrade'&&cu?`<div class="alts"><div class="gold">Replaces</div><div class="mu">${cu.b?I[cu.b].n+' ('+(brief(I[cu.b])||'no stats')+')':'Empty slot'}</div></div>`:st==='On hold'?'<div class="alts mu">On hold: Rotmender\u2019s comparison still to do.</div>':'';
  return `<button class="x" type="button" aria-label="Close">Close</button>${head}${cmp}${p.why?`<div class="mu" style="margin-top:6px">${p.why}</div>`:''}${alts?`<div class="alts"><div class="gold">Backups</div>${alts}</div>`:''}`};
-const status=k=>{if(plan!=='lvl27')return '';const p=P[k],c=PLANS.cur.P[k];if(p.hold)return 'On hold';if(!p.b)return '';if(c&&c.b===p.b)return 'Wearing';return 'Upgrade'};
+const status=k=>{if(plan!=='lvl27')return '';const p=P[k],c=PLANS.cur.P[k];if(p.hold)return 'On hold';if(!p.b)return '';if(c&&c.b===p.b)return 'Wearing';const pair={f1:'f2',f2:'f1',t1:'t2',t2:'t1'}[k];if(pair&&PLANS.cur.P[pair]&&PLANS.cur.P[pair].b===p.b)return 'Wearing';return 'Upgrade'};
 const tile=k=>{const p=P[k],it=p.b&&I[p.b],st=status(k);return `<button class="slot${it?'':' empty'}" type="button" id="s-${k}" data-k="${k}" style="--q:${it?qc(it):'#4a5d66'}"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icoFor(k)}</svg></span><span class="txt"><span class="nm">${it?it.n:p.l}</span><span class="sl">${st?`<b class="st st-${st[0]}">${st}</b> · `:''}${it?p.l+' · '+(it.src.k==='quest'?'Quest':it.src.k==='craft'?'Crafted':it.src.k==='other'?(it.src.w==='Other'?'Source not checked':it.src.w):it.src.who):(p.b?'':'Empty')}</span></span></button>`};
 const $=id=>document.getElementById(id);
+const PK=()=>Object.keys(PLANS).filter(k=>k!=='cur');  // plan columns in the by-location table: whatever tabs exist
 const role=(pk,id)=>{const pp=PLANS[pk].P;return Object.values(pp).some(p=>p.b===id)?'Best':Object.values(pp).some(p=>(p.a||[]).includes(id))?'Backup':''};
 const slotIn=(pk,id)=>{const pp=PLANS[pk].P;return Object.keys(pp).find(k=>pp[k].b===id||(pp[k].a||[]).includes(id))};
 const order={'Shadowfang Keep':['Rethilgore','Razorclaw the Butcher','Odo the Blindwatcher','Commander Springvale','Wolf Master Nandos','Archmage Arugal'],'Excavation Site: Wetlands':['Saltspine','Shadetooth','Relic Guardian'],'The Stockade':['Targorr the Dread','Kam Deepfury','Hamhock','Bazil Thredd','Dextren Ward'],'City of Dalaran':['Atrexis the Grave Knight','Lyn the Ignored','Arcane Anomaly','Arcanic Enigma','Fel Ancient','Mana Devourer','Shade of the Archmage','Trash (any mob, bind on equip)'],'Razorfen Kraul':['Roogug','Aggem Thorncurse','Death Speaker Jargba','Blind Hunter'],'Gnomeregan':['Viscous Fallout','Electrocutioner 6000','Crowd Pummeler 9-60','Dark Iron Ambassador','Mekgineer Thermaplugg'],'Scarlet Monastery: Graveyard':['Bloodmage Thalnos','Fallen Champion'],'Scarlet Monastery: Library':['Arcanist Doan'],'The Drowned City':["Var'Taka",'Captain Dreadrise','Primeval Elemental','Deathless Marrow','Trash (bind on equip)'],'Ruins of Lordaeron':['Trash (bind on equip)'],'Alliance quests':[],'Crafted (Tailoring)':['Tailoring (110)','Tailoring (135)','Tailoring (140)','Tailoring (155)','Tailoring (160)','Tailoring (165)','Tailoring (175)'],'World drop':["Level 29–35 mobs: Desolace, Stranglethorn, Arathi",'Random-suffix world drop','Random world drop (bind on equip)'],'Vendors and reputation':['Gezzy Gunkgear, Booty Bay','Illiyana Moonblaze, Ashenvale','Bryanna Embreeze (Theramore Expeditionary Force)'],'Other':['Source not checked']};
@@ -505,17 +506,18 @@ const render=()=>{const _arm=document.getElementById('ARM');if(_arm)_arm.hidden=
   el.addEventListener('click',e=>{e.stopPropagation();if(pinned&&cur===el)hide();else show(el,true)});
  });
  let rows='';
+ {const hr=document.querySelector('#T thead tr');if(hr)hr.innerHTML='<th>Item</th><th>Slot</th><th>Current</th>'+PK().map(pk=>'<th>'+PLANS[pk].label+'</th>').join('')+'<th>Drop rate</th>';}
  const owned=new Set(Object.values(PLANS.cur.P).map(p=>p.b).filter(Boolean));
  Object.keys(order).forEach(w=>{
   const ids=Object.keys(I).filter(id=>I[id].src.w===w&&!owned.has(id));if(!ids.length)return;
-  rows+=`<tr class="grp"><td colspan="7">${w}</td></tr>`;
+  rows+=`<tr class="grp"><td colspan="${4+PK().length}">${w}</td></tr>`;
   const whos=order[w].length?order[w]:[...new Set(ids.map(id=>I[id].src.who))];
   whos.forEach(who=>{const g=ids.filter(id=>I[id].src.who===who);if(!g.length)return;
-   rows+=`<tr class="who"><td colspan="7">${w==='Alliance quests'?'Quest: '+who+'. '+I[g[0]].src.note:who+(who==='Lyn the Ignored'?' (hidden boss)':'')}</td></tr>`;
+   rows+=`<tr class="who"><td colspan="${4+PK().length}">${w==='Alliance quests'?'Quest: '+who+'. '+I[g[0]].src.note:who+(who==='Lyn the Ignored'?' (hidden boss)':'')}</td></tr>`;
    g.forEach(id=>{const it=I[id];const t=pk=>{const r=role(pk,id);if(pk==='cur')return r?'<span class="tag b">Wearing</span>':'<span class="mu">–</span>';return r?`<span class="tag${r==='Best'?' b':''}">${r}</span>`:'<span class="mu">–</span>'};
-    rows+=`<tr><td data-l="Item"><button class="it" type="button" data-id="${id}" style="--q:${qc(it)}">${it.n}</button></td><td data-l="Slot">${it.slot}</td><td data-l="Current">${t('cur')}</td><td data-l="Next Gear">${t('lvl27')}</td><td data-l="Level 34">${t('lvl34')}</td><td data-l="Level 36">${t('lvl36')}</td><td data-l="Drop rate" class="nw">${it.src.k==='quest'?'Quest reward':it.src.k==='craft'?'Crafted':it.src.k==='other'?(it.src.rate||'–'):(it.src.rate||'Not reported')}</td></tr>`})});
+    rows+=`<tr><td data-l="Item"><button class="it" type="button" data-id="${id}" style="--q:${qc(it)}">${it.n}</button></td><td data-l="Slot">${it.slot}</td><td data-l="Current">${t('cur')}</td>${PK().map(pk=>`<td data-l="${PLANS[pk].label}">${t(pk)}</td>`).join('')}<td data-l="Drop rate" class="nw">${it.src.k==='quest'?'Quest reward':it.src.k==='craft'?'Crafted':it.src.k==='other'?(it.src.rate||'–'):(it.src.rate||'Not reported')}</td></tr>`})});
  });
- if(owned.size)rows+=`<tr class="grp"><td colspan="7">Already owned (hidden from this list)</td></tr><tr class="who"><td colspan="7">${[...owned].filter(id=>I[id]).map(id=>I[id].n).join(', ')}</td></tr>`;
+ if(owned.size)rows+=`<tr class="grp"><td colspan="${4+PK().length}">Already owned (hidden from this list)</td></tr><tr class="who"><td colspan="${4+PK().length}">${[...owned].filter(id=>I[id]).map(id=>I[id].n).join(', ')}</td></tr>`;
  $('T').tBodies[0].innerHTML=rows;
 };
 tip.addEventListener('click',e=>{e.stopPropagation();if(e.target.classList.contains('x'))hide()});
@@ -622,7 +624,7 @@ window.__planner={PLANS,I,rawTotals,charOf,runRun,sustain,readSim};
       const m = SL[s.key]; if (!m) return; const [key, label] = m;
       if (!s.item) { P[key] = {l: (P[key] || {}).l || label, none: 'Nothing equipped.'}; return; }
       let id = byName[norm(s.item)];
-      if (!id) { id = 'arm_' + String(s.id || norm(s.item)).replace(/\W/g, '_'); I[id] = fromArmory(s, label); unknown.push(s.item); }
+      if (!id) { id = 'arm_' + String(s.id || norm(s.item)).replace(/\W/g, '_'); I[id] = fromArmory(s, label); byName[norm(s.item)] = id; unknown.push(s.item); }
       P[key] = {l: (P[key] || {}).l || label, b: id};
     });
     if (P.main && P.main.b && I[P.main.b] && I[P.main.b].slot === 'Two-Hand' && !(g.slots || []).some((s) => s.key === 'offhand' && s.item)) P.off = {l: 'Off Hand', none: I[P.main.b].n + ' is two-handed.'};
