@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T01:26Z",
+ "built": "2026-12-18T07:30Z",
  "people": [
   {
    "key": "haller",
@@ -79,8 +79,8 @@
     "how": "drop",
     "why": "Biggest single upgrade, about +9% damage: 20.9 DPS against 15.3 on the Concealed Hand Crossbow. It's a crossbow, so she needs no new weapon skill."
    },
-   "count": 10,
-   "total": 24.2
+   "count": 9,
+   "total": 23.0
   }
  ],
  "places": [
@@ -376,33 +376,16 @@
      "kind": "dungeon",
      "how": "drop",
      "why": "About +2%: the neck slot is empty now."
-    },
-    {
-     "who": "moray",
-     "name": "Moray",
-     "slot": "shoulder",
-     "item": "Unstable Crystalline Shoulderpads",
-     "quality": "rare",
-     "source": "Unstable Sentinel, City of Dalaran",
-     "drop": "about 33%",
-     "req": 28,
-     "owned": false,
-     "gain": 1.2,
-     "basis": "plan text",
-     "place": "City of Dalaran",
-     "kind": "dungeon",
-     "how": "drop",
-     "why": "About +1.2% over Executioner Mantle."
     }
    ],
    "players": [
     "Aeneran",
     "Moray"
    ],
-   "gain": 6.7,
+   "gain": 5.5,
    "per_player": {
     "Aeneran": 0,
-    "Moray": 6.7
+    "Moray": 5.5
    }
   },
   {

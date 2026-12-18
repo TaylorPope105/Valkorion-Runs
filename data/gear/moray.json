@@ -6,8 +6,8 @@
  "cls": "Hunter",
  "spec": "Marksmanship",
  "source": "Armory",
- "armoryUpdated": "2026-12-17T05:05:56Z",
- "fetched": "2026-12-17T05:45Z",
+ "armoryUpdated": "2026-12-18T03:31:24Z",
+ "fetched": "2026-12-18T07:30Z",
  "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/moray-valkorion",
  "slots": [
   {
@@ -30,12 +30,12 @@
   {
    "key": "shoulder",
    "slot": "Shoulders",
-   "item": "Executioner Mantle",
+   "item": "Unstable Crystalline Shoulderpads",
    "quality": "rare",
-   "id": 273804,
-   "stats": "+10 Attack Power, +9 Spirit",
+   "id": 273047,
+   "stats": "+9 Agility, +6 Stamina, +2 Mana Regeneration per 5 sec",
    "set": "",
-   "req": 21
+   "req": 28
   },
   {
    "key": "back",
@@ -83,7 +83,7 @@
    "item": "Runebound Gloves",
    "quality": "unc",
    "id": 279849,
-   "stats": "+7 Stamina, +12 Attack Power, +4 Spirit",
+   "stats": "+7 Stamina, +12 Attack Power, +4 Spirit, Enchanted: Stamina +3 and Armor +24",
    "set": "",
    "req": null
   },
@@ -157,30 +157,20 @@
   {
    "key": "weapon",
    "slot": "Main Hand",
-   "item": "Torturing Poker",
-   "quality": "rare",
-   "id": 7682,
-   "stats": "21 - 45 Damage Speed 1.70 (19.6 damage per second), Equip: Melee attacks with this weapon torture the target, dealing 1 Fire damage and increasing your damage dealt to that target with this effect by 1, stacking up to 10 times.",
+   "item": "Blump Family Fishing Pole",
+   "quality": "com",
+   "id": 12225,
+   "stats": "13 - 21 Damage Speed 3.00 (5.7 damage per second), +3 Fishing Skill",
    "set": "",
-   "req": 29
-  },
-  {
-   "key": "offhand",
-   "slot": "Off Hand",
-   "item": "Meteor Shard",
-   "quality": "rare",
-   "id": 6220,
-   "stats": "22 - 42 Damage Speed 1.80 (17.8 damage per second), +3 Fire Resistance, Chance on hit: Blasts a target for 48 Fire damage.",
-   "set": "",
-   "req": 23
+   "req": null
   },
   {
    "key": "ranged",
    "slot": "Ranged",
-   "item": "Concealed Hand Crossbow",
+   "item": "Gravespike Repeater",
    "quality": "rare",
-   "id": 273829,
-   "stats": "24 - 37 Damage Speed 2.00 (15.3 damage per second), +12 Ranged Attack Power",
+   "id": 273033,
+   "stats": "28 - 43 Damage Speed 2.30 (15.4 damage per second), +8 Attack Power, +9 Attack Power Vs Humanoids",
    "set": "",
    "req": 26
   }
@@ -188,7 +178,7 @@
  "stats": [
   {
    "stat": "Health",
-   "value": 2048,
+   "value": 2183,
    "unit": ""
   },
   {
@@ -203,17 +193,17 @@
   },
   {
    "stat": "Damage",
-   "value": "67\u201393",
+   "value": "90\u2013100",
    "unit": ""
   },
   {
    "stat": "Attackpower",
-   "value": 299,
+   "value": 306,
    "unit": ""
   },
   {
    "stat": "Attackspeed",
-   "value": 1.8,
+   "value": 2,
    "unit": ""
   }
  ],
