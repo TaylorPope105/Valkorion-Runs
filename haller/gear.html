@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="../assets/site.css?v=1797617439">
+<link rel="stylesheet" href="../assets/site.css?v=1797617832">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Healer Priest Gear</title>
@@ -133,7 +133,7 @@ h2{font:700 24px/1.1 Cinzel,Georgia,serif;margin:0 0 14px}
 </style>
 </head>
 <body data-root=".." data-char="haller" data-kind="gear">
-<script src="../assets/nav.js?v=1797617439"></script>
+<script src="../assets/nav.js?v=1797617832"></script>
 <main class="band"><div class="wrap">
 <h1>Healer Priest Gear Plan</h1>
 <p class="sub">Four tabs: what the priest wears now; Next Gear, everything in range at level 31 (City of Dalaran, Gnomeregan, earlier dungeons, quests and the auction house); Level 34, which adds Razorfen Kraul; and Level 36, which adds three Scarlet Monastery wings and The Drowned City. Hover or tap a slot to see the planned item, its stats, where it drops and the backups.</p>
@@ -474,7 +474,7 @@ const slotTip=k=>{const p=P[k];const head=p.b?full(I[p.b]):`<div class="t">${p.l
  const alts=(p.a||[]).map(id=>{const it=I[id];return `<div class="alt"><span style="color:${qc(it)};font-weight:600">${it.n}</span> <span class="mu">(${brief(it)||it.slot})</span><div class="mu">${it.src.k==='quest'?'Quest: '+it.src.who:it.src.who+' · '+it.src.w+(it.src.rate?' · '+it.src.rate:'')}${it.use?'. '+it.use:''}</div></div>`}).join('');
  const st=status(k),cu=PLANS.cur.P[k];const cmp=st==='Upgrade'&&cu?`<div class="alts"><div class="gold">Replaces</div><div class="mu">${cu.b?I[cu.b].n+' ('+(brief(I[cu.b])||'no stats')+')':'Empty slot'}</div></div>`:st==='On hold'?'<div class="alts mu">On hold: Rotmender\u2019s comparison still to do.</div>':'';
  return `<button class="x" type="button" aria-label="Close">Close</button>${head}${cmp}${p.why?`<div class="mu" style="margin-top:6px">${p.why}</div>`:''}${alts?`<div class="alts"><div class="gold">Backups</div>${alts}</div>`:''}`};
-const status=k=>{if(plan!=='lvl27')return '';const p=P[k],c=PLANS.cur.P[k];if(p.hold)return 'On hold';if(!p.b)return '';if(c&&c.b===p.b)return 'Wearing';const pair={f1:'f2',f2:'f1',t1:'t2',t2:'t1'}[k];if(pair&&PLANS.cur.P[pair]&&PLANS.cur.P[pair].b===p.b)return 'Wearing';return 'Upgrade'};
+const status=k=>{if(plan==='cur')return '';const p=P[k],c=PLANS.cur.P[k];if(p.hold)return 'On hold';if(!p.b)return '';if(c&&c.b===p.b)return 'Wearing';const pair={f1:'f2',f2:'f1',t1:'t2',t2:'t1'}[k];if(pair&&PLANS.cur.P[pair]&&PLANS.cur.P[pair].b===p.b)return 'Wearing';return 'Upgrade'};
 const tile=k=>{const p=P[k],it=p.b&&I[p.b],st=status(k);return `<button class="slot${it?'':' empty'}" type="button" id="s-${k}" data-k="${k}" style="--q:${it?qc(it):'#4a5d66'}"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icoFor(k)}</svg></span><span class="txt"><span class="nm">${it?it.n:p.l}</span><span class="sl">${st?`<b class="st st-${st[0]}">${st}</b> · `:''}${it?p.l+' · '+(it.src.k==='quest'?'Quest':it.src.k==='craft'?'Crafted':it.src.k==='other'?(it.src.w==='Other'?'Source not checked':it.src.w):it.src.who):(p.b?'':'Empty')}</span></span></button>`};
 const $=id=>document.getElementById(id);
 const PK=()=>Object.keys(PLANS).filter(k=>k!=='cur');  // plan columns in the by-location table: whatever tabs exist
