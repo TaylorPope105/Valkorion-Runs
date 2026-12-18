@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T13:18Z",
+ "built": "2026-12-18T18:31Z",
  "people": [
   {
    "key": "haller",
@@ -66,21 +66,21 @@
     "who": "moray",
     "name": "Moray",
     "slot": "ranged",
-    "item": "Spellsever Crossbow",
+    "item": "Frosty Blunderbuss",
     "quality": "rare",
-    "source": "Arcanist Doan, Scarlet Monastery (Library)",
+    "source": "Captain Dreadrise, The Drowned City",
     "drop": "",
-    "req": 34,
+    "req": 35,
     "owned": false,
-    "gain": 9.0,
-    "basis": "plan text",
-    "place": "Scarlet Monastery: Library",
+    "gain": 9.4,
+    "basis": "plan",
+    "place": "The Drowned City",
     "kind": "dungeon",
     "how": "drop",
-    "why": "Biggest single upgrade, about +9% damage: 20.9 DPS against 15.3 on the Concealed Hand Crossbow. It's a crossbow, so she needs no new weapon skill."
+    "why": "About +9.4%. Biggest single upgrade: 21.4 DPS against 15.4. It is a gun: train Guns with Buliwyf Stonehand in Ironforge (10s) and level the skill first."
    },
-   "count": 9,
-   "total": 23.0
+   "count": 12,
+   "total": 27.4
   }
  ],
  "places": [
@@ -125,23 +125,6 @@
     {
      "who": "moray",
      "name": "Moray",
-     "slot": "ranged",
-     "item": "Spellsever Crossbow",
-     "quality": "rare",
-     "source": "Arcanist Doan, Scarlet Monastery (Library)",
-     "drop": "",
-     "req": 34,
-     "owned": false,
-     "gain": 9.0,
-     "basis": "plan text",
-     "place": "Scarlet Monastery: Library",
-     "kind": "dungeon",
-     "how": "drop",
-     "why": "Biggest single upgrade, about +9% damage: 20.9 DPS against 15.3 on the Concealed Hand Crossbow. It's a crossbow, so she needs no new weapon skill."
-    },
-    {
-     "who": "moray",
-     "name": "Moray",
      "slot": "hands",
      "item": "Dog Training Gloves",
      "quality": "rare",
@@ -149,12 +132,12 @@
      "drop": "",
      "req": 31,
      "owned": false,
-     "gain": 1.4,
-     "basis": "plan text",
+     "gain": 1.3,
+     "basis": "plan",
      "place": "Scarlet Monastery: Library",
      "kind": "dungeon",
      "how": "drop",
-     "why": "About +1.4% over Runebound Gloves."
+     "why": "About +1.3%."
     }
    ],
    "players": [
@@ -162,79 +145,11 @@
     "Aeneran",
     "Moray"
    ],
-   "gain": 12.8,
+   "gain": 3.7,
    "per_player": {
     "Haller": 2.4,
     "Aeneran": 0,
-    "Moray": 10.4
-   }
-  },
-  {
-   "place": "Scarlet Monastery: Graveyard",
-   "kind": "dungeon",
-   "items": [
-    {
-     "who": "haller",
-     "name": "Haller",
-     "slot": "head",
-     "item": "Embalmed Shroud",
-     "quality": "rare",
-     "source": "Fallen Champion, Scarlet Monastery: Graveyard",
-     "drop": "",
-     "req": 30,
-     "owned": false,
-     "gain": 3.5,
-     "basis": "plan",
-     "place": "Scarlet Monastery: Graveyard",
-     "kind": "dungeon",
-     "how": "drop",
-     "why": "Fallen Champion (rare spawn) in Scarlet Monastery Graveyard: +12 Spirit and +24 healing. About 3% better than Sage’s Circlet of the Prophet over a run."
-    },
-    {
-     "who": "aeneran",
-     "name": "Aeneran",
-     "slot": "off",
-     "item": "Orb of the Forgotten Seer",
-     "quality": "rare",
-     "source": "Bloodmage Thalnos, Scarlet Monastery: Graveyard",
-     "drop": "~50%",
-     "req": 33,
-     "owned": false,
-     "gain": null,
-     "basis": null,
-     "place": "Scarlet Monastery: Graveyard",
-     "kind": "dungeon",
-     "how": "drop",
-     "why": "+12.0 points over an empty slot on the page’s shadow weights."
-    },
-    {
-     "who": "moray",
-     "name": "Moray",
-     "slot": "f1",
-     "item": "Ironspine's Eye",
-     "quality": "rare",
-     "source": "Ironspine (rare spawn), Scarlet Monastery (Graveyard)",
-     "drop": "",
-     "req": 30,
-     "owned": false,
-     "gain": 2.0,
-     "basis": "plan text",
-     "place": "Scarlet Monastery: Graveyard",
-     "kind": "dungeon",
-     "how": "rare spawn",
-     "why": "About +2%. Replaces The 1 Ring."
-    }
-   ],
-   "players": [
-    "Haller",
-    "Aeneran",
-    "Moray"
-   ],
-   "gain": 5.5,
-   "per_player": {
-    "Haller": 3.5,
-    "Aeneran": 0,
-    "Moray": 2.0
+    "Moray": 1.3
    }
   },
   {
@@ -303,11 +218,11 @@
      "req": 22,
      "owned": false,
      "gain": 0.3,
-     "basis": "plan text",
+     "basis": "plan",
      "place": "Razorfen Kraul",
      "kind": "dungeon",
      "how": "quest",
-     "why": "Small, about +0.3% over Defias Renegade Ring, but free while she's in Razorfen Kraul for the gun quest."
+     "why": "Negligible. Small gain over Defias Renegade Ring, but free in Razorfen Kraul."
     }
    ],
    "players": [
@@ -320,6 +235,89 @@
     "Haller": 2.0,
     "Aeneran": 0,
     "Moray": 0.3
+   }
+  },
+  {
+   "place": "The Drowned City",
+   "kind": "dungeon",
+   "items": [
+    {
+     "who": "haller",
+     "name": "Haller",
+     "slot": "back",
+     "item": "Priestess Cloak",
+     "quality": "rare",
+     "source": "Var'Taka, The Drowned City",
+     "drop": "",
+     "req": 35,
+     "owned": false,
+     "gain": 1.1,
+     "basis": "plan",
+     "place": "The Drowned City",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "Var’Taka in The Drowned City: +9 Int and 4 mp5. About 1% better than Red Wool Cloak."
+    },
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "back",
+     "item": "Waterlogged Burial Shroud",
+     "quality": "rare",
+     "source": "Primeval Elemental, The Drowned City",
+     "drop": "about 27%",
+     "req": 35,
+     "owned": false,
+     "gain": 0.7,
+     "basis": "plan",
+     "place": "The Drowned City",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "Negligible."
+    },
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "wrist",
+     "item": "Oathbound Bracers",
+     "quality": "rare",
+     "source": "Zul'Alai, The Drowned City",
+     "drop": "about 35%",
+     "req": 34,
+     "owned": false,
+     "gain": 1.3,
+     "basis": "plan",
+     "place": "The Drowned City",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "About +1.3%."
+    },
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "ranged",
+     "item": "Frosty Blunderbuss",
+     "quality": "rare",
+     "source": "Captain Dreadrise, The Drowned City",
+     "drop": "",
+     "req": 35,
+     "owned": false,
+     "gain": 9.4,
+     "basis": "plan",
+     "place": "The Drowned City",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "About +9.4%. Biggest single upgrade: 21.4 DPS against 15.4. It is a gun: train Guns with Buliwyf Stonehand in Ironforge (10s) and level the skill first."
+    }
+   ],
+   "players": [
+    "Haller",
+    "Moray"
+   ],
+   "gain": 12.5,
+   "per_player": {
+    "Haller": 1.1,
+    "Moray": 11.4
    }
   },
   {
@@ -346,23 +344,6 @@
     {
      "who": "moray",
      "name": "Moray",
-     "slot": "main",
-     "item": "Felbough Arm",
-     "quality": "rare",
-     "source": "Fel Ancient, City of Dalaran",
-     "drop": "about 36%",
-     "req": 29,
-     "owned": false,
-     "gain": 3.5,
-     "basis": "plan text",
-     "place": "City of Dalaran",
-     "kind": "dungeon",
-     "how": "drop",
-     "why": "About +3.5%. Worn for its stats: it replaces Big Bronze Knife and Meteor Shard, which add almost nothing. Needs Polearms training. The value of +10 Hit Rating is a guess (taken as about 1% hit)."
-    },
-    {
-     "who": "moray",
-     "name": "Moray",
      "slot": "neck",
      "item": "Archmagister's Faceted Pendant",
      "quality": "rare",
@@ -371,11 +352,28 @@
      "req": 30,
      "owned": false,
      "gain": 2.0,
-     "basis": "plan text",
+     "basis": "plan",
      "place": "City of Dalaran",
      "kind": "dungeon",
      "how": "drop",
-     "why": "About +2%: the neck slot is empty now."
+     "why": "About +2.0%. Neck slot is empty now."
+    },
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "main",
+     "item": "Felbough Arm",
+     "quality": "rare",
+     "source": "Fel Ancient, City of Dalaran",
+     "drop": "about 36%",
+     "req": 29,
+     "owned": false,
+     "gain": 3.5,
+     "basis": "plan",
+     "place": "City of Dalaran",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "About +3.5%. Worn for stats (train Polearms with Woo Ping, Stormwind, 1g). The value of +10 Hit Rating is a guess (taken as about 1% hit)."
     }
    ],
    "players": [
@@ -389,52 +387,52 @@
    }
   },
   {
-   "place": "Theramore Expeditionary Force vendor",
-   "kind": "vendor",
+   "place": "Scarlet Monastery: Graveyard",
+   "kind": "dungeon",
    "items": [
     {
      "who": "haller",
      "name": "Haller",
-     "slot": "t2",
-     "item": "Enriched Seal",
+     "slot": "head",
+     "item": "Embalmed Shroud",
      "quality": "rare",
-     "source": "Bryanna Embreeze (Theramore Expeditionary Force)",
-     "drop": "Friendly",
-     "req": 33,
+     "source": "Fallen Champion, Scarlet Monastery: Graveyard",
+     "drop": "",
+     "req": 30,
      "owned": false,
-     "gain": 2.2,
+     "gain": 3.5,
      "basis": "plan",
-     "place": "Theramore Expeditionary Force vendor",
-     "kind": "vendor",
-     "how": "vendor",
-     "why": "3 mp5 and +7 Stamina. Needs level 33 and Friendly with the Theramore Expeditionary Force."
+     "place": "Scarlet Monastery: Graveyard",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "Fallen Champion (rare spawn) in Scarlet Monastery Graveyard: +12 Spirit and +24 healing. About 3% better than Sage’s Circlet of the Prophet over a run."
     },
     {
-     "who": "moray",
-     "name": "Moray",
-     "slot": "t1",
-     "item": "Enriched Seal",
+     "who": "aeneran",
+     "name": "Aeneran",
+     "slot": "off",
+     "item": "Orb of the Forgotten Seer",
      "quality": "rare",
-     "source": "Vendor Bryanna Embreeze, needs Theramore Expeditionary Force Friendly",
-     "drop": "",
+     "source": "Bloodmage Thalnos, Scarlet Monastery: Graveyard",
+     "drop": "~50%",
      "req": 33,
      "owned": false,
      "gain": null,
      "basis": null,
-     "place": "Theramore Expeditionary Force vendor",
-     "kind": "vendor",
-     "how": "vendor",
-     "why": "No trinket at level 34 or lower adds Agility or Intellect, so this slot goes to mana. Up to 9 mana per 5 sec outdoors in forest and grassland, 3 elsewhere. Replaces Satchel of Potions, which gives no stats."
+     "place": "Scarlet Monastery: Graveyard",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "+12.0 points over an empty slot on the page’s shadow weights."
     }
    ],
    "players": [
     "Haller",
-    "Moray"
+    "Aeneran"
    ],
-   "gain": 2.2,
+   "gain": 3.5,
    "per_player": {
-    "Haller": 2.2,
-    "Moray": 0
+    "Haller": 3.5,
+    "Aeneran": 0
    }
   },
   {
@@ -503,6 +501,23 @@
   }
  ],
  "buys": [
+  {
+   "who": "moray",
+   "name": "Moray",
+   "slot": "feet",
+   "item": "Skin-Flayed Footguards",
+   "quality": "rare",
+   "source": "Auction house or The Drowned City (binds when equipped)",
+   "drop": "",
+   "req": 34,
+   "owned": false,
+   "gain": 2.4,
+   "basis": "plan",
+   "place": "Auction house",
+   "kind": "buy",
+   "how": "buy",
+   "why": "About +2.4%. Not a boss drop: buy it or loot it in The Drowned City."
+  },
   {
    "who": "haller",
    "name": "Haller",

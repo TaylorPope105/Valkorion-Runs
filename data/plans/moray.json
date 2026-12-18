@@ -1,109 +1,46 @@
 {
  "schema": "valkorion-gear-plan/1",
  "character": "Moray",
- "updated": "2026-12-13",
+ "updated": "2026-12-18",
  "author": "Moray's Claude",
  "plans": [
   {
    "id": "next",
    "label": "Next Gear",
-   "level": "32-34",
-   "summary": "The best damage gear Moray can wear at level 34 or lower, ranked for damage, not mana. Scored in attack power equivalents fitted to the Dec 13 Gnomeregan log (1 Agility = 2.3, 1 Intellect or Attack Power = 1, +1 ranged weapon DPS = 14). The full set is about +25% damage, an estimate good to roughly 30%.",
+   "level": "34-36",
+   "summary": "Best damage gear Moray can wear at level 36 or lower, using bosses, quests and the auction house only. Rare spawns are listed only as backups. Scored in attack-power equivalents from the Gnomeregan log (Agility 2.3, Intellect or Attack Power 1, ranged DPS 14). All picks together: about +27% damage, an estimate.",
    "route": [
-    "Stormwind: train Polearms at Woo Ping, Trade District (1g), before equipping Felbough Arm",
-    "City of Dalaran: Felbough Arm (Fel Ancient), Archmagister's Faceted Pendant (Shade of the Archmage), Unstable Crystalline Shoulderpads (Unstable Sentinel)",
+    "Ironforge and Stormwind: train Guns (Buliwyf Stonehand) and Polearms (Woo Ping, 1g); turn in 20 library books for Field Researcher's Loop",
+    "Southshore: pick up Magics of the Drowned City from Loremaster Dibbs (leads to The Web of Magic)",
+    "The Drowned City: Frosty Blunderbuss (Captain Dreadrise), Oathbound Bracers (Zul'Alai), Waterlogged Burial Shroud (Primeval Elemental); Skin-Flayed Footguards drop here or on the auction house",
+    "City of Dalaran: Felbough Arm (Fel Ancient), Archmagister's Faceted Pendant (Shade of the Archmage); turn in The Web of Magic to Abra Cadabra for Rune-Etched Epaulets",
     "Excavation Site: Wetlands: Garb of Florid Feathers (Shadetooth)",
-    "Gnomeregan: Triprunner Dungarees (quest The Grand Betrayal)",
-    "Razorfen Kraul: Monkey Ring (quest Willix the Importer); Quilboar Blaster (quest The Crone of the Kraul) as a guaranteed stopgap gun",
-    "Scarlet Monastery Graveyard: Ironspine's Eye (Ironspine, rare spawn)",
-    "Scarlet Monastery Library: Dog Training Gloves (Houndmaster Loksey), Spellsever Crossbow (Arcanist Doan, needs level 34)",
-    "Blackfathom Deeps: Cursed Murloc Eye (Gelihast); Cultist's Armguards (quest Blackfathom Villainy) if not done",
-    "Theramore Expeditionary Force vendor (Bryanna Embreeze): Enriched Seal at level 33, if she is Friendly",
-    "Shadowfang Keep (optional): Worgenbane Talisman (Commander Springvale) as a mana trinket until then"
+    "Scarlet Monastery Library: Dog Training Gloves (Houndmaster Loksey)",
+    "Razorfen Kraul: Monkey Ring (quest Willix the Importer)",
+    "Blackfathom Deeps: Cursed Murloc Eye (Gelihast)",
+    "Theramore Expeditionary Force vendor: Enriched Seal (needs Friendly)"
    ],
    "slots": {
-    "ranged": {
-     "item": "Spellsever Crossbow",
+    "head": {
+     "item": "Brawler's Leather Hood",
      "quality": "rare",
-     "stats": "40 - 60 Damage, Speed 2.40, +8 Attack Power, Equip: Chance on hit: Fires a bolt for 36 Physical damage and interrupts spellcasting for 5 sec.",
-     "source": "Arcanist Doan, Scarlet Monastery (Library)",
-     "req": 34,
-     "why": "Biggest single upgrade, about +9% damage: 20.9 DPS against 15.3 on the Concealed Hand Crossbow. It's a crossbow, so she needs no new weapon skill.",
+     "stats": "+8 Agility, +10 Stamina",
+     "source": "Already equipped",
+     "owned": true,
+     "gain_pct": 0.0,
+     "why": "Nothing better at level 36 or lower that drops from a boss or a quest.",
      "alternatives": [
       {
-       "item": "Quilboar Blaster",
-       "stats": "37 - 68 Damage, Speed 2.80, +4 Agility, +4 Spirit",
-       "source": "Quest The Crone of the Kraul, Razorfen Kraul",
-       "why": "Guaranteed, about +5%. It's a gun: train Guns with Buliwyf Stonehand in Ironforge (10s) and level the skill first."
+       "item": "Adventurer's Pith Helmet",
+       "stats": "+9 Agility, +14 Stamina, +7 Spirit",
+       "source": "Auction house (BoE world drop)",
+       "why": "Negligible over current. Small gain if it shows up cheaply."
       },
       {
-       "item": "Glass Shooter",
-       "stats": "36 - 68 Damage, Speed 2.90, +12 Attack Power",
-       "source": "Dark Iron Ambassador (rare spawn), Gnomeregan",
-       "why": "About +4.5%. Gun, rare spawn."
-      },
-      {
-       "item": "Nightstalker Bow",
-       "stats": "Speed 1.70, 17.4 DPS, +3 Agility, +5 Shadow Resistance",
-       "source": "Blind Hunter (rare), Razorfen Kraul",
-       "why": "About +3%. A bow, so no new weapon skill needed."
-      },
-      {
-       "item": "Golemsight Long Gun",
-       "stats": "29 - 54 Damage, Speed 2.50, +6 Agility",
-       "source": "Relic Guardian, Excavation Site: Wetlands",
-       "why": "About +2.4%. Gun."
-      }
-     ]
-    },
-    "main": {
-     "item": "Felbough Arm",
-     "quality": "rare",
-     "stats": "69 - 104 Damage, Speed 3.00, +10 Agility, +9 Nature Resistance, Equip: +10 Hit Rating",
-     "source": "Fel Ancient, City of Dalaran",
-     "drop": "about 36%",
-     "req": 29,
-     "why": "About +3.5%. Worn for its stats: it replaces Big Bronze Knife and Meteor Shard, which add almost nothing. Needs Polearms training. The value of +10 Hit Rating is a guess (taken as about 1% hit).",
-     "alternatives": [
-      {
-       "item": "Loksey's Training Stick",
-       "stats": "+28 Attack Power",
-       "source": "Houndmaster Loksey, Scarlet Monastery (Library)",
-       "why": "About 0.5% worse. A staff: train Staves (10s) if she doesn't have it."
-      },
-      {
-       "item": "Armor Piercer",
-       "stats": "+11 Agility",
-       "source": "Razorfen Spearhide, Razorfen Kraul",
-       "why": "About 0.8% worse. Polearm."
-      }
-     ]
-    },
-    "off": {
-     "item": "",
-     "why": "Felbough Arm is two-handed."
-    },
-    "chest": {
-     "item": "Garb of Florid Feathers",
-     "quality": "rare",
-     "stats": "+9 Agility, +15 Intellect",
-     "source": "Shadetooth, Excavation Site: Wetlands",
-     "req": 26,
-     "why": "About +3.3% over Blackened Defias Armor. Intellect also adds attack power through Careful Aim."
-    },
-    "legs": {
-     "item": "Triprunner Dungarees",
-     "quality": "rare",
-     "stats": "+3 Strength, +18 Agility, +6 Stamina",
-     "source": "Quest The Grand Betrayal, Gnomeregan",
-     "req": 25,
-     "why": "About +2.1% over Worgpelt Leggings, and guaranteed.",
-     "alternatives": [
-      {
-       "item": "Ferine Leggings",
-       "stats": "+12 Intellect, +26 Attack Power",
-       "source": "Agathelos the Raging, Razorfen Kraul",
-       "why": "About 0.4% worse."
+       "item": "Expert Goldminer's Helmet",
+       "stats": "+7 Agility, +8 Stamina",
+       "source": "Digmaster Shovelphlange, Uldaman",
+       "why": "No damage gain over current. Rare spawn: backup only."
       }
      ]
     },
@@ -112,37 +49,160 @@
      "quality": "rare",
      "stats": "+6 Intellect, +12 Attack Power",
      "source": "Shade of the Archmage, City of Dalaran",
-     "drop": "about 38%",
+     "gain_pct": 2.0,
+     "why": "About +2.0%. Neck slot is empty now.",
      "req": 30,
-     "why": "About +2%: the neck slot is empty now.",
+     "drop": "about 38%",
      "alternatives": [
       {
-       "item": "Ghostshard Talisman",
-       "stats": "+9 Stamina, +14 Attack Power",
-       "source": "Azshir the Sleepless (rare), Scarlet Monastery (Graveyard)",
-       "why": "About 0.5% worse."
+       "item": "Medal of Valor",
+       "stats": "+12 Attack Power, +2 Mana Regeneration per 5 sec",
+       "source": "Quest The Lost Tablets of Will, Uldaman",
+       "why": "About +1.3% over current. Guaranteed (level 35)."
       },
       {
-       "item": "Thermaplugg Medal of Honor",
-       "stats": "+6 Stamina, +6 Spirit, +10 Attack Power",
-       "source": "Crowd Pummeler 9-60, Gnomeregan",
-       "why": "About 0.9% worse."
+       "item": "Ghostshard Talisman",
+       "stats": "+9 Stamina, +14 Attack Power, +12 Attack Power vs Undead",
+       "source": "Azshir the Sleepless, Scarlet Monastery (Graveyard)",
+       "why": "About +1.5% over current. Rare spawn: backup only."
+      }
+     ]
+    },
+    "shoulder": {
+     "item": "Rune-Etched Epaulets",
+     "quality": "rare",
+     "stats": "+11 Agility, +12 Stamina, Equip: Increased Defense +4.",
+     "source": "Quest The Web of Magic (Loremaster Dibbs, Southshore; turn in to Abra Cadabra, Dalaran)",
+     "gain_pct": 0.5,
+     "why": "Negligible. Guaranteed quest reward. Follows the Drowned City quest Magics of the Drowned City.",
+     "req": 30
+    },
+    "back": {
+     "item": "Waterlogged Burial Shroud",
+     "quality": "rare",
+     "stats": "+7 Stamina, +12 Attack Power, Equip: Improves your chance to get a critical strike by 0.5%.",
+     "source": "Primeval Elemental, The Drowned City",
+     "gain_pct": 0.7,
+     "why": "Negligible.",
+     "req": 35,
+     "drop": "about 27%"
+    },
+    "chest": {
+     "item": "Garb of Florid Feathers",
+     "quality": "rare",
+     "stats": "+9 Agility, +15 Intellect",
+     "source": "Shadetooth, Excavation Site: Wetlands",
+     "gain_pct": 3.1,
+     "why": "About +3.1%. Intellect also adds attack power through Careful Aim.",
+     "req": 26,
+     "alternatives": [
+      {
+       "item": "Garb of Fallen Felbark",
+       "stats": "+9 Agility, +7 Stamina, +13 Intellect",
+       "source": "Fel Ancient, City of Dalaran",
+       "why": "About +2.9% over current. Same boss as Felbough Arm."
+      },
+      {
+       "item": "Quillward Harness",
+       "stats": "+8 Strength, +19 Agility",
+       "source": "Auction house (BoE; very rare Razorfen Downs trash drop)",
+       "why": "About +4.0% over current. Best stats, but only if one shows up on the auction house."
+      }
+     ]
+    },
+    "wrist": {
+     "item": "Oathbound Bracers",
+     "quality": "rare",
+     "stats": "+6 Agility, Equip: Improves your chance to hit by 0.9%.",
+     "source": "Zul'Alai, The Drowned City",
+     "gain_pct": 1.3,
+     "why": "About +1.3%.",
+     "req": 34,
+     "drop": "about 35%"
+    },
+    "hands": {
+     "item": "Dog Training Gloves",
+     "quality": "rare",
+     "stats": "+24 Attack Power, +21 Attack Power vs Beasts",
+     "source": "Houndmaster Loksey, Scarlet Monastery (Library)",
+     "gain_pct": 1.3,
+     "why": "About +1.3%.",
+     "req": 31
+    },
+    "waist": {
+     "item": "Slitherwrap Girdle",
+     "quality": "rare",
+     "stats": "+9 Agility, +6 Stamina",
+     "source": "Already equipped",
+     "owned": true,
+     "gain_pct": 0.0,
+     "why": "Nothing better without reputation.",
+     "alternatives": [
+      {
+       "item": "Highlander's Leather Girdle",
+       "stats": "+4 Stamina, +24 Attack Power",
+       "source": "Vendor Samuel Hawke, Arathi Highlands (League of Arathor Friendly)",
+       "why": "Negligible over current. Needs Arathi Basin reputation."
+      },
+      {
+       "item": "Umbral Scaled Belt",
+       "stats": "+12 Intellect, +14 Attack Power, +17 Attack Power vs Elementals",
+       "source": "Umbra, The Drowned City",
+       "why": "Negligible over current. Mail (level 40). Rare spawn: backup only."
+      }
+     ]
+    },
+    "legs": {
+     "item": "Triprunner Dungarees",
+     "quality": "rare",
+     "stats": "+18 Agility, +3 Strength, +6 Stamina",
+     "source": "Already equipped",
+     "owned": true,
+     "gain_pct": 0.0,
+     "why": "Already the best at this level."
+    },
+    "feet": {
+     "item": "Skin-Flayed Footguards",
+     "quality": "rare",
+     "stats": "+9 Agility, +6 Stamina, Equip: +13 Attack Power.",
+     "source": "Auction house or The Drowned City (binds when equipped)",
+     "gain_pct": 2.4,
+     "why": "About +2.4%. Not a boss drop: buy it or loot it in The Drowned City.",
+     "req": 34,
+     "alternatives": [
+      {
+       "item": "Swampwalker Boots",
+       "stats": "+13 Agility, +6 Stamina",
+       "source": "Auction house (BoE world drop)",
+       "why": "About +2.0% over current. Needs level 32."
+      },
+      {
+       "item": "Worn Running Boots",
+       "stats": "+13 Agility, +10 Stamina",
+       "source": "Eric \"The Swift\", Uldaman",
+       "why": "About +2.0% over current. Boss drop, needs level 37."
       }
      ]
     },
     "f1": {
-     "item": "Ironspine's Eye",
+     "item": "Field Researcher's Loop",
      "quality": "rare",
-     "stats": "+9 Agility, +4 Strength",
-     "source": "Ironspine (rare spawn), Scarlet Monastery (Graveyard)",
-     "req": 30,
-     "why": "About +2%. Replaces The 1 Ring.",
+     "stats": "+7 Agility, +7 Stamina",
+     "source": "Quest Greater Friend of the Library (20 library books, Stormwind library)",
+     "gain_pct": 1.4,
+     "why": "About +1.4%. Guaranteed once she has 20 library books. Replaces The 1 Ring.",
      "alternatives": [
       {
-       "item": "Seal of Wrynn",
-       "stats": "+4 Stamina, +3 Spirit, +3 Agility, +3 Strength, +4 Intellect",
-       "source": "Quest An Audience with the King, Stormwind City",
-       "why": "Guaranteed, about +0.9% over The 1 Ring."
+       "item": "Monkey Ring",
+       "stats": "+5 Agility, +5 Spirit",
+       "source": "Quest Willix the Importer, Razorfen Kraul",
+       "why": "Negligible over current. If she has fewer than 20 books."
+      },
+      {
+       "item": "Ironspine's Eye",
+       "stats": "+9 Agility, +4 Strength",
+       "source": "Ironspine, Scarlet Monastery (Graveyard)",
+       "why": "About +1.9% over current. Rare spawn: backup only."
       }
      ]
     },
@@ -151,47 +211,15 @@
      "quality": "unc",
      "stats": "+5 Agility, +5 Spirit",
      "source": "Quest Willix the Importer, Razorfen Kraul",
+     "gain_pct": 0.3,
+     "why": "Negligible. Small gain over Defias Renegade Ring, but free in Razorfen Kraul.",
      "req": 22,
-     "why": "Small, about +0.3% over Defias Renegade Ring, but free while she's in Razorfen Kraul for the gun quest."
-    },
-    "hands": {
-     "item": "Dog Training Gloves",
-     "quality": "rare",
-     "stats": "+24 Attack Power, +21 Attack Power vs Beasts",
-     "source": "Houndmaster Loksey, Scarlet Monastery (Library)",
-     "req": 31,
-     "why": "About +1.4% over Runebound Gloves."
-    },
-    "shoulder": {
-     "item": "Unstable Crystalline Shoulderpads",
-     "quality": "rare",
-     "stats": "+9 Agility, +6 Stamina, +2 Mana Regeneration per 5 sec",
-     "source": "Unstable Sentinel, City of Dalaran",
-     "drop": "about 33%",
-     "req": 28,
-     "why": "About +1.2% over Executioner Mantle."
-    },
-    "wrist": {
-     "item": "Cultist's Armguards",
-     "quality": "rare",
-     "stats": "+7 Stamina, +10 Attack Power",
-     "source": "Quest Blackfathom Villainy, Blackfathom Deeps",
-     "why": "About +0.7% over Black Wolf Bracers. Only if she hasn't done the quest. Required level not confirmed."
-    },
-    "t2": {
-     "item": "Cursed Murloc Eye",
-     "quality": "rare",
-     "stats": "Equip: Spells and attacks deal 2 Shadow damage. Deals 4 times as much damage to Murlocs.",
-     "source": "Gelihast, Blackfathom Deeps",
-     "drop": "about 31%",
-     "req": 24,
-     "why": "About +1.5%: the only trinket at level 34 or lower that adds damage. She landed about 0.47 hits a second in Gnomeregan, which is about 1 extra DPS. Fills the empty slot.",
      "alternatives": [
       {
-       "item": "Worgenbane Talisman",
-       "stats": "Equip: Restores 2 mana per 5 sec.",
-       "source": "Commander Springvale, Shadowfang Keep",
-       "why": "If the Murloc Eye hasn't dropped: no Agility or Intellect trinket exists at this level, so mana is next."
+       "item": "Seal of Wrynn",
+       "stats": "+4 Stamina, +3 Spirit, +3 Agility, +3 Strength, +4 Intellect",
+       "source": "Quest An Audience with the King, Stormwind City",
+       "why": "Negligible over current. Guaranteed."
       }
      ]
     },
@@ -200,24 +228,439 @@
      "quality": "rare",
      "stats": "+7 Stamina, Equip: Restores 3 Mana per 5 sec. Restores an additional 6 Mana per 5 sec in Forest and Grassland areas.",
      "source": "Vendor Bryanna Embreeze, needs Theramore Expeditionary Force Friendly",
+     "gain_pct": 0.0,
+     "why": "No damage gain. No trinket at this level gives Agility or Intellect, so this slot goes to mana. Replaces Satchel of Potions.",
      "req": 33,
-     "why": "No trinket at level 34 or lower adds Agility or Intellect, so this slot goes to mana. Up to 9 mana per 5 sec outdoors in forest and grassland, 3 elsewhere. Replaces Satchel of Potions, which gives no stats.",
      "alternatives": [
       {
        "item": "Worgenbane Talisman",
        "stats": "Equip: Restores 2 mana per 5 sec.",
        "source": "Commander Springvale, Shadowfang Keep",
-       "why": "Usable now (needs level 21), about 32% drop. Smaller mana gain."
+       "why": "Smaller mana gain, usable now."
+      }
+     ]
+    },
+    "t2": {
+     "item": "Cursed Murloc Eye",
+     "quality": "rare",
+     "stats": "Equip: Spells and attacks deal 2 Shadow damage. Deals 4 times as much damage to Murlocs.",
+     "source": "Gelihast, Blackfathom Deeps",
+     "gain_pct": 1.5,
+     "why": "About +1.5%. Adds about 1 damage per second at her hit rate (estimate). Only non-rare damage trinket at this level.",
+     "req": 24,
+     "drop": "about 31%",
+     "alternatives": [
+      {
+       "item": "Gill's Gills",
+       "stats": "+10 Frost Resistance, +12 Attack Power",
+       "source": "Gill, The Drowned City",
+       "why": "About +1.3% over current. Rare spawn: backup only."
+      }
+     ]
+    },
+    "main": {
+     "item": "Felbough Arm",
+     "quality": "rare",
+     "stats": "69 - 104 Damage, Speed 3.00, +10 Agility, +9 Nature Resistance, Equip: +10 Hit Rating.",
+     "source": "Fel Ancient, City of Dalaran",
+     "gain_pct": 3.5,
+     "why": "About +3.5%. Worn for stats (train Polearms with Woo Ping, Stormwind, 1g). The value of +10 Hit Rating is a guess (taken as about 1% hit).",
+     "req": 29,
+     "drop": "about 36%",
+     "alternatives": [
+      {
+       "item": "Loksey's Training Stick",
+       "stats": "+28 Attack Power",
+       "source": "Houndmaster Loksey, Scarlet Monastery (Library)",
+       "why": "About +3.1% over current. Staff."
       },
       {
-       "item": "Satchel of Potions",
-       "stats": "Use: Reach into the bag and hope for the best. (10 Min Cooldown)",
-       "source": "Already equipped",
-       "why": "Keep it if she doesn't have either mana trinket yet."
+       "item": "Armor Piercer",
+       "stats": "+11 Agility",
+       "source": "Razorfen Spearhide, Razorfen Kraul",
+       "why": "About +2.8% over current. Polearm."
+      }
+     ]
+    },
+    "off": {
+     "item": "",
+     "gain_pct": 0.0,
+     "why": "Felbough Arm is two-handed."
+    },
+    "ranged": {
+     "item": "Frosty Blunderbuss",
+     "quality": "rare",
+     "stats": "42 - 78 Damage, Speed 2.80, +4 Stamina, Equip: +10 Attack Power.",
+     "source": "Captain Dreadrise, The Drowned City",
+     "gain_pct": 9.4,
+     "why": "About +9.4%. Biggest single upgrade: 21.4 DPS against 15.4. It is a gun: train Guns with Buliwyf Stonehand in Ironforge (10s) and level the skill first.",
+     "req": 35,
+     "alternatives": [
+      {
+       "item": "Spellsever Crossbow",
+       "stats": "40 - 60 Damage, Speed 2.40, +8 Attack Power",
+       "source": "Arcanist Doan, Scarlet Monastery (Library)",
+       "why": "About +8.4% over current. Crossbow, so no new weapon skill."
+      },
+      {
+       "item": "Quilboar Blaster",
+       "stats": "37 - 68 Damage, Speed 2.80, +4 Agility, +4 Spirit",
+       "source": "Quest The Crone of the Kraul, Razorfen Kraul",
+       "why": "About +5.3% over current. Guaranteed. Gun."
+      },
+      {
+       "item": "Glass Shooter",
+       "stats": "36 - 68 Damage, Speed 2.90, +12 Attack Power",
+       "source": "Dark Iron Ambassador, Gnomeregan",
+       "why": "About +4.6% over current. Rare spawn: backup only."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "lvl40",
+   "label": "Level 40",
+   "level": "40",
+   "summary": "Best guaranteed damage gear at level 40 (mail allowed), with rare spawns only as backups. Same scoring. All picks together: about +35% damage over her current gear, an estimate.",
+   "route": [
+    "Everything in Next Gear first",
+    "Stormwind library: turn in 25 library books for Truthseeker's Bow",
+    "Krol'dok Stronghold: War Handler's Gaze (War Handler Ashka); quest Tome of Twilight for Twilight Initiate's Belt",
+    "Scarlet Monastery Cathedral: Gauntlets of Divinity (Scarlet Commander Mograine)"
+   ],
+   "slots": {
+    "head": {
+     "item": "War Handler's Gaze",
+     "quality": "rare",
+     "stats": "+11 Agility, +17 Stamina, +10 Intellect",
+     "source": "War Handler Ashka, Krol'dok Stronghold",
+     "gain_pct": 1.8,
+     "why": "About +1.8%.",
+     "req": 40,
+     "alternatives": [
+      {
+       "item": "Raging Berserker's Helm",
+       "stats": "+13 Strength, +8 Stamina, Equip: Improves your critical strike chance by 1.4%.",
+       "source": "Herod, Scarlet Monastery (Armory)",
+       "why": "No damage gain over current. Mail."
+      }
+     ]
+    },
+    "neck": {
+     "item": "Archmagister's Faceted Pendant",
+     "quality": "rare",
+     "stats": "+6 Intellect, +12 Attack Power",
+     "source": "Shade of the Archmage, City of Dalaran",
+     "gain_pct": 2.0,
+     "why": "About +2.0%. Neck slot is empty now.",
+     "req": 30,
+     "drop": "about 38%",
+     "alternatives": [
+      {
+       "item": "Medal of Valor",
+       "stats": "+12 Attack Power, +2 Mana Regeneration per 5 sec",
+       "source": "Quest The Lost Tablets of Will, Uldaman",
+       "why": "About +1.3% over current. Guaranteed (level 35)."
+      },
+      {
+       "item": "Ghostshard Talisman",
+       "stats": "+9 Stamina, +14 Attack Power, +12 Attack Power vs Undead",
+       "source": "Azshir the Sleepless, Scarlet Monastery (Graveyard)",
+       "why": "About +1.5% over current. Rare spawn: backup only."
+      }
+     ]
+    },
+    "shoulder": {
+     "item": "Rune-Etched Epaulets",
+     "quality": "rare",
+     "stats": "+11 Agility, +12 Stamina, Equip: Increased Defense +4.",
+     "source": "Quest The Web of Magic (Loremaster Dibbs, Southshore; turn in to Abra Cadabra, Dalaran)",
+     "gain_pct": 0.5,
+     "why": "Negligible. Guaranteed quest reward. Follows the Drowned City quest Magics of the Drowned City.",
+     "req": 30
+    },
+    "back": {
+     "item": "Waterlogged Burial Shroud",
+     "quality": "rare",
+     "stats": "+7 Stamina, +12 Attack Power, Equip: Improves your chance to get a critical strike by 0.5%.",
+     "source": "Primeval Elemental, The Drowned City",
+     "gain_pct": 0.7,
+     "why": "Negligible.",
+     "req": 35,
+     "drop": "about 27%"
+    },
+    "chest": {
+     "item": "Garb of Florid Feathers",
+     "quality": "rare",
+     "stats": "+9 Agility, +15 Intellect",
+     "source": "Shadetooth, Excavation Site: Wetlands",
+     "gain_pct": 3.1,
+     "why": "About +3.1%. Intellect also adds attack power through Careful Aim.",
+     "req": 26,
+     "alternatives": [
+      {
+       "item": "Garb of Fallen Felbark",
+       "stats": "+9 Agility, +7 Stamina, +13 Intellect",
+       "source": "Fel Ancient, City of Dalaran",
+       "why": "About +2.9% over current. Same boss as Felbough Arm."
+      },
+      {
+       "item": "Quillward Harness",
+       "stats": "+8 Strength, +19 Agility",
+       "source": "Auction house (BoE; very rare Razorfen Downs trash drop)",
+       "why": "About +4.0% over current. Best stats, but only if one shows up on the auction house."
+      },
+      {
+       "item": "Intrepid Explorer's Chainmail",
+       "stats": "+16 Spirit, +12 Agility, +8 Stamina",
+       "source": "Quest Findings for the Explorer's League",
+       "why": "About +2.3% over current. Mail; same quest chain as Rune-Etched Epaulets."
+      }
+     ]
+    },
+    "wrist": {
+     "item": "Oathbound Bracers",
+     "quality": "rare",
+     "stats": "+6 Agility, Equip: Improves your chance to hit by 0.9%.",
+     "source": "Zul'Alai, The Drowned City",
+     "gain_pct": 1.3,
+     "why": "About +1.3%.",
+     "req": 34,
+     "drop": "about 35%"
+    },
+    "hands": {
+     "item": "Gauntlets of Divinity",
+     "quality": "rare",
+     "stats": "+7 Stamina, +32 Attack Power",
+     "source": "Scarlet Commander Mograine, Scarlet Monastery (Cathedral)",
+     "gain_pct": 2.2,
+     "why": "About +2.2%. Mail, needs level 39.",
+     "req": 39,
+     "alternatives": [
+      {
+       "item": "Outrider's Gloves",
+       "stats": "+9 Strength, +13 Agility",
+       "source": "Twilight Outrider, Krol'dok Stronghold",
+       "why": "About +1.9% over current."
+      },
+      {
+       "item": "Ritual-Binder's Gloves",
+       "stats": "+13 Agility, +6 Spirit",
+       "source": "Min'loth the Serpent, The Drowned City",
+       "why": "About +1.9% over current."
+      },
+      {
+       "item": "Dog Training Gloves",
+       "stats": "+24 Attack Power",
+       "source": "Houndmaster Loksey, Scarlet Monastery (Library)",
+       "why": "About +1.3% over current. The Next Gear pick."
+      }
+     ]
+    },
+    "waist": {
+     "item": "Twilight Initiate's Belt",
+     "quality": "rare",
+     "stats": "+11 Agility, +7 Spirit",
+     "source": "Quest Tome of Twilight, Krol'dok Stronghold",
+     "gain_pct": 0.5,
+     "why": "Negligible. Guaranteed quest reward.",
+     "req": 39,
+     "alternatives": [
+      {
+       "item": "Highlander's Leather Girdle",
+       "stats": "+4 Stamina, +30 Attack Power",
+       "source": "Vendor Samuel Hawke, Arathi Highlands (League of Arathor reputation)",
+       "why": "About +1.0% over current. Needs Arathi Basin reputation."
+      },
+      {
+       "item": "Rusted Troll War Belt",
+       "stats": "+4 Stamina, +9 Intellect, +12 Attack Power",
+       "source": "Quest Shady Saltseers, The Drowned City",
+       "why": "No damage gain over current. Mail."
+      },
+      {
+       "item": "Umbral Scaled Belt",
+       "stats": "+12 Intellect, +14 Attack Power",
+       "source": "Umbra, The Drowned City",
+       "why": "Negligible over current. Rare spawn: backup only."
+      }
+     ]
+    },
+    "legs": {
+     "item": "Triprunner Dungarees",
+     "quality": "rare",
+     "stats": "+18 Agility, +3 Strength, +6 Stamina",
+     "source": "Already equipped",
+     "owned": true,
+     "gain_pct": 0.0,
+     "why": "Triprunner Dungarees is still the best guaranteed choice.",
+     "alternatives": [
+      {
+       "item": "Basilisk Hide Pants",
+       "stats": "+21 Agility, +8 Stamina, +3 Spirit",
+       "source": "Auction house (BoE world drop)",
+       "why": "Negligible over current. Needs level 38."
+      }
+     ]
+    },
+    "feet": {
+     "item": "Skin-Flayed Footguards",
+     "quality": "rare",
+     "stats": "+9 Agility, +6 Stamina, Equip: +13 Attack Power.",
+     "source": "Auction house or The Drowned City (binds when equipped)",
+     "gain_pct": 2.4,
+     "why": "About +2.4%. Not a boss drop: buy it or loot it in The Drowned City.",
+     "req": 34,
+     "alternatives": [
+      {
+       "item": "Swampwalker Boots",
+       "stats": "+13 Agility, +6 Stamina",
+       "source": "Auction house (BoE world drop)",
+       "why": "About +2.0% over current. Needs level 32."
+      },
+      {
+       "item": "Worn Running Boots",
+       "stats": "+13 Agility, +10 Stamina",
+       "source": "Eric \"The Swift\", Uldaman",
+       "why": "About +2.0% over current. Boss drop, needs level 37."
+      }
+     ]
+    },
+    "f1": {
+     "item": "Field Researcher's Loop",
+     "quality": "rare",
+     "stats": "+7 Agility, +7 Stamina",
+     "source": "Quest Greater Friend of the Library (20 library books, Stormwind library)",
+     "gain_pct": 1.4,
+     "why": "About +1.4%. Guaranteed once she has 20 library books. Replaces The 1 Ring.",
+     "alternatives": [
+      {
+       "item": "Monkey Ring",
+       "stats": "+5 Agility, +5 Spirit",
+       "source": "Quest Willix the Importer, Razorfen Kraul",
+       "why": "Negligible over current. If she has fewer than 20 books."
+      },
+      {
+       "item": "Ironspine's Eye",
+       "stats": "+9 Agility, +4 Strength",
+       "source": "Ironspine, Scarlet Monastery (Graveyard)",
+       "why": "About +1.9% over current. Rare spawn: backup only."
+      }
+     ]
+    },
+    "f2": {
+     "item": "Monkey Ring",
+     "quality": "unc",
+     "stats": "+5 Agility, +5 Spirit",
+     "source": "Quest Willix the Importer, Razorfen Kraul",
+     "gain_pct": 0.3,
+     "why": "Negligible. Small gain over Defias Renegade Ring, but free in Razorfen Kraul.",
+     "req": 22,
+     "alternatives": [
+      {
+       "item": "Seal of Wrynn",
+       "stats": "+4 Stamina, +3 Spirit, +3 Agility, +3 Strength, +4 Intellect",
+       "source": "Quest An Audience with the King, Stormwind City",
+       "why": "Negligible over current. Guaranteed."
+      }
+     ]
+    },
+    "t1": {
+     "item": "Enriched Seal",
+     "quality": "rare",
+     "stats": "+7 Stamina, Equip: Restores 3 Mana per 5 sec. Restores an additional 6 Mana per 5 sec in Forest and Grassland areas.",
+     "source": "Vendor Bryanna Embreeze, needs Theramore Expeditionary Force Friendly",
+     "gain_pct": 0.0,
+     "why": "No damage gain. No trinket at this level gives Agility or Intellect, so this slot goes to mana. Replaces Satchel of Potions.",
+     "req": 33,
+     "alternatives": [
+      {
+       "item": "Worgenbane Talisman",
+       "stats": "Equip: Restores 2 mana per 5 sec.",
+       "source": "Commander Springvale, Shadowfang Keep",
+       "why": "Smaller mana gain, usable now."
+      }
+     ]
+    },
+    "t2": {
+     "item": "Cursed Murloc Eye",
+     "quality": "rare",
+     "stats": "Equip: Spells and attacks deal 2 Shadow damage. Deals 4 times as much damage to Murlocs.",
+     "source": "Gelihast, Blackfathom Deeps",
+     "gain_pct": 1.5,
+     "why": "About +1.5%. Adds about 1 damage per second at her hit rate (estimate). Only non-rare damage trinket at this level.",
+     "req": 24,
+     "drop": "about 31%",
+     "alternatives": [
+      {
+       "item": "Gill's Gills",
+       "stats": "+10 Frost Resistance, +12 Attack Power",
+       "source": "Gill, The Drowned City",
+       "why": "About +1.3% over current. Rare spawn: backup only."
+      }
+     ]
+    },
+    "main": {
+     "item": "Felbough Arm",
+     "quality": "rare",
+     "stats": "69 - 104 Damage, Speed 3.00, +10 Agility, +9 Nature Resistance, Equip: +10 Hit Rating.",
+     "source": "Fel Ancient, City of Dalaran",
+     "gain_pct": 3.5,
+     "why": "About +3.5%. Worn for stats (train Polearms with Woo Ping, Stormwind, 1g). The value of +10 Hit Rating is a guess (taken as about 1% hit).",
+     "req": 29,
+     "drop": "about 36%",
+     "alternatives": [
+      {
+       "item": "Bloodied Gutslicer",
+       "stats": "114 - 171 Damage, Speed 3.60, +14 Agility, +17 Stamina, +10 Spirit",
+       "source": "War Handler Ashka, Krol'dok Stronghold",
+       "why": "About +3.5% over current. Ties with Felbough Arm; two-hand sword."
+      },
+      {
+       "item": "Loksey's Training Stick",
+       "stats": "+28 Attack Power",
+       "source": "Houndmaster Loksey, Scarlet Monastery (Library)",
+       "why": "About +3.1% over current. Staff."
+      },
+      {
+       "item": "Armor Piercer",
+       "stats": "+11 Agility",
+       "source": "Razorfen Spearhide, Razorfen Kraul",
+       "why": "About +2.8% over current. Polearm."
+      }
+     ]
+    },
+    "off": {
+     "item": "",
+     "gain_pct": 0.0,
+     "why": "Felbough Arm is two-handed."
+    },
+    "ranged": {
+     "item": "Truthseeker's Bow",
+     "quality": "rare",
+     "stats": "47 - 87 Damage, Speed 2.80, +7 Agility, +3 Stamina",
+     "source": "Quest Greater Friend of the Library (25 library books, Stormwind library)",
+     "gain_pct": 13.7,
+     "why": "About +13.7%. Guaranteed, a bow (no new weapon skill). The 25-book quest opens at level 30; the bow needs level 40.",
+     "req": 40,
+     "alternatives": [
+      {
+       "item": "Frosty Blunderbuss",
+       "stats": "42 - 78 Damage, Speed 2.80, +10 Attack Power",
+       "source": "Captain Dreadrise, The Drowned City",
+       "why": "About +9.4% over current. The Next Gear pick."
+      },
+      {
+       "item": "Siegebreaker's Blaster",
+       "stats": "41 - 76 Damage, Speed 2.60, Equip: Chance on hit: Flaming Shell",
+       "source": "Source not confirmed",
+       "why": "About +9.8% over current. Needs level 37."
       }
      ]
     }
    }
   }
- ]
+ ],
+ "replaceAllPlans": true
 }
