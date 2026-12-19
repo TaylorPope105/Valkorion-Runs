@@ -1,13 +1,13 @@
 {
  "key": "haller",
  "name": "Haller",
- "level": 34,
+ "level": 35,
  "race": "Human",
  "cls": "Priest",
  "spec": "Discipline",
  "source": "Armory",
- "armoryUpdated": "2026-12-16T23:51:26Z",
- "fetched": "2026-12-17T01:26Z",
+ "armoryUpdated": "2026-12-19T05:55:51Z",
+ "fetched": "2026-12-19T07:16Z",
  "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/haller-valkorion",
  "slots": [
   {
@@ -133,12 +133,12 @@
   {
    "key": "rightFinger",
    "slot": "Ring 2",
-   "item": "Ring of Power Regulation",
+   "item": "Electrocutioner Lagnut",
    "quality": "rare",
-   "id": 273030,
-   "stats": "+3 Mana Regeneration per 5 sec, +6 Spell Power",
+   "id": 9447,
+   "stats": "+4 Stamina, +3 Spell Damage, +9 Spell Healing, +7 Spirit",
    "set": "",
-   "req": 28
+   "req": 29
   },
   {
    "key": "leftTrinket",
@@ -163,10 +163,10 @@
   {
    "key": "weapon",
    "slot": "Main Hand",
-   "item": "Healer's Staff",
-   "quality": "rare",
-   "id": 271767,
-   "stats": "43 - 65 Damage Speed 2.60 (20.8 damage per second), +12 Stamina, +5 Mana Regeneration per 5 sec",
+   "item": "Fishing Pole",
+   "quality": "com",
+   "id": 6256,
+   "stats": "2 - 4 Damage Speed 3.00 (1.0 damage per second)",
    "set": "",
    "req": null
   },
@@ -184,12 +184,12 @@
  "stats": [
   {
    "stat": "Health",
-   "value": 1143,
+   "value": 1052,
    "unit": ""
   },
   {
    "stat": "Mana",
-   "value": 2227,
+   "value": 2266,
    "unit": ""
   },
   {
@@ -199,7 +199,7 @@
   },
   {
    "stat": "Damage",
-   "value": "46\u201368",
+   "value": "6\u20138",
    "unit": ""
   },
   {
@@ -262,7 +262,7 @@
     {
      "name": "Penance",
      "rank": 1,
-     "text": "Launches a volley of holy light at the target, causing 58 Holy damage to an enemy, or 299 healing to an ally, instantly and every 1 sec for 2 sec."
+     "text": "Launches a volley of holy light at the target, causing 53 Holy damage to an enemy, or 287 healing to an ally, instantly and every 1 sec for 2 sec."
     }
    ]
   },

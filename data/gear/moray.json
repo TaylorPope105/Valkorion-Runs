@@ -1,13 +1,13 @@
 {
  "key": "moray",
  "name": "Moray",
- "level": 34,
+ "level": 35,
  "race": "Night Elf",
  "cls": "Hunter",
  "spec": "Marksmanship",
  "source": "Armory",
- "armoryUpdated": "2026-12-18T03:31:24Z",
- "fetched": "2026-12-18T07:30Z",
+ "armoryUpdated": "2026-12-19T05:34:06Z",
+ "fetched": "2026-12-19T07:16Z",
  "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/moray-valkorion",
  "slots": [
   {
@@ -23,9 +23,12 @@
   {
    "key": "neck",
    "slot": "Neck",
-   "item": "",
-   "quality": "",
-   "stats": ""
+   "item": "Giantstone Medallion",
+   "quality": "rare",
+   "id": 281321,
+   "stats": "+10 Spirit",
+   "set": "",
+   "req": null
   },
   {
    "key": "shoulder",
@@ -120,12 +123,12 @@
   {
    "key": "leftFinger",
    "slot": "Ring 1",
-   "item": "The 1 Ring",
-   "quality": "unc",
-   "id": 8350,
-   "stats": "+1 Intellect, +1 Agility, +1 Strength, +1 Stamina, +1 Spirit",
+   "item": "Malignant Root",
+   "quality": "rare",
+   "id": 282283,
+   "stats": "+7 Stamina, +8 Attack Power, +4 Spell Power",
    "set": "",
-   "req": 10
+   "req": null
   },
   {
    "key": "rightFinger",
@@ -167,10 +170,10 @@
   {
    "key": "ranged",
    "slot": "Ranged",
-   "item": "Gravespike Repeater",
+   "item": "Concealed Hand Crossbow",
    "quality": "rare",
-   "id": 273033,
-   "stats": "28 - 43 Damage Speed 2.30 (15.4 damage per second), +8 Attack Power, +9 Attack Power Vs Humanoids",
+   "id": 273829,
+   "stats": "24 - 37 Damage Speed 2.00 (15.3 damage per second), +12 Ranged Attack Power",
    "set": "",
    "req": 26
   }
@@ -178,12 +181,12 @@
  "stats": [
   {
    "stat": "Health",
-   "value": 2183,
+   "value": 2317,
    "unit": ""
   },
   {
    "stat": "Mana",
-   "value": 1245,
+   "value": 1260,
    "unit": ""
   },
   {
@@ -193,12 +196,12 @@
   },
   {
    "stat": "Damage",
-   "value": "90\u2013100",
+   "value": "91\u2013100",
    "unit": ""
   },
   {
    "stat": "Attackpower",
-   "value": 306,
+   "value": 308,
    "unit": ""
   },
   {
@@ -210,7 +213,7 @@
  "specs": [
   {
    "name": "Marksmanship",
-   "points": 25,
+   "points": 26,
    "active": true,
    "talents": [
     {
@@ -252,6 +255,11 @@
      "name": "Rapid Recuperation",
      "rank": 2,
      "text": "Afflicting a target with Serpent Sting allows 50% of your Mana Regeneration to continue while casting for 15 sec, increased to 100% when Rapid Killing is consumed."
+    },
+    {
+     "name": "Ranged Weapon Specialization",
+     "rank": 1,
+     "text": "Increases the damage you deal with ranged weapons by 1%."
     }
    ]
   }

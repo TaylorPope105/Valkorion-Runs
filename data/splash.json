@@ -1,12 +1,12 @@
 {
- "built": "2026-12-19T01:25Z",
+ "built": "2026-12-19T07:16Z",
  "people": [
   {
    "key": "haller",
    "name": "Haller",
    "role": "Healing priest",
    "metric": "sustainable healing per second over a run",
-   "level": 34,
+   "level": 35,
    "has_plan": true,
    "top": {
     "who": "haller",
@@ -25,8 +25,8 @@
     "how": "drop",
     "why": "Fallen Champion (rare spawn) in Scarlet Monastery Graveyard: +12 Spirit and +24 healing. About 3% better than Sage’s Circlet of the Prophet over a run."
    },
-   "count": 10,
-   "total": 20.5
+   "count": 9,
+   "total": 20.0
   },
   {
    "key": "aeneran",
@@ -60,7 +60,7 @@
    "name": "Moray",
    "role": "Hunter",
    "metric": "damage per second",
-   "level": 34,
+   "level": 35,
    "has_plan": true,
    "top": {
     "who": "moray",
@@ -459,23 +459,6 @@
     {
      "who": "haller",
      "name": "Haller",
-     "slot": "f1",
-     "item": "Electrocutioner Lagnut",
-     "quality": "rare",
-     "source": "Electrocutioner 6000, Gnomeregan",
-     "drop": "",
-     "req": 29,
-     "owned": false,
-     "gain": 0.5,
-     "basis": "plan",
-     "place": "Gnomeregan",
-     "kind": "dungeon",
-     "how": "drop",
-     "why": "Carried over from Next Gear: +7 Spirit and +9 healing."
-    },
-    {
-     "who": "haller",
-     "name": "Haller",
      "slot": "main",
      "item": "Royal Diplomatic Scepter",
      "quality": "rare",
@@ -494,9 +477,9 @@
    "players": [
     "Haller"
    ],
-   "gain": 5.9,
+   "gain": 5.4,
    "per_player": {
-    "Haller": 5.9
+    "Haller": 5.4
    }
   }
  ],
