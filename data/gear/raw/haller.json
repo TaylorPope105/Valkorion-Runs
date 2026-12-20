@@ -2277,8 +2277,8 @@
   },
   "isRemix": false,
   "lastUpdatedTimestamp": {
-   "epoch": 1797659751000,
-   "iso8601": "2026-12-19T05:55:51Z"
+   "epoch": 1797723679000,
+   "iso8601": "2026-12-19T23:41:19Z"
   },
   "level": 35,
   "media": {
@@ -2360,7 +2360,7 @@
        "id": 2943,
        "maxSkillPoints": 225,
        "name": "Fishing",
-       "skillPoints": 180
+       "skillPoints": 200
       }
      ]
     },
@@ -2827,7 +2827,7 @@
        "slug": "critical-strike",
        "value": {
         "type": "PERCENTAGE",
-        "value": 6.2009997
+        "value": 7.001
        }
       },
       {
@@ -3283,7 +3283,7 @@
      "slug": "critical-strike",
      "value": {
       "type": "PERCENTAGE",
-      "value": 6.2009997
+      "value": 7.001
      }
     },
     {
@@ -5621,8 +5621,8 @@
    },
    "isRemix": false,
    "lastUpdatedTimestamp": {
-    "epoch": 1797659751000,
-    "iso8601": "2026-12-19T05:55:51Z"
+    "epoch": 1797723679000,
+    "iso8601": "2026-12-19T23:41:19Z"
    },
    "level": 35,
    "media": {
@@ -5704,7 +5704,7 @@
         "id": 2943,
         "maxSkillPoints": 225,
         "name": "Fishing",
-        "skillPoints": 180
+        "skillPoints": 200
        }
       ]
      },
@@ -6171,7 +6171,7 @@
         "slug": "critical-strike",
         "value": {
          "type": "PERCENTAGE",
-         "value": 6.2009997
+         "value": 7.001
         }
        },
        {
@@ -6627,7 +6627,7 @@
       "slug": "critical-strike",
       "value": {
        "type": "PERCENTAGE",
-       "value": 6.2009997
+       "value": 7.001
       }
      },
      {

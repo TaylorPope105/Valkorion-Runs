@@ -6,8 +6,8 @@
  "cls": "Hunter",
  "spec": "Marksmanship",
  "source": "Armory",
- "armoryUpdated": "2026-12-19T05:34:06Z",
- "fetched": "2026-12-19T07:16Z",
+ "armoryUpdated": "2026-12-19T23:22:52Z",
+ "fetched": "2026-12-20T01:21Z",
  "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/moray-valkorion",
  "slots": [
   {
@@ -23,12 +23,12 @@
   {
    "key": "neck",
    "slot": "Neck",
-   "item": "Giantstone Medallion",
-   "quality": "rare",
-   "id": 281321,
-   "stats": "+10 Spirit",
+   "item": "Gnomeregan Amulet of Intellect",
+   "quality": "unc",
+   "id": 10299,
+   "stats": "+6 Intellect",
    "set": "",
-   "req": null
+   "req": 26
   },
   {
    "key": "shoulder",
@@ -160,10 +160,20 @@
   {
    "key": "weapon",
    "slot": "Main Hand",
-   "item": "Blump Family Fishing Pole",
-   "quality": "com",
-   "id": 12225,
-   "stats": "13 - 21 Damage Speed 3.00 (5.7 damage per second), +3 Fishing Skill",
+   "item": "Toxic Revenger",
+   "quality": "rare",
+   "id": 9453,
+   "stats": "27 - 51 Damage Speed 1.90 (20.5 damage per second), Chance on hit: Deals 16 Nature damage every 3 sec to any enemy in an 8 yard radius around the caster for 12 sec.",
+   "set": "",
+   "req": 27
+  },
+  {
+   "key": "offhand",
+   "slot": "Off Hand",
+   "item": "Subdued Dragon's Fang",
+   "quality": "rare",
+   "id": 281314,
+   "stats": "24 - 46 Damage Speed 1.70 (20.6 damage per second), +7 Agility, +2 Stamina",
    "set": "",
    "req": null
   },
@@ -181,12 +191,12 @@
  "stats": [
   {
    "stat": "Health",
-   "value": 2317,
+   "value": 2347,
    "unit": ""
   },
   {
    "stat": "Mana",
-   "value": 1260,
+   "value": 1350,
    "unit": ""
   },
   {
@@ -196,17 +206,17 @@
   },
   {
    "stat": "Damage",
-   "value": "91\u2013100",
+   "value": "81\u2013109",
    "unit": ""
   },
   {
    "stat": "Attackpower",
-   "value": 308,
+   "value": 321,
    "unit": ""
   },
   {
    "stat": "Attackspeed",
-   "value": 2,
+   "value": 1.7,
    "unit": ""
   }
  ],

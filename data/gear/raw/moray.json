@@ -1137,12 +1137,12 @@
     }
    },
    "neck": {
-    "id": 281321,
+    "id": 10299,
     "item": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/281321?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/10299?namespace=static-forever-us"
      },
-     "id": 281321
+     "id": 10299
     },
     "slot": {
      "type": "NECK",
@@ -1150,26 +1150,29 @@
     },
     "quantity": 1,
     "context": 11,
+    "bonus_list": [
+     12729
+    ],
     "quality": {
-     "type": "RARE",
-     "name": "Rare"
+     "type": "UNCOMMON",
+     "name": "Uncommon"
     },
-    "name": "Giantstone Medallion",
+    "name": "Gnomeregan Amulet of Intellect",
     "media": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/281321?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/10299?namespace=static-forever-us"
      },
-     "id": 281321,
+     "id": 10299,
      "content": {
       "_links": {
        "self": {
-        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/281321?namespace=static-forever-us"
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/10299?namespace=static-forever-us"
        }
       },
       "assets": [
        {
         "key": "icon",
-        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/133302.jpg"
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/133290.jpg"
        }
       ]
      }
@@ -1199,32 +1202,164 @@
     "stats": [
      {
       "type": {
-       "type": "SPIRIT",
-       "name": "Spirit"
+       "type": "INTELLECT",
+       "name": "Intellect"
       },
-      "value": 10,
+      "value": 6,
       "display": {
-       "display_string": "+10 Spirit",
+       "display_string": "+6 Intellect",
        "color": {
-        "r": 0,
+        "r": 255,
         "g": 255,
-        "b": 0,
+        "b": 255,
         "a": 1
        }
-      },
-      "is_equip_bonus": true
+      }
      }
     ],
     "sell_price": {
-     "value": 2619,
+     "value": 3778,
      "display_strings": {
       "header": "Sell Price:",
       "gold": "0",
-      "silver": "26",
-      "copper": "19"
+      "silver": "37",
+      "copper": "78"
+     }
+    },
+    "requirements": {
+     "level": {
+      "value": 26,
+      "display_string": "Requires Level 26"
      }
     },
     "is_subclass_hidden": true
+   },
+   "offhand": {
+    "id": 281314,
+    "item": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/281314?namespace=static-forever-us"
+     },
+     "id": 281314
+    },
+    "slot": {
+     "type": "OFF_HAND",
+     "name": "Off Hand"
+    },
+    "quantity": 1,
+    "context": 11,
+    "quality": {
+     "type": "RARE",
+     "name": "Rare"
+    },
+    "name": "Subdued Dragon's Fang",
+    "media": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/281314?namespace=static-forever-us"
+     },
+     "id": 281314,
+     "content": {
+      "_links": {
+       "self": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/281314?namespace=static-forever-us"
+       }
+      },
+      "assets": [
+       {
+        "key": "icon",
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/135637.jpg"
+       }
+      ]
+     }
+    },
+    "item_class": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2?namespace=static-forever-us"
+     },
+     "name": "Weapon",
+     "id": 2
+    },
+    "item_subclass": {
+     "key": {
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2/item-subclass/15?namespace=static-forever-us"
+     },
+     "name": "Dagger",
+     "id": 15
+    },
+    "inventory_type": {
+     "type": "WEAPON",
+     "name": "One-Hand"
+    },
+    "binding": {
+     "type": "ON_ACQUIRE",
+     "name": "Binds when picked up"
+    },
+    "weapon": {
+     "damage": {
+      "min_value": 24,
+      "max_value": 46,
+      "display_string": "24 - 46 Damage",
+      "damage_class": {
+       "type": "PHYSICAL",
+       "name": "Physical"
+      }
+     },
+     "attack_speed": {
+      "value": 1700,
+      "display_string": "Speed 1.70"
+     },
+     "dps": {
+      "value": 20.588234,
+      "display_string": "(20.6 damage per second)"
+     }
+    },
+    "stats": [
+     {
+      "type": {
+       "type": "AGILITY",
+       "name": "Agility"
+      },
+      "value": 7,
+      "display": {
+       "display_string": "+7 Agility",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     },
+     {
+      "type": {
+       "type": "STAMINA",
+       "name": "Stamina"
+      },
+      "value": 2,
+      "display": {
+       "display_string": "+2 Stamina",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     }
+    ],
+    "sell_price": {
+     "value": 6208,
+     "display_strings": {
+      "header": "Sell Price:",
+      "gold": "0",
+      "silver": "62",
+      "copper": "8"
+     }
+    },
+    "durability": {
+     "value": 59,
+     "display_string": "Durability 59 / 65"
+    }
    },
    "ranged": {
     "id": 273829,
@@ -1787,39 +1922,39 @@
     }
    },
    "weapon": {
-    "id": 12225,
+    "id": 9453,
     "item": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/12225?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/9453?namespace=static-forever-us"
      },
-     "id": 12225
+     "id": 9453
     },
     "slot": {
      "type": "MAIN_HAND",
      "name": "Main Hand"
     },
     "quantity": 1,
-    "context": 11,
+    "context": 1,
     "quality": {
-     "type": "COMMON",
-     "name": "Common"
+     "type": "RARE",
+     "name": "Rare"
     },
-    "name": "Blump Family Fishing Pole",
+    "name": "Toxic Revenger",
     "media": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/12225?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/9453?namespace=static-forever-us"
      },
-     "id": 12225,
+     "id": 9453,
      "content": {
       "_links": {
        "self": {
-        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/12225?namespace=static-forever-us"
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/9453?namespace=static-forever-us"
        }
       },
       "assets": [
        {
         "key": "icon",
-        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132932.jpg"
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/135638.jpg"
        }
       ]
      }
@@ -1833,82 +1968,69 @@
     },
     "item_subclass": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2/item-subclass/20?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2/item-subclass/15?namespace=static-forever-us"
      },
-     "name": "Fishing Pole",
-     "id": 20
+     "name": "Dagger",
+     "id": 15
     },
     "inventory_type": {
-     "type": "TWOHWEAPON",
-     "name": "Two-Hand"
+     "type": "WEAPON",
+     "name": "One-Hand"
     },
     "binding": {
      "type": "ON_ACQUIRE",
      "name": "Binds when picked up"
     },
+    "unique_equipped": "Unique-Equipped",
     "weapon": {
      "damage": {
-      "min_value": 13,
-      "max_value": 21,
-      "display_string": "13 - 21 Damage",
+      "min_value": 27,
+      "max_value": 51,
+      "display_string": "27 - 51 Damage",
       "damage_class": {
        "type": "PHYSICAL",
        "name": "Physical"
       }
      },
      "attack_speed": {
-      "value": 3000,
-      "display_string": "Speed 3.00"
+      "value": 1900,
+      "display_string": "Speed 1.90"
      },
      "dps": {
-      "value": 5.666666,
-      "display_string": "(5.7 damage per second)"
+      "value": 20.526316,
+      "display_string": "(20.5 damage per second)"
      }
     },
-    "stats": [
+    "spells": [
      {
-      "type": {
-       "type": "BONUS_STAT_FISHING_SKILL,",
-       "name": "Fishing Skill"
+      "spell": {
+       "key": {
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/spell/11790?namespace=static-forever-us"
+       },
+       "name": "Poison Cloud",
+       "id": 11790
       },
-      "value": 3,
-      "display": {
-       "display_string": "+3 Fishing Skill",
-       "color": {
-        "r": 0,
-        "g": 255,
-        "b": 0,
-        "a": 1
-       }
-      },
-      "is_equip_bonus": true
+      "description": "Chance on hit: Deals 16 Nature damage every 3 sec to any enemy in an 8 yard radius around the caster for 12 sec."
      }
     ],
     "sell_price": {
-     "value": 187,
+     "value": 6522,
      "display_strings": {
       "header": "Sell Price:",
       "gold": "0",
-      "silver": "1",
-      "copper": "87"
+      "silver": "65",
+      "copper": "22"
      }
     },
     "requirements": {
-     "skill": {
-      "profession": {
-       "key": {
-        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/profession/356?namespace=static-forever-us"
-       },
-       "name": "Fishing",
-       "id": 356
-      },
-      "level": 1,
-      "display_string": "Requires Fishing (1)"
+     "level": {
+      "value": 27,
+      "display_string": "Requires Level 27"
      }
     },
     "durability": {
-     "value": 25,
-     "display_string": "Durability 25 / 25"
+     "value": 63,
+     "display_string": "Durability 63 / 65"
     }
    },
    "wrist": {
@@ -2032,8 +2154,8 @@
   },
   "isRemix": false,
   "lastUpdatedTimestamp": {
-   "epoch": 1797658446000,
-   "iso8601": "2026-12-19T05:34:06Z"
+   "epoch": 1797722572000,
+   "iso8601": "2026-12-19T23:22:52Z"
   },
   "level": 35,
   "media": {
@@ -2295,7 +2417,7 @@
       "slug": "health",
       "value": {
        "type": "WHOLE",
-       "value": 2317
+       "value": 2347
       }
      },
      {
@@ -2303,7 +2425,7 @@
       "slug": "mana",
       "value": {
        "type": "WHOLE",
-       "value": 1260
+       "value": 1350
       }
      },
      {
@@ -2348,11 +2470,11 @@
       "value": {
        "max": {
         "type": "WHOLE",
-        "value": 100.05
+        "value": 108.748924
        },
        "min": {
         "type": "WHOLE",
-        "value": 90.850006
+        "value": 81.148926
        },
        "type": "RANGE"
       }
@@ -2362,7 +2484,7 @@
       "slug": "attack-power",
       "value": {
        "type": "WHOLE",
-       "value": 308
+       "value": 321
       }
      },
      {
@@ -2370,7 +2492,7 @@
       "slug": "attack-speed",
       "value": {
        "type": "DECIMAL",
-       "value": 2
+       "value": 1.7
       }
      }
     ]
@@ -2384,7 +2506,7 @@
        "slug": "health",
        "value": {
         "type": "WHOLE",
-        "value": 2317
+        "value": 2347
        }
       },
       {
@@ -2392,7 +2514,7 @@
        "slug": "mana",
        "value": {
         "type": "WHOLE",
-        "value": 1260
+        "value": 1350
        }
       },
       {
@@ -2469,15 +2591,15 @@
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 56
+         "value": 63
         },
         "effective": {
          "type": "WHOLE",
-         "value": 132
+         "value": 139
         },
         "rating": {
          "type": "WHOLE",
-         "value": 132
+         "value": 139
         },
         "type": "ENHANCED"
        },
@@ -2485,7 +2607,7 @@
        "slug": "agility",
        "value": {
         "type": "WHOLE",
-        "value": 132
+        "value": 139
        }
       },
       {
@@ -2496,15 +2618,15 @@
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 0
+         "value": 6
         },
         "effective": {
          "type": "WHOLE",
-         "value": 40
+         "value": 46
         },
         "rating": {
          "type": "WHOLE",
-         "value": 40
+         "value": 46
         },
         "type": "ENHANCED"
        },
@@ -2512,7 +2634,7 @@
        "slug": "intellect",
        "value": {
         "type": "WHOLE",
-        "value": 40
+        "value": 46
        }
       },
       {
@@ -2523,15 +2645,15 @@
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 84
+         "value": 86
         },
         "effective": {
          "type": "WHOLE",
-         "value": 138
+         "value": 140
         },
         "rating": {
          "type": "WHOLE",
-         "value": 138
+         "value": 140
         },
         "type": "ENHANCED"
        },
@@ -2539,7 +2661,7 @@
        "slug": "stamina",
        "value": {
         "type": "WHOLE",
-        "value": 138
+        "value": 140
        }
       }
      ]
@@ -2571,7 +2693,7 @@
        "slug": "critical-strike",
        "value": {
         "type": "PERCENTAGE",
-        "value": 11.766399
+        "value": 9.6528
        }
       },
       {
@@ -2708,11 +2830,11 @@
        "value": {
         "max": {
          "type": "WHOLE",
-         "value": 100.05
+         "value": 108.748924
         },
         "min": {
          "type": "WHOLE",
-         "value": 90.850006
+         "value": 81.148926
         },
         "type": "RANGE"
        }
@@ -2722,7 +2844,7 @@
        "slug": "attack-power",
        "value": {
         "type": "WHOLE",
-        "value": 308
+        "value": 321
        }
       },
       {
@@ -2730,7 +2852,7 @@
        "slug": "attack-speed",
        "value": {
         "type": "DECIMAL",
-        "value": 2
+        "value": 1.7
        }
       },
       {
@@ -2738,7 +2860,7 @@
        "slug": "attack-dps",
        "value": {
         "type": "DECIMAL",
-        "value": 31.816668
+        "value": 49.97312
        }
       }
      ]
@@ -2759,7 +2881,7 @@
        "slug": "mana-regen",
        "value": {
         "type": "DECIMAL",
-        "value": 70
+        "value": 63
        }
       }
      ]
@@ -2775,15 +2897,15 @@
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 863
+         "value": 877
         },
         "effective": {
          "type": "WHOLE",
-         "value": 959
+         "value": 973
         },
         "rating": {
          "type": "WHOLE",
-         "value": 959
+         "value": 973
         },
         "type": "ENHANCED"
        },
@@ -2791,7 +2913,7 @@
        "slug": "armor",
        "value": {
         "type": "WHOLE",
-        "value": 959
+        "value": 973
        }
       },
       {
@@ -2818,7 +2940,7 @@
        "slug": "dodge",
        "value": {
         "type": "PERCENTAGE",
-        "value": 9.7328005
+        "value": 10.225601
        }
       },
       {
@@ -2884,7 +3006,7 @@
      "slug": "health",
      "value": {
       "type": "WHOLE",
-      "value": 2317
+      "value": 2347
      }
     },
     {
@@ -2892,7 +3014,7 @@
      "slug": "mana",
      "value": {
       "type": "WHOLE",
-      "value": 1260
+      "value": 1350
      }
     },
     {
@@ -2930,15 +3052,15 @@
       },
       "bonus": {
        "type": "WHOLE",
-       "value": 0
+       "value": 6
       },
       "effective": {
        "type": "WHOLE",
-       "value": 40
+       "value": 46
       },
       "rating": {
        "type": "WHOLE",
-       "value": 40
+       "value": 46
       },
       "type": "ENHANCED"
      },
@@ -2946,7 +3068,7 @@
      "slug": "intellect",
      "value": {
       "type": "WHOLE",
-      "value": 40
+      "value": 46
      }
     },
     {
@@ -2957,15 +3079,15 @@
       },
       "bonus": {
        "type": "WHOLE",
-       "value": 56
+       "value": 63
       },
       "effective": {
        "type": "WHOLE",
-       "value": 132
+       "value": 139
       },
       "rating": {
        "type": "WHOLE",
-       "value": 132
+       "value": 139
       },
       "type": "ENHANCED"
      },
@@ -2973,7 +3095,7 @@
      "slug": "agility",
      "value": {
       "type": "WHOLE",
-      "value": 132
+      "value": 139
      }
     },
     {
@@ -2984,15 +3106,15 @@
       },
       "bonus": {
        "type": "WHOLE",
-       "value": 84
+       "value": 86
       },
       "effective": {
        "type": "WHOLE",
-       "value": 138
+       "value": 140
       },
       "rating": {
        "type": "WHOLE",
-       "value": 138
+       "value": 140
       },
       "type": "ENHANCED"
      },
@@ -3000,7 +3122,7 @@
      "slug": "stamina",
      "value": {
       "type": "WHOLE",
-      "value": 138
+      "value": 140
      }
     },
     {
@@ -3027,7 +3149,7 @@
      "slug": "critical-strike",
      "value": {
       "type": "PERCENTAGE",
-      "value": 11.766399
+      "value": 9.6528
      }
     },
     {
@@ -3038,15 +3160,15 @@
       },
       "bonus": {
        "type": "WHOLE",
-       "value": 14
+       "value": 4
       },
       "effective": {
        "type": "WHOLE",
-       "value": 59
+       "value": 49
       },
       "rating": {
        "type": "WHOLE",
-       "value": 59
+       "value": 49
       },
       "type": "ENHANCED"
      },
@@ -3054,7 +3176,7 @@
      "slug": "spirit",
      "value": {
       "type": "WHOLE",
-      "value": 59
+      "value": 49
      }
     }
    ]
@@ -4225,12 +4347,12 @@
      }
     },
     "neck": {
-     "id": 281321,
+     "id": 10299,
      "item": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/281321?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/10299?namespace=static-forever-us"
       },
-      "id": 281321
+      "id": 10299
      },
      "slot": {
       "type": "NECK",
@@ -4238,26 +4360,29 @@
      },
      "quantity": 1,
      "context": 11,
+     "bonus_list": [
+      12729
+     ],
      "quality": {
-      "type": "RARE",
-      "name": "Rare"
+      "type": "UNCOMMON",
+      "name": "Uncommon"
      },
-     "name": "Giantstone Medallion",
+     "name": "Gnomeregan Amulet of Intellect",
      "media": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/281321?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/10299?namespace=static-forever-us"
       },
-      "id": 281321,
+      "id": 10299,
       "content": {
        "_links": {
         "self": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/281321?namespace=static-forever-us"
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/10299?namespace=static-forever-us"
         }
        },
        "assets": [
         {
          "key": "icon",
-         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/133302.jpg"
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/133290.jpg"
         }
        ]
       }
@@ -4287,32 +4412,164 @@
      "stats": [
       {
        "type": {
-        "type": "SPIRIT",
-        "name": "Spirit"
+        "type": "INTELLECT",
+        "name": "Intellect"
        },
-       "value": 10,
+       "value": 6,
        "display": {
-        "display_string": "+10 Spirit",
+        "display_string": "+6 Intellect",
         "color": {
-         "r": 0,
+         "r": 255,
          "g": 255,
-         "b": 0,
+         "b": 255,
          "a": 1
         }
-       },
-       "is_equip_bonus": true
+       }
       }
      ],
      "sell_price": {
-      "value": 2619,
+      "value": 3778,
       "display_strings": {
        "header": "Sell Price:",
        "gold": "0",
-       "silver": "26",
-       "copper": "19"
+       "silver": "37",
+       "copper": "78"
+      }
+     },
+     "requirements": {
+      "level": {
+       "value": 26,
+       "display_string": "Requires Level 26"
       }
      },
      "is_subclass_hidden": true
+    },
+    "offhand": {
+     "id": 281314,
+     "item": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/281314?namespace=static-forever-us"
+      },
+      "id": 281314
+     },
+     "slot": {
+      "type": "OFF_HAND",
+      "name": "Off Hand"
+     },
+     "quantity": 1,
+     "context": 11,
+     "quality": {
+      "type": "RARE",
+      "name": "Rare"
+     },
+     "name": "Subdued Dragon's Fang",
+     "media": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/281314?namespace=static-forever-us"
+      },
+      "id": 281314,
+      "content": {
+       "_links": {
+        "self": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/281314?namespace=static-forever-us"
+        }
+       },
+       "assets": [
+        {
+         "key": "icon",
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/135637.jpg"
+        }
+       ]
+      }
+     },
+     "item_class": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2?namespace=static-forever-us"
+      },
+      "name": "Weapon",
+      "id": 2
+     },
+     "item_subclass": {
+      "key": {
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2/item-subclass/15?namespace=static-forever-us"
+      },
+      "name": "Dagger",
+      "id": 15
+     },
+     "inventory_type": {
+      "type": "WEAPON",
+      "name": "One-Hand"
+     },
+     "binding": {
+      "type": "ON_ACQUIRE",
+      "name": "Binds when picked up"
+     },
+     "weapon": {
+      "damage": {
+       "min_value": 24,
+       "max_value": 46,
+       "display_string": "24 - 46 Damage",
+       "damage_class": {
+        "type": "PHYSICAL",
+        "name": "Physical"
+       }
+      },
+      "attack_speed": {
+       "value": 1700,
+       "display_string": "Speed 1.70"
+      },
+      "dps": {
+       "value": 20.588234,
+       "display_string": "(20.6 damage per second)"
+      }
+     },
+     "stats": [
+      {
+       "type": {
+        "type": "AGILITY",
+        "name": "Agility"
+       },
+       "value": 7,
+       "display": {
+        "display_string": "+7 Agility",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      },
+      {
+       "type": {
+        "type": "STAMINA",
+        "name": "Stamina"
+       },
+       "value": 2,
+       "display": {
+        "display_string": "+2 Stamina",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      }
+     ],
+     "sell_price": {
+      "value": 6208,
+      "display_strings": {
+       "header": "Sell Price:",
+       "gold": "0",
+       "silver": "62",
+       "copper": "8"
+      }
+     },
+     "durability": {
+      "value": 59,
+      "display_string": "Durability 59 / 65"
+     }
     },
     "ranged": {
      "id": 273829,
@@ -4875,39 +5132,39 @@
      }
     },
     "weapon": {
-     "id": 12225,
+     "id": 9453,
      "item": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/12225?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/9453?namespace=static-forever-us"
       },
-      "id": 12225
+      "id": 9453
      },
      "slot": {
       "type": "MAIN_HAND",
       "name": "Main Hand"
      },
      "quantity": 1,
-     "context": 11,
+     "context": 1,
      "quality": {
-      "type": "COMMON",
-      "name": "Common"
+      "type": "RARE",
+      "name": "Rare"
      },
-     "name": "Blump Family Fishing Pole",
+     "name": "Toxic Revenger",
      "media": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/12225?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/9453?namespace=static-forever-us"
       },
-      "id": 12225,
+      "id": 9453,
       "content": {
        "_links": {
         "self": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/12225?namespace=static-forever-us"
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/9453?namespace=static-forever-us"
         }
        },
        "assets": [
         {
          "key": "icon",
-         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132932.jpg"
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/135638.jpg"
         }
        ]
       }
@@ -4921,82 +5178,69 @@
      },
      "item_subclass": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2/item-subclass/20?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2/item-subclass/15?namespace=static-forever-us"
       },
-      "name": "Fishing Pole",
-      "id": 20
+      "name": "Dagger",
+      "id": 15
      },
      "inventory_type": {
-      "type": "TWOHWEAPON",
-      "name": "Two-Hand"
+      "type": "WEAPON",
+      "name": "One-Hand"
      },
      "binding": {
       "type": "ON_ACQUIRE",
       "name": "Binds when picked up"
      },
+     "unique_equipped": "Unique-Equipped",
      "weapon": {
       "damage": {
-       "min_value": 13,
-       "max_value": 21,
-       "display_string": "13 - 21 Damage",
+       "min_value": 27,
+       "max_value": 51,
+       "display_string": "27 - 51 Damage",
        "damage_class": {
         "type": "PHYSICAL",
         "name": "Physical"
        }
       },
       "attack_speed": {
-       "value": 3000,
-       "display_string": "Speed 3.00"
+       "value": 1900,
+       "display_string": "Speed 1.90"
       },
       "dps": {
-       "value": 5.666666,
-       "display_string": "(5.7 damage per second)"
+       "value": 20.526316,
+       "display_string": "(20.5 damage per second)"
       }
      },
-     "stats": [
+     "spells": [
       {
-       "type": {
-        "type": "BONUS_STAT_FISHING_SKILL,",
-        "name": "Fishing Skill"
+       "spell": {
+        "key": {
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/spell/11790?namespace=static-forever-us"
+        },
+        "name": "Poison Cloud",
+        "id": 11790
        },
-       "value": 3,
-       "display": {
-        "display_string": "+3 Fishing Skill",
-        "color": {
-         "r": 0,
-         "g": 255,
-         "b": 0,
-         "a": 1
-        }
-       },
-       "is_equip_bonus": true
+       "description": "Chance on hit: Deals 16 Nature damage every 3 sec to any enemy in an 8 yard radius around the caster for 12 sec."
       }
      ],
      "sell_price": {
-      "value": 187,
+      "value": 6522,
       "display_strings": {
        "header": "Sell Price:",
        "gold": "0",
-       "silver": "1",
-       "copper": "87"
+       "silver": "65",
+       "copper": "22"
       }
      },
      "requirements": {
-      "skill": {
-       "profession": {
-        "key": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/profession/356?namespace=static-forever-us"
-        },
-        "name": "Fishing",
-        "id": 356
-       },
-       "level": 1,
-       "display_string": "Requires Fishing (1)"
+      "level": {
+       "value": 27,
+       "display_string": "Requires Level 27"
       }
      },
      "durability": {
-      "value": 25,
-      "display_string": "Durability 25 / 25"
+      "value": 63,
+      "display_string": "Durability 63 / 65"
      }
     },
     "wrist": {
@@ -5120,8 +5364,8 @@
    },
    "isRemix": false,
    "lastUpdatedTimestamp": {
-    "epoch": 1797658446000,
-    "iso8601": "2026-12-19T05:34:06Z"
+    "epoch": 1797722572000,
+    "iso8601": "2026-12-19T23:22:52Z"
    },
    "level": 35,
    "media": {
@@ -5383,7 +5627,7 @@
        "slug": "health",
        "value": {
         "type": "WHOLE",
-        "value": 2317
+        "value": 2347
        }
       },
       {
@@ -5391,7 +5635,7 @@
        "slug": "mana",
        "value": {
         "type": "WHOLE",
-        "value": 1260
+        "value": 1350
        }
       },
       {
@@ -5436,11 +5680,11 @@
        "value": {
         "max": {
          "type": "WHOLE",
-         "value": 100.05
+         "value": 108.748924
         },
         "min": {
          "type": "WHOLE",
-         "value": 90.850006
+         "value": 81.148926
         },
         "type": "RANGE"
        }
@@ -5450,7 +5694,7 @@
        "slug": "attack-power",
        "value": {
         "type": "WHOLE",
-        "value": 308
+        "value": 321
        }
       },
       {
@@ -5458,7 +5702,7 @@
        "slug": "attack-speed",
        "value": {
         "type": "DECIMAL",
-        "value": 2
+        "value": 1.7
        }
       }
      ]
@@ -5472,7 +5716,7 @@
         "slug": "health",
         "value": {
          "type": "WHOLE",
-         "value": 2317
+         "value": 2347
         }
        },
        {
@@ -5480,7 +5724,7 @@
         "slug": "mana",
         "value": {
          "type": "WHOLE",
-         "value": 1260
+         "value": 1350
         }
        },
        {
@@ -5557,15 +5801,15 @@
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 56
+          "value": 63
          },
          "effective": {
           "type": "WHOLE",
-          "value": 132
+          "value": 139
          },
          "rating": {
           "type": "WHOLE",
-          "value": 132
+          "value": 139
          },
          "type": "ENHANCED"
         },
@@ -5573,7 +5817,7 @@
         "slug": "agility",
         "value": {
          "type": "WHOLE",
-         "value": 132
+         "value": 139
         }
        },
        {
@@ -5584,15 +5828,15 @@
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 0
+          "value": 6
          },
          "effective": {
           "type": "WHOLE",
-          "value": 40
+          "value": 46
          },
          "rating": {
           "type": "WHOLE",
-          "value": 40
+          "value": 46
          },
          "type": "ENHANCED"
         },
@@ -5600,7 +5844,7 @@
         "slug": "intellect",
         "value": {
          "type": "WHOLE",
-         "value": 40
+         "value": 46
         }
        },
        {
@@ -5611,15 +5855,15 @@
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 84
+          "value": 86
          },
          "effective": {
           "type": "WHOLE",
-          "value": 138
+          "value": 140
          },
          "rating": {
           "type": "WHOLE",
-          "value": 138
+          "value": 140
          },
          "type": "ENHANCED"
         },
@@ -5627,7 +5871,7 @@
         "slug": "stamina",
         "value": {
          "type": "WHOLE",
-         "value": 138
+         "value": 140
         }
        }
       ]
@@ -5659,7 +5903,7 @@
         "slug": "critical-strike",
         "value": {
          "type": "PERCENTAGE",
-         "value": 11.766399
+         "value": 9.6528
         }
        },
        {
@@ -5796,11 +6040,11 @@
         "value": {
          "max": {
           "type": "WHOLE",
-          "value": 100.05
+          "value": 108.748924
          },
          "min": {
           "type": "WHOLE",
-          "value": 90.850006
+          "value": 81.148926
          },
          "type": "RANGE"
         }
@@ -5810,7 +6054,7 @@
         "slug": "attack-power",
         "value": {
          "type": "WHOLE",
-         "value": 308
+         "value": 321
         }
        },
        {
@@ -5818,7 +6062,7 @@
         "slug": "attack-speed",
         "value": {
          "type": "DECIMAL",
-         "value": 2
+         "value": 1.7
         }
        },
        {
@@ -5826,7 +6070,7 @@
         "slug": "attack-dps",
         "value": {
          "type": "DECIMAL",
-         "value": 31.816668
+         "value": 49.97312
         }
        }
       ]
@@ -5847,7 +6091,7 @@
         "slug": "mana-regen",
         "value": {
          "type": "DECIMAL",
-         "value": 70
+         "value": 63
         }
        }
       ]
@@ -5863,15 +6107,15 @@
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 863
+          "value": 877
          },
          "effective": {
           "type": "WHOLE",
-          "value": 959
+          "value": 973
          },
          "rating": {
           "type": "WHOLE",
-          "value": 959
+          "value": 973
          },
          "type": "ENHANCED"
         },
@@ -5879,7 +6123,7 @@
         "slug": "armor",
         "value": {
          "type": "WHOLE",
-         "value": 959
+         "value": 973
         }
        },
        {
@@ -5906,7 +6150,7 @@
         "slug": "dodge",
         "value": {
          "type": "PERCENTAGE",
-         "value": 9.7328005
+         "value": 10.225601
         }
        },
        {
@@ -5972,7 +6216,7 @@
       "slug": "health",
       "value": {
        "type": "WHOLE",
-       "value": 2317
+       "value": 2347
       }
      },
      {
@@ -5980,7 +6224,7 @@
       "slug": "mana",
       "value": {
        "type": "WHOLE",
-       "value": 1260
+       "value": 1350
       }
      },
      {
@@ -6018,15 +6262,15 @@
        },
        "bonus": {
         "type": "WHOLE",
-        "value": 0
+        "value": 6
        },
        "effective": {
         "type": "WHOLE",
-        "value": 40
+        "value": 46
        },
        "rating": {
         "type": "WHOLE",
-        "value": 40
+        "value": 46
        },
        "type": "ENHANCED"
       },
@@ -6034,7 +6278,7 @@
       "slug": "intellect",
       "value": {
        "type": "WHOLE",
-       "value": 40
+       "value": 46
       }
      },
      {
@@ -6045,15 +6289,15 @@
        },
        "bonus": {
         "type": "WHOLE",
-        "value": 56
+        "value": 63
        },
        "effective": {
         "type": "WHOLE",
-        "value": 132
+        "value": 139
        },
        "rating": {
         "type": "WHOLE",
-        "value": 132
+        "value": 139
        },
        "type": "ENHANCED"
       },
@@ -6061,7 +6305,7 @@
       "slug": "agility",
       "value": {
        "type": "WHOLE",
-       "value": 132
+       "value": 139
       }
      },
      {
@@ -6072,15 +6316,15 @@
        },
        "bonus": {
         "type": "WHOLE",
-        "value": 84
+        "value": 86
        },
        "effective": {
         "type": "WHOLE",
-        "value": 138
+        "value": 140
        },
        "rating": {
         "type": "WHOLE",
-        "value": 138
+        "value": 140
        },
        "type": "ENHANCED"
       },
@@ -6088,7 +6332,7 @@
       "slug": "stamina",
       "value": {
        "type": "WHOLE",
-       "value": 138
+       "value": 140
       }
      },
      {
@@ -6115,7 +6359,7 @@
       "slug": "critical-strike",
       "value": {
        "type": "PERCENTAGE",
-       "value": 11.766399
+       "value": 9.6528
       }
      },
      {
@@ -6126,15 +6370,15 @@
        },
        "bonus": {
         "type": "WHOLE",
-        "value": 14
+        "value": 4
        },
        "effective": {
         "type": "WHOLE",
-        "value": 59
+        "value": 49
        },
        "rating": {
         "type": "WHOLE",
-        "value": 59
+        "value": 49
        },
        "type": "ENHANCED"
       },
@@ -6142,7 +6386,7 @@
       "slug": "spirit",
       "value": {
        "type": "WHOLE",
-       "value": 59
+       "value": 49
       }
      }
     ]
