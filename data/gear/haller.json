@@ -6,8 +6,8 @@
  "cls": "Priest",
  "spec": "Discipline",
  "source": "Armory",
- "armoryUpdated": "2026-12-19T23:41:19Z",
- "fetched": "2026-12-20T01:21Z",
+ "armoryUpdated": "2026-12-20T03:28:47Z",
+ "fetched": "2026-12-20T07:20Z",
  "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/haller-valkorion",
  "slots": [
   {
@@ -83,12 +83,12 @@
   {
    "key": "hand",
    "slot": "Hands",
-   "item": "Rotmender's Gloves",
-   "quality": "rare",
-   "id": 286979,
-   "stats": "+3 Intellect, +8 Spirit",
-   "set": "Rotmender's Raiment (1/5)",
-   "req": 17
+   "item": "Earthen Silk Gloves",
+   "quality": "unc",
+   "id": 254017,
+   "stats": "+6 Spell Damage, +18 Spell Healing, +8 Spirit",
+   "set": "",
+   "req": 34
   },
   {
    "key": "waist",
@@ -163,10 +163,10 @@
   {
    "key": "weapon",
    "slot": "Main Hand",
-   "item": "Fishing Pole",
-   "quality": "com",
-   "id": 6256,
-   "stats": "2 - 4 Damage Speed 3.00 (1.0 damage per second)",
+   "item": "Healer's Staff",
+   "quality": "rare",
+   "id": 271767,
+   "stats": "43 - 65 Damage Speed 2.60 (20.8 damage per second), +12 Stamina, +5 Mana Regeneration per 5 sec",
    "set": "",
    "req": null
   },
@@ -184,12 +184,12 @@
  "stats": [
   {
    "stat": "Health",
-   "value": 1052,
+   "value": 1232,
    "unit": ""
   },
   {
    "stat": "Mana",
-   "value": 2266,
+   "value": 2221,
    "unit": ""
   },
   {
@@ -199,7 +199,7 @@
   },
   {
    "stat": "Damage",
-   "value": "6\u20138",
+   "value": "46\u201368",
    "unit": ""
   },
   {
@@ -262,7 +262,7 @@
     {
      "name": "Penance",
      "rank": 1,
-     "text": "Launches a volley of holy light at the target, causing 53 Holy damage to an enemy, or 287 healing to an ally, instantly and every 1 sec for 2 sec."
+     "text": "Launches a volley of holy light at the target, causing 59 Holy damage to an enemy, or 304 healing to an ally, instantly and every 1 sec for 2 sec."
     }
    ]
   },

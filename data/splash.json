@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T01:21Z",
+ "built": "2026-12-20T07:20Z",
  "people": [
   {
    "key": "haller",
@@ -25,8 +25,8 @@
     "how": "drop",
     "why": "Fallen Champion (rare spawn) in Scarlet Monastery Graveyard: +12 Spirit and +24 healing. About 3% better than Sage’s Circlet of the Prophet over a run."
    },
-   "count": 9,
-   "total": 20.0
+   "count": 8,
+   "total": 18.5
   },
   {
    "key": "aeneran",
@@ -517,23 +517,6 @@
    "kind": "buy",
    "how": "buy",
    "why": "Carried over. Briny Sash (Captain Dreadrise) is about 0.7% behind."
-  },
-  {
-   "who": "haller",
-   "name": "Haller",
-   "slot": "hands",
-   "item": "Earthen Silk Gloves",
-   "quality": "unc",
-   "source": "Crafted (Tailoring)",
-   "drop": "AH",
-   "req": 34,
-   "owned": false,
-   "gain": 1.5,
-   "basis": "plan",
-   "place": "Auction house",
-   "kind": "buy",
-   "how": "buy",
-   "why": "Crafted, bind on equip (auction house): +8 Spirit, +18 healing. About 1.3% over Rotmender’s Gloves on runs, the same on bosses."
   },
   {
    "who": "aeneran",

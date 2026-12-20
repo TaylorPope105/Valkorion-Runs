@@ -431,39 +431,38 @@
     }
    },
    "hand": {
-    "id": 286979,
+    "id": 254017,
     "item": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/286979?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/254017?namespace=static-forever-us"
      },
-     "id": 286979
+     "id": 254017
     },
     "slot": {
      "type": "HANDS",
      "name": "Hands"
     },
     "quantity": 1,
-    "context": 1,
     "quality": {
-     "type": "RARE",
-     "name": "Rare"
+     "type": "UNCOMMON",
+     "name": "Uncommon"
     },
-    "name": "Rotmender's Gloves",
+    "name": "Earthen Silk Gloves",
     "media": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/286979?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/254017?namespace=static-forever-us"
      },
-     "id": 286979,
+     "id": 254017,
      "content": {
       "_links": {
        "self": {
-        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/286979?namespace=static-forever-us"
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/254017?namespace=static-forever-us"
        }
       },
       "assets": [
        {
         "key": "icon",
-        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132956.jpg"
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132958.jpg"
        }
       ]
      }
@@ -491,24 +490,42 @@
      "name": "Binds when equipped"
     },
     "armor": {
-     "value": 25
+     "value": 32
     },
     "stats": [
      {
       "type": {
-       "type": "INTELLECT",
-       "name": "Intellect"
+       "type": "SPELL_DAMAGE_DONE",
+       "name": "Spell Damage"
       },
-      "value": 3,
+      "value": 6,
       "display": {
-       "display_string": "+3 Intellect",
+       "display_string": "+6 Spell Damage",
        "color": {
-        "r": 255,
+        "r": 0,
         "g": 255,
-        "b": 255,
+        "b": 0,
         "a": 1
        }
-      }
+      },
+      "is_equip_bonus": true
+     },
+     {
+      "type": {
+       "type": "SPELL_HEALING_DONE",
+       "name": "Spell Healing"
+      },
+      "value": 18,
+      "display": {
+       "display_string": "+18 Spell Healing",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
      },
      {
       "type": {
@@ -529,99 +546,23 @@
      }
     ],
     "sell_price": {
-     "value": 445,
+     "value": 2095,
      "display_strings": {
       "header": "Sell Price:",
       "gold": "0",
-      "silver": "4",
-      "copper": "45"
+      "silver": "20",
+      "copper": "95"
      }
     },
     "requirements": {
      "level": {
-      "value": 17,
-      "display_string": "Requires Level 17"
+      "value": 34,
+      "display_string": "Requires Level 34"
      }
     },
-    "set": {
-     "item_set": {
-      "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-set/2133?namespace=static-forever-us"
-      },
-      "name": "Rotmender's Raiment",
-      "id": 2133
-     },
-     "items": [
-      {
-       "item": {
-        "key": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/286978?namespace=static-forever-us"
-        },
-        "name": "Rotmender's Garb",
-        "id": 286978
-       }
-      },
-      {
-       "item": {
-        "key": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/286980?namespace=static-forever-us"
-        },
-        "name": "Rotmender's Sash",
-        "id": 286980
-       }
-      },
-      {
-       "item": {
-        "key": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/271207?namespace=static-forever-us"
-        },
-        "name": "Rotmender's Leggings",
-        "id": 271207
-       }
-      },
-      {
-       "item": {
-        "key": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/271214?namespace=static-forever-us"
-        },
-        "name": "Rotmender's Treads",
-        "id": 271214
-       }
-      },
-      {
-       "item": {
-        "key": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/286979?namespace=static-forever-us"
-        },
-        "name": "Rotmender's Gloves",
-        "id": 286979
-       },
-       "is_equipped": true
-      }
-     ],
-     "effects": [
-      {
-       "required_count": 2,
-       "display_string": "(2) Set: +5 Shadow Resistance."
-      },
-      {
-       "required_count": 3,
-       "display_string": "(3) Set: +10 Intellect."
-      },
-      {
-       "required_count": 4,
-       "display_string": "(4) Set: When your Mana falls below 15%, restore 200 Mana over 10 sec. Restores twice as much Mana in Haunted and Wasteland areas. May only occur once every 5 min."
-      },
-      {
-       "required_count": 5,
-       "display_string": "(5) Set: Grants your healing spells a chance to heal for an additional 40 Health every 3 sec for 15 sec."
-      }
-     ],
-     "display_string": "Rotmender's Raiment (1/5)"
-    },
     "durability": {
-     "value": 19,
-     "display_string": "Durability 19 / 20"
+     "value": 25,
+     "display_string": "Durability 25 / 25"
     }
    },
    "head": {
@@ -2028,39 +1969,39 @@
     }
    },
    "weapon": {
-    "id": 6256,
+    "id": 271767,
     "item": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/6256?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/271767?namespace=static-forever-us"
      },
-     "id": 6256
+     "id": 271767
     },
     "slot": {
      "type": "MAIN_HAND",
      "name": "Main Hand"
     },
     "quantity": 1,
-    "context": 14,
+    "context": 11,
     "quality": {
-     "type": "COMMON",
-     "name": "Common"
+     "type": "RARE",
+     "name": "Rare"
     },
-    "name": "Fishing Pole",
+    "name": "Healer's Staff",
     "media": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/6256?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/271767?namespace=static-forever-us"
      },
-     "id": 6256,
+     "id": 271767,
      "content": {
       "_links": {
        "self": {
-        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/6256?namespace=static-forever-us"
+        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/271767?namespace=static-forever-us"
        }
       },
       "assets": [
        {
         "key": "icon",
-        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132932.jpg"
+        "value": "https://render.worldofwarcraft.com/forever-us/icons/56/135147.jpg"
        }
       ]
      }
@@ -2074,46 +2015,85 @@
     },
     "item_subclass": {
      "key": {
-      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2/item-subclass/20?namespace=static-forever-us"
+      "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2/item-subclass/10?namespace=static-forever-us"
      },
-     "name": "Fishing Pole",
-     "id": 20
+     "name": "Staff",
+     "id": 10
     },
     "inventory_type": {
      "type": "TWOHWEAPON",
      "name": "Two-Hand"
     },
+    "binding": {
+     "type": "ON_ACQUIRE",
+     "name": "Binds when picked up"
+    },
     "weapon": {
      "damage": {
-      "min_value": 2,
-      "max_value": 4,
-      "display_string": "2 - 4 Damage",
+      "min_value": 43,
+      "max_value": 65,
+      "display_string": "43 - 65 Damage",
       "damage_class": {
        "type": "PHYSICAL",
        "name": "Physical"
       }
      },
      "attack_speed": {
-      "value": 3000,
-      "display_string": "Speed 3.00"
+      "value": 2600,
+      "display_string": "Speed 2.60"
      },
      "dps": {
-      "value": 0.99999994,
-      "display_string": "(1.0 damage per second)"
+      "value": 20.76923,
+      "display_string": "(20.8 damage per second)"
      }
     },
+    "stats": [
+     {
+      "type": {
+       "type": "STAMINA",
+       "name": "Stamina"
+      },
+      "value": 12,
+      "display": {
+       "display_string": "+12 Stamina",
+       "color": {
+        "r": 255,
+        "g": 255,
+        "b": 255,
+        "a": 1
+       }
+      }
+     },
+     {
+      "type": {
+       "type": "MANA_REGENERATION",
+       "name": "Mana Regeneration per 5 sec"
+      },
+      "value": 5,
+      "display": {
+       "display_string": "+5 Mana Regeneration per 5 sec",
+       "color": {
+        "r": 0,
+        "g": 255,
+        "b": 0,
+        "a": 1
+       }
+      },
+      "is_equip_bonus": true
+     }
+    ],
     "sell_price": {
-     "value": 4,
+     "value": 8889,
      "display_strings": {
       "header": "Sell Price:",
       "gold": "0",
-      "silver": "0",
-      "copper": "4"
+      "silver": "88",
+      "copper": "89"
      }
     },
     "durability": {
-     "value": 16,
-     "display_string": "Durability 16 / 16"
+     "value": 100,
+     "display_string": "Durability 100 / 100"
     }
    },
    "wrist": {
@@ -2277,8 +2257,8 @@
   },
   "isRemix": false,
   "lastUpdatedTimestamp": {
-   "epoch": 1797723679000,
-   "iso8601": "2026-12-19T23:41:19Z"
+   "epoch": 1797737327000,
+   "iso8601": "2026-12-20T03:28:47Z"
   },
   "level": 35,
   "media": {
@@ -2360,7 +2340,7 @@
        "id": 2943,
        "maxSkillPoints": 225,
        "name": "Fishing",
-       "skillPoints": 200
+       "skillPoints": 225
       }
      ]
     },
@@ -2500,7 +2480,7 @@
       "cast": "Channeled",
       "cooldown": "12 sec cooldown",
       "cost": "150 Mana",
-      "description": "Launches a volley of holy light at the target, causing 53 Holy damage to an enemy, or 287 healing to an ally, instantly and every 1 sec for 2 sec.",
+      "description": "Launches a volley of holy light at the target, causing 59 Holy damage to an enemy, or 304 healing to an ally, instantly and every 1 sec for 2 sec.",
       "icon": {
        "url": "https://render.worldofwarcraft.com/forever-us/icons/56/237545.jpg"
       },
@@ -2551,7 +2531,7 @@
       "slug": "health",
       "value": {
        "type": "WHOLE",
-       "value": 1052
+       "value": 1232
       }
      },
      {
@@ -2559,7 +2539,7 @@
       "slug": "mana",
       "value": {
        "type": "WHOLE",
-       "value": 2266
+       "value": 2221
       }
      },
      {
@@ -2604,11 +2584,11 @@
       "value": {
        "max": {
         "type": "WHOLE",
-        "value": 7.6428576
+        "value": 68.15714
        },
        "min": {
         "type": "WHOLE",
-        "value": 5.6428576
+        "value": 46.157143
        },
        "type": "RANGE"
       }
@@ -2640,7 +2620,7 @@
        "slug": "health",
        "value": {
         "type": "WHOLE",
-        "value": 1052
+        "value": 1232
        }
       },
       {
@@ -2648,7 +2628,7 @@
        "slug": "mana",
        "value": {
         "type": "WHOLE",
-        "value": 2266
+        "value": 2221
        }
       },
       {
@@ -2752,15 +2732,15 @@
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 49
+         "value": 46
         },
         "effective": {
          "type": "WHOLE",
-         "value": 118
+         "value": 115
         },
         "rating": {
          "type": "WHOLE",
-         "value": 118
+         "value": 115
         },
         "type": "ENHANCED"
        },
@@ -2768,7 +2748,7 @@
        "slug": "intellect",
        "value": {
         "type": "WHOLE",
-        "value": 118
+        "value": 115
        }
       },
       {
@@ -2779,15 +2759,15 @@
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 21
+         "value": 33
         },
         "effective": {
          "type": "WHOLE",
-         "value": 55
+         "value": 67
         },
         "rating": {
          "type": "WHOLE",
-         "value": 55
+         "value": 67
         },
         "type": "ENHANCED"
        },
@@ -2795,7 +2775,7 @@
        "slug": "stamina",
        "value": {
         "type": "WHOLE",
-        "value": 55
+        "value": 67
        }
       }
      ]
@@ -2827,7 +2807,7 @@
        "slug": "critical-strike",
        "value": {
         "type": "PERCENTAGE",
-        "value": 7.001
+        "value": 2.4810002
        }
       },
       {
@@ -2964,11 +2944,11 @@
        "value": {
         "max": {
          "type": "WHOLE",
-         "value": 7.6428576
+         "value": 68.15714
         },
         "min": {
          "type": "WHOLE",
-         "value": 5.6428576
+         "value": 46.157143
         },
         "type": "RANGE"
        }
@@ -2994,7 +2974,7 @@
        "slug": "attack-dps",
        "value": {
         "type": "DECIMAL",
-        "value": 2.2142859
+        "value": 21.983517
        }
       }
      ]
@@ -3007,7 +2987,7 @@
        "slug": "spell-power",
        "value": {
         "type": "WHOLE",
-        "value": 47
+        "value": 75
        }
       },
       {
@@ -3015,7 +2995,7 @@
        "slug": "mana-regen",
        "value": {
         "type": "DECIMAL",
-        "value": 130
+        "value": 135
        }
       }
      ]
@@ -3031,15 +3011,15 @@
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 353
+         "value": 360
         },
         "effective": {
          "type": "WHOLE",
-         "value": 353
+         "value": 360
         },
         "rating": {
          "type": "WHOLE",
-         "value": 353
+         "value": 360
         },
         "type": "ENHANCED"
        },
@@ -3047,7 +3027,7 @@
        "slug": "armor",
        "value": {
         "type": "WHOLE",
-        "value": 353
+        "value": 360
        }
       },
       {
@@ -3140,7 +3120,7 @@
      "slug": "health",
      "value": {
       "type": "WHOLE",
-      "value": 1052
+      "value": 1232
      }
     },
     {
@@ -3148,7 +3128,7 @@
      "slug": "mana",
      "value": {
       "type": "WHOLE",
-      "value": 2266
+      "value": 2221
      }
     },
     {
@@ -3186,15 +3166,15 @@
       },
       "bonus": {
        "type": "WHOLE",
-       "value": 49
+       "value": 46
       },
       "effective": {
        "type": "WHOLE",
-       "value": 118
+       "value": 115
       },
       "rating": {
        "type": "WHOLE",
-       "value": 118
+       "value": 115
       },
       "type": "ENHANCED"
      },
@@ -3202,7 +3182,7 @@
      "slug": "intellect",
      "value": {
       "type": "WHOLE",
-      "value": 118
+      "value": 115
      }
     },
     {
@@ -3240,15 +3220,15 @@
       },
       "bonus": {
        "type": "WHOLE",
-       "value": 21
+       "value": 33
       },
       "effective": {
        "type": "WHOLE",
-       "value": 55
+       "value": 67
       },
       "rating": {
        "type": "WHOLE",
-       "value": 55
+       "value": 67
       },
       "type": "ENHANCED"
      },
@@ -3256,7 +3236,7 @@
      "slug": "stamina",
      "value": {
       "type": "WHOLE",
-      "value": 55
+      "value": 67
      }
     },
     {
@@ -3283,7 +3263,7 @@
      "slug": "critical-strike",
      "value": {
       "type": "PERCENTAGE",
-      "value": 7.001
+      "value": 2.4810002
      }
     },
     {
@@ -3775,39 +3755,38 @@
      }
     },
     "hand": {
-     "id": 286979,
+     "id": 254017,
      "item": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/286979?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/254017?namespace=static-forever-us"
       },
-      "id": 286979
+      "id": 254017
      },
      "slot": {
       "type": "HANDS",
       "name": "Hands"
      },
      "quantity": 1,
-     "context": 1,
      "quality": {
-      "type": "RARE",
-      "name": "Rare"
+      "type": "UNCOMMON",
+      "name": "Uncommon"
      },
-     "name": "Rotmender's Gloves",
+     "name": "Earthen Silk Gloves",
      "media": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/286979?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/254017?namespace=static-forever-us"
       },
-      "id": 286979,
+      "id": 254017,
       "content": {
        "_links": {
         "self": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/286979?namespace=static-forever-us"
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/254017?namespace=static-forever-us"
         }
        },
        "assets": [
         {
          "key": "icon",
-         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132956.jpg"
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132958.jpg"
         }
        ]
       }
@@ -3835,24 +3814,42 @@
       "name": "Binds when equipped"
      },
      "armor": {
-      "value": 25
+      "value": 32
      },
      "stats": [
       {
        "type": {
-        "type": "INTELLECT",
-        "name": "Intellect"
+        "type": "SPELL_DAMAGE_DONE",
+        "name": "Spell Damage"
        },
-       "value": 3,
+       "value": 6,
        "display": {
-        "display_string": "+3 Intellect",
+        "display_string": "+6 Spell Damage",
         "color": {
-         "r": 255,
+         "r": 0,
          "g": 255,
-         "b": 255,
+         "b": 0,
          "a": 1
         }
-       }
+       },
+       "is_equip_bonus": true
+      },
+      {
+       "type": {
+        "type": "SPELL_HEALING_DONE",
+        "name": "Spell Healing"
+       },
+       "value": 18,
+       "display": {
+        "display_string": "+18 Spell Healing",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
       },
       {
        "type": {
@@ -3873,99 +3870,23 @@
       }
      ],
      "sell_price": {
-      "value": 445,
+      "value": 2095,
       "display_strings": {
        "header": "Sell Price:",
        "gold": "0",
-       "silver": "4",
-       "copper": "45"
+       "silver": "20",
+       "copper": "95"
       }
      },
      "requirements": {
       "level": {
-       "value": 17,
-       "display_string": "Requires Level 17"
+       "value": 34,
+       "display_string": "Requires Level 34"
       }
      },
-     "set": {
-      "item_set": {
-       "key": {
-        "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-set/2133?namespace=static-forever-us"
-       },
-       "name": "Rotmender's Raiment",
-       "id": 2133
-      },
-      "items": [
-       {
-        "item": {
-         "key": {
-          "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/286978?namespace=static-forever-us"
-         },
-         "name": "Rotmender's Garb",
-         "id": 286978
-        }
-       },
-       {
-        "item": {
-         "key": {
-          "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/286980?namespace=static-forever-us"
-         },
-         "name": "Rotmender's Sash",
-         "id": 286980
-        }
-       },
-       {
-        "item": {
-         "key": {
-          "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/271207?namespace=static-forever-us"
-         },
-         "name": "Rotmender's Leggings",
-         "id": 271207
-        }
-       },
-       {
-        "item": {
-         "key": {
-          "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/271214?namespace=static-forever-us"
-         },
-         "name": "Rotmender's Treads",
-         "id": 271214
-        }
-       },
-       {
-        "item": {
-         "key": {
-          "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/286979?namespace=static-forever-us"
-         },
-         "name": "Rotmender's Gloves",
-         "id": 286979
-        },
-        "is_equipped": true
-       }
-      ],
-      "effects": [
-       {
-        "required_count": 2,
-        "display_string": "(2) Set: +5 Shadow Resistance."
-       },
-       {
-        "required_count": 3,
-        "display_string": "(3) Set: +10 Intellect."
-       },
-       {
-        "required_count": 4,
-        "display_string": "(4) Set: When your Mana falls below 15%, restore 200 Mana over 10 sec. Restores twice as much Mana in Haunted and Wasteland areas. May only occur once every 5 min."
-       },
-       {
-        "required_count": 5,
-        "display_string": "(5) Set: Grants your healing spells a chance to heal for an additional 40 Health every 3 sec for 15 sec."
-       }
-      ],
-      "display_string": "Rotmender's Raiment (1/5)"
-     },
      "durability": {
-      "value": 19,
-      "display_string": "Durability 19 / 20"
+      "value": 25,
+      "display_string": "Durability 25 / 25"
      }
     },
     "head": {
@@ -5372,39 +5293,39 @@
      }
     },
     "weapon": {
-     "id": 6256,
+     "id": 271767,
      "item": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/6256?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item/271767?namespace=static-forever-us"
       },
-      "id": 6256
+      "id": 271767
      },
      "slot": {
       "type": "MAIN_HAND",
       "name": "Main Hand"
      },
      "quantity": 1,
-     "context": 14,
+     "context": 11,
      "quality": {
-      "type": "COMMON",
-      "name": "Common"
+      "type": "RARE",
+      "name": "Rare"
      },
-     "name": "Fishing Pole",
+     "name": "Healer's Staff",
      "media": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/6256?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/271767?namespace=static-forever-us"
       },
-      "id": 6256,
+      "id": 271767,
       "content": {
        "_links": {
         "self": {
-         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/6256?namespace=static-forever-us"
+         "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/media/item/271767?namespace=static-forever-us"
         }
        },
        "assets": [
         {
          "key": "icon",
-         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/132932.jpg"
+         "value": "https://render.worldofwarcraft.com/forever-us/icons/56/135147.jpg"
         }
        ]
       }
@@ -5418,46 +5339,85 @@
      },
      "item_subclass": {
       "key": {
-       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2/item-subclass/20?namespace=static-forever-us"
+       "href": "https://partner-us.api.blizzard.net/GameDataService/v1/wow/item-class/2/item-subclass/10?namespace=static-forever-us"
       },
-      "name": "Fishing Pole",
-      "id": 20
+      "name": "Staff",
+      "id": 10
      },
      "inventory_type": {
       "type": "TWOHWEAPON",
       "name": "Two-Hand"
      },
+     "binding": {
+      "type": "ON_ACQUIRE",
+      "name": "Binds when picked up"
+     },
      "weapon": {
       "damage": {
-       "min_value": 2,
-       "max_value": 4,
-       "display_string": "2 - 4 Damage",
+       "min_value": 43,
+       "max_value": 65,
+       "display_string": "43 - 65 Damage",
        "damage_class": {
         "type": "PHYSICAL",
         "name": "Physical"
        }
       },
       "attack_speed": {
-       "value": 3000,
-       "display_string": "Speed 3.00"
+       "value": 2600,
+       "display_string": "Speed 2.60"
       },
       "dps": {
-       "value": 0.99999994,
-       "display_string": "(1.0 damage per second)"
+       "value": 20.76923,
+       "display_string": "(20.8 damage per second)"
       }
      },
+     "stats": [
+      {
+       "type": {
+        "type": "STAMINA",
+        "name": "Stamina"
+       },
+       "value": 12,
+       "display": {
+        "display_string": "+12 Stamina",
+        "color": {
+         "r": 255,
+         "g": 255,
+         "b": 255,
+         "a": 1
+        }
+       }
+      },
+      {
+       "type": {
+        "type": "MANA_REGENERATION",
+        "name": "Mana Regeneration per 5 sec"
+       },
+       "value": 5,
+       "display": {
+        "display_string": "+5 Mana Regeneration per 5 sec",
+        "color": {
+         "r": 0,
+         "g": 255,
+         "b": 0,
+         "a": 1
+        }
+       },
+       "is_equip_bonus": true
+      }
+     ],
      "sell_price": {
-      "value": 4,
+      "value": 8889,
       "display_strings": {
        "header": "Sell Price:",
        "gold": "0",
-       "silver": "0",
-       "copper": "4"
+       "silver": "88",
+       "copper": "89"
       }
      },
      "durability": {
-      "value": 16,
-      "display_string": "Durability 16 / 16"
+      "value": 100,
+      "display_string": "Durability 100 / 100"
      }
     },
     "wrist": {
@@ -5621,8 +5581,8 @@
    },
    "isRemix": false,
    "lastUpdatedTimestamp": {
-    "epoch": 1797723679000,
-    "iso8601": "2026-12-19T23:41:19Z"
+    "epoch": 1797737327000,
+    "iso8601": "2026-12-20T03:28:47Z"
    },
    "level": 35,
    "media": {
@@ -5704,7 +5664,7 @@
         "id": 2943,
         "maxSkillPoints": 225,
         "name": "Fishing",
-        "skillPoints": 200
+        "skillPoints": 225
        }
       ]
      },
@@ -5844,7 +5804,7 @@
        "cast": "Channeled",
        "cooldown": "12 sec cooldown",
        "cost": "150 Mana",
-       "description": "Launches a volley of holy light at the target, causing 53 Holy damage to an enemy, or 287 healing to an ally, instantly and every 1 sec for 2 sec.",
+       "description": "Launches a volley of holy light at the target, causing 59 Holy damage to an enemy, or 304 healing to an ally, instantly and every 1 sec for 2 sec.",
        "icon": {
         "url": "https://render.worldofwarcraft.com/forever-us/icons/56/237545.jpg"
        },
@@ -5895,7 +5855,7 @@
        "slug": "health",
        "value": {
         "type": "WHOLE",
-        "value": 1052
+        "value": 1232
        }
       },
       {
@@ -5903,7 +5863,7 @@
        "slug": "mana",
        "value": {
         "type": "WHOLE",
-        "value": 2266
+        "value": 2221
        }
       },
       {
@@ -5948,11 +5908,11 @@
        "value": {
         "max": {
          "type": "WHOLE",
-         "value": 7.6428576
+         "value": 68.15714
         },
         "min": {
          "type": "WHOLE",
-         "value": 5.6428576
+         "value": 46.157143
         },
         "type": "RANGE"
        }
@@ -5984,7 +5944,7 @@
         "slug": "health",
         "value": {
          "type": "WHOLE",
-         "value": 1052
+         "value": 1232
         }
        },
        {
@@ -5992,7 +5952,7 @@
         "slug": "mana",
         "value": {
          "type": "WHOLE",
-         "value": 2266
+         "value": 2221
         }
        },
        {
@@ -6096,15 +6056,15 @@
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 49
+          "value": 46
          },
          "effective": {
           "type": "WHOLE",
-          "value": 118
+          "value": 115
          },
          "rating": {
           "type": "WHOLE",
-          "value": 118
+          "value": 115
          },
          "type": "ENHANCED"
         },
@@ -6112,7 +6072,7 @@
         "slug": "intellect",
         "value": {
          "type": "WHOLE",
-         "value": 118
+         "value": 115
         }
        },
        {
@@ -6123,15 +6083,15 @@
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 21
+          "value": 33
          },
          "effective": {
           "type": "WHOLE",
-          "value": 55
+          "value": 67
          },
          "rating": {
           "type": "WHOLE",
-          "value": 55
+          "value": 67
          },
          "type": "ENHANCED"
         },
@@ -6139,7 +6099,7 @@
         "slug": "stamina",
         "value": {
          "type": "WHOLE",
-         "value": 55
+         "value": 67
         }
        }
       ]
@@ -6171,7 +6131,7 @@
         "slug": "critical-strike",
         "value": {
          "type": "PERCENTAGE",
-         "value": 7.001
+         "value": 2.4810002
         }
        },
        {
@@ -6308,11 +6268,11 @@
         "value": {
          "max": {
           "type": "WHOLE",
-          "value": 7.6428576
+          "value": 68.15714
          },
          "min": {
           "type": "WHOLE",
-          "value": 5.6428576
+          "value": 46.157143
          },
          "type": "RANGE"
         }
@@ -6338,7 +6298,7 @@
         "slug": "attack-dps",
         "value": {
          "type": "DECIMAL",
-         "value": 2.2142859
+         "value": 21.983517
         }
        }
       ]
@@ -6351,7 +6311,7 @@
         "slug": "spell-power",
         "value": {
          "type": "WHOLE",
-         "value": 47
+         "value": 75
         }
        },
        {
@@ -6359,7 +6319,7 @@
         "slug": "mana-regen",
         "value": {
          "type": "DECIMAL",
-         "value": 130
+         "value": 135
         }
        }
       ]
@@ -6375,15 +6335,15 @@
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 353
+          "value": 360
          },
          "effective": {
           "type": "WHOLE",
-          "value": 353
+          "value": 360
          },
          "rating": {
           "type": "WHOLE",
-          "value": 353
+          "value": 360
          },
          "type": "ENHANCED"
         },
@@ -6391,7 +6351,7 @@
         "slug": "armor",
         "value": {
          "type": "WHOLE",
-         "value": 353
+         "value": 360
         }
        },
        {
@@ -6484,7 +6444,7 @@
       "slug": "health",
       "value": {
        "type": "WHOLE",
-       "value": 1052
+       "value": 1232
       }
      },
      {
@@ -6492,7 +6452,7 @@
       "slug": "mana",
       "value": {
        "type": "WHOLE",
-       "value": 2266
+       "value": 2221
       }
      },
      {
@@ -6530,15 +6490,15 @@
        },
        "bonus": {
         "type": "WHOLE",
-        "value": 49
+        "value": 46
        },
        "effective": {
         "type": "WHOLE",
-        "value": 118
+        "value": 115
        },
        "rating": {
         "type": "WHOLE",
-        "value": 118
+        "value": 115
        },
        "type": "ENHANCED"
       },
@@ -6546,7 +6506,7 @@
       "slug": "intellect",
       "value": {
        "type": "WHOLE",
-       "value": 118
+       "value": 115
       }
      },
      {
@@ -6584,15 +6544,15 @@
        },
        "bonus": {
         "type": "WHOLE",
-        "value": 21
+        "value": 33
        },
        "effective": {
         "type": "WHOLE",
-        "value": 55
+        "value": 67
        },
        "rating": {
         "type": "WHOLE",
-        "value": 55
+        "value": 67
        },
        "type": "ENHANCED"
       },
@@ -6600,7 +6560,7 @@
       "slug": "stamina",
       "value": {
        "type": "WHOLE",
-       "value": 55
+       "value": 67
       }
      },
      {
@@ -6627,7 +6587,7 @@
       "slug": "critical-strike",
       "value": {
        "type": "PERCENTAGE",
-       "value": 7.001
+       "value": 2.4810002
       }
      },
      {
