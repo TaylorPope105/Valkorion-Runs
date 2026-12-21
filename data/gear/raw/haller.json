@@ -291,8 +291,8 @@
      }
     },
     "durability": {
-     "value": 69,
-     "display_string": "Durability 69 / 80"
+     "value": 57,
+     "display_string": "Durability 57 / 80"
     }
    },
    "foot": {
@@ -426,8 +426,8 @@
      }
     },
     "durability": {
-     "value": 32,
-     "display_string": "Durability 32 / 35"
+     "value": 29,
+     "display_string": "Durability 29 / 35"
     }
    },
    "hand": {
@@ -561,8 +561,8 @@
      }
     },
     "durability": {
-     "value": 25,
-     "display_string": "Durability 25 / 25"
+     "value": 23,
+     "display_string": "Durability 23 / 25"
     }
    },
    "head": {
@@ -716,8 +716,8 @@
      }
     },
     "durability": {
-     "value": 38,
-     "display_string": "Durability 38 / 45"
+     "value": 30,
+     "display_string": "Durability 30 / 45"
     }
    },
    "leftFinger": {
@@ -1107,8 +1107,8 @@
      }
     },
     "durability": {
-     "value": 42,
-     "display_string": "Durability 42 / 55"
+     "value": 36,
+     "display_string": "Durability 36 / 55"
     }
    },
    "neck": {
@@ -1390,8 +1390,8 @@
      }
     },
     "durability": {
-     "value": 58,
-     "display_string": "Durability 58 / 65"
+     "value": 52,
+     "display_string": "Durability 52 / 65"
     }
    },
    "rightFinger": {
@@ -1809,8 +1809,8 @@
      }
     },
     "durability": {
-     "value": 32,
-     "display_string": "Durability 32 / 45"
+     "value": 27,
+     "display_string": "Durability 27 / 45"
     }
    },
    "waist": {
@@ -1964,8 +1964,8 @@
      }
     },
     "durability": {
-     "value": 24,
-     "display_string": "Durability 24 / 25"
+     "value": 20,
+     "display_string": "Durability 20 / 25"
     }
    },
    "weapon": {
@@ -2092,8 +2092,8 @@
      }
     },
     "durability": {
-     "value": 100,
-     "display_string": "Durability 100 / 100"
+     "value": 90,
+     "display_string": "Durability 90 / 100"
     }
    },
    "wrist": {
@@ -2244,8 +2244,8 @@
      }
     },
     "durability": {
-     "value": 25,
-     "display_string": "Durability 25 / 30"
+     "value": 21,
+     "display_string": "Durability 21 / 30"
     }
    }
   },
@@ -2257,8 +2257,8 @@
   },
   "isRemix": false,
   "lastUpdatedTimestamp": {
-   "epoch": 1797737327000,
-   "iso8601": "2026-12-20T03:28:47Z"
+   "epoch": 1797811212000,
+   "iso8601": "2026-12-21T00:00:12Z"
   },
   "level": 35,
   "media": {
@@ -2324,7 +2324,7 @@
        "id": 2939,
        "maxSkillPoints": 225,
        "name": "Cooking",
-       "skillPoints": 150
+       "skillPoints": 222
       }
      ]
     },
@@ -2338,7 +2338,7 @@
      "tiers": [
       {
        "id": 2943,
-       "maxSkillPoints": 225,
+       "maxSkillPoints": 300,
        "name": "Fishing",
        "skillPoints": 225
       }
@@ -2498,7 +2498,7 @@
     },
     "id": "holy",
     "name": "Holy",
-    "spentPoints": 4,
+    "spentPoints": 5,
     "talents": [
      {
       "cast": "Passive",
@@ -2512,13 +2512,13 @@
      },
      {
       "cast": "Passive",
-      "description": "Increases the critical effect chance of your Holy spells by 1%.",
+      "description": "Increases the critical effect chance of your Holy spells by 2%.",
       "icon": {
        "url": "https://render.worldofwarcraft.com/forever-us/icons/56/135967.jpg"
       },
       "id": 142601,
       "name": "Holy Specialization",
-      "rank": 1
+      "rank": 2
      }
     ]
    }
@@ -3054,7 +3054,7 @@
        "slug": "dodge",
        "value": {
         "type": "PERCENTAGE",
-        "value": 4.561
+        "value": 4.641
        }
       },
       {
@@ -3615,8 +3615,8 @@
       }
      },
      "durability": {
-      "value": 69,
-      "display_string": "Durability 69 / 80"
+      "value": 57,
+      "display_string": "Durability 57 / 80"
      }
     },
     "foot": {
@@ -3750,8 +3750,8 @@
       }
      },
      "durability": {
-      "value": 32,
-      "display_string": "Durability 32 / 35"
+      "value": 29,
+      "display_string": "Durability 29 / 35"
      }
     },
     "hand": {
@@ -3885,8 +3885,8 @@
       }
      },
      "durability": {
-      "value": 25,
-      "display_string": "Durability 25 / 25"
+      "value": 23,
+      "display_string": "Durability 23 / 25"
      }
     },
     "head": {
@@ -4040,8 +4040,8 @@
       }
      },
      "durability": {
-      "value": 38,
-      "display_string": "Durability 38 / 45"
+      "value": 30,
+      "display_string": "Durability 30 / 45"
      }
     },
     "leftFinger": {
@@ -4431,8 +4431,8 @@
       }
      },
      "durability": {
-      "value": 42,
-      "display_string": "Durability 42 / 55"
+      "value": 36,
+      "display_string": "Durability 36 / 55"
      }
     },
     "neck": {
@@ -4714,8 +4714,8 @@
       }
      },
      "durability": {
-      "value": 58,
-      "display_string": "Durability 58 / 65"
+      "value": 52,
+      "display_string": "Durability 52 / 65"
      }
     },
     "rightFinger": {
@@ -5133,8 +5133,8 @@
       }
      },
      "durability": {
-      "value": 32,
-      "display_string": "Durability 32 / 45"
+      "value": 27,
+      "display_string": "Durability 27 / 45"
      }
     },
     "waist": {
@@ -5288,8 +5288,8 @@
       }
      },
      "durability": {
-      "value": 24,
-      "display_string": "Durability 24 / 25"
+      "value": 20,
+      "display_string": "Durability 20 / 25"
      }
     },
     "weapon": {
@@ -5416,8 +5416,8 @@
       }
      },
      "durability": {
-      "value": 100,
-      "display_string": "Durability 100 / 100"
+      "value": 90,
+      "display_string": "Durability 90 / 100"
      }
     },
     "wrist": {
@@ -5568,8 +5568,8 @@
       }
      },
      "durability": {
-      "value": 25,
-      "display_string": "Durability 25 / 30"
+      "value": 21,
+      "display_string": "Durability 21 / 30"
      }
     }
    },
@@ -5581,8 +5581,8 @@
    },
    "isRemix": false,
    "lastUpdatedTimestamp": {
-    "epoch": 1797737327000,
-    "iso8601": "2026-12-20T03:28:47Z"
+    "epoch": 1797811212000,
+    "iso8601": "2026-12-21T00:00:12Z"
    },
    "level": 35,
    "media": {
@@ -5648,7 +5648,7 @@
         "id": 2939,
         "maxSkillPoints": 225,
         "name": "Cooking",
-        "skillPoints": 150
+        "skillPoints": 222
        }
       ]
      },
@@ -5662,7 +5662,7 @@
       "tiers": [
        {
         "id": 2943,
-        "maxSkillPoints": 225,
+        "maxSkillPoints": 300,
         "name": "Fishing",
         "skillPoints": 225
        }
@@ -5822,7 +5822,7 @@
      },
      "id": "holy",
      "name": "Holy",
-     "spentPoints": 4,
+     "spentPoints": 5,
      "talents": [
       {
        "cast": "Passive",
@@ -5836,13 +5836,13 @@
       },
       {
        "cast": "Passive",
-       "description": "Increases the critical effect chance of your Holy spells by 1%.",
+       "description": "Increases the critical effect chance of your Holy spells by 2%.",
        "icon": {
         "url": "https://render.worldofwarcraft.com/forever-us/icons/56/135967.jpg"
        },
        "id": 142601,
        "name": "Holy Specialization",
-       "rank": 1
+       "rank": 2
       }
      ]
     }
@@ -6378,7 +6378,7 @@
         "slug": "dodge",
         "value": {
          "type": "PERCENTAGE",
-         "value": 4.561
+         "value": 4.641
         }
        },
        {

@@ -6,8 +6,8 @@
  "cls": "Hunter",
  "spec": "Marksmanship",
  "source": "Armory",
- "armoryUpdated": "2026-12-19T23:22:52Z",
- "fetched": "2026-12-20T01:21Z",
+ "armoryUpdated": "2026-12-21T00:00:20Z",
+ "fetched": "2026-12-21T01:50Z",
  "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/moray-valkorion",
  "slots": [
   {
@@ -160,20 +160,10 @@
   {
    "key": "weapon",
    "slot": "Main Hand",
-   "item": "Toxic Revenger",
-   "quality": "rare",
-   "id": 9453,
-   "stats": "27 - 51 Damage Speed 1.90 (20.5 damage per second), Chance on hit: Deals 16 Nature damage every 3 sec to any enemy in an 8 yard radius around the caster for 12 sec.",
-   "set": "",
-   "req": 27
-  },
-  {
-   "key": "offhand",
-   "slot": "Off Hand",
-   "item": "Subdued Dragon's Fang",
-   "quality": "rare",
-   "id": 281314,
-   "stats": "24 - 46 Damage Speed 1.70 (20.6 damage per second), +7 Agility, +2 Stamina",
+   "item": "Blump Family Fishing Pole",
+   "quality": "com",
+   "id": 12225,
+   "stats": "13 - 21 Damage Speed 3.00 (5.7 damage per second), +3 Fishing Skill",
    "set": "",
    "req": null
   },
@@ -191,7 +181,7 @@
  "stats": [
   {
    "stat": "Health",
-   "value": 2347,
+   "value": 2317,
    "unit": ""
   },
   {
@@ -206,17 +196,17 @@
   },
   {
    "stat": "Damage",
-   "value": "81\u2013109",
+   "value": "92\u2013102",
    "unit": ""
   },
   {
    "stat": "Attackpower",
-   "value": 321,
+   "value": 314,
    "unit": ""
   },
   {
    "stat": "Attackspeed",
-   "value": 1.7,
+   "value": 2,
    "unit": ""
   }
  ],
