@@ -1,5 +1,5 @@
 {
- "built": "2026-12-24T01:30Z",
+ "built": "2026-12-24T04:37Z",
  "people": [
   {
    "key": "haller",
@@ -65,93 +65,25 @@
    "top": {
     "who": "moray",
     "name": "Moray",
-    "slot": "ranged",
-    "item": "Frosty Blunderbuss",
+    "slot": "chest",
+    "item": "Garb of Florid Feathers",
     "quality": "rare",
-    "source": "Captain Dreadrise, The Drowned City",
+    "source": "Shadetooth, Excavation Site: Wetlands",
     "drop": "",
-    "req": 35,
+    "req": 26,
     "owned": false,
-    "gain": 9.4,
+    "gain": 2.7,
     "basis": "plan",
-    "place": "The Drowned City",
+    "place": "Excavation Site: Wetlands",
     "kind": "dungeon",
     "how": "drop",
-    "why": "About +9.4%. Biggest single upgrade: 21.4 DPS against 15.4. It is a gun: train Guns with Buliwyf Stonehand in Ironforge (10s) and level the skill first."
+    "why": "About +2.7%. Intellect also adds attack power through Careful Aim."
    },
    "count": 12,
-   "total": 27.4
+   "total": 12.8
   }
  ],
  "places": [
-  {
-   "place": "Scarlet Monastery: Library",
-   "kind": "dungeon",
-   "items": [
-    {
-     "who": "haller",
-     "name": "Haller",
-     "slot": "shoulder",
-     "item": "Mantle of Doan",
-     "quality": "rare",
-     "source": "Arcanist Doan, Scarlet Monastery: Library",
-     "drop": "",
-     "req": 34,
-     "owned": false,
-     "gain": 2.4,
-     "basis": "plan",
-     "place": "Scarlet Monastery: Library",
-     "kind": "dungeon",
-     "how": "drop",
-     "why": "Arcanist Doan in Scarlet Monastery Library: +8 Spirit, +6 Int, +7 healing. About 0.8% over Mantle of Honor on runs and a little better on bosses. Wear Green Silken Shoulders until then."
-    },
-    {
-     "who": "aeneran",
-     "name": "Aeneran",
-     "slot": "main",
-     "item": "Hypnotic Blade",
-     "quality": "rare",
-     "source": "Arcanist Doan, Scarlet Monastery: Library",
-     "drop": "~43–48%",
-     "req": 34,
-     "owned": false,
-     "gain": null,
-     "basis": null,
-     "place": "Scarlet Monastery: Library",
-     "kind": "dungeon",
-     "how": "drop",
-     "why": "Level 34. With the Orb: 56 spell power and 8 Int, against the Scepter’s 36 spell power, 11 Int and 13 Spirit."
-    },
-    {
-     "who": "moray",
-     "name": "Moray",
-     "slot": "hands",
-     "item": "Dog Training Gloves",
-     "quality": "rare",
-     "source": "Houndmaster Loksey, Scarlet Monastery (Library)",
-     "drop": "",
-     "req": 31,
-     "owned": false,
-     "gain": 1.3,
-     "basis": "plan",
-     "place": "Scarlet Monastery: Library",
-     "kind": "dungeon",
-     "how": "drop",
-     "why": "About +1.3%."
-    }
-   ],
-   "players": [
-    "Haller",
-    "Aeneran",
-    "Moray"
-   ],
-   "gain": 3.7,
-   "per_player": {
-    "Haller": 2.4,
-    "Aeneran": 0,
-    "Moray": 1.3
-   }
-  },
   {
    "place": "Razorfen Kraul",
    "kind": "dungeon",
@@ -222,7 +154,7 @@
      "place": "Razorfen Kraul",
      "kind": "dungeon",
      "how": "quest",
-     "why": "Negligible. Small gain over Defias Renegade Ring, but free in Razorfen Kraul."
+     "why": "Negligible. Replaces Malignant Root (or Defias Renegade Ring once she has the Loop). Free in Razorfen Kraul."
     }
    ],
    "players": [
@@ -268,7 +200,7 @@
      "drop": "about 27%",
      "req": 35,
      "owned": false,
-     "gain": 0.7,
+     "gain": 0.6,
      "basis": "plan",
      "place": "The Drowned City",
      "kind": "dungeon",
@@ -285,12 +217,29 @@
      "drop": "about 35%",
      "req": 34,
      "owned": false,
-     "gain": 1.3,
+     "gain": 1.1,
      "basis": "plan",
      "place": "The Drowned City",
      "kind": "dungeon",
      "how": "drop",
-     "why": "About +1.3%."
+     "why": "About +1.1%."
+    },
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "hands",
+     "item": "Ritual-Binder's Gloves",
+     "quality": "rare",
+     "source": "Min'loth the Serpent, The Drowned City",
+     "drop": "",
+     "req": 37,
+     "owned": false,
+     "gain": 0.6,
+     "basis": "plan",
+     "place": "The Drowned City",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "Negligible. Small gain over Dog Training Gloves."
     },
     {
      "who": "moray",
@@ -302,88 +251,22 @@
      "drop": "",
      "req": 35,
      "owned": false,
-     "gain": 9.4,
+     "gain": 1.0,
      "basis": "plan",
      "place": "The Drowned City",
      "kind": "dungeon",
      "how": "drop",
-     "why": "About +9.4%. Biggest single upgrade: 21.4 DPS against 15.4. It is a gun: train Guns with Buliwyf Stonehand in Ironforge (10s) and level the skill first."
+     "why": "About +1.0%. Slightly higher DPS than her Spellsever Crossbow (21.4 against 20.8) plus +2 AP. It is a gun: train Guns with Buliwyf Stonehand in Ironforge (10s) and level the skill first."
     }
    ],
    "players": [
     "Haller",
     "Moray"
    ],
-   "gain": 12.5,
+   "gain": 4.4,
    "per_player": {
     "Haller": 1.1,
-    "Moray": 11.4
-   }
-  },
-  {
-   "place": "City of Dalaran",
-   "kind": "dungeon",
-   "items": [
-    {
-     "who": "aeneran",
-     "name": "Aeneran",
-     "slot": "hands",
-     "item": "Ephemeral Grips",
-     "quality": "rare",
-     "source": "Arcane Anomaly, City of Dalaran",
-     "drop": "~37–44%",
-     "req": 27,
-     "owned": false,
-     "gain": null,
-     "basis": null,
-     "place": "City of Dalaran",
-     "kind": "dungeon",
-     "how": "drop",
-     "why": "+2 Shadow damage, +4 Int and +3 Stamina over your Shadow Gloves. A ~37–44% drop."
-    },
-    {
-     "who": "moray",
-     "name": "Moray",
-     "slot": "neck",
-     "item": "Archmagister's Faceted Pendant",
-     "quality": "rare",
-     "source": "Shade of the Archmage, City of Dalaran",
-     "drop": "about 38%",
-     "req": 30,
-     "owned": false,
-     "gain": 2.0,
-     "basis": "plan",
-     "place": "City of Dalaran",
-     "kind": "dungeon",
-     "how": "drop",
-     "why": "About +2.0%. Neck slot is empty now."
-    },
-    {
-     "who": "moray",
-     "name": "Moray",
-     "slot": "main",
-     "item": "Felbough Arm",
-     "quality": "rare",
-     "source": "Fel Ancient, City of Dalaran",
-     "drop": "about 36%",
-     "req": 29,
-     "owned": false,
-     "gain": 3.5,
-     "basis": "plan",
-     "place": "City of Dalaran",
-     "kind": "dungeon",
-     "how": "drop",
-     "why": "About +3.5%. Worn for stats (train Polearms with Woo Ping, Stormwind, 1g). The value of +10 Hit Rating is a guess (taken as about 1% hit)."
-    }
-   ],
-   "players": [
-    "Aeneran",
-    "Moray"
-   ],
-   "gain": 5.5,
-   "per_player": {
-    "Aeneran": 0,
-    "Moray": 5.5
+    "Moray": 3.3
    }
   },
   {
@@ -433,6 +316,121 @@
    "per_player": {
     "Haller": 3.5,
     "Aeneran": 0
+   }
+  },
+  {
+   "place": "Scarlet Monastery: Library",
+   "kind": "dungeon",
+   "items": [
+    {
+     "who": "haller",
+     "name": "Haller",
+     "slot": "shoulder",
+     "item": "Mantle of Doan",
+     "quality": "rare",
+     "source": "Arcanist Doan, Scarlet Monastery: Library",
+     "drop": "",
+     "req": 34,
+     "owned": false,
+     "gain": 2.4,
+     "basis": "plan",
+     "place": "Scarlet Monastery: Library",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "Arcanist Doan in Scarlet Monastery Library: +8 Spirit, +6 Int, +7 healing. About 0.8% over Mantle of Honor on runs and a little better on bosses. Wear Green Silken Shoulders until then."
+    },
+    {
+     "who": "aeneran",
+     "name": "Aeneran",
+     "slot": "main",
+     "item": "Hypnotic Blade",
+     "quality": "rare",
+     "source": "Arcanist Doan, Scarlet Monastery: Library",
+     "drop": "~43–48%",
+     "req": 34,
+     "owned": false,
+     "gain": null,
+     "basis": null,
+     "place": "Scarlet Monastery: Library",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "Level 34. With the Orb: 56 spell power and 8 Int, against the Scepter’s 36 spell power, 11 Int and 13 Spirit."
+    }
+   ],
+   "players": [
+    "Haller",
+    "Aeneran"
+   ],
+   "gain": 2.4,
+   "per_player": {
+    "Haller": 2.4,
+    "Aeneran": 0
+   }
+  },
+  {
+   "place": "City of Dalaran",
+   "kind": "dungeon",
+   "items": [
+    {
+     "who": "aeneran",
+     "name": "Aeneran",
+     "slot": "hands",
+     "item": "Ephemeral Grips",
+     "quality": "rare",
+     "source": "Arcane Anomaly, City of Dalaran",
+     "drop": "~37–44%",
+     "req": 27,
+     "owned": false,
+     "gain": null,
+     "basis": null,
+     "place": "City of Dalaran",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "+2 Shadow damage, +4 Int and +3 Stamina over your Shadow Gloves. A ~37–44% drop."
+    },
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "neck",
+     "item": "Archmagister's Faceted Pendant",
+     "quality": "rare",
+     "source": "Shade of the Archmage, City of Dalaran",
+     "drop": "about 38%",
+     "req": 30,
+     "owned": false,
+     "gain": 0.4,
+     "basis": "plan",
+     "place": "City of Dalaran",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "Negligible. Replaces Ghostshard Talisman."
+    },
+    {
+     "who": "moray",
+     "name": "Moray",
+     "slot": "main",
+     "item": "Felbough Arm",
+     "quality": "rare",
+     "source": "Fel Ancient, City of Dalaran",
+     "drop": "about 36%",
+     "req": 29,
+     "owned": false,
+     "gain": 1.5,
+     "basis": "plan",
+     "place": "City of Dalaran",
+     "kind": "dungeon",
+     "how": "drop",
+     "why": "About +1.5%. Replaces Toxic Revenger and Subdued Dragon's Fang; worn for stats (train Polearms with Woo Ping, Stormwind, 1g). The value of +10 Hit Rating is a guess (taken as about 1% hit)."
+    }
+   ],
+   "players": [
+    "Aeneran",
+    "Moray"
+   ],
+   "gain": 1.9,
+   "per_player": {
+    "Aeneran": 0,
+    "Moray": 1.9
    }
   },
   {
@@ -494,12 +492,12 @@
    "drop": "",
    "req": 34,
    "owned": false,
-   "gain": 2.4,
+   "gain": 2.1,
    "basis": "plan",
    "place": "Auction house",
    "kind": "buy",
    "how": "buy",
-   "why": "About +2.4%. Not a boss drop: buy it or loot it in The Drowned City."
+   "why": "About +2.1%. Not a boss drop: buy it or loot it in The Drowned City."
   },
   {
    "who": "haller",
