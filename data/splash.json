@@ -1,5 +1,5 @@
 {
- "built": "2026-12-24T04:37Z",
+ "built": "2026-12-24T04:39Z",
  "people": [
   {
    "key": "haller",
@@ -33,7 +33,7 @@
    "name": "Aeneran",
    "role": "Shadow priest",
    "metric": "damage per second",
-   "level": 34,
+   "level": 35,
    "has_plan": true,
    "top": {
     "who": "aeneran",
@@ -60,7 +60,7 @@
    "name": "Moray",
    "role": "Hunter",
    "metric": "damage per second",
-   "level": 35,
+   "level": 36,
    "has_plan": true,
    "top": {
     "who": "moray",

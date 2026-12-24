@@ -1,13 +1,13 @@
 {
  "key": "aeneran",
  "name": "Aeneran",
- "level": 34,
+ "level": 35,
  "race": "Human",
  "cls": "Priest",
  "spec": "Shadow Magic",
  "source": "Armory",
- "armoryUpdated": "2026-12-23T23:34:52Z",
- "fetched": "2026-12-24T01:30Z",
+ "armoryUpdated": "2026-12-24T04:25:01Z",
+ "fetched": "2026-12-24T04:39Z",
  "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/aeneran-valkorion",
  "slots": [
   {
@@ -184,12 +184,12 @@
  "stats": [
   {
    "stat": "Health",
-   "value": 1143,
+   "value": 1172,
    "unit": ""
   },
   {
    "stat": "Mana",
-   "value": 2647,
+   "value": 2686,
    "unit": ""
   },
   {
@@ -240,7 +240,7 @@
   },
   {
    "name": "Shadow Magic",
-   "points": 22,
+   "points": 23,
    "active": true,
    "talents": [
     {
@@ -275,8 +275,8 @@
     },
     {
      "name": "Dark Inspiration",
-     "rank": 1,
-     "text": "Your Mind Blast and fully channeled Mind Flay causes Dark Inspiration, increasing yours and your party's Spirit by 3% for 10 sec."
+     "rank": 2,
+     "text": "Your Mind Blast and fully channeled Mind Flay causes Dark Inspiration, increasing yours and your party's Spirit by 6% for 10 sec."
     },
     {
      "name": "Vampiric Embrace",

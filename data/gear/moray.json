@@ -1,13 +1,13 @@
 {
  "key": "moray",
  "name": "Moray",
- "level": 35,
+ "level": 36,
  "race": "Night Elf",
  "cls": "Hunter",
  "spec": "Marksmanship",
  "source": "Armory",
- "armoryUpdated": "2026-12-21T00:00:20Z",
- "fetched": "2026-12-21T01:50Z",
+ "armoryUpdated": "2026-12-24T04:27:08Z",
+ "fetched": "2026-12-24T04:39Z",
  "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/moray-valkorion",
  "slots": [
   {
@@ -23,12 +23,12 @@
   {
    "key": "neck",
    "slot": "Neck",
-   "item": "Gnomeregan Amulet of Intellect",
-   "quality": "unc",
-   "id": 10299,
-   "stats": "+6 Intellect",
+   "item": "Ghostshard Talisman",
+   "quality": "rare",
+   "id": 7731,
+   "stats": "+9 Stamina, +14 Attack Power, +12 Attack Power Vs Undead",
    "set": "",
-   "req": 26
+   "req": 30
   },
   {
    "key": "shoulder",
@@ -83,12 +83,12 @@
   {
    "key": "hand",
    "slot": "Hands",
-   "item": "Runebound Gloves",
-   "quality": "unc",
-   "id": 279849,
-   "stats": "+7 Stamina, +12 Attack Power, +4 Spirit, Enchanted: Stamina +3 and Armor +24",
+   "item": "Dog Training Gloves",
+   "quality": "rare",
+   "id": 7756,
+   "stats": "+24 Attack Power, +21 Attack Power Vs Beasts",
    "set": "",
-   "req": null
+   "req": 31
   },
   {
    "key": "waist",
@@ -160,33 +160,43 @@
   {
    "key": "weapon",
    "slot": "Main Hand",
-   "item": "Blump Family Fishing Pole",
-   "quality": "com",
-   "id": 12225,
-   "stats": "13 - 21 Damage Speed 3.00 (5.7 damage per second), +3 Fishing Skill",
+   "item": "Toxic Revenger",
+   "quality": "rare",
+   "id": 9453,
+   "stats": "27 - 51 Damage Speed 1.90 (20.5 damage per second), Chance on hit: Deals 16 Nature damage every 3 sec to any enemy in an 8 yard radius around the caster for 12 sec.",
+   "set": "",
+   "req": 27
+  },
+  {
+   "key": "offhand",
+   "slot": "Off Hand",
+   "item": "Subdued Dragon's Fang",
+   "quality": "rare",
+   "id": 281314,
+   "stats": "24 - 46 Damage Speed 1.70 (20.6 damage per second), +7 Agility, +2 Stamina",
    "set": "",
    "req": null
   },
   {
    "key": "ranged",
    "slot": "Ranged",
-   "item": "Concealed Hand Crossbow",
+   "item": "Spellsever Crossbow",
    "quality": "rare",
-   "id": 273829,
-   "stats": "24 - 37 Damage Speed 2.00 (15.3 damage per second), +12 Ranged Attack Power",
+   "id": 274293,
+   "stats": "40 - 60 Damage Speed 2.40 (20.8 damage per second), +8 Attack Power, Chance on hit: Launch a magic severing bolt at the target, dealing 41 Physical damage and interrupting the spell being cast for 5 sec.",
    "set": "",
-   "req": 26
+   "req": 34
   }
  ],
  "stats": [
   {
    "stat": "Health",
-   "value": 2317,
+   "value": 2382,
    "unit": ""
   },
   {
    "stat": "Mana",
-   "value": 1350,
+   "value": 1305,
    "unit": ""
   },
   {
@@ -196,24 +206,24 @@
   },
   {
    "stat": "Damage",
-   "value": "92\u2013102",
+   "value": "86\u2013114",
    "unit": ""
   },
   {
    "stat": "Attackpower",
-   "value": 314,
+   "value": 355,
    "unit": ""
   },
   {
    "stat": "Attackspeed",
-   "value": 2,
+   "value": 1.7,
    "unit": ""
   }
  ],
  "specs": [
   {
    "name": "Marksmanship",
-   "points": 26,
+   "points": 27,
    "active": true,
    "talents": [
     {
@@ -258,8 +268,8 @@
     },
     {
      "name": "Ranged Weapon Specialization",
-     "rank": 1,
-     "text": "Increases the damage you deal with ranged weapons by 1%."
+     "rank": 2,
+     "text": "Increases the damage you deal with ranged weapons by 2%."
     }
    ]
   }

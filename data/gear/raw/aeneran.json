@@ -277,8 +277,8 @@
      }
     },
     "durability": {
-     "value": 47,
-     "display_string": "Durability 47 / 80"
+     "value": 39,
+     "display_string": "Durability 39 / 80"
     }
    },
    "foot": {
@@ -427,8 +427,8 @@
      }
     },
     "durability": {
-     "value": 24,
-     "display_string": "Durability 24 / 40"
+     "value": 21,
+     "display_string": "Durability 21 / 40"
     }
    },
    "hand": {
@@ -560,8 +560,8 @@
      }
     },
     "durability": {
-     "value": 13,
-     "display_string": "Durability 13 / 20"
+     "value": 9,
+     "display_string": "Durability 9 / 20"
     }
    },
    "head": {
@@ -677,8 +677,8 @@
      }
     },
     "durability": {
-     "value": 30,
-     "display_string": "Durability 30 / 50"
+     "value": 24,
+     "display_string": "Durability 24 / 50"
     }
    },
    "leftFinger": {
@@ -1031,8 +1031,8 @@
      }
     },
     "durability": {
-     "value": 44,
-     "display_string": "Durability 44 / 65"
+     "value": 37,
+     "display_string": "Durability 37 / 65"
     }
    },
    "neck": {
@@ -1284,8 +1284,8 @@
      }
     },
     "durability": {
-     "value": 47,
-     "display_string": "Durability 47 / 65"
+     "value": 43,
+     "display_string": "Durability 43 / 65"
     }
    },
    "rightFinger": {
@@ -1671,8 +1671,8 @@
      }
     },
     "durability": {
-     "value": 29,
-     "display_string": "Durability 29 / 45"
+     "value": 20,
+     "display_string": "Durability 20 / 45"
     }
    },
    "waist": {
@@ -1806,8 +1806,8 @@
      }
     },
     "durability": {
-     "value": 20,
-     "display_string": "Durability 20 / 30"
+     "value": 19,
+     "display_string": "Durability 19 / 30"
     }
    },
    "weapon": {
@@ -2070,8 +2070,8 @@
      }
     },
     "durability": {
-     "value": 19,
-     "display_string": "Durability 19 / 30"
+     "value": 18,
+     "display_string": "Durability 18 / 30"
     }
    }
   },
@@ -2083,10 +2083,10 @@
   },
   "isRemix": false,
   "lastUpdatedTimestamp": {
-   "epoch": 1798068892000,
-   "iso8601": "2026-12-23T23:34:52Z"
+   "epoch": 1798086301000,
+   "iso8601": "2026-12-24T04:25:01Z"
   },
-  "level": 34,
+  "level": 35,
   "media": {
    "main-sd-raw": {
     "url": "https://render.worldofwarcraft.com/forever-us/character/6794/149/5772437-main-sd-raw.png"
@@ -2211,7 +2211,7 @@
     },
     "id": "shadow-magic",
     "name": "Shadow Magic",
-    "spentPoints": 22,
+    "spentPoints": 23,
     "talents": [
      {
       "cast": "Passive",
@@ -2277,13 +2277,13 @@
      },
      {
       "cast": "Passive",
-      "description": "Your Mind Blast and fully channeled Mind Flay causes Dark Inspiration, increasing yours and your party's Spirit by 3% for 10 sec.",
+      "description": "Your Mind Blast and fully channeled Mind Flay causes Dark Inspiration, increasing yours and your party's Spirit by 6% for 10 sec.",
       "icon": {
        "url": "https://render.worldofwarcraft.com/forever-us/icons/56/463284.jpg"
       },
       "id": 135353,
       "name": "Dark Inspiration",
-      "rank": 1
+      "rank": 2
      },
      {
       "cast": "Instant",
@@ -2329,7 +2329,7 @@
       "slug": "health",
       "value": {
        "type": "WHOLE",
-       "value": 1143
+       "value": 1172
       }
      },
      {
@@ -2337,7 +2337,7 @@
       "slug": "mana",
       "value": {
        "type": "WHOLE",
-       "value": 2647
+       "value": 2686
       }
      },
      {
@@ -2418,7 +2418,7 @@
        "slug": "health",
        "value": {
         "type": "WHOLE",
-        "value": 1143
+        "value": 1172
        }
       },
       {
@@ -2426,7 +2426,7 @@
        "slug": "mana",
        "value": {
         "type": "WHOLE",
-        "value": 2647
+        "value": 2686
        }
       },
       {
@@ -2499,7 +2499,7 @@
        "details": {
         "base": {
          "type": "WHOLE",
-         "value": 29
+         "value": 30
         },
         "bonus": {
          "type": "WHOLE",
@@ -2507,11 +2507,11 @@
         },
         "effective": {
          "type": "WHOLE",
-         "value": 29
+         "value": 30
         },
         "rating": {
          "type": "WHOLE",
-         "value": 29
+         "value": 30
         },
         "type": "ENHANCED"
        },
@@ -2519,14 +2519,14 @@
        "slug": "agility",
        "value": {
         "type": "WHOLE",
-        "value": 29
+        "value": 30
        }
       },
       {
        "details": {
         "base": {
          "type": "WHOLE",
-         "value": 68
+         "value": 69
         },
         "bonus": {
          "type": "WHOLE",
@@ -2534,11 +2534,11 @@
         },
         "effective": {
          "type": "WHOLE",
-         "value": 145
+         "value": 146
         },
         "rating": {
          "type": "WHOLE",
-         "value": 145
+         "value": 146
         },
         "type": "ENHANCED"
        },
@@ -2546,7 +2546,7 @@
        "slug": "intellect",
        "value": {
         "type": "WHOLE",
-        "value": 145
+        "value": 146
        }
       },
       {
@@ -2793,7 +2793,7 @@
        "slug": "mana-regen",
        "value": {
         "type": "DECIMAL",
-        "value": 108
+        "value": 109
        }
       }
      ]
@@ -2809,15 +2809,15 @@
         },
         "bonus": {
          "type": "WHOLE",
-         "value": 354
+         "value": 356
         },
         "effective": {
          "type": "WHOLE",
-         "value": 370
+         "value": 372
         },
         "rating": {
          "type": "WHOLE",
-         "value": 370
+         "value": 372
         },
         "type": "ENHANCED"
        },
@@ -2825,7 +2825,7 @@
        "slug": "armor",
        "value": {
         "type": "WHOLE",
-        "value": 370
+        "value": 372
        }
       },
       {
@@ -2852,7 +2852,7 @@
        "slug": "dodge",
        "value": {
         "type": "PERCENTAGE",
-        "value": 4.521
+        "value": 4.361
        }
       },
       {
@@ -2918,7 +2918,7 @@
      "slug": "health",
      "value": {
       "type": "WHOLE",
-      "value": 1143
+      "value": 1172
      }
     },
     {
@@ -2926,7 +2926,7 @@
      "slug": "mana",
      "value": {
       "type": "WHOLE",
-      "value": 2647
+      "value": 2686
      }
     },
     {
@@ -2960,7 +2960,7 @@
      "details": {
       "base": {
        "type": "WHOLE",
-       "value": 68
+       "value": 69
       },
       "bonus": {
        "type": "WHOLE",
@@ -2968,11 +2968,11 @@
       },
       "effective": {
        "type": "WHOLE",
-       "value": 145
+       "value": 146
       },
       "rating": {
        "type": "WHOLE",
-       "value": 145
+       "value": 146
       },
       "type": "ENHANCED"
      },
@@ -2980,14 +2980,14 @@
      "slug": "intellect",
      "value": {
       "type": "WHOLE",
-      "value": 145
+      "value": 146
      }
     },
     {
      "details": {
       "base": {
        "type": "WHOLE",
-       "value": 29
+       "value": 30
       },
       "bonus": {
        "type": "WHOLE",
@@ -2995,11 +2995,11 @@
       },
       "effective": {
        "type": "WHOLE",
-       "value": 29
+       "value": 30
       },
       "rating": {
        "type": "WHOLE",
-       "value": 29
+       "value": 30
       },
       "type": "ENHANCED"
      },
@@ -3007,7 +3007,7 @@
      "slug": "agility",
      "value": {
       "type": "WHOLE",
-      "value": 29
+      "value": 30
      }
     },
     {
@@ -3068,7 +3068,7 @@
      "details": {
       "base": {
        "type": "WHOLE",
-       "value": 70
+       "value": 72
       },
       "bonus": {
        "type": "WHOLE",
@@ -3076,11 +3076,11 @@
       },
       "effective": {
        "type": "WHOLE",
-       "value": 111
+       "value": 113
       },
       "rating": {
        "type": "WHOLE",
-       "value": 111
+       "value": 113
       },
       "type": "ENHANCED"
      },
@@ -3088,7 +3088,7 @@
      "slug": "spirit",
      "value": {
       "type": "WHOLE",
-      "value": 111
+      "value": 113
      }
     }
    ]
@@ -3399,8 +3399,8 @@
       }
      },
      "durability": {
-      "value": 47,
-      "display_string": "Durability 47 / 80"
+      "value": 39,
+      "display_string": "Durability 39 / 80"
      }
     },
     "foot": {
@@ -3549,8 +3549,8 @@
       }
      },
      "durability": {
-      "value": 24,
-      "display_string": "Durability 24 / 40"
+      "value": 21,
+      "display_string": "Durability 21 / 40"
      }
     },
     "hand": {
@@ -3682,8 +3682,8 @@
       }
      },
      "durability": {
-      "value": 13,
-      "display_string": "Durability 13 / 20"
+      "value": 9,
+      "display_string": "Durability 9 / 20"
      }
     },
     "head": {
@@ -3799,8 +3799,8 @@
       }
      },
      "durability": {
-      "value": 30,
-      "display_string": "Durability 30 / 50"
+      "value": 24,
+      "display_string": "Durability 24 / 50"
      }
     },
     "leftFinger": {
@@ -4153,8 +4153,8 @@
       }
      },
      "durability": {
-      "value": 44,
-      "display_string": "Durability 44 / 65"
+      "value": 37,
+      "display_string": "Durability 37 / 65"
      }
     },
     "neck": {
@@ -4406,8 +4406,8 @@
       }
      },
      "durability": {
-      "value": 47,
-      "display_string": "Durability 47 / 65"
+      "value": 43,
+      "display_string": "Durability 43 / 65"
      }
     },
     "rightFinger": {
@@ -4793,8 +4793,8 @@
       }
      },
      "durability": {
-      "value": 29,
-      "display_string": "Durability 29 / 45"
+      "value": 20,
+      "display_string": "Durability 20 / 45"
      }
     },
     "waist": {
@@ -4928,8 +4928,8 @@
       }
      },
      "durability": {
-      "value": 20,
-      "display_string": "Durability 20 / 30"
+      "value": 19,
+      "display_string": "Durability 19 / 30"
      }
     },
     "weapon": {
@@ -5192,8 +5192,8 @@
       }
      },
      "durability": {
-      "value": 19,
-      "display_string": "Durability 19 / 30"
+      "value": 18,
+      "display_string": "Durability 18 / 30"
      }
     }
    },
@@ -5205,10 +5205,10 @@
    },
    "isRemix": false,
    "lastUpdatedTimestamp": {
-    "epoch": 1798068892000,
-    "iso8601": "2026-12-23T23:34:52Z"
+    "epoch": 1798086301000,
+    "iso8601": "2026-12-24T04:25:01Z"
    },
-   "level": 34,
+   "level": 35,
    "media": {
     "main-sd-raw": {
      "url": "https://render.worldofwarcraft.com/forever-us/character/6794/149/5772437-main-sd-raw.png"
@@ -5333,7 +5333,7 @@
      },
      "id": "shadow-magic",
      "name": "Shadow Magic",
-     "spentPoints": 22,
+     "spentPoints": 23,
      "talents": [
       {
        "cast": "Passive",
@@ -5399,13 +5399,13 @@
       },
       {
        "cast": "Passive",
-       "description": "Your Mind Blast and fully channeled Mind Flay causes Dark Inspiration, increasing yours and your party's Spirit by 3% for 10 sec.",
+       "description": "Your Mind Blast and fully channeled Mind Flay causes Dark Inspiration, increasing yours and your party's Spirit by 6% for 10 sec.",
        "icon": {
         "url": "https://render.worldofwarcraft.com/forever-us/icons/56/463284.jpg"
        },
        "id": 135353,
        "name": "Dark Inspiration",
-       "rank": 1
+       "rank": 2
       },
       {
        "cast": "Instant",
@@ -5451,7 +5451,7 @@
        "slug": "health",
        "value": {
         "type": "WHOLE",
-        "value": 1143
+        "value": 1172
        }
       },
       {
@@ -5459,7 +5459,7 @@
        "slug": "mana",
        "value": {
         "type": "WHOLE",
-        "value": 2647
+        "value": 2686
        }
       },
       {
@@ -5540,7 +5540,7 @@
         "slug": "health",
         "value": {
          "type": "WHOLE",
-         "value": 1143
+         "value": 1172
         }
        },
        {
@@ -5548,7 +5548,7 @@
         "slug": "mana",
         "value": {
          "type": "WHOLE",
-         "value": 2647
+         "value": 2686
         }
        },
        {
@@ -5621,7 +5621,7 @@
         "details": {
          "base": {
           "type": "WHOLE",
-          "value": 29
+          "value": 30
          },
          "bonus": {
           "type": "WHOLE",
@@ -5629,11 +5629,11 @@
          },
          "effective": {
           "type": "WHOLE",
-          "value": 29
+          "value": 30
          },
          "rating": {
           "type": "WHOLE",
-          "value": 29
+          "value": 30
          },
          "type": "ENHANCED"
         },
@@ -5641,14 +5641,14 @@
         "slug": "agility",
         "value": {
          "type": "WHOLE",
-         "value": 29
+         "value": 30
         }
        },
        {
         "details": {
          "base": {
           "type": "WHOLE",
-          "value": 68
+          "value": 69
          },
          "bonus": {
           "type": "WHOLE",
@@ -5656,11 +5656,11 @@
          },
          "effective": {
           "type": "WHOLE",
-          "value": 145
+          "value": 146
          },
          "rating": {
           "type": "WHOLE",
-          "value": 145
+          "value": 146
          },
          "type": "ENHANCED"
         },
@@ -5668,7 +5668,7 @@
         "slug": "intellect",
         "value": {
          "type": "WHOLE",
-         "value": 145
+         "value": 146
         }
        },
        {
@@ -5915,7 +5915,7 @@
         "slug": "mana-regen",
         "value": {
          "type": "DECIMAL",
-         "value": 108
+         "value": 109
         }
        }
       ]
@@ -5931,15 +5931,15 @@
          },
          "bonus": {
           "type": "WHOLE",
-          "value": 354
+          "value": 356
          },
          "effective": {
           "type": "WHOLE",
-          "value": 370
+          "value": 372
          },
          "rating": {
           "type": "WHOLE",
-          "value": 370
+          "value": 372
          },
          "type": "ENHANCED"
         },
@@ -5947,7 +5947,7 @@
         "slug": "armor",
         "value": {
          "type": "WHOLE",
-         "value": 370
+         "value": 372
         }
        },
        {
@@ -5974,7 +5974,7 @@
         "slug": "dodge",
         "value": {
          "type": "PERCENTAGE",
-         "value": 4.521
+         "value": 4.361
         }
        },
        {
@@ -6040,7 +6040,7 @@
       "slug": "health",
       "value": {
        "type": "WHOLE",
-       "value": 1143
+       "value": 1172
       }
      },
      {
@@ -6048,7 +6048,7 @@
       "slug": "mana",
       "value": {
        "type": "WHOLE",
-       "value": 2647
+       "value": 2686
       }
      },
      {
@@ -6082,7 +6082,7 @@
       "details": {
        "base": {
         "type": "WHOLE",
-        "value": 68
+        "value": 69
        },
        "bonus": {
         "type": "WHOLE",
@@ -6090,11 +6090,11 @@
        },
        "effective": {
         "type": "WHOLE",
-        "value": 145
+        "value": 146
        },
        "rating": {
         "type": "WHOLE",
-        "value": 145
+        "value": 146
        },
        "type": "ENHANCED"
       },
@@ -6102,14 +6102,14 @@
       "slug": "intellect",
       "value": {
        "type": "WHOLE",
-       "value": 145
+       "value": 146
       }
      },
      {
       "details": {
        "base": {
         "type": "WHOLE",
-        "value": 29
+        "value": 30
        },
        "bonus": {
         "type": "WHOLE",
@@ -6117,11 +6117,11 @@
        },
        "effective": {
         "type": "WHOLE",
-        "value": 29
+        "value": 30
        },
        "rating": {
         "type": "WHOLE",
-        "value": 29
+        "value": 30
        },
        "type": "ENHANCED"
       },
@@ -6129,7 +6129,7 @@
       "slug": "agility",
       "value": {
        "type": "WHOLE",
-       "value": 29
+       "value": 30
       }
      },
      {
@@ -6190,7 +6190,7 @@
       "details": {
        "base": {
         "type": "WHOLE",
-        "value": 70
+        "value": 72
        },
        "bonus": {
         "type": "WHOLE",
@@ -6198,11 +6198,11 @@
        },
        "effective": {
         "type": "WHOLE",
-        "value": 111
+        "value": 113
        },
        "rating": {
         "type": "WHOLE",
-        "value": 111
+        "value": 113
        },
        "type": "ENHANCED"
       },
@@ -6210,7 +6210,7 @@
       "slug": "spirit",
       "value": {
        "type": "WHOLE",
-       "value": 111
+       "value": 113
       }
      }
     ]
