@@ -1,12 +1,12 @@
 {
- "built": "2026-12-25T19:07Z",
+ "built": "2026-12-26T01:27Z",
  "people": [
   {
    "key": "haller",
    "name": "Haller",
    "role": "Healing priest",
    "metric": "sustainable healing per second over a run",
-   "level": 35,
+   "level": 36,
    "has_plan": true,
    "top": {
     "who": "haller",

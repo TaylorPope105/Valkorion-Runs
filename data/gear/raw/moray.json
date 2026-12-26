@@ -370,8 +370,8 @@
      "display_string": "Defias Leather (1/5)"
     },
     "durability": {
-     "value": 90,
-     "display_string": "Durability 90 / 90"
+     "value": 81,
+     "display_string": "Durability 81 / 90"
     }
    },
    "foot": {
@@ -519,8 +519,8 @@
      }
     },
     "durability": {
-     "value": 40,
-     "display_string": "Durability 40 / 40"
+     "value": 39,
+     "display_string": "Durability 39 / 40"
     }
    },
    "hand": {
@@ -638,8 +638,8 @@
      }
     },
     "durability": {
-     "value": 35,
-     "display_string": "Durability 35 / 35"
+     "value": 34,
+     "display_string": "Durability 34 / 35"
     }
    },
    "head": {
@@ -754,8 +754,8 @@
      }
     },
     "durability": {
-     "value": 50,
-     "display_string": "Durability 50 / 50"
+     "value": 45,
+     "display_string": "Durability 45 / 50"
     }
    },
    "leftFinger": {
@@ -1105,8 +1105,8 @@
      }
     },
     "durability": {
-     "value": 75,
-     "display_string": "Durability 75 / 75"
+     "value": 70,
+     "display_string": "Durability 70 / 75"
     }
    },
    "neck": {
@@ -1361,8 +1361,8 @@
      }
     },
     "durability": {
-     "value": 65,
-     "display_string": "Durability 65 / 65"
+     "value": 64,
+     "display_string": "Durability 64 / 65"
     }
    },
    "ranged": {
@@ -1491,8 +1491,8 @@
      }
     },
     "durability": {
-     "value": 75,
-     "display_string": "Durability 75 / 75"
+     "value": 70,
+     "display_string": "Durability 70 / 75"
     }
    },
    "rightFinger": {
@@ -1804,8 +1804,8 @@
      }
     },
     "durability": {
-     "value": 60,
-     "display_string": "Durability 60 / 60"
+     "value": 51,
+     "display_string": "Durability 51 / 60"
     }
    },
    "waist": {
@@ -1933,8 +1933,8 @@
      }
     },
     "durability": {
-     "value": 35,
-     "display_string": "Durability 35 / 35"
+     "value": 33,
+     "display_string": "Durability 33 / 35"
     }
    },
    "weapon": {
@@ -2045,8 +2045,8 @@
      }
     },
     "durability": {
-     "value": 65,
-     "display_string": "Durability 65 / 65"
+     "value": 57,
+     "display_string": "Durability 57 / 65"
     }
    },
    "wrist": {
@@ -2157,8 +2157,8 @@
      }
     },
     "durability": {
-     "value": 35,
-     "display_string": "Durability 35 / 35"
+     "value": 31,
+     "display_string": "Durability 31 / 35"
     }
    }
   },
@@ -2170,8 +2170,8 @@
   },
   "isRemix": false,
   "lastUpdatedTimestamp": {
-   "epoch": 1798086428000,
-   "iso8601": "2026-12-24T04:27:08Z"
+   "epoch": 1798243078000,
+   "iso8601": "2026-12-25T23:57:58Z"
   },
   "level": 36,
   "media": {
@@ -2201,7 +2201,7 @@
     "icon": {
      "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132187.jpg"
     },
-    "level": 32,
+    "level": 34,
     "name": "Crouton",
     "render": {
      "height": 600,
@@ -2709,7 +2709,7 @@
        "slug": "critical-strike",
        "value": {
         "type": "PERCENTAGE",
-        "value": 9.422199
+        "value": 9.6222
        }
       },
       {
@@ -2956,7 +2956,7 @@
        "slug": "dodge",
        "value": {
         "type": "PERCENTAGE",
-        "value": 9.978499
+        "value": 10.258499
        }
       },
       {
@@ -2983,7 +2983,7 @@
        "slug": "parry",
        "value": {
         "type": "PERCENTAGE",
-        "value": 4.32
+        "value": 4.6
        }
       },
       {
@@ -3165,7 +3165,7 @@
      "slug": "critical-strike",
      "value": {
       "type": "PERCENTAGE",
-      "value": 9.422199
+      "value": 9.6222
      }
     },
     {
@@ -3596,8 +3596,8 @@
       "display_string": "Defias Leather (1/5)"
      },
      "durability": {
-      "value": 90,
-      "display_string": "Durability 90 / 90"
+      "value": 81,
+      "display_string": "Durability 81 / 90"
      }
     },
     "foot": {
@@ -3745,8 +3745,8 @@
       }
      },
      "durability": {
-      "value": 40,
-      "display_string": "Durability 40 / 40"
+      "value": 39,
+      "display_string": "Durability 39 / 40"
      }
     },
     "hand": {
@@ -3864,8 +3864,8 @@
       }
      },
      "durability": {
-      "value": 35,
-      "display_string": "Durability 35 / 35"
+      "value": 34,
+      "display_string": "Durability 34 / 35"
      }
     },
     "head": {
@@ -3980,8 +3980,8 @@
       }
      },
      "durability": {
-      "value": 50,
-      "display_string": "Durability 50 / 50"
+      "value": 45,
+      "display_string": "Durability 45 / 50"
      }
     },
     "leftFinger": {
@@ -4331,8 +4331,8 @@
       }
      },
      "durability": {
-      "value": 75,
-      "display_string": "Durability 75 / 75"
+      "value": 70,
+      "display_string": "Durability 70 / 75"
      }
     },
     "neck": {
@@ -4587,8 +4587,8 @@
       }
      },
      "durability": {
-      "value": 65,
-      "display_string": "Durability 65 / 65"
+      "value": 64,
+      "display_string": "Durability 64 / 65"
      }
     },
     "ranged": {
@@ -4717,8 +4717,8 @@
       }
      },
      "durability": {
-      "value": 75,
-      "display_string": "Durability 75 / 75"
+      "value": 70,
+      "display_string": "Durability 70 / 75"
      }
     },
     "rightFinger": {
@@ -5030,8 +5030,8 @@
       }
      },
      "durability": {
-      "value": 60,
-      "display_string": "Durability 60 / 60"
+      "value": 51,
+      "display_string": "Durability 51 / 60"
      }
     },
     "waist": {
@@ -5159,8 +5159,8 @@
       }
      },
      "durability": {
-      "value": 35,
-      "display_string": "Durability 35 / 35"
+      "value": 33,
+      "display_string": "Durability 33 / 35"
      }
     },
     "weapon": {
@@ -5271,8 +5271,8 @@
       }
      },
      "durability": {
-      "value": 65,
-      "display_string": "Durability 65 / 65"
+      "value": 57,
+      "display_string": "Durability 57 / 65"
      }
     },
     "wrist": {
@@ -5383,8 +5383,8 @@
       }
      },
      "durability": {
-      "value": 35,
-      "display_string": "Durability 35 / 35"
+      "value": 31,
+      "display_string": "Durability 31 / 35"
      }
     }
    },
@@ -5396,8 +5396,8 @@
    },
    "isRemix": false,
    "lastUpdatedTimestamp": {
-    "epoch": 1798086428000,
-    "iso8601": "2026-12-24T04:27:08Z"
+    "epoch": 1798243078000,
+    "iso8601": "2026-12-25T23:57:58Z"
    },
    "level": 36,
    "media": {
@@ -5427,7 +5427,7 @@
      "icon": {
       "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132187.jpg"
      },
-     "level": 32,
+     "level": 34,
      "name": "Crouton",
      "render": {
       "height": 600,
@@ -5935,7 +5935,7 @@
         "slug": "critical-strike",
         "value": {
          "type": "PERCENTAGE",
-         "value": 9.422199
+         "value": 9.6222
         }
        },
        {
@@ -6182,7 +6182,7 @@
         "slug": "dodge",
         "value": {
          "type": "PERCENTAGE",
-         "value": 9.978499
+         "value": 10.258499
         }
        },
        {
@@ -6209,7 +6209,7 @@
         "slug": "parry",
         "value": {
          "type": "PERCENTAGE",
-         "value": 4.32
+         "value": 4.6
         }
        },
        {
@@ -6391,7 +6391,7 @@
       "slug": "critical-strike",
       "value": {
        "type": "PERCENTAGE",
-       "value": 9.422199
+       "value": 9.6222
       }
      },
      {
@@ -6462,7 +6462,7 @@
     "icon": {
      "url": "https://render.worldofwarcraft.com/forever-us/icons/56/132187.jpg"
     },
-    "level": 32,
+    "level": 34,
     "name": "Crouton",
     "render": {
      "height": 600,

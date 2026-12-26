@@ -277,8 +277,8 @@
      }
     },
     "durability": {
-     "value": 39,
-     "display_string": "Durability 39 / 80"
+     "value": 71,
+     "display_string": "Durability 71 / 80"
     }
    },
    "foot": {
@@ -427,8 +427,8 @@
      }
     },
     "durability": {
-     "value": 21,
-     "display_string": "Durability 21 / 40"
+     "value": 34,
+     "display_string": "Durability 34 / 40"
     }
    },
    "hand": {
@@ -560,8 +560,8 @@
      }
     },
     "durability": {
-     "value": 9,
-     "display_string": "Durability 9 / 20"
+     "value": 17,
+     "display_string": "Durability 17 / 20"
     }
    },
    "head": {
@@ -677,8 +677,8 @@
      }
     },
     "durability": {
-     "value": 24,
-     "display_string": "Durability 24 / 50"
+     "value": 46,
+     "display_string": "Durability 46 / 50"
     }
    },
    "leftFinger": {
@@ -1031,8 +1031,8 @@
      }
     },
     "durability": {
-     "value": 37,
-     "display_string": "Durability 37 / 65"
+     "value": 60,
+     "display_string": "Durability 60 / 65"
     }
    },
    "neck": {
@@ -1284,8 +1284,8 @@
      }
     },
     "durability": {
-     "value": 43,
-     "display_string": "Durability 43 / 65"
+     "value": 64,
+     "display_string": "Durability 64 / 65"
     }
    },
    "rightFinger": {
@@ -1671,8 +1671,8 @@
      }
     },
     "durability": {
-     "value": 20,
-     "display_string": "Durability 20 / 45"
+     "value": 37,
+     "display_string": "Durability 37 / 45"
     }
    },
    "waist": {
@@ -1806,8 +1806,8 @@
      }
     },
     "durability": {
-     "value": 19,
-     "display_string": "Durability 19 / 30"
+     "value": 29,
+     "display_string": "Durability 29 / 30"
     }
    },
    "weapon": {
@@ -1934,8 +1934,8 @@
      }
     },
     "durability": {
-     "value": 70,
-     "display_string": "Durability 70 / 100"
+     "value": 100,
+     "display_string": "Durability 100 / 100"
     }
    },
    "wrist": {
@@ -2070,8 +2070,8 @@
      }
     },
     "durability": {
-     "value": 18,
-     "display_string": "Durability 18 / 30"
+     "value": 29,
+     "display_string": "Durability 29 / 30"
     }
    }
   },
@@ -2083,8 +2083,8 @@
   },
   "isRemix": false,
   "lastUpdatedTimestamp": {
-   "epoch": 1798086301000,
-   "iso8601": "2026-12-24T04:25:01Z"
+   "epoch": 1798243103000,
+   "iso8601": "2026-12-25T23:58:23Z"
   },
   "level": 35,
   "media": {
@@ -2852,7 +2852,7 @@
        "slug": "dodge",
        "value": {
         "type": "PERCENTAGE",
-        "value": 4.361
+        "value": 4.641
        }
       },
       {
@@ -3399,8 +3399,8 @@
       }
      },
      "durability": {
-      "value": 39,
-      "display_string": "Durability 39 / 80"
+      "value": 71,
+      "display_string": "Durability 71 / 80"
      }
     },
     "foot": {
@@ -3549,8 +3549,8 @@
       }
      },
      "durability": {
-      "value": 21,
-      "display_string": "Durability 21 / 40"
+      "value": 34,
+      "display_string": "Durability 34 / 40"
      }
     },
     "hand": {
@@ -3682,8 +3682,8 @@
       }
      },
      "durability": {
-      "value": 9,
-      "display_string": "Durability 9 / 20"
+      "value": 17,
+      "display_string": "Durability 17 / 20"
      }
     },
     "head": {
@@ -3799,8 +3799,8 @@
       }
      },
      "durability": {
-      "value": 24,
-      "display_string": "Durability 24 / 50"
+      "value": 46,
+      "display_string": "Durability 46 / 50"
      }
     },
     "leftFinger": {
@@ -4153,8 +4153,8 @@
       }
      },
      "durability": {
-      "value": 37,
-      "display_string": "Durability 37 / 65"
+      "value": 60,
+      "display_string": "Durability 60 / 65"
      }
     },
     "neck": {
@@ -4406,8 +4406,8 @@
       }
      },
      "durability": {
-      "value": 43,
-      "display_string": "Durability 43 / 65"
+      "value": 64,
+      "display_string": "Durability 64 / 65"
      }
     },
     "rightFinger": {
@@ -4793,8 +4793,8 @@
       }
      },
      "durability": {
-      "value": 20,
-      "display_string": "Durability 20 / 45"
+      "value": 37,
+      "display_string": "Durability 37 / 45"
      }
     },
     "waist": {
@@ -4928,8 +4928,8 @@
       }
      },
      "durability": {
-      "value": 19,
-      "display_string": "Durability 19 / 30"
+      "value": 29,
+      "display_string": "Durability 29 / 30"
      }
     },
     "weapon": {
@@ -5056,8 +5056,8 @@
       }
      },
      "durability": {
-      "value": 70,
-      "display_string": "Durability 70 / 100"
+      "value": 100,
+      "display_string": "Durability 100 / 100"
      }
     },
     "wrist": {
@@ -5192,8 +5192,8 @@
       }
      },
      "durability": {
-      "value": 18,
-      "display_string": "Durability 18 / 30"
+      "value": 29,
+      "display_string": "Durability 29 / 30"
      }
     }
    },
@@ -5205,8 +5205,8 @@
    },
    "isRemix": false,
    "lastUpdatedTimestamp": {
-    "epoch": 1798086301000,
-    "iso8601": "2026-12-24T04:25:01Z"
+    "epoch": 1798243103000,
+    "iso8601": "2026-12-25T23:58:23Z"
    },
    "level": 35,
    "media": {
@@ -5974,7 +5974,7 @@
         "slug": "dodge",
         "value": {
          "type": "PERCENTAGE",
-         "value": 4.361
+         "value": 4.641
         }
        },
        {

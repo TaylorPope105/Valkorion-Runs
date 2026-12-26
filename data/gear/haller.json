@@ -1,13 +1,13 @@
 {
  "key": "haller",
  "name": "Haller",
- "level": 35,
+ "level": 36,
  "race": "Human",
  "cls": "Priest",
  "spec": "Discipline",
  "source": "Armory",
- "armoryUpdated": "2026-12-24T04:19:15Z",
- "fetched": "2026-12-24T04:39Z",
+ "armoryUpdated": "2026-12-25T23:57:53Z",
+ "fetched": "2026-12-26T01:27Z",
  "url": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/haller-valkorion",
  "slots": [
   {
@@ -184,12 +184,12 @@
  "stats": [
   {
    "stat": "Health",
-   "value": 1232,
+   "value": 1267,
    "unit": ""
   },
   {
    "stat": "Mana",
-   "value": 2221,
+   "value": 2275,
    "unit": ""
   },
   {
@@ -204,7 +204,7 @@
   },
   {
    "stat": "Attackpower",
-   "value": 17,
+   "value": 18,
    "unit": ""
   },
   {
@@ -262,13 +262,13 @@
     {
      "name": "Penance",
      "rank": 1,
-     "text": "Launches a volley of holy light at the target, causing 59 Holy damage to an enemy, or 304 healing to an ally, instantly and every 1 sec for 2 sec."
+     "text": "Launches a volley of holy light at the target, causing 59 Holy damage to an enemy, or 305 healing to an ally, instantly and every 1 sec for 2 sec."
     }
    ]
   },
   {
    "name": "Holy",
-   "points": 5,
+   "points": 6,
    "active": true,
    "talents": [
     {
@@ -280,6 +280,11 @@
      "name": "Holy Specialization",
      "rank": 2,
      "text": "Increases the critical effect chance of your Holy spells by 2%."
+    },
+    {
+     "name": "Divine Fury",
+     "rank": 1,
+     "text": "Reduces the casting time of your Smite, Holy Fire, Heal, and Greater Heal spells by 0.1 sec."
     }
    ]
   }
