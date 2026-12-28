@@ -1,5 +1,5 @@
 {
- "built": "2026-12-27T19:06Z",
+ "built": "2026-12-28T01:37Z",
  "people": [
   {
    "key": "haller",
@@ -33,26 +33,26 @@
    "name": "Aeneran",
    "role": "Shadow priest",
    "metric": "damage per second",
-   "level": 35,
+   "level": 36,
    "has_plan": true,
    "top": {
     "who": "aeneran",
     "name": "Aeneran",
-    "slot": "feet",
-    "item": "Black Slippers",
+    "slot": "neck",
+    "item": "Stygian Bone Amulet",
     "quality": "rare",
-    "source": "Crafted (Tailoring 150)",
+    "source": "Blind Hunter (rare spawn), Razorfen Kraul",
     "drop": "",
-    "req": 30,
+    "req": 29,
     "owned": false,
     "gain": null,
     "basis": null,
-    "place": "Auction house",
-    "kind": "buy",
-    "how": "buy",
-    "why": "Tailoring 150, level 30: you can craft these now. +13 Shadow damage over your Spidersilk Boots, your biggest single upgrade."
+    "place": "Razorfen Kraul",
+    "kind": "dungeon",
+    "how": "rare spawn",
+    "why": "5 spell power and 4 Stamina beat the Archmagister’s Pendant’s 6 Int. Blind Hunter is a rare spawn in Razorfen Kraul; the Pendant is the fallback. Guardian’s Emblem (bind on equip) is better still if the AH has one."
    },
-   "count": 6,
+   "count": 5,
    "total": 0
   },
   {
@@ -515,23 +515,6 @@
    "kind": "buy",
    "how": "buy",
    "why": "Carried over. Briny Sash (Captain Dreadrise) is about 0.7% behind."
-  },
-  {
-   "who": "aeneran",
-   "name": "Aeneran",
-   "slot": "feet",
-   "item": "Black Slippers",
-   "quality": "rare",
-   "source": "Crafted (Tailoring 150)",
-   "drop": "",
-   "req": 30,
-   "owned": false,
-   "gain": null,
-   "basis": null,
-   "place": "Auction house",
-   "kind": "buy",
-   "how": "buy",
-   "why": "Tailoring 150, level 30: you can craft these now. +13 Shadow damage over your Spidersilk Boots, your biggest single upgrade."
   }
  ],
  "note": "Gains are each item alone, against what the player wears now. Healer gains are sustainable healing per second over a run; damage dealers’ are damage per second."

@@ -291,8 +291,8 @@
      }
     },
     "durability": {
-     "value": 61,
-     "display_string": "Durability 61 / 80"
+     "value": 44,
+     "display_string": "Durability 44 / 80"
     }
    },
    "foot": {
@@ -426,8 +426,8 @@
      }
     },
     "durability": {
-     "value": 26,
-     "display_string": "Durability 26 / 35"
+     "value": 19,
+     "display_string": "Durability 19 / 35"
     }
    },
    "hand": {
@@ -561,8 +561,8 @@
      }
     },
     "durability": {
-     "value": 21,
-     "display_string": "Durability 21 / 25"
+     "value": 15,
+     "display_string": "Durability 15 / 25"
     }
    },
    "head": {
@@ -716,8 +716,8 @@
      }
     },
     "durability": {
-     "value": 36,
-     "display_string": "Durability 36 / 45"
+     "value": 22,
+     "display_string": "Durability 22 / 45"
     }
    },
    "leftFinger": {
@@ -1107,8 +1107,8 @@
      }
     },
     "durability": {
-     "value": 39,
-     "display_string": "Durability 39 / 55"
+     "value": 28,
+     "display_string": "Durability 28 / 55"
     }
    },
    "neck": {
@@ -1390,8 +1390,8 @@
      }
     },
     "durability": {
-     "value": 54,
-     "display_string": "Durability 54 / 65"
+     "value": 34,
+     "display_string": "Durability 34 / 65"
     }
    },
    "rightFinger": {
@@ -1809,8 +1809,8 @@
      }
     },
     "durability": {
-     "value": 34,
-     "display_string": "Durability 34 / 45"
+     "value": 19,
+     "display_string": "Durability 19 / 45"
     }
    },
    "waist": {
@@ -1964,8 +1964,8 @@
      }
     },
     "durability": {
-     "value": 21,
-     "display_string": "Durability 21 / 25"
+     "value": 13,
+     "display_string": "Durability 13 / 25"
     }
    },
    "weapon": {
@@ -2092,8 +2092,8 @@
      }
     },
     "durability": {
-     "value": 90,
-     "display_string": "Durability 90 / 100"
+     "value": 60,
+     "display_string": "Durability 60 / 100"
     }
    },
    "wrist": {
@@ -2244,8 +2244,8 @@
      }
     },
     "durability": {
-     "value": 26,
-     "display_string": "Durability 26 / 30"
+     "value": 14,
+     "display_string": "Durability 14 / 30"
     }
    }
   },
@@ -2257,8 +2257,8 @@
   },
   "isRemix": false,
   "lastUpdatedTimestamp": {
-   "epoch": 1798243073000,
-   "iso8601": "2026-12-25T23:57:53Z"
+   "epoch": 1798416553000,
+   "iso8601": "2026-12-28T00:09:13Z"
   },
   "level": 36,
   "media": {
@@ -2306,7 +2306,7 @@
        "id": 2944,
        "maxSkillPoints": 225,
        "name": "Herbalism",
-       "skillPoints": 183
+       "skillPoints": 191
       }
      ]
     }
@@ -2817,7 +2817,7 @@
        "slug": "critical-strike",
        "value": {
         "type": "PERCENTAGE",
-        "value": 2.361
+        "value": 2.4009998
        }
       },
       {
@@ -3064,7 +3064,7 @@
        "slug": "dodge",
        "value": {
         "type": "PERCENTAGE",
-        "value": 4.601
+        "value": 4.761
        }
       },
       {
@@ -3273,7 +3273,7 @@
      "slug": "critical-strike",
      "value": {
       "type": "PERCENTAGE",
-      "value": 2.361
+      "value": 2.4009998
      }
     },
     {
@@ -3625,8 +3625,8 @@
       }
      },
      "durability": {
-      "value": 61,
-      "display_string": "Durability 61 / 80"
+      "value": 44,
+      "display_string": "Durability 44 / 80"
      }
     },
     "foot": {
@@ -3760,8 +3760,8 @@
       }
      },
      "durability": {
-      "value": 26,
-      "display_string": "Durability 26 / 35"
+      "value": 19,
+      "display_string": "Durability 19 / 35"
      }
     },
     "hand": {
@@ -3895,8 +3895,8 @@
       }
      },
      "durability": {
-      "value": 21,
-      "display_string": "Durability 21 / 25"
+      "value": 15,
+      "display_string": "Durability 15 / 25"
      }
     },
     "head": {
@@ -4050,8 +4050,8 @@
       }
      },
      "durability": {
-      "value": 36,
-      "display_string": "Durability 36 / 45"
+      "value": 22,
+      "display_string": "Durability 22 / 45"
      }
     },
     "leftFinger": {
@@ -4441,8 +4441,8 @@
       }
      },
      "durability": {
-      "value": 39,
-      "display_string": "Durability 39 / 55"
+      "value": 28,
+      "display_string": "Durability 28 / 55"
      }
     },
     "neck": {
@@ -4724,8 +4724,8 @@
       }
      },
      "durability": {
-      "value": 54,
-      "display_string": "Durability 54 / 65"
+      "value": 34,
+      "display_string": "Durability 34 / 65"
      }
     },
     "rightFinger": {
@@ -5143,8 +5143,8 @@
       }
      },
      "durability": {
-      "value": 34,
-      "display_string": "Durability 34 / 45"
+      "value": 19,
+      "display_string": "Durability 19 / 45"
      }
     },
     "waist": {
@@ -5298,8 +5298,8 @@
       }
      },
      "durability": {
-      "value": 21,
-      "display_string": "Durability 21 / 25"
+      "value": 13,
+      "display_string": "Durability 13 / 25"
      }
     },
     "weapon": {
@@ -5426,8 +5426,8 @@
       }
      },
      "durability": {
-      "value": 90,
-      "display_string": "Durability 90 / 100"
+      "value": 60,
+      "display_string": "Durability 60 / 100"
      }
     },
     "wrist": {
@@ -5578,8 +5578,8 @@
       }
      },
      "durability": {
-      "value": 26,
-      "display_string": "Durability 26 / 30"
+      "value": 14,
+      "display_string": "Durability 14 / 30"
      }
     }
    },
@@ -5591,8 +5591,8 @@
    },
    "isRemix": false,
    "lastUpdatedTimestamp": {
-    "epoch": 1798243073000,
-    "iso8601": "2026-12-25T23:57:53Z"
+    "epoch": 1798416553000,
+    "iso8601": "2026-12-28T00:09:13Z"
    },
    "level": 36,
    "media": {
@@ -5640,7 +5640,7 @@
         "id": 2944,
         "maxSkillPoints": 225,
         "name": "Herbalism",
-        "skillPoints": 183
+        "skillPoints": 191
        }
       ]
      }
@@ -6151,7 +6151,7 @@
         "slug": "critical-strike",
         "value": {
          "type": "PERCENTAGE",
-         "value": 2.361
+         "value": 2.4009998
         }
        },
        {
@@ -6398,7 +6398,7 @@
         "slug": "dodge",
         "value": {
          "type": "PERCENTAGE",
-         "value": 4.601
+         "value": 4.761
         }
        },
        {
@@ -6607,7 +6607,7 @@
       "slug": "critical-strike",
       "value": {
        "type": "PERCENTAGE",
-       "value": 2.361
+       "value": 2.4009998
       }
      },
      {
